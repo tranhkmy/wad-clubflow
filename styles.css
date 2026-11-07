@@ -1,0 +1,66 @@
+/* ClubFlow PA2 shared design system — extend for the 3 screens. */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  --color-text: #172a3a;
+  --color-muted: #43556a;
+  --color-bg: #f5f7fa;
+  --color-surface: #ffffff;
+  --color-accent: #174c87;
+  --color-border: #c8d0da;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+.button,
+nav a {
+  min-height: 44px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Add page-specific mobile-first component rules below.
+   768px/tablet: @media (min-width: 48rem) { ... }
+   1280px/laptop: @media (min-width: 80rem) { ... }
+*/

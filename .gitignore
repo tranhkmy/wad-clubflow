@@ -1,0 +1,16 @@
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Packages and temporary local files
+node_modules/
+.env
+.env.*
+*.log
+.tmp/
+
+# IMPORTANT: Do not ignore checks/, screenshots/, or the three HTML pages.
+# This setup uses static HTML/CSS, so no dist/ folder is needed.
