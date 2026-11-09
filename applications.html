@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Application Review · ClubFlow</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/applications.css">
+</head>
+<body class="applications-page">
+
+<header class="app-header">
+  <p class="app-brand">ClubFlow · Application Review</p>
+  <p class="app-campaign">Campaign CF-2026-01 · Applications October 1–30, 2026 (closed) · Interview date: November 10, 2026, 09:00–12:00, 20-minute interviews</p>
+  <nav class="app-nav" aria-label="Main">
+    <ul>
+      <li><a href="index.html">Create Recruitment Campaign</a></li>
+      <li><a href="applications.html" aria-current="page">Application Review</a></li>
+      <li><a href="schedule.html">Interview Scheduling</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="app-main">
+  <h1>Application Review</h1>
+  <p class="app-lead" lang="vi">Xét duyệt hồ sơ ứng tuyển cho chiến dịch ClubFlow Recruitment 2026 của Câu lạc bộ Tech &amp; Media, gồm các vị trí Content Member, Graphic Designer và Event Coordinator.</p>
+
+  <section class="summary-section" aria-labelledby="summary-heading">
+    <h2 id="summary-heading">Summary</h2>
+    <dl class="summary">
+      <div>
+        <dt>Total applications</dt>
+        <dd>8</dd>
+      </div>
+      <div>
+        <dt>Unique applicants</dt>
+        <dd>7</dd>
+      </div>
+      <div>
+        <dt>Shortlisted</dt>
+        <dd id="count-shortlisted">5</dd>
+      </div>
+      <div>
+        <dt>Rejected</dt>
+        <dd id="count-rejected">3</dd>
+      </div>
+      <div>
+        <dt>Pending</dt>
+        <dd id="count-pending">0</dd>
+      </div>
+    </dl>
+  </section>
+
+  <div class="app-layout">
+    <div class="list-col">
+      <section class="list-section" aria-labelledby="applications-heading">
+        <h2 id="applications-heading">Applications</h2>
+
+        <div class="list-controls">
+          <div class="control">
+            <label for="search">Search by name or ID</label>
+            <input id="search" type="search" disabled>
+          </div>
+          <div class="control">
+            <label for="status-filter">Status</label>
+            <select id="status-filter" disabled>
+              <option value="All">All</option>
+              <option value="Shortlisted">Shortlisted</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+          <div class="control">
+            <label for="sort">Sort by</label>
+            <select id="sort" disabled>
+              <option value="ID">ID</option>
+              <option value="Name">Name</option>
+            </select>
+          </div>
+          <p class="js-note">Search, filter, sort, pagination and CSV export need JavaScript. With JavaScript off, all 8 applications are shown.</p>
+          <div class="pager">
+            <p id="page-info" class="page-info">Showing all 8 applications</p>
+            <div class="pager-buttons">
+              <button type="button" id="prev" disabled>Previous</button>
+              <button type="button" id="next" disabled>Next</button>
+            </div>
+          </div>
+          <div class="export-row">
+            <button type="button" id="export" disabled>Export CSV</button>
+          </div>
+          <p id="feedback" class="feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <caption>Applications for ClubFlow Recruitment 2026 (sample submissions)</caption>
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Applicant</th>
+                <th scope="col">Position</th>
+                <th scope="col">Status</th>
+                <th scope="col">Details</th>
+              </tr>
+            </thead>
+            <tbody id="applications-body">
+              <tr data-id="A001" data-name="Nguyễn Minh Anh" data-position="Content Member" data-status="Shortlisted">
+                <th scope="row">A001</th>
+                <td>Nguyễn Minh Anh</td>
+                <td>Content Member</td>
+                <td><span class="status status-shortlisted row-status">Shortlisted</span></td>
+                <td><a href="#a001">View details<span class="visually-hidden"> for A001</span></a></td>
+              </tr>
+              <tr data-id="A002" data-name="Trần Quốc Bảo" data-position="Graphic Designer" data-status="Shortlisted">
+                <th scope="row">A002</th>
+                <td>Trần Quốc Bảo</td>
+                <td>Graphic Designer</td>
+                <td><span class="status status-shortlisted row-status">Shortlisted</span></td>
+                <td><a href="#a002">View details<span class="visually-hidden"> for A002</span></a></td>
+              </tr>
+              <tr data-id="A003" data-name="Lê Hoàng Nam" data-position="Event Coordinator" data-status="Shortlisted">
+                <th scope="row">A003</th>
+                <td>Lê Hoàng Nam</td>
+                <td>Event Coordinator</td>
+                <td><span class="status status-shortlisted row-status">Shortlisted</span></td>
+                <td><a href="#a003">View details<span class="visually-hidden"> for A003</span></a></td>
+              </tr>
+              <tr data-id="A004" data-name="Phạm Ngọc Hà" data-position="Content Member" data-status="Shortlisted">
+                <th scope="row">A004</th>
+                <td>Phạm Ngọc Hà</td>
+                <td>Content Member</td>
+                <td><span class="status status-shortlisted row-status">Shortlisted</span></td>
+                <td><a href="#a004">View details<span class="visually-hidden"> for A004</span></a></td>
+              </tr>
+              <tr data-id="A005" data-name="Võ Thanh Tùng" data-position="Graphic Designer" data-status="Shortlisted">
+                <th scope="row">A005</th>
+                <td>Võ Thanh Tùng</td>
+                <td>Graphic Designer</td>
+                <td><span class="status status-shortlisted row-status">Shortlisted</span></td>
+                <td><a href="#a005">View details<span class="visually-hidden"> for A005</span></a></td>
+              </tr>
+              <tr data-id="A006" data-name="Đặng Mỹ Linh" data-position="Event Coordinator" data-status="Rejected">
+                <th scope="row">A006</th>
+                <td>Đặng Mỹ Linh</td>
+                <td>Event Coordinator</td>
+                <td><span class="status status-rejected row-status">Rejected</span></td>
+                <td><a href="#a006">View details<span class="visually-hidden"> for A006</span></a></td>
+              </tr>
+              <tr data-id="A007" data-name="Bùi Gia Hân" data-position="Content Member" data-status="Rejected">
+                <th scope="row">A007</th>
+                <td>Bùi Gia Hân</td>
+                <td>Content Member</td>
+                <td><span class="status status-rejected row-status">Rejected</span></td>
+                <td><a href="#a007">View details<span class="visually-hidden"> for A007</span></a></td>
+              </tr>
+              <tr data-id="A008" data-name="Nguyễn Minh Anh" data-position="Graphic Designer" data-status="Rejected">
+                <th scope="row">A008</th>
+                <td>Nguyễn Minh Anh</td>
+                <td>Graphic Designer</td>
+                <td><span class="status status-rejected row-status">Rejected</span></td>
+                <td><a href="#a008">View details<span class="visually-hidden"> for A008</span></a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <a class="button continue-link" href="schedule.html">Continue to Interview Scheduling</a>
+      </section>
+    </div>
+
+    <section class="details-col" aria-labelledby="details-heading">
+      <h2 id="details-heading">Application details</h2>
+      <div id="details">
+
+        <article class="detail" id="a001" data-id="A001" data-status="Shortlisted">
+          <h3>A001 · Nguyễn Minh Anh</h3>
+          <dl>
+            <dt>Applicant</dt>
+            <dd>Nguyễn Minh Anh</dd>
+            <dt>Position</dt>
+            <dd>Content Member</dd>
+            <dt>Status</dt>
+            <dd><span class="status status-shortlisted detail-status">Shortlisted</span></dd>
+            <dt>CV</dt>
+            <dd>CV_NguyenThiPhuongThaoHoangNgocAnh_A001_Final_2026.pdf, 1.2 MB</dd>
+            <dt>Motivation statement</dt>
+            <dd class="statement" lang="en">I have spent the last two years writing for our faculty newsletter, where I manage a team of four contributors and edit about twelve articles each semester. Before that, I ran the social media accounts for my high school debate club, and I learned quickly that a good post needs a clear hook, a short sentence and a reason for the reader to act. I want to bring that discipline to the Tech and Media Club. I am comfortable turning event notes into press releases, writing captions for campaign posts that stay under the platform limits, and writing short stories about members that people actually finish reading. I also track analytics every week, so I know which formats bring the most clicks and which ones do not. I would like to contribute to the club's spring campaign by building a content calendar, interviewing members for profile pieces, and reviewing every post for accuracy before it goes live. Last semester I also coordinated the photo shoot for two open days, where I wrote the shot list, briefed the volunteers and checked every caption against the event schedule, which taught me to plan a layout before the camera comes out. I can start writing content in the first week of the campaign if I am selected. I am a careful editor, I meet deadlines, and I take feedback well. I believe the Content Member role is the right place for my writing and organisation skills to help the club reach more students across every faculty.</dd>
+            <dt>Internal reviewer note</dt>
+            <dd>Strong writing sample. Clear alignment with club values. Recommended for interview.</dd>
+          </dl>
+          <button type="button" class="decision" data-id="A001" data-decision="Shortlisted" disabled>Shortlist</button>
+          <button type="button" class="decision" data-id="A001" data-decision="Rejected" disabled>Reject</button>
+          <p class="js-note">Shortlist and Reject need JavaScript. With JavaScript off, the status shown is the status in this page's sample data, and no decision is recorded.</p>
+        </article>
+
+        <article class="detail" id="a002" data-id="A002" data-status="Shortlisted">
+          <h3>A002 · Trần Quốc Bảo</h3>
+          <dl>
+            <dt>Applicant</dt>
+            <dd>Trần Quốc Bảo</dd>
+            <dt>Position</dt>
+            <dd>Graphic Designer</dd>
+            <dt>Status</dt>
+            <dd><span class="status status-shortlisted detail-status">Shortlisted</span></dd>
+            <dt>CV</dt>
+            <dd>CV_TranQuocBao_A002.pdf, 0.9 MB</dd>
+            <dt>Motivation statement</dt>
+            <dd class="statement" lang="en">I design posters, social graphics and simple print materials, and I have worked with Canva and Adobe Illustrator for three years. Last summer I created the visual identity for a volunteer week at my school, including a logo variation, a poster set and story templates that the team reused across six events. I am comfortable working to tight deadlines and I accept feedback quickly. I would like to join the Tech and Media Club to make event visuals clearer and more consistent, and to learn how a club campaign is run from start to finish. I can provide a short walkthrough of each piece if the panel needs one.</dd>
+            <dt>Internal reviewer note</dt>
+            <dd>Good layout sense. Ask for a short walkthrough of the event identity work.</dd>
+          </dl>
+          <button type="button" class="decision" data-id="A002" data-decision="Shortlisted" disabled>Shortlist</button>
+          <button type="button" class="decision" data-id="A002" data-decision="Rejected" disabled>Reject</button>
+          <p class="js-note">Shortlist and Reject need JavaScript. With JavaScript off, the status shown is the status in this page's sample data, and no decision is recorded.</p>
+        </article>
+
+        <article class="detail" id="a003" data-id="A003" data-status="Shortlisted">
+          <h3>A003 · Lê Hoàng Nam</h3>
+          <dl>
+            <dt>Applicant</dt>
+            <dd>Lê Hoàng Nam</dd>
+            <dt>Position</dt>
+            <dd>Event Coordinator</dd>
+            <dt>Status</dt>
+            <dd><span class="status status-shortlisted detail-status">Shortlisted</span></dd>
+            <dt>CV</dt>
+            <dd>CV_LeHoangNam_A003.pdf, 1.0 MB</dd>
+            <dt>Motivation statement</dt>
+            <dd class="statement" lang="en">I organised a 200-person orientation day for first-year students and managed the schedule, the volunteer roster and the venue checklist. I am good at keeping timelines, speaking with vendors and solving problems on the day, such as moving a session when the projector failed. I want to coordinate club events because I enjoy turning a rough plan into something that runs smoothly for everyone who attends. I can commit to weekly meetings during the recruitment period and to on-site support during club events on weekends.</dd>
+            <dt>Internal reviewer note</dt>
+            <dd>Solid event experience. Check availability on weekends.</dd>
+          </dl>
+          <button type="button" class="decision" data-id="A003" data-decision="Shortlisted" disabled>Shortlist</button>
+          <button type="button" class="decision" data-id="A003" data-decision="Rejected" disabled>Reject</button>
+          <p class="js-note">Shortlist and Reject need JavaScript. With JavaScript off, the status shown is the status in this page's sample data, and no decision is recorded.</p>
+        </article>
+
+        <article class="detail" id="a004" data-id="A004" data-status="Shortlisted">
+          <h3>A004 · Phạm Ngọc Hà</h3>
+          <dl>
+            <dt>Applicant</dt>
+            <dd>Phạm Ngọc Hà</dd>
+            <dt>Position</dt>
+            <dd>Content Member</dd>
+            <dt>Status</dt>
+            <dd><span class="status status-shortlisted detail-status">Shortlisted</span></dd>
+            <dt>CV</dt>
+            <dd>CV_PhamNgocHa_A004.pdf, 0.7 MB</dd>
+            <dt>Motivation statement</dt>
+            <dd class="statement" lang="en">I write short articles and video scripts for a student blog, and I have published about thirty pieces over two years. I focus on clear structure, accurate facts and a tone that suits the reader. I would like to write for the Tech and Media Club because I want to explain technical projects to students who are new to them. I can plan a monthly content calendar, interview members for profile articles, and check each piece against the club's style notes before publishing.</dd>
+            <dt>Internal reviewer note</dt>
+            <dd>Clear writing and a realistic content plan. Recommended for interview.</dd>
+          </dl>
+          <button type="button" class="decision" data-id="A004" data-decision="Shortlisted" disabled>Shortlist</button>
+          <button type="button" class="decision" data-id="A004" data-decision="Rejected" disabled>Reject</button>
+          <p class="js-note">Shortlist and Reject need JavaScript. With JavaScript off, the status shown is the status in this page's sample data, and no decision is recorded.</p>
+        </article>
+
+        <article class="detail" id="a005" data-id="A005" data-status="Shortlisted">
+          <h3>A005 · Võ Thanh Tùng</h3>
+          <dl>
+            <dt>Applicant</dt>
+            <dd>Võ Thanh Tùng</dd>
+            <dt>Position</dt>
+            <dd>Graphic Designer</dd>
+            <dt>Status</dt>
+            <dd><span class="status status-shortlisted detail-status">Shortlisted</span></dd>
+            <dt>CV</dt>
+            <dd>CV_VoThanhTung_A005.pdf, 1.5 MB</dd>
+            <dt>Motivation statement</dt>
+            <dd class="statement" lang="en">I have built user interface mockups for two small web projects and I am learning motion design for short social videos. My strength is layout: I can turn a long list of details into a clear poster with one clear message. I would like to design the graphics for club events and recruitment posts, and I can deliver first designs within three working days of a briefing. I know how to export files at the right size for each platform, and I keep a simple folder structure so that teammates can find the latest version.</dd>
+            <dt>Internal reviewer note</dt>
+            <dd>Strong layout skills. Ask to see one motion sample.</dd>
+          </dl>
+          <button type="button" class="decision" data-id="A005" data-decision="Shortlisted" disabled>Shortlist</button>
+          <button type="button" class="decision" data-id="A005" data-decision="Rejected" disabled>Reject</button>
+          <p class="js-note">Shortlist and Reject need JavaScript. With JavaScript off, the status shown is the status in this page's sample data, and no decision is recorded.</p>
+        </article>
+
+        <article class="detail" id="a006" data-id="A006" data-status="Rejected">
+          <h3>A006 · Đặng Mỹ Linh</h3>
+          <dl>
+            <dt>Applicant</dt>
+            <dd>Đặng Mỹ Linh</dd>
+            <dt>Position</dt>
+            <dd>Event Coordinator</dd>
+            <dt>Status</dt>
+            <dd><span class="status status-rejected detail-status">Rejected</span></dd>
+            <dt>CV</dt>
+            <dd>CV_DangMyLinh_A006.pdf, 0.8 MB</dd>
+            <dt>Motivation statement</dt>
+            <dd class="statement" lang="en">I have helped run two student workshops and one small charity fundraiser, where I handled registration and guest communication. I am interested in event coordination, but my schedule in the first semester is very full with lab sessions and part-time work, so I cannot guarantee attendance at every weekly meeting. I would like to apply again when I have more time available, and I am keen to learn from experienced organisers in the club.</dd>
+            <dt>Internal reviewer note</dt>
+            <dd>Enthusiastic. Availability conflicts with weekly meetings. Consider for a later round.</dd>
+          </dl>
+          <button type="button" class="decision" data-id="A006" data-decision="Shortlisted" disabled>Shortlist</button>
+          <button type="button" class="decision" data-id="A006" data-decision="Rejected" disabled>Reject</button>
+          <p class="js-note">Shortlist and Reject need JavaScript. With JavaScript off, the status shown is the status in this page's sample data, and no decision is recorded.</p>
+        </article>
+
+        <article class="detail" id="a007" data-id="A007" data-status="Rejected">
+          <h3>A007 · Bùi Gia Hân</h3>
+          <dl>
+            <dt>Applicant</dt>
+            <dd>Bùi Gia Hân</dd>
+            <dt>Position</dt>
+            <dd>Content Member</dd>
+            <dt>Status</dt>
+            <dd><span class="status status-rejected detail-status">Rejected</span></dd>
+            <dt>CV</dt>
+            <dd>CV_BuiGiaHan_A007.pdf, 0.6 MB</dd>
+            <dt>Motivation statement</dt>
+            <dd class="statement" lang="en">I enjoy writing about campus life and I have contributed two reviews to a student magazine. My writing is still developing, and I have not yet worked with deadlines or editing feedback at a club level. I would like to join the content team to build those skills, and I am willing to start with small tasks such as captions and short event summaries.</dd>
+            <dt>Internal reviewer note</dt>
+            <dd>Limited experience. Could fit small tasks in a later round.</dd>
+          </dl>
+          <button type="button" class="decision" data-id="A007" data-decision="Shortlisted" disabled>Shortlist</button>
+          <button type="button" class="decision" data-id="A007" data-decision="Rejected" disabled>Reject</button>
+          <p class="js-note">Shortlist and Reject need JavaScript. With JavaScript off, the status shown is the status in this page's sample data, and no decision is recorded.</p>
+        </article>
+
+        <article class="detail" id="a008" data-id="A008" data-status="Rejected">
+          <h3>A008 · Nguyễn Minh Anh</h3>
+          <dl>
+            <dt>Applicant</dt>
+            <dd>Nguyễn Minh Anh</dd>
+            <dt>Position</dt>
+            <dd>Graphic Designer</dd>
+            <dt>Status</dt>
+            <dd><span class="status status-rejected detail-status">Rejected</span></dd>
+            <dt>CV</dt>
+            <dd>CV_NguyenMinhAnh_A008.pdf, 1.1 MB</dd>
+            <dt>Motivation statement</dt>
+            <dd class="statement" lang="en">I have designed posters for two student events and I am comfortable with Canva and basic photo editing. I applied for the Graphic Designer role separately from my application for Content Member, and I understand that each application is reviewed on its own. My portfolio is small, so I would welcome feedback on how to strengthen it for future recruitment rounds.</dd>
+            <dt>Internal reviewer note</dt>
+            <dd>Same applicant as A001. Portfolio is small. This decision does not change A001.</dd>
+          </dl>
+          <button type="button" class="decision" data-id="A008" data-decision="Shortlisted" disabled>Shortlist</button>
+          <button type="button" class="decision" data-id="A008" data-decision="Rejected" disabled>Reject</button>
+          <p class="js-note">Shortlist and Reject need JavaScript. With JavaScript off, the status shown is the status in this page's sample data, and no decision is recorded.</p>
+        </article>
+
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="app-footer">
+  <p>ClubFlow · Tech &amp; Media Club · Recruitment 2026</p>
+</footer>
+
+<script src="js/applications.js" defer></script>
+</body>
+</html>
