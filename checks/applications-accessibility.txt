@@ -1,0 +1,47 @@
+Screen 2 (applications.html) - accessibility and contrast check
+Run date: 2026-11-09. Final version of applications.html.
+
+METHOD (what was actually run)
+- Headless Microsoft Edge 157, DevTools Protocol. Accessibility.getFullAXTree was read at 360, 768 and 1280 px.
+- Contrast: getComputedStyle colour of each text element, background taken from the nearest non-transparent ancestor, WCAG 2 relative-luminance formula.
+- NOT run: the DevTools "Accessibility" pane UI and the DevTools colour picker. The results above come from the same browser data those tools read, but the UI itself was not opened.
+
+HEADINGS (identical at 360, 768 and 1280 px)
+- h1: Application Review (exactly one)
+- h2: Summary; Applications; Application details
+- h3: A001 to A008, one per detail block
+- Outline has no skipped level.
+
+LANDMARKS (identical at all widths)
+- banner (header), navigation "Main", main, contentinfo (footer)
+- region "Summary", region "Applications", region "Application details"
+
+FORM CONTROLS AND NAMES (1280 px; the same at 360 and 768 px)
+- searchbox: Search by name or ID
+- combobox: Status
+- combobox: Sort by
+- button: Previous, Next, Export CSV
+- table: Applications for ClubFlow Recruitment 2026 (sample submissions)
+- link: Continue to Interview Scheduling; Create Recruitment Campaign; Application Review; Interview Scheduling
+- button: Shortlist, Reject (x8 each)
+- link: View details for A001 ... A008
+- Unnamed textbox / searchbox / combobox at any width: 0
+
+CONTRAST (WCAG 2 ratio; 4.5:1 required for normal text)
+- Body text, Nguyễn... statement on white: #111827 on #FFFFFF = 17.74:1 PASS
+- Muted secondary text (intro line) on #F8FAFC: #43556A = 7.31:1 PASS
+- Shortlisted status text: #166534 on #FFFFFF = 7.13:1 PASS
+- Rejected status text: #43556A on #FFFFFF = 7.65:1 PASS
+- Table link "View details": #1D4ED8 on #FFFFFF = 6.70:1 PASS
+- Nav link: #111827 on #FFFFFF = 17.74:1 PASS
+- Primary "Continue to Interview Scheduling": #FFFFFF on #2563EB = 5.17:1 PASS
+- Secondary Shortlist/Reject (enabled, JS on): #111827 on #FFFFFF = 17.74:1 PASS
+- Secondary Shortlist/Reject (JS off, disabled): #43556A on #EEF2F6 = 6.80:1 PASS
+- Export CSV (JS off, disabled): #43556A on #EEF2F6 = 6.80:1 PASS
+- "Needs JavaScript" note: #43556A on #FFFFFF = 7.65:1 PASS
+- Every measured text element is 16 px or larger.
+
+NOT CHECKED
+- Screen reader output (NVDA, VoiceOver) was not tested.
+- Focus order was not walked by hand.
+- Non-text contrast (borders, focus ring) was not measured.
