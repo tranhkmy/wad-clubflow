@@ -3,7 +3,7 @@
 ## Project and source of truth
 - Course: CSC13008, PA#2 Responsive Prototype (due 2026-11-09 22:00).
 - Source of truth for actual features: the **ClubFlow final project brief** (obtain it from the course materials). These repository rules do NOT replace that brief. Read its three screens and its "Fix these" list before implementing anything.
-- Deliver only three linked screens in this order: Create Recruitment Campaign (`index.html`) → Application Review (`application.html`) → Interview Scheduling (`interview.html`). Page names after `index.html` are a team convention.
+- Deliver only three linked screens in this order: Create Recruitment Campaign (`index.html`) → Application Review (`applications.html`) → Interview Scheduling (`schedule.html`). Page names after `index.html` are a team convention.
 
 ## Stack — keep it fixed
 - Static HTML5 with local plain CSS: shared `styles.css`, plus page-specific stylesheets where needed (Screen 1: `css/campaign.css`). No React, Tailwind, Bootstrap, or other JavaScript frameworks in this repository. Multiple CSS files do not mean multiple CSS frameworks.
@@ -23,7 +23,7 @@
 ## HTML and flow
 - On each page: `<!DOCTYPE html>`, `<html lang>`, UTF-8, a responsive viewport meta element, one `<h1>`, a logical heading hierarchy, semantic `<header>`, `<nav>`, `<main>` and `<footer>` where appropriate.
 - Every input must have a visible, associated `<label>`. Every image must have meaningful `alt` or empty `alt` for decorative images.
-- Navigation is a REAL relative `<a href="review.html">` / `<a href="interview.html">`, or a form submitting to a relative `action="next.html"`. Never navigate with plain `button onclick`, `href="#"`, root-absolute `/review.html`, or nonfunctional controls.
+- Navigation is a REAL relative `<a href="applications.html">` / `<a href="schedule.html">`, or a form submitting to a relative `action="next.html"`. Never navigate with plain `button onclick`, `href="#"`, root-absolute `/applications.html`, or nonfunctional controls.
 - All main-flow links must lead to an existing page. Mark any out-of-scope controls in `PROTOTYPE.md` under "Not wired yet".
 - Preserve the features of the three ClubFlow screens and remove the issues listed under "Fix these" in the final project brief.
 
@@ -40,9 +40,9 @@
 ## Ownership and integration status
 - Rules above apply to all three screens. The campaign-only restriction below applies to Thuy's current task/feature/campaign branch, not to the other teammates' work.
 - Thuy owns Screen 1 (`index.html`, `css/campaign.css`, `js/campaign.js`), the assigned brief/rules documents and campaign-prefixed evidence. Shared `styles.css` was established with Screen 1; preserve it during page-specific refinements.
-- Other teammates own Screen 2 (`review.html`) and Screen 3 (`interview.html`) and their evidence. Do not create, overwrite or edit another member's page, evidence or assigned submission report during the campaign task.
-- At the time of this documentation update (2026-11-09), the other two members' work has not been uploaded to this checkout. Keep the intended relative links, mark end-to-end navigation BLOCKED until merge, and do not add fake placeholder pages or report the three-screen deliverable as complete.
-- Preserve relative `index.html` / `review.html` / `interview.html` navigation. Campaign enhancement lives in `js/campaign.js`; load `styles.css` first, then `css/campaign.css` on Screen 1.
+- Other teammates own Screen 2 (`applications.html`) and Screen 3 (`schedule.html`) and their evidence. Respect each member's contributions. Cross-screen corrections are allowed when explicitly authorized for integration, as in the current task.
+- All three screens are integrated locally as of 2026-11-09. Verify actual relative links after merges; do not report old integration blockers as current status. The user has authorized integration fixes across the three screens for this task.
+- Preserve relative `index.html` / `applications.html` / `schedule.html` navigation. Campaign enhancement lives in `js/campaign.js`; load `styles.css` first, then `css/campaign.css` on Screen 1.
 
 ## Agreed sample data and campaign behavior
 - Design tokens: primary #2563EB; background #F8FAFC; surface #FFFFFF; text #111827; Arial, sans-serif. Use #166534 for accessible success text (bright #16A34A does not meet normal-text contrast on white).

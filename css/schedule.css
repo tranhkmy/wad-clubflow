@@ -32,7 +32,7 @@
 .schedule-page .stat-card:nth-child(4) { border-top-color: #d97706; }
 .schedule-page .stat-card > span { display: block; color: var(--color-muted); font-weight: 700; }
 .schedule-page .stat-card strong { display: block; font-size: 2rem; line-height: 1.15; margin: var(--space-2) 0; }
-.schedule-page .stat-card small { display: block; color: var(--color-muted); font-size: .875rem; }
+.schedule-page .stat-card small { display: block; color: var(--color-muted); font-size: 1rem; }
 .schedule-page .notice { display: flex; align-items: flex-start; gap: var(--space-3); margin-bottom: var(--space-4); }
 .schedule-page .notice p { margin: var(--space-1) 0 0; }
 .schedule-page .notice-warning { color: #78350f; background: #fffbeb; border-color: #fcd34d; }
@@ -118,3 +118,4 @@
     box-shadow: inset 3px 0 #2563eb;
   }
 }
+.schedule-page small { font-size: 1rem; }

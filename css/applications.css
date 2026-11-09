@@ -348,3 +348,8 @@
     align-items: start;
   }
 }
+
+.applications-page .sample-cv { margin-top: var(--space-2); }
+.applications-page .sample-cv summary { cursor: pointer; min-height: 44px; padding-block: var(--space-3); color: #1d4ed8; font-weight: 700; }
+.applications-page .sample-cv[open] { padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--space-2); }
+.applications-page .continue-link[aria-disabled="true"] { background: #e2e8f0; color: #43556a; border-color: #c8d0da; cursor: not-allowed; }

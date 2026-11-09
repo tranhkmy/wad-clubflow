@@ -1,22 +1,20 @@
-# ClubFlow — PA2 Responsive Prototype
+# ClubFlow - PA2 Responsive Prototype
 
-**CSC13008 | PA#2 | Deadline: Monday, November 9, 2026 at 22:00 (local course time)**
+Static HTML/CSS prototype for the Executive recruitment flow: campaign setup, application review and interview scheduling.
 
-This is a **repository scaffold**, not a completed prototype. The actual ClubFlow screen features and the "Fix these" list must be copied from the separate final-project brief before page work starts.
+## Open the prototype
 
-## Manual testing and submission
+Open index.html directly, then follow relative links to applications.html and schedule.html. No installation, build, network connection or external dependencies are required. Core content is visible with JavaScript disabled; JavaScript enhances local draft saving, application decisions and scheduling.
 
-- Open `index.html` directly in a browser after it has been implemented; follow links to the next two screens.
-- Disable JavaScript, then inspect each page at **360 px / 768 px / 1280 px**.
-- Run in browser console: `document.documentElement.scrollWidth > document.documentElement.clientWidth` (expect `false`).
-- Confirm `document.documentElement.clientWidth` matches the selected viewport width.
-- Check for elements extending beyond the right edge; see PA2 rubric page 4.
-- Check the W3C Nu validator for **0 errors** on each screen; save proof under `checks/`.
-- Save all **nine full-page screenshots** in `screenshots/` with names such as `index-360.png`, `review-768.png` and `interview-1280.png`.
-- Complete all report files IN ENGLISH using honest evidence.
-- Final zip: compress the **entire repository folder INCLUDING `.git/`** and excluding `node_modules/`.
-- Before final submission, confirm the course requires the zip file name formed from the **sorted student IDs and claimed total**.
+See PROTOTYPE.md for team details, design choices and prototype boundaries. Actual prompts are recorded in brief.md; shared rules are in AGENTS.md.
 
-## Warning
+## Verify and submit
 
-This scaffold includes report templates and Git metadata only. It does not claim that the pages, screenshots, accessibility tests, validator results, or final self-assessment are complete.
+- Check all three pages at 360, 768 and 1280px with JavaScript disabled.
+- Confirm viewport width, no page overflow/clipping, labelled fields, semantic headings, 44px standalone targets and readable text.
+- Save full-page screenshots as screenshots/index-{360,768,1280}.png, applications-{360,768,1280}.png and schedule-{360,768,1280}.png.
+- Validate every HTML file with W3C Nu and save checks/validator-index.txt, validator-applications.txt and validator-schedule.txt (or .png).
+- Finish English PROTOTYPE.md, brief.md, AI-LOG.md and SELF_ASSESSMENT_REPORT.md using real evidence. Recheck after source changes.
+- Submit the repository folder INCLUDING .git and excluding node_modules. ZIP name uses ascending student IDs and the reviewed self-assessed total.
+
+Deadline: November 9, 2026, 22:00 Asia/Saigon. Documentation and evidence do not substitute for browser behavior; final human review and submission remain the team's responsibility.

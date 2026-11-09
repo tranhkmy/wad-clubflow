@@ -66,6 +66,20 @@
     countShortlisted.textContent = String(shortlisted);
     countRejected.textContent = String(rejected);
     countPending.textContent = String(TOTAL - shortlisted - rejected);
+    var continuation = document.querySelector('.continue-link');
+    if (shortlisted === 0) {
+      continuation.removeAttribute('href');
+      continuation.setAttribute('role', 'link');
+      continuation.setAttribute('aria-disabled', 'true');
+      continuation.setAttribute('tabindex', '0');
+      document.getElementById('scheduling-help').textContent = 'No Shortlisted applications. Shortlist at least one application before continuing.';
+    } else {
+      continuation.setAttribute('href', 'schedule.html');
+      continuation.removeAttribute('role');
+      continuation.removeAttribute('aria-disabled');
+      continuation.removeAttribute('tabindex');
+      document.getElementById('scheduling-help').textContent = 'Scheduling opens its independent sample scenario; page-only decisions are not transferred.';
+    }
   }
 
   function visibleRows() {

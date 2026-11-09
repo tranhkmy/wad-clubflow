@@ -98,6 +98,7 @@
                 <th scope="col">ID</th>
                 <th scope="col">Applicant</th>
                 <th scope="col">Position</th>
+                <th scope="col">Submitted</th>
                 <th scope="col">Status</th>
                 <th scope="col">Details</th>
               </tr>
@@ -107,6 +108,7 @@
                 <th scope="row">A001</th>
                 <td>Nguyễn Minh Anh</td>
                 <td>Content Member</td>
+                <td><time datetime="2026-10-11T10:00:00+07:00">Oct 11, 2026, 10:00</time></td>
                 <td><span class="status status-shortlisted row-status">Shortlisted</span></td>
                 <td><a href="#a001">View details<span class="visually-hidden"> for A001</span></a></td>
               </tr>
@@ -114,6 +116,7 @@
                 <th scope="row">A002</th>
                 <td>Trần Quốc Bảo</td>
                 <td>Graphic Designer</td>
+                <td><time datetime="2026-10-12T10:00:00+07:00">Oct 12, 2026, 10:00</time></td>
                 <td><span class="status status-shortlisted row-status">Shortlisted</span></td>
                 <td><a href="#a002">View details<span class="visually-hidden"> for A002</span></a></td>
               </tr>
@@ -121,6 +124,7 @@
                 <th scope="row">A003</th>
                 <td>Lê Hoàng Nam</td>
                 <td>Event Coordinator</td>
+                <td><time datetime="2026-10-13T10:00:00+07:00">Oct 13, 2026, 10:00</time></td>
                 <td><span class="status status-shortlisted row-status">Shortlisted</span></td>
                 <td><a href="#a003">View details<span class="visually-hidden"> for A003</span></a></td>
               </tr>
@@ -128,6 +132,7 @@
                 <th scope="row">A004</th>
                 <td>Phạm Ngọc Hà</td>
                 <td>Content Member</td>
+                <td><time datetime="2026-10-14T10:00:00+07:00">Oct 14, 2026, 10:00</time></td>
                 <td><span class="status status-shortlisted row-status">Shortlisted</span></td>
                 <td><a href="#a004">View details<span class="visually-hidden"> for A004</span></a></td>
               </tr>
@@ -135,6 +140,7 @@
                 <th scope="row">A005</th>
                 <td>Võ Thanh Tùng</td>
                 <td>Graphic Designer</td>
+                <td><time datetime="2026-10-15T10:00:00+07:00">Oct 15, 2026, 10:00</time></td>
                 <td><span class="status status-shortlisted row-status">Shortlisted</span></td>
                 <td><a href="#a005">View details<span class="visually-hidden"> for A005</span></a></td>
               </tr>
@@ -142,6 +148,7 @@
                 <th scope="row">A006</th>
                 <td>Đặng Mỹ Linh</td>
                 <td>Event Coordinator</td>
+                <td><time datetime="2026-10-16T10:00:00+07:00">Oct 16, 2026, 10:00</time></td>
                 <td><span class="status status-rejected row-status">Rejected</span></td>
                 <td><a href="#a006">View details<span class="visually-hidden"> for A006</span></a></td>
               </tr>
@@ -149,6 +156,7 @@
                 <th scope="row">A007</th>
                 <td>Bùi Gia Hân</td>
                 <td>Content Member</td>
+                <td><time datetime="2026-10-17T10:00:00+07:00">Oct 17, 2026, 10:00</time></td>
                 <td><span class="status status-rejected row-status">Rejected</span></td>
                 <td><a href="#a007">View details<span class="visually-hidden"> for A007</span></a></td>
               </tr>
@@ -156,6 +164,7 @@
                 <th scope="row">A008</th>
                 <td>Nguyễn Minh Anh</td>
                 <td>Graphic Designer</td>
+                <td><time datetime="2026-10-18T10:00:00+07:00">Oct 18, 2026, 10:00</time></td>
                 <td><span class="status status-rejected row-status">Rejected</span></td>
                 <td><a href="#a008">View details<span class="visually-hidden"> for A008</span></a></td>
               </tr>
@@ -163,12 +172,12 @@
           </table>
         </div>
 
-        <a class="button continue-link" href="schedule.html">Continue to Interview Scheduling</a>
+        <p id="scheduling-help">At least one Shortlisted application is needed to continue. Scheduling opens its independent sample scenario.</p><a class="button continue-link" href="schedule.html" aria-describedby="scheduling-help">Continue to Interview Scheduling</a>
       </section>
     </div>
 
     <section class="details-col" aria-labelledby="details-heading">
-      <h2 id="details-heading">Application details</h2>
+      <h2 id="details-heading">Application details</h2><p id="notes-help">Executive-only sample notes. Edits stay on this page until reload; no server storage. Submission times and CV content are illustrative.</p>
       <div id="details">
 
         <article class="detail" id="a001" data-id="A001" data-status="Shortlisted">
@@ -181,11 +190,11 @@
             <dt>Status</dt>
             <dd><span class="status status-shortlisted detail-status">Shortlisted</span></dd>
             <dt>CV</dt>
-            <dd>CV_NguyenThiPhuongThaoHoangNgocAnh_A001_Final_2026.pdf, 1.2 MB</dd>
+            <dd>CV_NguyenThiPhuongThaoHoangNgocAnh_A001_Final_2026.pdf, 1.2 MB<details class="sample-cv"><summary>Read sample CV for A001</summary><p>Illustrative CV content for this prototype; not a real uploaded document.</p><dl><dt>Name</dt><dd>Nguyễn Minh Anh</dd><dt>Applied position</dt><dd>Content Member</dd><dt>Skills</dt><dd>Writing and editing</dd><dt>Experience</dt><dd>Faculty newsletter contributor; plans campus stories and social content.</dd></dl></details></dd>
             <dt>Motivation statement</dt>
             <dd class="statement" lang="en">I have spent the last two years writing for our faculty newsletter, where I manage a team of four contributors and edit about twelve articles each semester. Before that, I ran the social media accounts for my high school debate club, and I learned quickly that a good post needs a clear hook, a short sentence and a reason for the reader to act. I want to bring that discipline to the Tech and Media Club. I am comfortable turning event notes into press releases, writing captions for campaign posts that stay under the platform limits, and writing short stories about members that people actually finish reading. I also track analytics every week, so I know which formats bring the most clicks and which ones do not. I would like to contribute to the club's spring campaign by building a content calendar, interviewing members for profile pieces, and reviewing every post for accuracy before it goes live. Last semester I also coordinated the photo shoot for two open days, where I wrote the shot list, briefed the volunteers and checked every caption against the event schedule, which taught me to plan a layout before the camera comes out. I can start writing content in the first week of the campaign if I am selected. I am a careful editor, I meet deadlines, and I take feedback well. I believe the Content Member role is the right place for my writing and organisation skills to help the club reach more students across every faculty.</dd>
             <dt>Internal reviewer note</dt>
-            <dd>Strong writing sample. Clear alignment with club values. Recommended for interview.</dd>
+            <dd><label for="note-a001">Internal note for A001</label><textarea id="note-a001" rows="3" aria-describedby="notes-help">Strong writing sample. Clear alignment with club values. Recommended for interview.</textarea></dd>
           </dl>
           <button type="button" class="decision" data-id="A001" data-decision="Shortlisted" disabled>Shortlist</button>
           <button type="button" class="decision" data-id="A001" data-decision="Rejected" disabled>Reject</button>
@@ -202,11 +211,11 @@
             <dt>Status</dt>
             <dd><span class="status status-shortlisted detail-status">Shortlisted</span></dd>
             <dt>CV</dt>
-            <dd>CV_TranQuocBao_A002.pdf, 0.9 MB</dd>
+            <dd>CV_TranQuocBao_A002.pdf, 0.9 MB<details class="sample-cv"><summary>Read sample CV for A002</summary><p>Illustrative CV content for this prototype; not a real uploaded document.</p><dl><dt>Name</dt><dd>Trần Quốc Bảo</dd><dt>Applied position</dt><dd>Graphic Designer</dd><dt>Skills</dt><dd>Visual communication</dd><dt>Experience</dt><dd>Creates student-event posters and visual identity assets.</dd></dl></details></dd>
             <dt>Motivation statement</dt>
             <dd class="statement" lang="en">I design posters, social graphics and simple print materials, and I have worked with Canva and Adobe Illustrator for three years. Last summer I created the visual identity for a volunteer week at my school, including a logo variation, a poster set and story templates that the team reused across six events. I am comfortable working to tight deadlines and I accept feedback quickly. I would like to join the Tech and Media Club to make event visuals clearer and more consistent, and to learn how a club campaign is run from start to finish. I can provide a short walkthrough of each piece if the panel needs one.</dd>
             <dt>Internal reviewer note</dt>
-            <dd>Good layout sense. Ask for a short walkthrough of the event identity work.</dd>
+            <dd><label for="note-a002">Internal note for A002</label><textarea id="note-a002" rows="3" aria-describedby="notes-help">Good layout sense. Ask for a short walkthrough of the event identity work.</textarea></dd>
           </dl>
           <button type="button" class="decision" data-id="A002" data-decision="Shortlisted" disabled>Shortlist</button>
           <button type="button" class="decision" data-id="A002" data-decision="Rejected" disabled>Reject</button>
@@ -223,11 +232,11 @@
             <dt>Status</dt>
             <dd><span class="status status-shortlisted detail-status">Shortlisted</span></dd>
             <dt>CV</dt>
-            <dd>CV_LeHoangNam_A003.pdf, 1.0 MB</dd>
+            <dd>CV_LeHoangNam_A003.pdf, 1.0 MB<details class="sample-cv"><summary>Read sample CV for A003</summary><p>Illustrative CV content for this prototype; not a real uploaded document.</p><dl><dt>Name</dt><dd>Lê Hoàng Nam</dd><dt>Applied position</dt><dd>Event Coordinator</dd><dt>Skills</dt><dd>Event operations</dd><dt>Experience</dt><dd>Coordinates orientation logistics, volunteers and event timelines.</dd></dl></details></dd>
             <dt>Motivation statement</dt>
             <dd class="statement" lang="en">I organised a 200-person orientation day for first-year students and managed the schedule, the volunteer roster and the venue checklist. I am good at keeping timelines, speaking with vendors and solving problems on the day, such as moving a session when the projector failed. I want to coordinate club events because I enjoy turning a rough plan into something that runs smoothly for everyone who attends. I can commit to weekly meetings during the recruitment period and to on-site support during club events on weekends.</dd>
             <dt>Internal reviewer note</dt>
-            <dd>Solid event experience. Check availability on weekends.</dd>
+            <dd><label for="note-a003">Internal note for A003</label><textarea id="note-a003" rows="3" aria-describedby="notes-help">Solid event experience. Check availability on weekends.</textarea></dd>
           </dl>
           <button type="button" class="decision" data-id="A003" data-decision="Shortlisted" disabled>Shortlist</button>
           <button type="button" class="decision" data-id="A003" data-decision="Rejected" disabled>Reject</button>
@@ -244,11 +253,11 @@
             <dt>Status</dt>
             <dd><span class="status status-shortlisted detail-status">Shortlisted</span></dd>
             <dt>CV</dt>
-            <dd>CV_PhamNgocHa_A004.pdf, 0.7 MB</dd>
+            <dd>CV_PhamNgocHa_A004.pdf, 0.7 MB<details class="sample-cv"><summary>Read sample CV for A004</summary><p>Illustrative CV content for this prototype; not a real uploaded document.</p><dl><dt>Name</dt><dd>Phạm Ngọc Hà</dd><dt>Applied position</dt><dd>Content Member</dd><dt>Skills</dt><dd>Content planning</dd><dt>Experience</dt><dd>Writes student-blog articles, scripts and interview profiles.</dd></dl></details></dd>
             <dt>Motivation statement</dt>
             <dd class="statement" lang="en">I write short articles and video scripts for a student blog, and I have published about thirty pieces over two years. I focus on clear structure, accurate facts and a tone that suits the reader. I would like to write for the Tech and Media Club because I want to explain technical projects to students who are new to them. I can plan a monthly content calendar, interview members for profile articles, and check each piece against the club's style notes before publishing.</dd>
             <dt>Internal reviewer note</dt>
-            <dd>Clear writing and a realistic content plan. Recommended for interview.</dd>
+            <dd><label for="note-a004">Internal note for A004</label><textarea id="note-a004" rows="3" aria-describedby="notes-help">Clear writing and a realistic content plan. Recommended for interview.</textarea></dd>
           </dl>
           <button type="button" class="decision" data-id="A004" data-decision="Shortlisted" disabled>Shortlist</button>
           <button type="button" class="decision" data-id="A004" data-decision="Rejected" disabled>Reject</button>
@@ -265,11 +274,11 @@
             <dt>Status</dt>
             <dd><span class="status status-shortlisted detail-status">Shortlisted</span></dd>
             <dt>CV</dt>
-            <dd>CV_VoThanhTung_A005.pdf, 1.5 MB</dd>
+            <dd>CV_VoThanhTung_A005.pdf, 1.5 MB<details class="sample-cv"><summary>Read sample CV for A005</summary><p>Illustrative CV content for this prototype; not a real uploaded document.</p><dl><dt>Name</dt><dd>Võ Thanh Tùng</dd><dt>Applied position</dt><dd>Graphic Designer</dd><dt>Skills</dt><dd>Layout and prototyping</dd><dt>Experience</dt><dd>Creates interface mockups and recruitment visuals.</dd></dl></details></dd>
             <dt>Motivation statement</dt>
             <dd class="statement" lang="en">I have built user interface mockups for two small web projects and I am learning motion design for short social videos. My strength is layout: I can turn a long list of details into a clear poster with one clear message. I would like to design the graphics for club events and recruitment posts, and I can deliver first designs within three working days of a briefing. I know how to export files at the right size for each platform, and I keep a simple folder structure so that teammates can find the latest version.</dd>
             <dt>Internal reviewer note</dt>
-            <dd>Strong layout skills. Ask to see one motion sample.</dd>
+            <dd><label for="note-a005">Internal note for A005</label><textarea id="note-a005" rows="3" aria-describedby="notes-help">Strong layout skills. Ask to see one motion sample.</textarea></dd>
           </dl>
           <button type="button" class="decision" data-id="A005" data-decision="Shortlisted" disabled>Shortlist</button>
           <button type="button" class="decision" data-id="A005" data-decision="Rejected" disabled>Reject</button>
@@ -286,11 +295,11 @@
             <dt>Status</dt>
             <dd><span class="status status-rejected detail-status">Rejected</span></dd>
             <dt>CV</dt>
-            <dd>CV_DangMyLinh_A006.pdf, 0.8 MB</dd>
+            <dd>CV_DangMyLinh_A006.pdf, 0.8 MB<details class="sample-cv"><summary>Read sample CV for A006</summary><p>Illustrative CV content for this prototype; not a real uploaded document.</p><dl><dt>Name</dt><dd>Đặng Mỹ Linh</dd><dt>Applied position</dt><dd>Event Coordinator</dd><dt>Skills</dt><dd>Event support</dd><dt>Experience</dt><dd>Supports campus-event logistics and team communication.</dd></dl></details></dd>
             <dt>Motivation statement</dt>
             <dd class="statement" lang="en">I have helped run two student workshops and one small charity fundraiser, where I handled registration and guest communication. I am interested in event coordination, but my schedule in the first semester is very full with lab sessions and part-time work, so I cannot guarantee attendance at every weekly meeting. I would like to apply again when I have more time available, and I am keen to learn from experienced organisers in the club.</dd>
             <dt>Internal reviewer note</dt>
-            <dd>Enthusiastic. Availability conflicts with weekly meetings. Consider for a later round.</dd>
+            <dd><label for="note-a006">Internal note for A006</label><textarea id="note-a006" rows="3" aria-describedby="notes-help">Enthusiastic. Availability conflicts with weekly meetings. Consider for a later round.</textarea></dd>
           </dl>
           <button type="button" class="decision" data-id="A006" data-decision="Shortlisted" disabled>Shortlist</button>
           <button type="button" class="decision" data-id="A006" data-decision="Rejected" disabled>Reject</button>
@@ -307,11 +316,11 @@
             <dt>Status</dt>
             <dd><span class="status status-rejected detail-status">Rejected</span></dd>
             <dt>CV</dt>
-            <dd>CV_BuiGiaHan_A007.pdf, 0.6 MB</dd>
+            <dd>CV_BuiGiaHan_A007.pdf, 0.6 MB<details class="sample-cv"><summary>Read sample CV for A007</summary><p>Illustrative CV content for this prototype; not a real uploaded document.</p><dl><dt>Name</dt><dd>Bùi Gia Hân</dd><dt>Applied position</dt><dd>Content Member</dd><dt>Skills</dt><dd>Writing and teamwork</dd><dt>Experience</dt><dd>Contributes student-focused writing and collaborative content ideas.</dd></dl></details></dd>
             <dt>Motivation statement</dt>
             <dd class="statement" lang="en">I enjoy writing about campus life and I have contributed two reviews to a student magazine. My writing is still developing, and I have not yet worked with deadlines or editing feedback at a club level. I would like to join the content team to build those skills, and I am willing to start with small tasks such as captions and short event summaries.</dd>
             <dt>Internal reviewer note</dt>
-            <dd>Limited experience. Could fit small tasks in a later round.</dd>
+            <dd><label for="note-a007">Internal note for A007</label><textarea id="note-a007" rows="3" aria-describedby="notes-help">Limited experience. Could fit small tasks in a later round.</textarea></dd>
           </dl>
           <button type="button" class="decision" data-id="A007" data-decision="Shortlisted" disabled>Shortlist</button>
           <button type="button" class="decision" data-id="A007" data-decision="Rejected" disabled>Reject</button>
@@ -328,11 +337,11 @@
             <dt>Status</dt>
             <dd><span class="status status-rejected detail-status">Rejected</span></dd>
             <dt>CV</dt>
-            <dd>CV_NguyenMinhAnh_A008.pdf, 1.1 MB</dd>
+            <dd>CV_NguyenMinhAnh_A008.pdf, 1.1 MB<details class="sample-cv"><summary>Read sample CV for A008</summary><p>Illustrative CV content for this prototype; not a real uploaded document.</p><dl><dt>Name</dt><dd>Nguyễn Minh Anh</dd><dt>Applied position</dt><dd>Graphic Designer</dd><dt>Skills</dt><dd>Visual communication</dd><dt>Experience</dt><dd>Explores visual content for student recruitment campaigns.</dd></dl></details></dd>
             <dt>Motivation statement</dt>
             <dd class="statement" lang="en">I have designed posters for two student events and I am comfortable with Canva and basic photo editing. I applied for the Graphic Designer role separately from my application for Content Member, and I understand that each application is reviewed on its own. My portfolio is small, so I would welcome feedback on how to strengthen it for future recruitment rounds.</dd>
             <dt>Internal reviewer note</dt>
-            <dd>Same applicant as A001. Portfolio is small. This decision does not change A001.</dd>
+            <dd><label for="note-a008">Internal note for A008</label><textarea id="note-a008" rows="3" aria-describedby="notes-help">Same applicant as A001. Portfolio is small. This decision does not change A001.</textarea></dd>
           </dl>
           <button type="button" class="decision" data-id="A008" data-decision="Shortlisted" disabled>Shortlist</button>
           <button type="button" class="decision" data-id="A008" data-decision="Rejected" disabled>Reject</button>

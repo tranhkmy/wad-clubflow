@@ -10,7 +10,7 @@ As of November 9, 2026, the other two teammates have not uploaded their work to 
 
 - Stack: static HTML5, local plain CSS, no build step, CDN, external font or frontend framework. Shared styles.css defines the foundation; css/campaign.css provides scoped Screen 1 refinements. JavaScript only enhances static HTML content.
 - Shared spacing scale: 4, 8, 12, 16, 24, 32, 48 px. Mobile-first breakpoints: 48rem / 768px and 80rem / 1280px. The repository AGENTS.md supplied these rules to the assistant before implementation; this guide describes those existing rules, not a newly discovered historical prompt.
-- Current navigation: index.html, review.html, interview.html. Historical prompts below use applications.html, schedule.html and css/common.css; those original words are preserved. Repository conventions were used for implementation, and the later redesign introduced css/campaign.css as explicitly requested.
+- Current navigation: index.html, applications.html, schedule.html. Historical prompts below use applications.html, schedule.html and css/common.css; those original words are preserved. Repository conventions were used for implementation, and the later redesign introduced css/campaign.css as explicitly requested.
 - All prompts below are supplied user instructions. Imperative wording inside a historical prompt is part of the transcript; consult current AGENTS.md and the latest user request for the present task.
 - Reference PDFs read before implementation: PA2-rubric-responsive-prototype.pdf and ClubFlow-final-project-brief.pdf. The redesign prompt mentions another UI PDF, but that later attachment contained only text; the current page and genuine screenshots were used instead.
 
@@ -1184,3 +1184,10 @@ Rubric: three linked screens 20; responsive 25; semantic valid HTML 20; design 1
 - Final team submission still requires all three actual pages and working main-flow links, nine current no-JavaScript screenshots, three W3C results, an updated English PROTOTYPE.md, consolidated AI-LOG.md, SELF_ASSESSMENT_REPORT.md with evidence for all seven criteria, and real Git history in the ZIP.
 - Thuy_AI-LOG.md records only user-requested revisions. It does not replace the team's required AI-LOG.md or the verbatim prompts in this brief.
 - No final score, successful three-screen integration or ready-to-submit ZIP is claimed here.
+
+
+## Integration request - November 9, 2026
+
+Tool: Codex. English translation of the actual Vietnamese user request: "index.html still contains review.html and README line 15; pull the latest code and fix the remaining errors you identified."
+
+Applied after fetching origin and integrating the latest Applications evidence branch locally. Current canonical pages: index.html, applications.html, schedule.html. Historical prompt names above are preserved. Integration verification and boundaries: checks/integration-review.md and PROTOTYPE.md. No personal AI-log update was requested or made.

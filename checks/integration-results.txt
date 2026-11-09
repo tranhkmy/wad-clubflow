@@ -1,0 +1,86 @@
+{
+  "index": {
+    "360": {
+      "width": 360,
+      "scroll": 360,
+      "overflow": [],
+      "unlabelled": [],
+      "smallTargets": [],
+      "brokenLinks": []
+    },
+    "768": {
+      "width": 768,
+      "scroll": 768,
+      "overflow": [],
+      "unlabelled": [],
+      "smallTargets": [],
+      "brokenLinks": []
+    },
+    "1280": {
+      "width": 1280,
+      "scroll": 1280,
+      "overflow": [],
+      "unlabelled": [],
+      "smallTargets": [],
+      "brokenLinks": []
+    }
+  },
+  "applications": {
+    "360": {
+      "width": 360,
+      "scroll": 360,
+      "overflow": [],
+      "unlabelled": [],
+      "smallTargets": [],
+      "brokenLinks": []
+    },
+    "768": {
+      "width": 768,
+      "scroll": 768,
+      "overflow": [],
+      "unlabelled": [],
+      "smallTargets": [],
+      "brokenLinks": []
+    },
+    "1280": {
+      "width": 1280,
+      "scroll": 1280,
+      "overflow": [],
+      "unlabelled": [],
+      "smallTargets": [],
+      "brokenLinks": []
+    }
+  },
+  "schedule": {
+    "360": {
+      "width": 360,
+      "scroll": 360,
+      "overflow": [],
+      "unlabelled": [],
+      "smallTargets": [],
+      "brokenLinks": []
+    },
+    "768": {
+      "width": 768,
+      "scroll": 768,
+      "overflow": [],
+      "unlabelled": [],
+      "smallTargets": [],
+      "brokenLinks": []
+    },
+    "1280": {
+      "width": 1280,
+      "scroll": 1280,
+      "overflow": [],
+      "unlabelled": [],
+      "smallTargets": [],
+      "brokenLinks": []
+    }
+  },
+  "functional": {
+    "sampleCVReadable": true,
+    "noteEditable": true,
+    "zeroShortlistedBlocked": true,
+    "shortlistRestoresNavigation": true
+  }
+}

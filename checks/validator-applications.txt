@@ -1,1 +1,1 @@
-The document validates according to the specified schema(s).
+{"version":"26.11.9","messages":[],"language":"en"}
