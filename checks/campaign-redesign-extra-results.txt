@@ -1,0 +1,79 @@
+{
+  "360": {
+    "totalUpdates": true,
+    "cardUpdates": true,
+    "dateUpdates": true,
+    "departmentCountUpdates": true,
+    "keyboardPreview": true,
+    "previewReflectsEdits": true,
+    "descriptionUnchanged": true,
+    "summaryRestoresWithDraft": true,
+    "invalidQuotaSummary": true,
+    "enabledLayout": {
+      "width": 360,
+      "scrollWidth": 360,
+      "offscreen": []
+    },
+    "noJsErrors": true
+  },
+  "768": {
+    "totalUpdates": true,
+    "cardUpdates": true,
+    "dateUpdates": true,
+    "departmentCountUpdates": true,
+    "keyboardPreview": true,
+    "previewReflectsEdits": true,
+    "descriptionUnchanged": true,
+    "summaryRestoresWithDraft": true,
+    "invalidQuotaSummary": true,
+    "enabledLayout": {
+      "width": 768,
+      "scrollWidth": 768,
+      "offscreen": []
+    },
+    "noJsErrors": true
+  },
+  "1280": {
+    "totalUpdates": true,
+    "cardUpdates": true,
+    "dateUpdates": true,
+    "departmentCountUpdates": true,
+    "keyboardPreview": true,
+    "previewReflectsEdits": true,
+    "descriptionUnchanged": true,
+    "summaryRestoresWithDraft": true,
+    "invalidQuotaSummary": true,
+    "enabledLayout": {
+      "width": 1280,
+      "scrollWidth": 1280,
+      "offscreen": []
+    },
+    "noJsErrors": true
+  },
+  "skipLinkFocus": true,
+  "skipLinkNavigation": true,
+  "errorFocus": true,
+  "focusIndicator": "solid",
+  "newAccentContrast": [
+    {
+      "text": "#92400e",
+      "background": "#fffbeb",
+      "ratio": 6.84
+    },
+    {
+      "text": "#5b21b6",
+      "background": "#f5f3ff",
+      "ratio": 8.19
+    },
+    {
+      "text": "#115e59",
+      "background": "#f0fdfa",
+      "ratio": 7.27
+    },
+    {
+      "text": "#1e40af",
+      "background": "#eff6ff",
+      "ratio": 8.01
+    }
+  ]
+}

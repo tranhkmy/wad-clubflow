@@ -1,0 +1,31 @@
+﻿from pathlib import Path
+from playwright.sync_api import sync_playwright
+import json
+root=Path.cwd();report={}
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless=True)
+ for width in [360,768,1280]:
+  context=b.new_context(viewport={'width':width,'height':900});page=context.new_page();errors=[];page.on('pageerror',lambda e: errors.append(str(e)));page.goto((root/'index.html').as_uri())
+  page.locator('#quota-1').fill('5');page.locator('#department-1').fill('Editorial');page.locator('#title-1').fill('Editorial Member');page.locator('#opening').fill('2026-10-02')
+  checks={
+   'totalUpdates':page.locator('#total-quota').inner_text()=='10',
+   'cardUpdates':page.locator('#card-title-1').inner_text()=='Editorial Member' and page.locator('#card-department-1').inner_text()=='Editorial' and page.locator('#card-quota-1').inner_text()=='5 places',
+   'dateUpdates':'Oct 2, 2026' in page.locator('#summary-dates').inner_text(),
+  }
+  page.locator('#department-2').fill('Editorial');checks['departmentCountUpdates']=page.locator('#department-count').inner_text()=='2'
+  original=page.locator('#description').input_value();page.locator('#preview-link').focus();page.keyboard.press('Enter');checks['keyboardPreview']=page.locator('#student-preview').evaluate('(e)=>document.activeElement===e')
+  checks['previewReflectsEdits']=page.locator('#preview-positions h4').first.inner_text()=='Editorial Member' and page.locator('#preview-positions .quota-badge').first.inner_text()=='5 places'
+  checks['descriptionUnchanged']=page.locator('#description').input_value()==original
+  page.locator('#save-draft').click();page.reload();checks['summaryRestoresWithDraft']=page.locator('#total-quota').inner_text()=='10' and page.locator('#card-title-1').inner_text()=='Editorial Member'
+  page.locator('#quota-1').fill('0');checks['invalidQuotaSummary']=page.locator('#total-quota').inner_text()=='Check quotas' and page.locator('#card-quota-1').inner_text()=='Check quota'
+  checks['enabledLayout']=page.evaluate('''() => ({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,offscreen:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+.5).map(e=>e.id||e.tagName)})''')
+  checks['noJsErrors']=not errors
+  report[str(width)]=checks;context.close()
+ context=b.new_context(viewport={'width':360,'height':900});page=context.new_page();page.goto((root/'index.html').as_uri());page.keyboard.press('Tab');report['skipLinkFocus']=page.locator('.skip-link').evaluate('(e)=>document.activeElement===e');page.keyboard.press('Enter');report['skipLinkNavigation']=page.url.endswith('#main')
+ page.locator('#campaign-name').fill('');page.locator('#publish').click();report['errorFocus']=page.locator('#errors').evaluate('(e)=>document.activeElement===e');report['focusIndicator']=page.locator('#errors').evaluate('(e)=>getComputedStyle(e).outlineStyle')
+ context.close();b.close()
+# Explicit contrast pairs for new accent text; bright accent hues are used only for decoration.
+def lum(c):
+ v=[int(c[i:i+2],16)/255 for i in (1,3,5)];v=[x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4 for x in v];return sum(x*w for x,w in zip(v,[.2126,.7152,.0722]))
+report['newAccentContrast']=[{'text':a,'background':bg,'ratio':round((max(lum(a),lum(bg))+.05)/(min(lum(a),lum(bg))+.05),2)} for a,bg in [('#92400e','#fffbeb'),('#5b21b6','#f5f3ff'),('#115e59','#f0fdfa'),('#1e40af','#eff6ff')]]
+(root/'checks/campaign-redesign-extra-results.txt').write_text(json.dumps(report,indent=2),encoding='utf-8');print(json.dumps(report,indent=2))

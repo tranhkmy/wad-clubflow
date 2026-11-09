@@ -1,0 +1,27 @@
+ M AGENTS.md
+ M brief.md
+ M styles.css
+?? Thuy_AI-LOG.md
+?? checks/campaign-accessibility.txt
+?? checks/campaign-ai-log.md
+?? checks/campaign-browser-check.txt
+?? checks/campaign-browser-results.txt
+?? checks/campaign-bug-001-after.png
+?? checks/campaign-bug-001-before.png
+?? checks/campaign-bug-fixes.md
+?? checks/campaign-functional-tests.md
+?? checks/campaign-handoff.md
+?? checks/campaign-html-validation.md
+?? checks/campaign-implementation-plan.md
+?? checks/campaign-no-js-test.md
+?? checks/campaign-published.png
+?? checks/campaign-required-error.png
+?? checks/campaign-responsive-tests.md
+?? checks/campaign-validator-index.txt
+?? index.html
+?? js/
+?? screenshots/campaign-1280.png
+?? screenshots/campaign-360.png
+?? screenshots/campaign-768.png
+?? screenshots/campaign-initial-1280.png
+?? screenshots/campaign-redesign-before-1280.png
