@@ -3,7 +3,7 @@
 ## Project and source of truth
 - Course: CSC13008, PA#2 Responsive Prototype (due 2026-11-09 22:00).
 - Source of truth for actual features: the **ClubFlow final project brief** (obtain it from the course materials). These repository rules do NOT replace that brief. Read its three screens and its "Fix these" list before implementing anything.
-- Deliver only three linked screens in this order: Create Recruitment Campaign (`index.html`) → Application Review (`review.html`) → Interview Scheduling (`interview.html`). Page names after `index.html` are a team convention.
+- Deliver only three linked screens in this order: Create Recruitment Campaign (`index.html`) → Application Review (`application.html`) → Interview Scheduling (`interview.html`). Page names after `index.html` are a team convention.
 
 ## Stack — keep it fixed
 - Static HTML5 with local plain CSS: shared `styles.css`, plus page-specific stylesheets where needed (Screen 1: `css/campaign.css`). No React, Tailwind, Bootstrap, or other JavaScript frameworks in this repository. Multiple CSS files do not mean multiple CSS frameworks.
