@@ -1,0 +1,88 @@
+{
+  "360": {
+    "width": 360,
+    "scrollWidth": 360,
+    "overflow": [],
+    "headings": [
+      "Create Recruitment Campaign"
+    ],
+    "unlabelled": [],
+    "smallTargets": [],
+    "minTextSize": 16,
+    "contentVisible": true
+  },
+  "768": {
+    "width": 768,
+    "scrollWidth": 768,
+    "overflow": [],
+    "headings": [
+      "Create Recruitment Campaign"
+    ],
+    "unlabelled": [],
+    "smallTargets": [],
+    "minTextSize": 16,
+    "contentVisible": true
+  },
+  "1280": {
+    "width": 1280,
+    "scrollWidth": 1280,
+    "overflow": [],
+    "headings": [
+      "Create Recruitment Campaign"
+    ],
+    "unlabelled": [],
+    "smallTargets": [],
+    "minTextSize": 16,
+    "contentVisible": true
+  },
+  "functional": [
+    {
+      "test": "Draft persists after reload",
+      "pass": true
+    },
+    {
+      "test": "Preview reflects current edits without publication",
+      "pass": true
+    },
+    {
+      "test": "Required field blocks publish and preserves host",
+      "pass": true
+    },
+    {
+      "test": "Inverted dates blocked",
+      "pass": true
+    },
+    {
+      "test": "Interview cutoff blocked",
+      "pass": true
+    },
+    {
+      "test": "Invalid quota 0",
+      "pass": true
+    },
+    {
+      "test": "Invalid quota -1",
+      "pass": true
+    },
+    {
+      "test": "Invalid quota 1.5",
+      "pass": true
+    },
+    {
+      "test": "Valid campaign publishes locally",
+      "pass": true
+    },
+    {
+      "test": "Published state restored",
+      "pass": true
+    },
+    {
+      "test": "Editing returns to draft",
+      "pass": true
+    },
+    {
+      "test": "Storage failure reported honestly",
+      "pass": true
+    }
+  ]
+}

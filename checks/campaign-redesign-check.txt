@@ -1,0 +1,35 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import json
+root=Path.cwd()
+results={}
+with sync_playwright() as p:
+ browser=p.chromium.launch(executable_path='C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless=True)
+ for width in [360,768,1280]:
+  context=browser.new_context(viewport={'width':width,'height':900},java_script_enabled=False)
+  page=context.new_page();page.goto((root/'index.html').as_uri());page.screenshot(path=str(root/f'screenshots/campaign-redesign-{width}.png'),full_page=True)
+  results[str(width)]=page.evaluate('''() => ({width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,overflow:[...document.querySelectorAll('body *')].filter(e=> e.getBoundingClientRect().right>innerWidth+.5).map(e=>e.id||e.tagName),headings:[...document.querySelectorAll('h1')].map(e=>e.textContent),unlabelled:[...document.querySelectorAll('input,textarea')].filter(e=>!document.querySelector('label[for="'+e.id+'"]')).map(e=>e.id),smallTargets:[...document.querySelectorAll('button,.button,nav a')].filter(e=>e.getBoundingClientRect().height<44).map(e=>e.textContent),minTextSize:Math.min(...[...document.querySelectorAll('p,label,input,textarea,a,button')].map(e=>parseFloat(getComputedStyle(e).fontSize)))})''')
+  results[str(width)]['contentVisible']=page.get_by_role('heading',name='Content Member',exact=True).is_visible()
+  context.close()
+ context=browser.new_context(viewport={'width':1280,'height':900})
+ page=context.new_page();page.goto((root/'index.html').as_uri())
+ tests=[]
+ def record(name,ok):tests.append({'test':name,'pass':bool(ok)})
+ page.locator('#campaign-name').fill('Saved campaign test');page.locator('#save-draft').click();page.reload();record('Draft persists after reload',page.locator('#campaign-name').input_value()=='Saved campaign test' and page.locator('#campaign-state').inner_text()=='Draft')
+ page.locator('#campaign-name').fill('ClubFlow Recruitment 2026');page.locator('#preview-link').click();record('Preview reflects current edits without publication',page.locator('#preview-heading').inner_text()=='ClubFlow Recruitment 2026' and page.locator('#campaign-state').inner_text()=='Draft')
+ page.locator('#campaign-name').fill('');page.locator('#publish').click();record('Required field blocks publish and preserves host',page.locator('#errors').is_visible() and page.locator('#host-club').input_value()=='Tech & Media Club' and page.locator('#campaign-state').inner_text()=='Draft');page.screenshot(path=str(root/'checks/campaign-redesign-required-error.png'),full_page=True)
+ page.locator('#campaign-name').fill('ClubFlow Recruitment 2026');page.locator('#closing').fill('2026-09-30');page.locator('#publish').click();record('Inverted dates blocked', 'Closing date must be after' in page.locator('#errors').inner_text())
+ page.locator('#closing').fill('2026-11-10');page.locator('#publish').click();record('Interview cutoff blocked','before interviews' in page.locator('#errors').inner_text())
+ page.locator('#closing').fill('2026-10-30')
+ for quota in ['0','-1','1.5']:
+  page.locator('#quota-1').fill(quota);page.locator('#publish').click();record('Invalid quota '+quota,page.locator('#quota-1').get_attribute('aria-invalid')=='true')
+ page.locator('#quota-1').fill('3');page.locator('#publish').click();record('Valid campaign publishes locally',page.locator('#campaign-state').inner_text()=='Published' and page.locator('#errors').is_hidden());page.screenshot(path=str(root/'checks/campaign-redesign-published.png'),full_page=True)
+ page.reload();record('Published state restored',page.locator('#campaign-state').inner_text()=='Published')
+ page.locator('#description').fill('Edited after publication');record('Editing returns to draft',page.locator('#campaign-state').inner_text()=='Draft')
+ context.close()
+ context=browser.new_context();page=context.new_page();page.goto((root/'index.html').as_uri());page.evaluate("Object.defineProperty(window, 'localStorage', {get(){throw new Error('blocked')}})");page.locator('#save-draft').click();record('Storage failure reported honestly','could not be saved' in page.locator('#feedback').inner_text());context.close()
+ browser.close()
+results['functional']=tests
+(root/'checks/campaign-redesign-results.txt').write_text(json.dumps(results,indent=2),encoding='utf-8')
+print(json.dumps(results,indent=2))
+

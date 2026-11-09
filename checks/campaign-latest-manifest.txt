@@ -1,0 +1,9 @@
+{
+  "captured_at": "2026-11-09T17:09:24.904417+07:00",
+  "source_sha256": {
+    "index.html": "a091873b9ea6159f16134bdf4923fedcd7beed4da5f85d2ef56245ae78c3afd4",
+    "styles.css": "492e0dbd44dd4778e6e25674a24d89d22fe83e30a9d33f978ddc389dbcc40edb",
+    "css/campaign.css": "24a6aff809170df1614b440a6f139ca4b3f1c1cbeb3f75adfaa5fb3b5c6a74c0",
+    "js/campaign.js": "8a1926b1e1b86686c1d80082538635eec14b3693612b1f335ebebffa03e1e010"
+  }
+}

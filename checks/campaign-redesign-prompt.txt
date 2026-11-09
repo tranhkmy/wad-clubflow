@@ -1,0 +1,394 @@
+# CLUBFLOW — SCREEN 1 UI/UX REDESIGN
+
+You are a senior UI/UX designer and frontend engineer.
+
+I already have a working implementation of **ClubFlow — Screen 1: Create Recruitment Campaign**.
+
+Your task is to **redesign and improve the existing interface**, not rebuild the application from scratch.
+
+I have attached a PDF showing the current interface. Inspect the existing HTML, CSS, and JavaScript files, and use the PDF as a visual reference to identify layout, typography, color, spacing, and information-density problems.
+
+## 1. MAIN DESIGN GOAL
+
+The current UI is too plain, text-heavy, and visually repetitive.
+
+Transform it into a modern, colorful, polished SaaS administration dashboard that feels professional, youthful, and appropriate for a university club recruitment management system.
+
+The result should feel:
+- More colorful and visually engaging.
+- Cleaner and less text-heavy.
+- More compact without becoming crowded.
+- Easier to scan and navigate.
+- Consistent with the other two ClubFlow screens.
+- Modern but not excessively decorative.
+
+**IMPORTANT: Preserve the team's agreed design foundation. This is a visual refinement, not a new independent design system.**
+
+## 2. PRESERVE THE SHARED DESIGN SYSTEM
+
+Keep these existing design tokens as the foundation:
+
+- Primary blue: `#2563EB`
+- Background: `#F8FAFC`
+- Surface: `#FFFFFF`
+- Primary text: `#111827`
+- Success: `#16A34A`
+- Font: Arial, sans-serif
+
+You may introduce a limited set of supporting accent colors:
+
+- Purple: `#8B5CF6`
+- Teal: `#14B8A6`
+- Amber: `#F59E0B`
+- Soft blue: `#EFF6FF`
+- Soft purple: `#F5F3FF`
+- Soft teal: `#F0FDFA`
+- Soft amber: `#FFFBEB`
+
+Use accents purposefully rather than randomly.
+
+Suggested visual hierarchy:
+- Blue for primary actions, active navigation, and campaign identity.
+- Purple for recruitment positions or secondary information.
+- Teal for successful states and completed steps.
+- Amber for draft status, warnings, and incomplete information.
+- Neutral white/slate for the main form.
+
+Avoid:
+- Overly saturated backgrounds.
+- Rainbow-colored buttons.
+- Heavy gradients everywhere.
+- Excessive shadows.
+- Decorative elements that reduce readability.
+
+## 3. REDESIGN THE PAGE HEADER
+
+The current header is functional but visually underwhelming.
+
+Improve it by:
+- Creating a more distinctive page header.
+- Keeping the title "Create Recruitment Campaign".
+- Displaying the campaign ID in a compact badge.
+- Showing the current campaign status clearly.
+- Adding subtle color accents or a restrained gradient.
+- Improving the hierarchy between title, subtitle, and actions.
+
+Reduce unnecessary introductory text.
+
+Do not repeat information already visible elsewhere.
+
+Keep the existing three-step workflow:
+
+1. Campaign
+2. Applications
+3. Scheduling
+
+Make the workflow visually intuitive and compact.
+
+The Campaign step should appear active.
+
+Do not imply that future steps have been completed.
+
+## 4. MAKE THE CAMPAIGN FORM MORE COMPACT
+
+The current Campaign Details section contains too much vertical spacing and supporting text.
+
+Improve the form layout.
+
+Desktop:
+- Use a responsive two-column layout where appropriate.
+- Keep campaign name and host club easy to identify.
+- Place opening and closing dates side by side.
+- Keep descriptions and instructions full-width when needed.
+- Reduce excessive margins and input heights.
+- Use concise labels and contextual helper text.
+
+Mobile:
+- Stack fields vertically.
+- Preserve comfortable touch targets.
+- Avoid horizontal overflow.
+
+Do not remove required fields.
+
+Do not shorten or modify user-entered values automatically.
+
+Only reduce unnecessary static explanatory copy.
+
+For example, instead of a long explanation about campaign dates, use a concise helper such as:
+
+"Closing date must be after opening and before interviews."
+
+Keep the actual agreed dates unchanged.
+
+## 5. REDESIGN DEPARTMENTS & POSITIONS
+
+This section currently feels like three long, repetitive forms.
+
+Redesign the department presentation using visually distinct, reusable position cards.
+
+Suggested accent mapping:
+
+- Content → Blue
+- Design → Purple
+- Event → Teal
+
+Each position card should have:
+- A colored accent or icon.
+- Department name.
+- Position title.
+- Recruitment quota badge.
+- Clearly organized editable fields.
+- Concise supporting text.
+
+Consider a compact card header with:
+
+Department icon + Department name + Position title + Quota badge.
+
+Keep the editing experience practical.
+
+On desktop, use a responsive card grid if the content remains readable. Otherwise, use a well-spaced vertical layout with compact internal field grids.
+
+On mobile, cards should stack naturally.
+
+Do not hide required editable fields behind nonfunctional controls.
+
+Do not remove:
+- Department.
+- Position title.
+- Recruitment quota.
+- Job description.
+- Position requirements.
+
+Preserve all agreed position data:
+
+Content Member — 3 places.
+Graphic Designer — 2 places.
+Event Coordinator — 3 places.
+
+## 6. IMPROVE ACTION BUTTON HIERARCHY
+
+The existing Save as Draft, Preview Campaign, and Publish Campaign actions need clearer visual hierarchy.
+
+Use:
+
+**Save as Draft**
+- Neutral secondary button.
+- Optional save icon.
+
+**Preview Campaign**
+- Outlined blue button.
+- Optional eye icon.
+
+**Publish Campaign**
+- Strong primary blue button.
+- Most visually prominent action.
+
+Group the actions together in a clean action area.
+
+Avoid three equally prominent full-width buttons on desktop.
+
+On mobile, buttons may stack or wrap when necessary.
+
+Keep all existing JavaScript functionality and validation intact.
+
+Do not change business rules.
+
+## 7. REDUCE UNNECESSARY TEXT
+
+Perform a careful UX writing pass.
+
+Identify and shorten repetitive, low-value static text.
+
+Examples:
+
+Current:
+"A clear introduction helps students find their place."
+
+Possible:
+"Campaign information"
+
+Current:
+"Define the work, the expectations and the opportunities."
+
+Possible:
+"Manage recruitment positions"
+
+Current:
+"Ready for the next step? Save your progress, check the student preview, then publish when the details are ready."
+
+Possible:
+"Review your campaign before publishing."
+
+Remove duplicated explanations and unnecessary decorative copy.
+
+However, NEVER remove or shorten:
+- Required field labels.
+- Actual campaign descriptions.
+- Position descriptions.
+- Position requirements.
+- Application instructions.
+- Validation errors.
+- Important status explanations.
+- Necessary prototype limitations.
+- Accessibility instructions.
+- Information required by the assignment.
+
+The goal is to reduce visual clutter, not remove meaningful functionality or information.
+
+## 8. IMPROVE THE SUMMARY SECTION
+
+Redesign "Your recruitment plan" as a compact summary panel.
+
+Highlight:
+- 3 departments.
+- 8 open places.
+- Application period.
+- Interview date.
+
+Use small statistic cards with purposeful accent colors.
+
+Keep the campaign ID visible without unnecessarily repeating it.
+
+Ensure the values come from the correct data source and remain consistent with the editable form when appropriate.
+
+Do not invent new statistics.
+
+## 9. REDESIGN STUDENT-FACING PREVIEW
+
+The current preview is visually too long and resembles plain text.
+
+Improve it by:
+- Giving the preview a clear visual separation from the admin form.
+- Using a polished student-facing campaign header.
+- Presenting available positions as compact cards.
+- Displaying quota badges.
+- Organizing requirements and descriptions clearly.
+- Reducing unnecessary static explanatory text.
+- Preserving all essential application information.
+
+Prefer a preview modal, drawer, or clearly separated section only if it remains fully usable and accessible.
+
+If a modal is introduced, implement correct keyboard behavior, close controls, and focus management.
+
+Do not let the preview cover essential controls unexpectedly.
+
+The preview must remain explicitly labeled as a preview, not a published campaign.
+
+Preserve the JavaScript-disabled requirement: essential campaign information must remain available in the HTML.
+
+## 10. PRESERVE EXISTING FUNCTIONALITY
+
+This is a UI/UX redesign only.
+
+Do not break:
+- Save Draft.
+- Preview Campaign.
+- Publish Campaign.
+- Field validation.
+- Campaign status.
+- localStorage persistence.
+- Relative navigation.
+- Existing sample data.
+- JavaScript-disabled content.
+- Responsive behavior.
+
+Do not change the agreed campaign data:
+
+Campaign ID: CF-2026-01.
+Campaign: ClubFlow Recruitment 2026.
+Club: Tech & Media Club.
+Applications: October 1–30, 2026.
+Interviews: November 10, 2026.
+
+Do not modify Screen 2 or Screen 3.
+
+## 11. FILE OWNERSHIP AND SHARED CSS SAFETY
+
+Only modify files owned by Team Member 1:
+
+- `index.html`
+- `css/campaign.css`
+- `js/campaign.js`
+
+You may inspect `css/common.css`, but avoid modifying shared design tokens or shared component behavior.
+
+If new shared design tokens are necessary, propose them first rather than silently changing the team's design system.
+
+Prefer adding page-specific styles to `css/campaign.css`.
+
+Use scoped CSS classes to avoid affecting the other two screens.
+
+Do not modify:
+- `applications.html`
+- `schedule.html`
+- Their CSS or JavaScript files.
+
+## 12. RESPONSIVE AND ACCESSIBILITY REQUIREMENTS
+
+Verify the redesigned page at:
+
+- 360px mobile.
+- 768px tablet.
+- 1280px desktop.
+
+Requirements:
+- No horizontal scrolling.
+- No overlapping content.
+- Readable typography.
+- Clear visual hierarchy.
+- Accessible labels.
+- Keyboard-accessible controls.
+- Visible focus indicators.
+- Sufficient color contrast.
+- Semantic HTML.
+- Zero W3C HTML validation errors when tested.
+- Essential content visible with JavaScript disabled.
+
+Do not claim that a test passed unless you actually performed it.
+
+## 13. EVIDENCE AND DOCUMENTATION
+
+Before modifying the UI:
+- Inspect the current files.
+- Record the current Git status.
+- Identify the main visual problems.
+- Capture a genuine before screenshot if browser access is available.
+
+After redesign:
+- Capture genuine after screenshots at 360px, 768px, and 1280px.
+- Test the existing functions.
+- Record any regressions and fixes.
+- Update the Screen 1 AI log with the actual prompt and changes.
+
+Suggested evidence files:
+
+- `screenshots/campaign-redesign-360.png`
+- `screenshots/campaign-redesign-768.png`
+- `screenshots/campaign-redesign-1280.png`
+- `checks/campaign-redesign-review.md`
+
+If browser testing is unavailable, explicitly mark it PENDING MANUAL TEST.
+
+Never fabricate screenshots, test outcomes, or Git commits.
+
+## 14. EXECUTION INSTRUCTIONS
+
+Follow this workflow:
+
+1. Inspect the current Screen 1 implementation.
+2. Review the attached PDF.
+3. Identify the highest-impact UI/UX issues.
+4. Establish a compact redesign plan.
+5. Implement the redesign directly in the existing files.
+6. Preserve all existing functional behavior.
+7. Test responsiveness and interactions where tools are available.
+8. Record genuine evidence.
+9. Summarize changes and remaining checks.
+
+Do not stop after giving design suggestions. Implement the actual UI changes.
+
+**FINAL DESIGN DIRECTION:**
+
+Create a colorful, modern, compact, professional university recruitment dashboard with a blue-based visual identity, subtle purple/teal/amber accents, strong visual hierarchy, attractive position cards, less repetitive text, and polished action buttons.
+
+The result should feel like a cohesive ClubFlow product that can be integrated with the other two team members' screens—not like an unrelated standalone design.

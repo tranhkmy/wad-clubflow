@@ -1,0 +1,68 @@
+{
+  "vietnameseRestored": true,
+  "badQuestionMarks": false,
+  "landmarks": [
+    "HEADER",
+    "NAV",
+    "MAIN",
+    "ASIDE",
+    "FOOTER"
+  ],
+  "headingLevels": [
+    "H1",
+    "H2",
+    "H2",
+    "H2",
+    "H2",
+    "H2",
+    "H2",
+    "H3",
+    "H4",
+    "H4",
+    "H4",
+    "H3"
+  ],
+  "previewAnchor": "#student-preview",
+  "disabledActions": true,
+  "positions": 3,
+  "footer": "ClubFlow \u00b7 Executive recruitment workspace \u00b7 CF-2026-01",
+  "noJsPreviewNavigation": true,
+  "previewVisible": true,
+  "contrast": [
+    {
+      "foreground": "#111827",
+      "background": "#ffffff",
+      "ratio": 17.74
+    },
+    {
+      "foreground": "#43556a",
+      "background": "#ffffff",
+      "ratio": 7.65
+    },
+    {
+      "foreground": "#2563eb",
+      "background": "#ffffff",
+      "ratio": 5.17
+    },
+    {
+      "foreground": "#1d4ed8",
+      "background": "#eff6ff",
+      "ratio": 6.16
+    },
+    {
+      "foreground": "#1e3a8a",
+      "background": "#eff6ff",
+      "ratio": 9.52
+    },
+    {
+      "foreground": "#991b1b",
+      "background": "#fef2f2",
+      "ratio": 7.6
+    },
+    {
+      "foreground": "#166534",
+      "background": "#f0fdf4",
+      "ratio": 6.81
+    }
+  ]
+}
