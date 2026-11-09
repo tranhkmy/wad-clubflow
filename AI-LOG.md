@@ -124,4 +124,3 @@ All AI-generated suggestions and code were reviewed, tested, and modified by tea
 **Conclusion:**
 
 AI was used as a supporting development tool. The team remained responsible for reviewing, modifying, testing, and validating all submitted work.
- điền
