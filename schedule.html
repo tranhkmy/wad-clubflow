@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review and confirm interviews for ClubFlow Recruitment 2026.">
+  <title>Interview Scheduling &middot; ClubFlow</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/schedule.css">
+  <script src="js/schedule.js" defer></script>
+</head>
+<body class="schedule-page">
+<a class="skip-link" href="#main">Skip to scheduling</a>
+<div class="app-shell">
+  <header class="sidebar">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span>ClubFlow</a>
+    <p class="sidebar-caption">RECRUITMENT WORKSPACE</p>
+    <nav aria-label="Main navigation">
+      <a href="index.html"><span aria-hidden="true">01</span> Campaign</a>
+      <a href="applications.html"><span aria-hidden="true">02</span> Applications</a>
+      <a href="schedule.html" aria-current="page"><span aria-hidden="true">03</span> Scheduling</a>
+    </nav>
+    <div class="club-card"><strong>Tech &amp; Media Club</strong><p>One club. One connected recruitment journey.</p><span class="badge">Executive workspace</span></div>
+  </header>
+  <main id="main" class="main-content">
+    <div class="workspace-bar"><span>Tech &amp; Media Club / Recruitment</span><span class="role">Executive</span></div>
+    <div class="page-heading schedule-heading"><div><h1>Interview Scheduling</h1></div><div class="campaign-identity"><span class="campaign-id">CF-2026-01</span><span id="schedule-state" class="badge schedule-state">Draft schedule</span></div></div>
+    <p class="prototype-notice">Browser prototype for <strong>ClubFlow Recruitment 2026</strong>. Applications: 1–30 Oct 2026. Interviews: 10 Nov 2026. Changes and confirmation are local to this browser only.</p>
+        <section class="overview" aria-labelledby="overview-heading">
+          <div class="section-heading"><div><h2 id="overview-heading">Schedule overview</h2><p>5 shortlisted from 8 applications (7 unique applicants); 3 rejected, 0 pending.</p></div></div>
+          <div class="stat-grid">
+            <div class="stat-card"><span>Shortlisted applications</span><strong id="stat-shortlisted">5</strong><small>Eligible for interview</small></div>
+            <div class="stat-card"><span>Scheduled interviews</span><strong id="stat-scheduled">5</strong><small id="scheduled-detail">5 proposed assignments</small></div>
+            <div class="stat-card"><span>Unassigned</span><strong id="stat-unassigned">0</strong><small>Need manual assignment</small></div>
+            <div class="stat-card"><span>Scheduling conflicts</span><strong id="stat-conflict">0</strong><small>Must resolve before approval</small></div>
+          </div>
+        </section>
+
+        <div class="notice notice-info" id="schedule-notice" role="status" aria-live="polite">
+          <span class="notice-icon" aria-hidden="true">i</span>
+          <div><strong id="notice-title">Ready for review</strong><p id="notice-message">All five shortlisted applications have proposed slots. Review the timetable before confirming.</p></div>
+        </div>
+
+        <section class="card parameters" aria-labelledby="parameters-heading">
+          <div class="panel-heading"><div><h2 id="parameters-heading">Scheduling parameters</h2><p>One interview day; rooms and qualified interviewers belong to this campaign.</p></div></div>
+          <form id="parameters-form" class="parameter-form">
+            <div class="field"><label for="interview-date">Interview date</label><input id="interview-date" name="interviewDate" type="date" value="2026-11-10" required><small>Applications closed on 30 Oct 2026</small></div>
+            <div class="field"><label for="window-start">Start time</label><input id="window-start" name="startTime" type="time" value="09:00" required></div>
+            <div class="field"><label for="window-end">End time</label><input id="window-end" name="endTime" type="time" value="12:00" required></div>
+            <div class="field"><label for="slot-duration">Interview duration</label><select id="slot-duration" name="duration" required><option value="">Select duration</option><option value="15">15 minutes</option><option value="20" selected>20 minutes</option><option value="30">30 minutes</option></select></div>
+            <div class="parameter-actions"><button type="submit" id="generate-button" class="button button-primary" disabled>Generate draft</button></div>
+          </form>
+          <div class="resource-note"><strong>Available resources:</strong> Hoàng Đức Long (Content Member), Nguyễn Thu Trang (Graphic Designer), Phan Nhật Minh (Event Coordinator). Rooms R101, R102 and R103; interviewer availability 09:00–12:00.</div>
+        </section>
+
+        <section class="card assignments" aria-labelledby="assignments-heading">
+          <div class="panel-heading table-heading">
+            <div><h2 id="assignments-heading">Interview assignments</h2><p>Only shortlisted applications are included. Each row represents one application, not one student.</p></div>
+            <div class="action-group"><button type="button" id="export-button" class="button button-secondary" disabled>Export CSV</button><button type="button" id="save-button" class="button button-secondary" disabled>Save changes</button></div>
+          </div>
+          <div class="table-scroll" role="region" aria-label="Interview assignment table" tabindex="0">
+            <table id="schedule-table">
+              <caption class="visually-hidden">Five shortlisted ClubFlow Recruitment 2026 applications and their proposed interview assignments on November 10, 2026</caption>
+              <thead><tr><th scope="col">Applicant / ID</th><th scope="col">Position</th><th scope="col">Date &amp; time</th><th scope="col">Interviewer &amp; room</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead>
+              <tbody id="schedule-body">
+                <tr data-app-id="A001"><td data-label="Applicant / ID"><span class="applicant-block"><strong>Nguyễn Minh Anh</strong><small>A001</small></span></td><td data-label="Position">Content Member</td><td data-label="Date &amp; time"><span class="stack-field"><span>10 Nov 2026</span><strong>09:00–09:20</strong></span></td><td data-label="Interviewer &amp; room"><span class="stack-field"><span>Hoàng Đức Long</span><strong>R101</strong></span></td><td data-label="Status"><span class="status-badge status-proposed">Proposed</span></td><td data-label="Action"><button type="button" class="button button-small button-secondary" data-edit="A001" disabled>Edit</button></td></tr>
+                <tr data-app-id="A002"><td data-label="Applicant / ID"><span class="applicant-block"><strong>Trần Quốc Bảo</strong><small>A002</small></span></td><td data-label="Position">Graphic Designer</td><td data-label="Date &amp; time"><span class="stack-field"><span>10 Nov 2026</span><strong>09:20–09:40</strong></span></td><td data-label="Interviewer &amp; room"><span class="stack-field"><span>Nguyễn Thu Trang</span><strong>R102</strong></span></td><td data-label="Status"><span class="status-badge status-proposed">Proposed</span></td><td data-label="Action"><button type="button" class="button button-small button-secondary" data-edit="A002" disabled>Edit</button></td></tr>
+                <tr data-app-id="A003"><td data-label="Applicant / ID"><span class="applicant-block"><strong>Lê Hoàng Nam</strong><small>A003</small></span></td><td data-label="Position">Event Coordinator</td><td data-label="Date &amp; time"><span class="stack-field"><span>10 Nov 2026</span><strong>09:40–10:00</strong></span></td><td data-label="Interviewer &amp; room"><span class="stack-field"><span>Phan Nhật Minh</span><strong>R103</strong></span></td><td data-label="Status"><span class="status-badge status-proposed">Proposed</span></td><td data-label="Action"><button type="button" class="button button-small button-secondary" data-edit="A003" disabled>Edit</button></td></tr>
+                <tr data-app-id="A004"><td data-label="Applicant / ID"><span class="applicant-block"><strong>Phạm Ngọc Hà</strong><small>A004</small></span></td><td data-label="Position">Content Member</td><td data-label="Date &amp; time"><span class="stack-field"><span>10 Nov 2026</span><strong>10:00–10:20</strong></span></td><td data-label="Interviewer &amp; room"><span class="stack-field"><span>Hoàng Đức Long</span><strong>R101</strong></span></td><td data-label="Status"><span class="status-badge status-proposed">Proposed</span></td><td data-label="Action"><button type="button" class="button button-small button-secondary" data-edit="A004" disabled>Edit</button></td></tr>
+                <tr data-app-id="A005"><td data-label="Applicant / ID"><span class="applicant-block"><strong>Võ Thanh Tùng</strong><small>A005</small></span></td><td data-label="Position">Graphic Designer</td><td data-label="Date &amp; time"><span class="stack-field"><span>10 Nov 2026</span><strong>10:20–10:40</strong></span></td><td data-label="Interviewer &amp; room"><span class="stack-field"><span>Nguyễn Thu Trang</span><strong>R102</strong></span></td><td data-label="Status"><span class="status-badge status-proposed">Proposed</span></td><td data-label="Action"><button type="button" class="button button-small button-secondary" data-edit="A005" disabled>Edit</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-summary"><span id="table-count">Showing all 5 shortlisted applications</span><span id="table-status">5 Proposed · 0 Conflict · 0 Unassigned</span></div>
+        </section>
+
+        <section class="card approval" aria-labelledby="approval-heading">
+          <div class="approval-content"><div><h2 id="approval-heading">Approve and confirm</h2><p id="approval-helper">Only a fully reviewed, conflict-free schedule can be confirmed. This does not publish final recruitment results.</p></div><button type="button" id="approve-button" class="button button-primary" disabled>Approve &amp; confirm schedule</button></div>
+          <p class="form-feedback" id="feedback-message" role="status" aria-live="polite">This prototype uses local sample data; final confirmation is a demonstration only.</p>
+        </section>
+        <noscript><p class="noscript-note">JavaScript is disabled. All five proposed interviews are visible, but generating, editing, exporting, and confirming a schedule need JavaScript.</p></noscript>
+
+    <footer class="page-footer">ClubFlow &middot; Executive recruitment workspace &middot; CF-2026-01</footer>
+  </main>
+</div>
+  <dialog id="edit-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+    <form id="edit-form">
+      <div class="dialog-header"><div><h2 id="dialog-title">Edit assignment</h2><p id="dialog-description">Choose an available slot and room for the selected application.</p></div><button type="button" id="close-dialog" class="icon-button" aria-label="Close assignment editor">×</button></div>
+      <p class="dialog-applicant" id="edit-applicant"></p>
+      <div class="dialog-fields"><div class="field"><label for="edit-start">Start time</label><input id="edit-start" type="time" step="60" required></div><div class="field"><label for="edit-interviewer">Qualified interviewer</label><select id="edit-interviewer" required><option value="">Select qualified interviewer</option><option value="Hoàng Đức Long">Hoàng Đức Long</option><option value="Nguyễn Thu Trang">Nguyễn Thu Trang</option><option value="Phan Nhật Minh">Phan Nhật Minh</option></select></div><div class="field"><label for="edit-room">Room</label><select id="edit-room" required><option value="">Select room</option><option value="R101">R101</option><option value="R102">R102</option><option value="R103">R103</option></select></div></div>
+      <p class="dialog-hint" id="edit-hint">Slot duration follows the scheduling parameters above.</p>
+      <div class="dialog-actions"><button type="button" id="unassign-button" class="button button-danger-text">Mark unassigned</button><div class="dialog-submit"><button type="button" id="cancel-dialog" class="button button-secondary">Cancel</button><button type="submit" class="button button-primary">Apply change</button></div></div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-description">
+    <div class="dialog-header"><h2 id="confirm-title">Confirm interview schedule?</h2><button type="button" id="close-confirm" class="icon-button" aria-label="Close confirmation">×</button></div>
+    <p id="confirm-description">All 8 applications were reviewed, and the 5 shortlisted applications have valid interview assignments. After confirmation, scheduling is read-only. This does not announce final selections.</p>
+    <div class="confirm-recap" id="confirm-recap">5 interviews · 0 conflicts · 0 unassigned</div>
+    <div class="dialog-actions"><button type="button" id="cancel-confirm" class="button button-secondary">Cancel</button><button type="button" id="final-confirm" class="button button-primary">Confirm schedule</button></div>
+  </dialog>
+</body>
+</html>
