@@ -7,19 +7,19 @@
 
 **Total we claim:** 90 / 100
 
-The submitter selected a total of 90/100 on November 9, 2026. The criterion allocation below totals 90; remaining limitations are explicitly recorded. This is a self-assessment, not a guaranteed instructor mark.
+The submitter selected a total of 90/100 on November 9, 2026. The criterion allocation below totals 90; remaining limitations are explicitly recorded. This is a self-assessment, not a guaranteed instructor mark. In particular, criterion 1 may receive a lower mark because cross-screen state and locking remain incomplete; the total is retained as selected by the submitter.
 
 ## Criterion-by-criterion assessment
 
 | # | Criterion | Max | We claim | Evidence |
 |---|---|---:|---:|---|
-| 1 | Three linked screens that trace back to the ClubFlow brief | 20 | 18 | index.html, applications.html, schedule.html; checks/integration-results.txt and checks/integration-review.md. Page-local state limitations: PROTOTYPE.md section 5. |
+| 1 | Three linked screens that trace back to the ClubFlow brief | 20 | 18 | index.html, applications.html, schedule.html; checks/integration-results.txt and checks/integration-review.md. Claimed 18/20 for the three linked, populated screens; the 2-point deduction reflects independent page state and incomplete cross-screen locking. These are genuine brief limitations, and the instructor may deduct more. See PROTOTYPE.md section 5 and the limitations below. |
 | 2 | Responsive at 360, 768 and 1280 px | 25 | 24 | [`screenshots/` — nine full-page images; horizontal-scroll and clipped-content checks] |
 | 3 | Semantic, valid HTML | 20 | 19 | checks/validator-{index,applications,schedule}.txt (zero errors/warnings); checks/integration-results.txt; manual Accessibility-pane review still pending. |
 | 4 | Design you can check | 10 | 9 | styles.css and css/{campaign,applications,schedule}.css; checks/integration-results.txt; earlier contrast evidence in checks/applications-accessibility.txt and checks/campaign-redesign-extra-results.txt. |
 | 5 | The brief and the rules file | 10 | 9 | brief.md actual prompt history; AGENTS.md current stack, filenames and integration rules. |
 | 6 | `AI-LOG.md` | 10 | 7 | AI-LOG.md, checks/campaign-ai-log.md, checks/schedule-local-tests.md, checks/integration-review.md; historical versus fresh evidence distinguished. |
-| 7 | Commit history | 5 | 4 | Rules-first ce08a64; pages de677ab/e33c518/57b95ad; scheduling responsive pass 53230d5; evidence cc2e3e4/85a1d26/75ab9d6. Integration fixes are included in the final integration commit; inspect git log for the recorded source changes. |
+| 7 | Commit history | 5 | 4 | Rules-first ce08a64; pages de677ab/e33c518/57b95ad; scheduling responsive pass 53230d5; evidence cc2e3e4/85a1d26/75ab9d6. Integration source fixes and refreshed evidence: 520e5cd; inspect git log for the recorded source changes. |
 | **Total** | | **100** | **90** | |
 
 ## What we did not manage
