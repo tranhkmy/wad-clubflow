@@ -2,7 +2,7 @@
 
 ## Purpose and current scope
 
-This file records instructions actually supplied to Codex, in chronological order, for Thuy's Screen 1 work. The course rubric defines brief.md as what was given to the assistant; the reference summary at the end is supplementary and is not presented as an original prompt.
+This file preserves the instructions actually supplied to Codex for Thuy's Screen 1 work and includes a clearly labeled, newly prepared Prompt 3 for Team Member 3's Scheduling review. The course rubric defines brief.md as what was given to the assistant; the reference summary at the end is supplementary and is not presented as an original prompt.
 
 As of November 9, 2026, the other two teammates have not uploaded their work to this checkout. This file is complete for the available campaign implementation and redesign prompts; the team-wide history remains pending their genuine contributions. No prompts, implementation or test results are invented for them.
 
@@ -1034,11 +1034,139 @@ The result should feel like a cohesive ClubFlow product that can be integrated w
 
 Context: this followed a review of AGENTS.md and brief.md. The authorized documentation work is to update stale CSS/ownership rules, remove obsolete scaffold notices, preserve original prompts, append the genuine redesign prompt and identify remaining team integration work. It does not authorize inventing teammate contributions.
 
+## Prompt 3 - Screen 3 Interview Scheduling Implementation and Verification
+
+**Date prepared:** November 9, 2026. **Tool:** ChatGPT.
+
+````text
+# CLUBFLOW — SCREEN 3: INTERVIEW SCHEDULING
+
+You are acting as the frontend implementation and quality-assurance assistant for ClubFlow, a three-page responsive prototype in CSC13008 PA#2. Your assigned deliverable is the Executive's **Interview Scheduling** screen. Treat the PA2 rubric, the ClubFlow Final Project Brief, the team's agreed dataset, and the repository's existing UI as the controlling references.
+
+Your goal is not to produce a generic scheduling template. Deliver a coherent third step in the same ClubFlow recruitment journey, with meaningful interactions and verifiable browser behavior.
+
+## A. Ownership and repository integration
+
+- Work on **Screen 3 only**: `schedule.html`, `css/schedule.css`, `js/schedule.js`, and evidence named for Scheduling under `screenshots/` and `checks/`.
+- Inspect the repository's `AGENTS.md`, `index.html`, and the existing shared styles before editing. Preserve work belonging to Screens 1 and 2; do not overwrite their HTML, scripts, styles, screenshots, or reports.
+- The team initially specified `css/common.css`, but the current Campaign page uses `styles.css` for its foundation. To match the checked-in implementation without changing another developer's files, load `styles.css` before `css/schedule.css`. If naming conventions conflict, report the discrepancy for team integration rather than silently rewriting shared assets.
+- Maintain real relative navigation: `index.html` (Campaign), `applications.html` (Applications), `schedule.html` (Scheduling). Use anchors for navigation and `aria-current="page"` only on the active Scheduling link.
+- No external libraries, frameworks, CDNs, remote fonts, build step, backend, or new dependencies.
+
+## B. Fixed campaign and application data
+
+Keep the three screens synchronized around **CF-2026-01 — ClubFlow Recruitment 2026**, hosted by **Tech & Media Club**.
+
+- Applications: October 1–30, 2026.
+- Interviews: November 10, 2026, 09:00–12:00.
+- Standard duration: 20 minutes; permitted durations: 15, 20, or 30 minutes.
+- Positions: Content Member (quota 3), Graphic Designer (quota 2), Event Coordinator (quota 3).
+- Totals: 8 applications, 7 unique applicants, **5 Shortlisted**, **3 Rejected**, **0 Pending**.
+
+Application-level source data:
+
+| ID | Applicant | Position | CV-screening result |
+| --- | --- | --- | --- |
+| A001 | Nguyễn Minh Anh | Content Member | Shortlisted |
+| A002 | Trần Quốc Bảo | Graphic Designer | Shortlisted |
+| A003 | Lê Hoàng Nam | Event Coordinator | Shortlisted |
+| A004 | Phạm Ngọc Hà | Content Member | Shortlisted |
+| A005 | Võ Thanh Tùng | Graphic Designer | Shortlisted |
+| A006 | Đặng Mỹ Linh | Event Coordinator | Rejected |
+| A007 | Bùi Gia Hân | Content Member | Rejected |
+| A008 | Nguyễn Minh Anh | Graphic Designer | Rejected |
+
+A001 and A008 are distinct position-specific applications by the same student. The Scheduling screen includes **only A001–A005**, without treating a rejection for A008 as a rejection for A001.
+
+Initial interview assignments:
+
+| ID | Time | Interviewer | Room | Status |
+| --- | --- | --- | --- | --- |
+| A001 | 09:00–09:20 | Hoàng Đức Long | R101 | Proposed |
+| A002 | 09:20–09:40 | Nguyễn Thu Trang | R102 | Proposed |
+| A003 | 09:40–10:00 | Phan Nhật Minh | R103 | Proposed |
+| A004 | 10:00–10:20 | Hoàng Đức Long | R101 | Proposed |
+| A005 | 10:20–10:40 | Nguyễn Thu Trang | R102 | Proposed |
+
+Initially the page must show **5 Scheduled / 5 Proposed / 0 Conflict / 0 Unassigned**. There is no genuine conflict in this dataset; do not add one just to imitate the reference image. All summary counts must remain consistent with the visible rows after edits.
+
+## C. Screen composition and visual consistency
+
+Build an Executive-facing scheduling workspace using the actual Screen 1 interface as the visual reference:
+
+- Same sidebar structure, ClubFlow identity, section numbering, navigation labels, active-state blue accent, workspace bar, footer convention, and button system.
+- Shared design tokens: primary `#2563EB`, background `#F8FAFC`, surface `#FFFFFF`, main text `#111827`, success `#16A34A`; Arial, sans-serif. Use accessible contrast for text.
+- Clear heading identifying **Interview Scheduling**, alongside campaign identity and schedule state.
+- Overview metrics for shortlisted, scheduled, unassigned, and conflicts.
+- A visibly labeled date, start time, end time, and duration selector, followed by **Generate Draft**.
+- An assignment table with application ID, candidate, position, interview time, interviewer, room, status, and context-appropriate row actions.
+- Actions for **Edit / Resolve / Assign Slot**, **Save Changes**, **Export CSV**, and **Approve & Confirm Schedule**. Provide visible explanations when an action is unavailable.
+- No generic template footer, misleading "verified student" labels, or claims of applicant acceptance at this stage.
+
+Use a mobile-first layout and the existing spacing scale (4, 8, 12, 16, 24, 32, 48px). Check precisely **360px, 768px, and 1280px**. At 360px, avoid clipped content and page-level horizontal scrolling; use an inner scrolling wrapper if the schedule table requires it. Keep standalone buttons and links at least 44px tall, body text legible, and focus styles visible. Do not hide real overflow with `overflow-x: hidden`.
+
+## D. Scheduling rules and interactive states
+
+Implement interactions as enhancements to an already meaningful static page:
+
+1. **Generate Draft:** create or refresh proposals for the five shortlisted applications using the selected date, time window, and duration. Explain when a slot cannot be assigned.
+2. **Edit / Assign Slot:** update only the selected application, then immediately recompute counts and statuses.
+3. **Conflict detection:** treat partially overlapping time intervals as conflicting if they share an applicant, interviewer, or room. Adjacent 20-minute slots are not conflicts. Identify affected applications and the reason.
+4. **Unassigned:** retain a shortlisted application with a specific reason when no valid assignment can be found. Do not reject that candidate automatically.
+5. **Save Changes:** persist only a draft in the prototype's local demo mechanism; do not suggest a backend save or notification occurred.
+6. **Export CSV:** download a table consistent with the current visible assignments.
+7. **Approve & Confirm:** require a review/confirmation step; block approval while any shortlisted application is unassigned or in conflict, or while campaign closure/review prerequisites are unmet. After success, show **Confirmed** and disable all editing and regeneration while keeping the schedule readable.
+
+Do not invent additional features or silently assume availability that the dataset does not establish. Any illustrative availability or interview qualification used in the demo must be visible or clearly described as a prototype assumption.
+
+## E. HTML semantics and JavaScript-disabled behavior
+
+The prototype is assessed as static HTML. Its essential scheduling content must be authored in `schedule.html` and remain visible with JavaScript disabled, including the five sample rows, summary metrics, headings, labels, and navigation.
+
+Use valid semantic landmarks (`header`, `nav`, `main`, `footer` as appropriate), exactly one `h1`, a logical heading outline, labeled inputs, proper `<th>` table headings, and real `<button>` elements for actions. Navigation must use relative `<a href>` links rather than JavaScript-only buttons. Avoid invalid ARIA on generic elements and invalid required `<select>` structures. Keep controls that require JavaScript safely disabled or clearly explained without it.
+
+Target **zero W3C Nu Validator errors** and meaningful accessibility, not merely an attractive screenshot.
+
+## F. Test plan and evidence requirements
+
+Verify behavior, then record what actually happened; never mark a test PASS without executing it.
+
+**Functional checks:** initial 5 Proposed; Generate; edit A004; make a real conflict by assigning A004 to 09:00–09:20 with Hoàng Đức Long in R101 (overlapping A001); verify that approval is blocked; resolve the conflict; make A005 Unassigned; assign A005 back to 10:20–10:40 with Nguyễn Thu Trang in R102; Save; Export CSV; Confirm; check that Confirmed mode is read-only.
+
+**Responsive checks:** at 360, 768, 1280px with JavaScript both enabled and disabled, inspect clipping, text wrapping, table scrolling, 44px tap targets, and the document viewport. In DevTools, evaluate:
+
+```javascript
+document.documentElement.scrollWidth > document.documentElement.clientWidth
+document.documentElement.clientWidth
+[...document.querySelectorAll('body *')].filter(el => el.getBoundingClientRect().right > document.documentElement.clientWidth)
+```
+
+Document-level overflow must be false, the client width must match the selected viewport, and any reported protrusion must be investigated rather than concealed.
+
+**Required full-page screenshots with JavaScript disabled:**
+- `screenshots/schedule-360.png`
+- `screenshots/schedule-768.png`
+- `screenshots/schedule-1280.png`
+
+**Validation:** upload the actual `schedule.html` to the W3C Nu Validator and retain its genuine result as `checks/validator-schedule.png` or `.txt`. Record functional and responsive outcomes in `checks/schedule-local-tests.md`. When a bug is found, capture real before/after evidence where feasible and document what check revealed it.
+
+Do not fabricate screenshots, checker output, test passes, user feedback, or commit history. If a check cannot run, mark it not tested and explain why.
+
+## G. Final review and handoff
+
+Before delivery, cross-check the Screen 3 implementation against all eight items in the ClubFlow "Fix these" list: consistent timeline and page title; readable layouts; arithmetic matching rows; only genuine conflicts; distinct applicants/interviewers; no unsupported verification labels; no template footer content.
+
+Deliver only the owned page and its CSS/JS plus truthful Scheduling evidence. Provide a concise handoff explaining implemented features, unresolved integration items, and any controls that remain demonstrative. Supply an AI-LOG contribution recording the actual request, accepted output, changes, rejected output, manual work, checks, and evidence. Suggest distinct descriptive commits for code, responsive adjustments, and verification, but never claim a commit exists unless Git confirms it.
+
+**Definition of done:** Screen 3 uses the agreed dataset, looks like the same ClubFlow product as Screen 1, works as a direct-open static page, preserves essential content without JavaScript, passes real responsive and W3C checks, and gives the team verifiable evidence for PA2. Do not alter Screens 1 or 2 to achieve this.
+
+````
+
 ## Team-wide prompt history - pending teammate integration
 
 The team should append each member's actual prompts, tool/date and genuine clarifications, in chronological order, when their work arrives. Preserve the campaign prompts above. Required checks and constraints are in AGENTS.md; do not rewrite historical prompts to pretend a constraint was explicitly included if it was not.
 
-Remaining inputs: actual Screen 2 and Screen 3 implementation/revision prompts and evidence, any real team decisions on naming or integration, and merged-page validation/navigation results. These are pending inputs, not completed deliverables.
+Remaining inputs: the actual Screen 2 prompts and evidence; real team decisions on naming/integration; and merged-page validation/navigation results. These are pending inputs, not completed deliverables.
 
 ## Reference summary (not a prompt transcript)
 
