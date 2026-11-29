@@ -10,3 +10,6 @@ Current PA3 records are in [pa3/](pa3/). Historical PA2 checks were moved unchan
 | [PA3-FOLDER-REORGANIZATION.md](pa3/PA3-FOLDER-REORGANIZATION.md) | Folder move/preservation/link checks |
 
 JSON results sit beside their reports. Preserve genuine historical evidence; a moved file does not become a new passing test. Future screenshots/runtime results should go under checks/pa3/ with a date, source version, steps, result and limitations.
+
+
+[PA3-ALL-CONTRACTS.md](pa3/PA3-ALL-CONTRACTS.md) and adjacent all-contracts JSON files cover the all-member resource draft/static review (27 endpoints, 43 examples), not a live mock or solved example lifecycle.

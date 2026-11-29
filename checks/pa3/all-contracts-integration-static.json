@@ -1,0 +1,41 @@
+{
+  "scope": "Static example cross-reference/overlap/preservation checks, not a fresh-mock lifecycle test",
+  "checks": [
+    {
+      "check": "27 indexed endpoints, 8 resources, 43 parsed examples, no static issues",
+      "passed": true
+    },
+    {
+      "check": "Schedule samples use the shared setup date/duration/slots/rooms/interviewers",
+      "passed": true
+    },
+    {
+      "check": "Conflict sample really overlaps the same applicant, with different room/interviewer",
+      "passed": true
+    },
+    {
+      "check": "Resolved sample uses adjacent non-overlapping times for separate A01/A02",
+      "passed": true
+    },
+    {
+      "check": "No interviewer account is an applicant identity in sample schedule",
+      "passed": true
+    },
+    {
+      "check": "No client/mock implementation changed",
+      "passed": true
+    },
+    {
+      "check": "Original checker unchanged",
+      "passed": true
+    },
+    {
+      "check": "No new commit after f1f9173",
+      "passed": true
+    },
+    {
+      "check": "Current documentation relative links exist",
+      "passed": true
+    }
+  ]
+}

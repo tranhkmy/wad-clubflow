@@ -1,6 +1,6 @@
 # Campaigns — Thuý (C1/C3)
 
-**Status: Thuý contract draft for team review; not implemented, not live-verified, not ready for client callers.** The user accepted the proposed demo accounts/error envelope for this review; My/Tiến integration and open product decisions remain pending. Field names and sample content are proposals, not product-owner answers.
+**Status: Thuý contract draft for team review; not implemented, not live-verified, not ready for client callers.** The user accepted the proposed demo accounts/error envelope for this review; My/Tiến-assigned resources now have review drafts; integrated lifecycle and product decisions remain pending. Field names and sample content are proposals, not product-owner answers.
 
 [API conventions](README.md) · [Thuý handoff](../handoffs/thuy/README.md) · [Example state ledger](../handoffs/thuy/EXAMPLE-LEDGER.md). Scenario blocks below do not yet form one verified full checker run.
 
@@ -494,3 +494,5 @@ HTTP 400 body below requires a corresponding incomplete saved-draft precondition
 - 2026-11-29: Added Thuý's C1/C3 review draft, typed draft/save/publish fields, roles/errors and scenario-labelled examples. Shared approval, initial lifecycle, published-edit policy and live verification remain pending; no mock/client code changed.
 
 - 2026-11-29: Updated documentation links for the PA3 folder reorganization; endpoints, schemas, permissions and executable example contents unchanged.
+
+- 2026-11-29: Updated status references because My/Tiến resource drafts now exist; campaign schema/examples unchanged. Final lifecycle and owner review remain pending.

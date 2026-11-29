@@ -127,3 +127,29 @@ Tool: Codex. The user reviewed the proposed branch `feat-pa3-setup-and-thuy-cont
 ```
 
 Scope: commit the current accumulated setup/reorganization/Thuý draft work under the existing contributor identity and push the named branch to origin. This checkpoint is created now; it is not reconstructed as a pre-implementation contract commit. Main-flow implementation and contract lifecycle questions remain unresolved.
+
+
+## 2026-11-29 — Draft My and Tiến contracts as well
+
+Tool: Codex. After the assistant reported local commit f1f9173 but no push, actual user requests:
+
+```text
+khoan từ từ có contract cho các thành viên chưa hay 2 đứa kia phải làm v
+```
+
+```text
+tạo contract luon cho 2 đứa này đi
+```
+
+Scope: write My/Tiến-assigned resource contracts and necessary shared-schema/handoff updates for review. The earlier push remains on hold. This does not claim those members authored/approved the drafts, provide product-owner answers, authorize new commits or authorize a mock/client implementation.
+
+
+## 2026-11-29 — Publish PA3 setup and all-member contracts
+
+Tool: Codex. Actual user request after clarifying that only scaffold/contracts, not business features, were prepared:
+
+```text
+th giờ push kêu là PA3 set up và contract đi, commit message tương tự đơn giản nhánh đơn giản tên th
+```
+
+Authorized scope: create the short branch feat-pa3-setup-contract, commit new all-member contract/documentation changes with `feat: PA3 setup and contracts`, and push that branch to origin. Keep the existing f1f9173 checkpoint/history; no amend, force-push, merge or PR. Draft contracts remain subject to the documented lifecycle/owner review and live verification.

@@ -4,7 +4,7 @@
 
 The user identified themself as Thuý and requested their part. This contract-first slice covers 02-campaigns (C1/C3), submission/own-read sections in 04-applications (C5/C6/applicant C11), 08-notifications, shared draft index/errors and the state ledger. These are team-review drafts, not final live-verified endpoints.
 
-The user accepted four proposed accounts/error envelope for review. My/Tiến/product-owner approval is not invented. Git identity already reads jsapalebluedot; it was not changed. Existing uncommitted setup is preserved.
+The user accepted four proposed accounts/error envelope for review. My/Tiến/product-owner approval is not invented. Git identity already reads jsapalebluedot; it was not changed. Setup/Thuý draft checkpoint f1f9173 was later created; the new all-member draft additions remain uncommitted and push remains on hold.
 
 ## Handoff dependencies
 
@@ -15,7 +15,7 @@ The user accepted four proposed accounts/error envelope for review. My/Tiến/pr
 | Tiến | Slot API, CV access/review/private notes, assessment and Executive result publication; agree shared application fields |
 | Product owners/team | Actual post citations for open behavior; no fabricated answers |
 
-See THUY-EXAMPLE-LEDGER.md for exact scenario contradictions and precedence decisions. No fresh-mock success can be claimed on the current absent server.
+See [the current integration review](../../planning/CONTRACT-INTEGRATION.md); the original Thuý-only ledger is retained as a historical design checkpoint. No fresh-mock success can be claimed on the current absent server.
 
 ## Implementation after the contract gate
 
@@ -26,6 +26,6 @@ See THUY-EXAMPLE-LEDGER.md for exact scenario contradictions and precedence deci
 
 ## Git and verification gate
 
-No checkpoint/commit was authorized; none created or reconstructed. Review/finalize this concrete draft, then explicitly request its scoped contract commit before mock/client callers. Missing pre-request history cannot be repaired retroactively. Preserve existing setup as a distinct work group when committing later.
+The user later authorized checkpoint f1f9173. My/Tiến resources now also exist as review drafts prepared at the user's request, not named-owner approval; their additions are uncommitted. Finalize and explicitly commit accepted endpoints before mock/client callers. Do not retroactively fabricate pre-request history.
 
 Local checks cover example syntax/JSON, indexed endpoint coverage, privacy/limits, Changes, checker preservation and source preservation; actual results belong in checks/pa3/PA3-THUY-CONTRACT.md. No official live checker, C1–C11/browser/validator or finished applicant UI is claimed.

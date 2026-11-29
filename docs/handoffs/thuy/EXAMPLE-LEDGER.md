@@ -1,6 +1,6 @@
 # Thuý draft example state ledger
 
-**Status:** Pre-integration review, not a checker PASS. Individual request/answer blocks are not yet one verified fresh-mock sequence.
+**Status:** Original Thuý-only pre-integration checkpoint, not a checker PASS. New My/Tiến resources now exist as drafts; [the current all-member integration review](../../planning/CONTRACT-INTEGRATION.md) supersedes missing-resource statements below while preserving the actual earlier findings. Individual request/answer blocks are not yet one verified fresh-mock sequence.
 
 ## Proposed data
 

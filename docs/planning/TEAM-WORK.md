@@ -48,3 +48,8 @@ No member has completed their feature package merely because its directory exist
 ## Thuý contract-first checkpoint
 
 The user identified themself as Thuý and requested work on that allocation. Eight draft endpoints, typed fields/examples and integration dependencies are now in docs/api plus THUY-HANDOFF.md and THUY-EXAMPLE-LEDGER.md. User accepted the proposed demo credentials/shared error envelope for group review, not as other members' approval. The contract is partial and scenario ordering is not finalized; no mock/client feature implementation or commit followed it.
+
+
+## All-member contract draft update
+
+The user subsequently requested My/Tiến contracts as well. Resource drafts now cover 27 endpoints across 8 files; see [CONTRACT-INTEGRATION.md](CONTRACT-INTEGRATION.md), [My handoff](../handoffs/my/README.md) and [Tiến handoff](../handoffs/tien/README.md). This does not invent named-owner approval/contributions. Existing checkpoint f1f9173 remains local; new draft changes are uncommitted and push is on hold. Final lifecycle/product policies and live mock verification remain pending.

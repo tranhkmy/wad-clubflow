@@ -22,11 +22,11 @@ The following criterion names and maximum marks were verified against the user-s
 | 2 | Routing, sign-in and shared state | 10 | Not assessed | BrowserRouter scaffold exists; auth context/guards and rendered navigation checks are not implemented/verified. |
 | 3 | Data from the API: loading, errors, empty lists | 10 | Not assessed | No PA3 API client or mock. |
 | 4 | Forms | 10 | Not assessed | PA2 forms do not establish PA3 form or API error behavior. |
-| 5 | The contract and the mock | 15 | Not assessed | Eight Thuý-owned draft endpoints with schemas/examples; full contract/lifecycle/auth resources incomplete. No mock server or live checker run; static checks do not claim rubric completion. |
+| 5 | The contract and the mock | 15 | Not assessed | 27 all-member endpoint drafts/8 resources/43 parsed examples; lifecycle/policy acceptance incomplete. No mock server or live checker run; static checks do not claim rubric completion. |
 | 6 | Responsive, semantic, valid | 5 | Not assessed | Existing evidence covers PA2 only; PA3 rendered routes untested. |
 | 7 | The brief and the rules file | 10 | Not assessed | `AGENTS.md` covers PA3; actual setup prompt recorded in `brief.md`; implementation prompts remain future work. |
 | 8 | AI-LOG.md | 10 | Not assessed | PA2 history retained; PA3 setup entry in `AI-LOG.md`; no PA3 runtime checks claimed. |
-| 9 | Commit history | 5 | Not assessed | Current HEAD at review: `a3307b5` (PA3 rules). Setup remains uncommitted; no contract/client implementation commits. |
+| 9 | Commit history | 5 | Not assessed | Setup/Thuý draft checkpoint f1f9173 exists; My/Tiến contract additions are uncommitted. No reconstructed pre-request history or live feature completion claimed. |
 | **Total** | | **100** | **Not assessed** | Complete implementation and collect evidence before assigning a total. |
 
 ## What is not done

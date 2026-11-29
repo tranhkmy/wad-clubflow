@@ -33,7 +33,7 @@ npx vite preview --host 127.0.0.1
 
 The app currently shows a setup page, plus a not-found screen for unknown paths. It uses the user-selected BrowserRouter and plain CSS. Both Vite proxies forward `/api` to localhost:3001, but `mock/server.mjs` is not implemented yet. No C1–C11 feature or sign-in is claimed.
 
-The supplied checker and README are now at root; rubric/final brief are in `docs/assignment/`. `docs/api/` now contains eight Thuý-owned review-draft endpoints; it is not a complete/live-verified contract. `mock/README.md` remains workspace instructions, not a server. See [Thuý handoff](docs/handoffs/thuy/README.md) for current work and integration dependencies. Run the live contract checker only after the complete contract and a freshly started mock exist.
+The supplied checker and README are now at root; rubric/final brief are in `docs/assignment/`. `docs/api/` now contains 27 endpoint review drafts for all three members across eight resources; final lifecycle/owner review and live verification remain pending. `mock/README.md` remains workspace instructions, not a server. See [Thuý handoff](docs/handoffs/thuy/README.md) for current work and integration dependencies. My and Tiến now have [My handoff](docs/handoffs/my/README.md) and [Tiến handoff](docs/handoffs/tien/README.md); shared review items are in [CONTRACT-INTEGRATION.md](docs/planning/CONTRACT-INTEGRATION.md). Run the live contract checker only after the finalized contract and a freshly started mock exist.
 
 [Three-member work allocation and handoffs](docs/planning/TEAM-WORK.md) · [Executed scaffold checks](checks/pa3/PA3-SCAFFOLD.md)
 

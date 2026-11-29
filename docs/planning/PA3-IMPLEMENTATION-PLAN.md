@@ -13,7 +13,7 @@
 This is a proposed plan, not an implementation/completion record. See `checks/pa3/PA3-SETUP-REVIEW.md` for the review and `FRONTEND.md` for pending decisions.
 
 - HEAD observed before setup: `a3307b5` (PA3 rules); this plan was already untracked. No commit is authorized by the setup request.
-- client/ now contains a buildable Vite/React scaffold with selected BrowserRouter/plain CSS and no API calls. docs/api now contains eight Thuý draft endpoints and a partial index, with unresolved shared lifecycle and resources; mock/ has workspace instructions and empty data/. The supplied checker and README are now at root; no executable contract or mock/server.mjs exists.
+- client/ now contains a buildable Vite/React scaffold with selected BrowserRouter/plain CSS and no API calls. docs/api now contains 27 endpoint review drafts across eight resources, with unresolved shared lifecycle/policy acceptance; mock/ has workspace instructions and empty data/. The supplied checker and README are now at root; no executable contract or mock/server.mjs exists.
 - `FRONTEND.md` now exists as a setup draft; accounts, routes, credentials and library choices are not confirmed or implemented.
 - Root `SELF_ASSESSMENT_REPORT.md` is now an unscored PA3 draft. The original PA2 report is preserved unchanged at `archive/pa2/SELF_ASSESSMENT_REPORT.md`; its 90/100 is historical.
 - README distinguishes PA3 setup from the runnable PA2 prototype. Root `brief.md` contains PA3 requests only; the original PA2 brief is preserved in Git history and `archive/pa2/brief.md`. AI-LOG retains PA2 entries above `## PA#3`.
@@ -154,7 +154,7 @@ Requirements:
 
 ### 3.1 Current state and first actions
 
-- docs/api now contains the partial Thuý campaign/applicant/notification contract. Complete shared auth/review/setup/schedule/publication resources and the example lifecycle before finalizing/committing feature callers. See docs/handoffs/thuy/README.md.
+- All three members now have resource drafts, including auth/setup/review/CV/schedule/assessments/results. Finalize shared policy and the executable example lifecycle before acceptance/mock/callers; see docs/planning/CONTRACT-INTEGRATION.md.
 - The new `docs/api/README.md` must establish the base path, bearer auth, one error shape, the status codes, the scope constraints, and the endpoint index before resource files are written.
 - Then create `01-auth.md` and the other six resource files from scratch.
 - `FRONTEND.md` exists as a setup draft. After account confirmation, populate its Demo accounts table with Name in examples, Role, E-mail or User name, and Password; the checker resolves `{{token:name}}` through an actual sign-in request.

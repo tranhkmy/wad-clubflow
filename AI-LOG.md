@@ -313,3 +313,25 @@ Changed: prepared the accumulated setup, folder organization, agent instructions
 Rejected: including ignored node_modules/.tmp/env files, force-pushing, changing the approved message, or presenting the draft contract/scaffold as completed C1–C11. No merge or PR requested.
 
 Checks before commit: whitespace check, empty initial index, dist inclusion and excluded temporary/dependency files. Existing build/static/preservation results remain recorded in checks/pa3. Staged file inspection and push outcomes are verified during publication and reported to the user; this entry does not pre-claim a successful remote push.
+
+
+### 2026-11-29 — Draft My/Tiến contracts and integrate all resources
+
+Tool: Codex. Request: `tạo contract luon cho 2 đứa này đi`; exact context in brief.md. Push was paused by the user's preceding message and remains on hold.
+
+Changed: added 01-auth, 03-interview-setup, 05-schedule, 06-interviews and 07-results; extended 04-applications with Executive review/protected CV; aligned 08 Applicant final reads and shared errors/index. Full resource review draft now covers 27 endpoints in 8 files with 43 scenario examples. Added My/Tiến handoff documents and an all-member integration review; updated agent entry, current docs and self-assessment gaps. All resource edits have Changes entries.
+
+Rejected: crediting generated contracts as My/Tiến-authored or approved; leaking private review/draft-result data into own/Interviewer projections; labelling same-student adjacent slots as a conflict; blocking C10/C11 with the source-data lock; silently inventing a clock/reset endpoint or product-owner policy to declare the stateful sequence solved. Proposed completion/retry/edit policies remain explicitly reviewable rather than asserted owner decisions.
+
+Checks: original parser functions used only statically: 27 endpoints/8 resources/43 pairs, JSON/curl/account/index/errors/privacy projections/Changes with issues:[]. Static cross-resource checks verify sample slot/date/duration/room/interviewer agreement, real conflict and adjacent non-overlap. Preservation/link/HEAD checks passed; original checker and client/mock unchanged. Evidence: checks/pa3/PA3-ALL-CONTRACTS.md and adjacent JSON. No live API/browser/validator/build rerun, no new commit/push/PR. All live lifecycle acceptance remains pending.
+
+
+### 2026-11-29 — Publish short PA3 setup/contracts branch
+
+Tool: Codex. Request: user explicitly requested push with a simple PA3 setup/contracts branch and message; exact text in brief.md.
+
+Changed: prepared remaining all-member contract drafts/documentation on feat-pa3-setup-contract for commit `feat: PA3 setup and contracts`. Existing setup checkpoint f1f9173 is preserved. No claim that My/Tiến or Thuý business UI/mock is implemented.
+
+Rejected: rewriting/amending the earlier setup commit, force-pushing, adding node_modules/.tmp/env files, or describing resource drafts/static coverage as completed runtime features. No merge/PR requested.
+
+Checks before publication: static parser recheck found 27 endpoints, 8 resources and 43 examples with no issues; whitespace check passed. Staged path exclusion/dist checks and remote push are verified during execution and reported separately; this log does not pre-claim remote success.

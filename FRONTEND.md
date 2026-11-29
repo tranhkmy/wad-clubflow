@@ -52,7 +52,7 @@ The historical PA2 prototype is now in archive/pa2/; see its PROTOTYPE.md.
 
 ## 3. Demo accounts
 
-No PA3 account is implemented. The user accepted these proposed credentials for Thuý's contract draft/team review on November 29; shared approval and My's login contract/mock remain pending. This table does not claim working sign-in.
+No PA3 account is implemented. The user accepted these proposed credentials for Thuý's contract draft/team review on November 29; My's login resource now has a review draft; shared acceptance and the actual mock remain pending. This table does not claim working sign-in.
 
 | Name in examples | Role | E-mail | Password |
 |---|---|---|---|
@@ -100,7 +100,7 @@ Versions were checked against npm metadata and locked in client/package-lock.jso
 
 ## 7. Not done and verification
 
-- Eight Thuý-owned draft endpoints now exist for campaign, submission/own views and notifications. Full auth/setup/review/schedule/publication resources, lifecycle/precedence and live example verification remain pending; see docs/handoffs/thuy/README.md.
+- All-member resource drafts now define 27 endpoints across 8 files, with 43 parsed examples. Auth/setup/review/CV/schedule/assessment/results definitions exist, but final lifecycle/product policies, committed acceptance, mock and live verification remain pending; see docs/planning/CONTRACT-INTEGRATION.md.
 - mock/server.mjs, fixtures, C1–C11, auth context/guards, form validation and API state handling are not implemented.
 - Build/npm ci, dev/preview HTTP fallback, asset serving and proxy transport checks passed. Proxy used a temporary probe service, not a ClubFlow mock. See checks/pa3/PA3-SCAFFOLD.md and checks/pa3/pa3-scaffold-checks.json.
 - Browser role/navigation/form/responsive checks, main-flow contract execution and W3C rendered HTML remain untested. No PA3 feature score or archive readiness claimed.
