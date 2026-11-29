@@ -13,3 +13,6 @@ JSON results sit beside their reports. Preserve genuine historical evidence; a m
 
 
 [PA3-ALL-CONTRACTS.md](pa3/PA3-ALL-CONTRACTS.md) and adjacent all-contracts JSON files cover the all-member resource draft/static review (27 endpoints, 43 examples), not a live mock or solved example lifecycle.
+
+
+[THUY-COMPONENTS.md](pa3/THUY-COMPONENTS.md) covers the later component-only implementation: 7 model tests, 61 browser-harness checks and real component screenshots. Test commands/harness are checked in; no live API/auth/router completion is claimed.

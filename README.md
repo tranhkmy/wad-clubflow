@@ -31,7 +31,7 @@ npm run build
 npx vite preview --host 127.0.0.1
 ```
 
-The app currently shows a setup page, plus a not-found screen for unknown paths. It uses the user-selected BrowserRouter and plain CSS. Both Vite proxies forward `/api` to localhost:3001, but `mock/server.mjs` is not implemented yet. No C1–C11 feature or sign-in is claimed.
+The routed app currently shows a setup page, plus a not-found screen for unknown paths. Standalone Thuý components are implemented in client/src/features/campaign and client/src/features/applicant; the user left auth/mock/router integration to My, so npm run dev does not display these components yet. It uses the user-selected BrowserRouter and plain CSS. Both Vite proxies forward `/api` to localhost:3001, but `mock/server.mjs` is not implemented yet. No C1–C11 feature or sign-in is claimed.
 
 The supplied checker and README are now at root; rubric/final brief are in `docs/assignment/`. `docs/api/` now contains 27 endpoint review drafts for all three members across eight resources; final lifecycle/owner review and live verification remain pending. `mock/README.md` remains workspace instructions, not a server. See [Thuý handoff](docs/handoffs/thuy/README.md) for current work and integration dependencies. My and Tiến now have [My handoff](docs/handoffs/my/README.md) and [Tiến handoff](docs/handoffs/tien/README.md); shared review items are in [CONTRACT-INTEGRATION.md](docs/planning/CONTRACT-INTEGRATION.md). Run the live contract checker only after the finalized contract and a freshly started mock exist.
 
@@ -64,3 +64,8 @@ Open [archive/pa2/index.html](archive/pa2/index.html) and follow its existing na
 Scaffold build and HTTP/proxy checks passed; PA3 business-flow and rendered-browser checks remain untested. Required checks include the C1–C11 flow, role restrictions, direct routes/reload/Back, four mock modes, contract examples, forms, rendered HTML validation and every route at 360/768/1280 px.
 
 The final archive must include the repository folder and `.git`, retain `client/dist/`, and exclude `node_modules/`. Record actual build and preview results before claiming readiness. The supplied official rubric confirms November 30, 2026, 22:00 Asia/Saigon as the deadline.
+
+
+## Thuý component handoff
+
+[Component integration guide](docs/handoffs/thuy/COMPONENT-INTEGRATION.md) lists exports, props, callback response/error shapes and My's route/API mapping. [Component evidence](checks/pa3/THUY-COMPONENTS.md) records 7 model tests, 61 isolated browser assertions and screenshots; these are not live API or full-flow passes.

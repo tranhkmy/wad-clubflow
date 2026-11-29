@@ -1,0 +1,416 @@
+{
+  "scope": "Component harness with contract-derived props and synthetic callbacks; not API/auth/router/main-flow verification",
+  "checks": [
+    {
+      "name": "public 360px layout/labels/targets",
+      "passed": true,
+      "details": {
+        "width": 360,
+        "overflow": false,
+        "clipped": [],
+        "small": [],
+        "unlabelled": [],
+        "h1": 1,
+        "skippedHeadings": false
+      }
+    },
+    {
+      "name": "public 768px layout/labels/targets",
+      "passed": true,
+      "details": {
+        "width": 768,
+        "overflow": false,
+        "clipped": [],
+        "small": [],
+        "unlabelled": [],
+        "h1": 1,
+        "skippedHeadings": false
+      }
+    },
+    {
+      "name": "public 1280px layout/labels/targets",
+      "passed": true,
+      "details": {
+        "width": 1280,
+        "overflow": false,
+        "clipped": [],
+        "small": [],
+        "unlabelled": [],
+        "h1": 1,
+        "skippedHeadings": false
+      }
+    },
+    {
+      "name": "editor 360px layout/labels/targets",
+      "passed": true,
+      "details": {
+        "width": 360,
+        "overflow": false,
+        "clipped": [],
+        "small": [],
+        "unlabelled": [],
+        "h1": 1,
+        "skippedHeadings": false
+      }
+    },
+    {
+      "name": "editor 768px layout/labels/targets",
+      "passed": true,
+      "details": {
+        "width": 768,
+        "overflow": false,
+        "clipped": [],
+        "small": [],
+        "unlabelled": [],
+        "h1": 1,
+        "skippedHeadings": false
+      }
+    },
+    {
+      "name": "editor 1280px layout/labels/targets",
+      "passed": true,
+      "details": {
+        "width": 1280,
+        "overflow": false,
+        "clipped": [],
+        "small": [],
+        "unlabelled": [],
+        "h1": 1,
+        "skippedHeadings": false
+      }
+    },
+    {
+      "name": "apply 360px layout/labels/targets",
+      "passed": true,
+      "details": {
+        "width": 360,
+        "overflow": false,
+        "clipped": [],
+        "small": [],
+        "unlabelled": [],
+        "h1": 1,
+        "skippedHeadings": false
+      }
+    },
+    {
+      "name": "apply 768px layout/labels/targets",
+      "passed": true,
+      "details": {
+        "width": 768,
+        "overflow": false,
+        "clipped": [],
+        "small": [],
+        "unlabelled": [],
+        "h1": 1,
+        "skippedHeadings": false
+      }
+    },
+    {
+      "name": "apply 1280px layout/labels/targets",
+      "passed": true,
+      "details": {
+        "width": 1280,
+        "overflow": false,
+        "clipped": [],
+        "small": [],
+        "unlabelled": [],
+        "h1": 1,
+        "skippedHeadings": false
+      }
+    },
+    {
+      "name": "list 360px layout/labels/targets",
+      "passed": true,
+      "details": {
+        "width": 360,
+        "overflow": false,
+        "clipped": [],
+        "small": [],
+        "unlabelled": [],
+        "h1": 1,
+        "skippedHeadings": false
+      }
+    },
+    {
+      "name": "list 768px layout/labels/targets",
+      "passed": true,
+      "details": {
+        "width": 768,
+        "overflow": false,
+        "clipped": [],
+        "small": [],
+        "unlabelled": [],
+        "h1": 1,
+        "skippedHeadings": false
+      }
+    },
+    {
+      "name": "list 1280px layout/labels/targets",
+      "passed": true,
+      "details": {
+        "width": 1280,
+        "overflow": false,
+        "clipped": [],
+        "small": [],
+        "unlabelled": [],
+        "h1": 1,
+        "skippedHeadings": false
+      }
+    },
+    {
+      "name": "detail 360px layout/labels/targets",
+      "passed": true,
+      "details": {
+        "width": 360,
+        "overflow": false,
+        "clipped": [],
+        "small": [],
+        "unlabelled": [],
+        "h1": 1,
+        "skippedHeadings": false
+      }
+    },
+    {
+      "name": "detail 768px layout/labels/targets",
+      "passed": true,
+      "details": {
+        "width": 768,
+        "overflow": false,
+        "clipped": [],
+        "small": [],
+        "unlabelled": [],
+        "h1": 1,
+        "skippedHeadings": false
+      }
+    },
+    {
+      "name": "detail 1280px layout/labels/targets",
+      "passed": true,
+      "details": {
+        "width": 1280,
+        "overflow": false,
+        "clipped": [],
+        "small": [],
+        "unlabelled": [],
+        "h1": 1,
+        "skippedHeadings": false
+      }
+    },
+    {
+      "name": "notifications 360px layout/labels/targets",
+      "passed": true,
+      "details": {
+        "width": 360,
+        "overflow": false,
+        "clipped": [],
+        "small": [],
+        "unlabelled": [],
+        "h1": 1,
+        "skippedHeadings": false
+      }
+    },
+    {
+      "name": "notifications 768px layout/labels/targets",
+      "passed": true,
+      "details": {
+        "width": 768,
+        "overflow": false,
+        "clipped": [],
+        "small": [],
+        "unlabelled": [],
+        "h1": 1,
+        "skippedHeadings": false
+      }
+    },
+    {
+      "name": "notifications 1280px layout/labels/targets",
+      "passed": true,
+      "details": {
+        "width": 1280,
+        "overflow": false,
+        "clipped": [],
+        "small": [],
+        "unlabelled": [],
+        "h1": 1,
+        "skippedHeadings": false
+      }
+    },
+    {
+      "name": "public loading",
+      "passed": true
+    },
+    {
+      "name": "public error Retry",
+      "passed": true
+    },
+    {
+      "name": "editor loading",
+      "passed": true
+    },
+    {
+      "name": "editor error Retry",
+      "passed": true
+    },
+    {
+      "name": "apply loading",
+      "passed": true
+    },
+    {
+      "name": "apply error Retry",
+      "passed": true
+    },
+    {
+      "name": "list loading",
+      "passed": true
+    },
+    {
+      "name": "list error Retry",
+      "passed": true
+    },
+    {
+      "name": "detail loading",
+      "passed": true
+    },
+    {
+      "name": "detail error Retry",
+      "passed": true
+    },
+    {
+      "name": "notifications loading",
+      "passed": true
+    },
+    {
+      "name": "notifications error Retry",
+      "passed": true
+    },
+    {
+      "name": "public meaningful empty",
+      "passed": true
+    },
+    {
+      "name": "apply meaningful empty",
+      "passed": true
+    },
+    {
+      "name": "list meaningful empty",
+      "passed": true
+    },
+    {
+      "name": "detail meaningful empty",
+      "passed": true
+    },
+    {
+      "name": "notifications meaningful empty",
+      "passed": true
+    },
+    {
+      "name": "Invalid publish sends no callbacks and labels fields",
+      "passed": true
+    },
+    {
+      "name": "Typing after validation retains field focus",
+      "passed": true
+    },
+    {
+      "name": "Dynamic department/position rows are editable",
+      "passed": true
+    },
+    {
+      "name": "Remove one position keeps other department IDs intact",
+      "passed": true
+    },
+    {
+      "name": "Campaign API field error maps and input survives",
+      "passed": true
+    },
+    {
+      "name": "Campaign duplicate pending submit blocked",
+      "passed": true
+    },
+    {
+      "name": "Preview uses saved response",
+      "passed": true
+    },
+    {
+      "name": "Publication error retains values and stays editable",
+      "passed": true
+    },
+    {
+      "name": "Publish callback follows save and success disables editing",
+      "passed": true
+    },
+    {
+      "name": "Confirmed campaign cannot mutate",
+      "passed": true
+    },
+    {
+      "name": "Invalid application sends no callback",
+      "passed": true
+    },
+    {
+      "name": "301-word motivation rejected before callback",
+      "passed": true
+    },
+    {
+      "name": "Valid 300-word application submits contracted multipart and opens returned ID",
+      "passed": true
+    },
+    {
+      "name": "Non-PDF rejected before callback",
+      "passed": true
+    },
+    {
+      "name": "Oversized CV rejected before callback",
+      "passed": true
+    },
+    {
+      "name": "Application field error maps and keeps file/student values",
+      "passed": true
+    },
+    {
+      "name": "Applicant typing keeps focus after server error",
+      "passed": true
+    },
+    {
+      "name": "Closed-campaign callback error preserves file and motivation",
+      "passed": true
+    },
+    {
+      "name": "Application duplicate pending submit blocked",
+      "passed": true
+    },
+    {
+      "name": "Existing same-position record opens without submission",
+      "passed": true
+    },
+    {
+      "name": "Slot error Retry remains enabled",
+      "passed": true
+    },
+    {
+      "name": "Own list keeps A01/A02 as two rows",
+      "passed": true
+    },
+    {
+      "name": "Own search filters without API",
+      "passed": true
+    },
+    {
+      "name": "Own detail renders published result, not private note",
+      "passed": true
+    },
+    {
+      "name": "No feature makes API requests without My adapters",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "No runtime exceptions",
+      "passed": true,
+      "details": []
+    }
+  ],
+  "exceptions": [],
+  "apiRequests": [],
+  "temporaryProcessesStopped": true
+}

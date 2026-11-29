@@ -29,3 +29,10 @@ See [the current integration review](../../planning/CONTRACT-INTEGRATION.md); th
 The user later authorized checkpoint f1f9173. My/Tiến resources now also exist as review drafts prepared at the user's request, not named-owner approval; their additions are uncommitted. Finalize and explicitly commit accepted endpoints before mock/client callers. Do not retroactively fabricate pre-request history.
 
 Local checks cover example syntax/JSON, indexed endpoint coverage, privacy/limits, Changes, checker preservation and source preservation; actual results belong in checks/pa3/PA3-THUY-CONTRACT.md. No official live checker, C1–C11/browser/validator or finished applicant UI is claimed.
+
+
+## Component-only implementation checkpoint
+
+The user subsequently requested implementation and explicitly selected component-only scope, leaving My to connect auth/mock/router. PublicCampaign/CampaignEditor and ApplicationForm/MyApplications/ApplicationDetail/ApplicantNotifications now exist under the two Thuý feature folders, with validation, scoped CSS and callback-driven mutations. No route/API/mock wiring changed.
+
+Read [COMPONENT-INTEGRATION.md](COMPONENT-INTEGRATION.md) for exact props/callbacks and connection steps. Seven model tests and 61 browser component checks passed; evidence in checks/pa3/THUY-COMPONENTS.md. These modules have not been integrated into the app, so earlier contract/role/flow gates still apply. No new commit/push made.
