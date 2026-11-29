@@ -1,0 +1,267 @@
+{
+  "scope": "Static syntax/index/accounts/privacy-projection checks only; no live API request or integrated lifecycle PASS",
+  "endpointCount": 27,
+  "resourceCount": 8,
+  "exampleCount": 43,
+  "issues": [],
+  "examples": [
+    {
+      "where": "01-auth.md:17",
+      "request": "POST /api/auth/login",
+      "status": 200,
+      "responseKind": "json"
+    },
+    {
+      "where": "01-auth.md:44",
+      "request": "POST /api/auth/login",
+      "status": 401,
+      "responseKind": "json"
+    },
+    {
+      "where": "02-campaigns.md:39",
+      "request": "GET /api/campaigns/current",
+      "status": 200,
+      "responseKind": "json"
+    },
+    {
+      "where": "02-campaigns.md:116",
+      "request": "GET /api/campaigns/CF-2026-01",
+      "status": 200,
+      "responseKind": "json"
+    },
+    {
+      "where": "02-campaigns.md:203",
+      "request": "PUT /api/campaigns/current",
+      "status": 200,
+      "responseKind": "json"
+    },
+    {
+      "where": "02-campaigns.md:326",
+      "request": "PUT /api/campaigns/current",
+      "status": 400,
+      "responseKind": "json"
+    },
+    {
+      "where": "02-campaigns.md:405",
+      "request": "POST /api/campaigns/CF-2026-01/publish",
+      "status": 200,
+      "responseKind": "json"
+    },
+    {
+      "where": "03-interview-setup.md:31",
+      "request": "GET /api/campaigns/CF-2026-01/interview-setup",
+      "status": 200,
+      "responseKind": "json"
+    },
+    {
+      "where": "03-interview-setup.md:128",
+      "request": "PUT /api/campaigns/CF-2026-01/interview-setup",
+      "status": 200,
+      "responseKind": "json"
+    },
+    {
+      "where": "03-interview-setup.md:260",
+      "request": "GET /api/campaigns/CF-2026-01/interview-slots",
+      "status": 200,
+      "responseKind": "json"
+    },
+    {
+      "where": "04-applications.md:32",
+      "request": "GET /api/applications/mine",
+      "status": 200,
+      "responseKind": "json"
+    },
+    {
+      "where": "04-applications.md:113",
+      "request": "GET /api/applications/mine/A01",
+      "status": 200,
+      "responseKind": "json"
+    },
+    {
+      "where": "04-applications.md:158",
+      "request": "GET /api/applications/mine/A01",
+      "status": 403,
+      "responseKind": "json"
+    },
+    {
+      "where": "04-applications.md:178",
+      "request": "GET /api/applications/mine/NOT-OWNED",
+      "status": 404,
+      "responseKind": "json"
+    },
+    {
+      "where": "04-applications.md:217",
+      "request": "POST /api/campaigns/CF-2026-01/applications",
+      "status": 200,
+      "responseKind": "json"
+    },
+    {
+      "where": "04-applications.md:270",
+      "request": "POST /api/campaigns/CF-2026-01/applications",
+      "status": 400,
+      "responseKind": "json"
+    },
+    {
+      "where": "04-applications.md:301",
+      "request": "POST /api/campaigns/CF-2026-01/applications",
+      "status": 201,
+      "responseKind": "json"
+    },
+    {
+      "where": "04-applications.md:356",
+      "request": "POST /api/campaigns/CF-2026-01/applications",
+      "status": 409,
+      "responseKind": "json"
+    },
+    {
+      "where": "04-applications.md:413",
+      "request": "GET /api/campaigns/CF-2026-01/applications",
+      "status": 200,
+      "responseKind": "json"
+    },
+    {
+      "where": "04-applications.md:471",
+      "request": "GET /api/applications/A01",
+      "status": 200,
+      "responseKind": "json"
+    },
+    {
+      "where": "04-applications.md:523",
+      "request": "PATCH /api/applications/A01/review",
+      "status": 200,
+      "responseKind": "json"
+    },
+    {
+      "where": "04-applications.md:575",
+      "request": "PATCH /api/applications/A02/review",
+      "status": 200,
+      "responseKind": "json"
+    },
+    {
+      "where": "04-applications.md:627",
+      "request": "PATCH /api/applications/A03/review",
+      "status": 200,
+      "responseKind": "json"
+    },
+    {
+      "where": "04-applications.md:685",
+      "request": "GET /api/applications/A01/cv",
+      "status": 200,
+      "responseKind": "pdf-status-only"
+    },
+    {
+      "where": "04-applications.md:695",
+      "request": "GET /api/applications/A02/cv",
+      "status": 404,
+      "responseKind": "json"
+    },
+    {
+      "where": "05-schedule.md:21",
+      "request": "GET /api/campaigns/CF-2026-01/schedule",
+      "status": 200,
+      "responseKind": "json"
+    },
+    {
+      "where": "05-schedule.md:112",
+      "request": "POST /api/campaigns/CF-2026-01/schedule/generate",
+      "status": 200,
+      "responseKind": "json"
+    },
+    {
+      "where": "05-schedule.md:201",
+      "request": "POST /api/campaigns/CF-2026-01/schedule/validate",
+      "status": 200,
+      "responseKind": "json"
+    },
+    {
+      "where": "05-schedule.md:324",
+      "request": "PUT /api/campaigns/CF-2026-01/schedule",
+      "status": 200,
+      "responseKind": "json"
+    },
+    {
+      "where": "05-schedule.md:433",
+      "request": "POST /api/campaigns/CF-2026-01/schedule/confirm",
+      "status": 409,
+      "responseKind": "json"
+    },
+    {
+      "where": "05-schedule.md:457",
+      "request": "POST /api/campaigns/CF-2026-01/schedule/confirm",
+      "status": 200,
+      "responseKind": "json"
+    },
+    {
+      "where": "06-interviews.md:21",
+      "request": "GET /api/interviews/mine",
+      "status": 200,
+      "responseKind": "json"
+    },
+    {
+      "where": "06-interviews.md:68",
+      "request": "GET /api/interviews/I01",
+      "status": 200,
+      "responseKind": "json"
+    },
+    {
+      "where": "06-interviews.md:109",
+      "request": "GET /api/interviews/I02",
+      "status": 404,
+      "responseKind": "json"
+    },
+    {
+      "where": "06-interviews.md:137",
+      "request": "PUT /api/interviews/I01/assessment",
+      "status": 201,
+      "responseKind": "json"
+    },
+    {
+      "where": "06-interviews.md:165",
+      "request": "PUT /api/interviews/I02/assessment",
+      "status": 201,
+      "responseKind": "json"
+    },
+    {
+      "where": "07-results.md:13",
+      "request": "GET /api/campaigns/CF-2026-01/results",
+      "status": 200,
+      "responseKind": "json"
+    },
+    {
+      "where": "07-results.md:70",
+      "request": "PATCH /api/applications/A01/result",
+      "status": 200,
+      "responseKind": "json"
+    },
+    {
+      "where": "07-results.md:91",
+      "request": "PATCH /api/applications/A02/result",
+      "status": 200,
+      "responseKind": "json"
+    },
+    {
+      "where": "07-results.md:112",
+      "request": "PATCH /api/applications/A03/result",
+      "status": 200,
+      "responseKind": "json"
+    },
+    {
+      "where": "07-results.md:143",
+      "request": "POST /api/campaigns/CF-2026-01/results/publish",
+      "status": 200,
+      "responseKind": "json"
+    },
+    {
+      "where": "08-notifications.md:27",
+      "request": "GET /api/notifications/mine",
+      "status": 200,
+      "responseKind": "json"
+    },
+    {
+      "where": "08-notifications.md:65",
+      "request": "GET /api/applications/mine/A01",
+      "status": 200,
+      "responseKind": "json"
+    }
+  ]
+}

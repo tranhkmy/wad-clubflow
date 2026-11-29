@@ -1,5 +1,38 @@
 # ClubFlow PA3 — Repository Rules
 
+## Agent entry point — read before working
+
+This is the common entry point for agents working for any team member. The member name below identifies the developer assignment, not a ClubFlow application access role. Reading these instructions alone is not a request to start implementation.
+
+### Reading order
+
+1. Read this file, then inspect `git status --short` and relevant diffs. Preserve pre-existing work; file existence or a previous log does not establish feature completion.
+2. Read [the member work allocation](docs/planning/TEAM-WORK.md) and [the implementation plan](docs/planning/PA3-IMPLEMENTATION-PLAN.md) for ownership, sequencing and acceptance checks. The allocation is the current proposed working split; do not invent a teammate's approval or silently reassign it.
+3. Read [the official PA3 rubric](docs/assignment/PA3-rubric-react-front-end.pdf) and [the final project brief](docs/assignment/ClubFlow-final-project-brief.pdf). Their C1–C11 flow, Fix these list and submission requirements are authoritative.
+4. Read [FRONTEND.md](FRONTEND.md) for selected libraries, actual routes, demo-account status, cited decisions and gaps. BrowserRouter and plain CSS are selected; do not ask the same choice again unless the user requests a change.
+5. Read [the API index](docs/api/README.md), the resource files relevant to the task and [the checker instructions](contract-check-README.md). Resolve draft/shared dependencies before connecting client callers; do not mistake a draft example or static parser result for a live API PASS.
+6. Read [Thuý's handoff](docs/handoffs/thuy/README.md) and [the example state ledger](docs/handoffs/thuy/EXAMPLE-LEDGER.md) when working on a shared campaign/application/scheduling/result interface. They record integration questions for My/Tiến as well as Thuý. My/Tiến-assigned contract drafts now also have [My handoff](docs/handoffs/my/README.md), [Tiến handoff](docs/handoffs/tien/README.md) and a shared [contract integration review](docs/planning/CONTRACT-INTEGRATION.md). Read that review for current open decisions; named owners have not been claimed to approve the drafts.
+
+### Find the requested member's work
+
+Use the user's stated member identity and task. If the identity is already supplied in the conversation, keep using it. If an implementation task does not identify a member or ownership and the distinction affects what may be edited, ask a short clarification while continuing read-only inspection. Git identity may be checked for truthful authorship; it does not by itself authorize changing another member's files. A broad review request may inspect all packages without assigning implementation work.
+
+| Member | Assigned steps | Client folders | Contract / shared responsibilities |
+|---|---|---|---|
+| My — Trần Hoàng Khánh My, 24127086 | C2, C8, C9; integration | `client/src/app/`, `client/src/shared/`, `client/src/styles/`, `client/src/features/auth/`, `client/src/features/schedule/` | API index/auth/errors, schedule contract, mock integration and final build |
+| Thuý / Thuy — Nguyễn Trần Phương Thuý, 24127248 | C1, C3, C5, C6; Applicant side of C11 | `client/src/features/campaign/`, `client/src/features/applicant/` | Campaign, submission/own applications and notifications; collaborate on shared application fields |
+| Tiến / Tien — Nguyễn Hoàng Tiến, 24127308 | C4, C7, C10; Executive side of C11 | `client/src/features/interview-setup/`, `client/src/features/review/`, `client/src/features/interviewer/`, `client/src/features/results/` | Setup/slots, review/CV/private notes, assessments and Executive results/publication |
+
+Use TEAM-WORK.md for detailed handoffs and required checks. Coordinate shared application-resource edits between Thuý/Tiến and auth/schedule/server integration with My. Do not overwrite another owner's work or introduce a second auth/session system to bypass missing shared infrastructure. Describe a concrete needed shared change for review when it exceeds the current task's authorization.
+
+### Work and handoff rules
+
+- Work in the order: resolve relevant choices/contract → review and explicitly authorized contract commit → matching mock → endpoint-calling client features → actual checks/evidence. Technical choices do not substitute for cited product-owner answers. Do not fabricate missing checkpoints or history.
+- Never commit, amend, push or create a PR without an explicit user request. Existing uncommitted setup remains a reviewable work group; do not silently bundle it with another member's changes.
+- PA3 source is in `client/`; current contracts in `docs/api/`; mock workspace in `mock/`; current evidence in `checks/pa3/`. `archive/pa2/` is historical source/evidence, not the place to implement PA3 or claim fresh passing checks.
+- Keep required root documents in place. Append actual requests in chronological order to `brief.md` and one truthful task entry under `## PA#3` in `AI-LOG.md`, including Changed, Rejected and checks actually run. Update FRONTEND's actual routes/decisions/not-done items when behavior changes.
+- Before handing off, inspect `git diff -- docs/api mock` and any new/untracked files there. Record every requested contract/mock change in its `## Changes` section. State which steps work, which checks passed and which dependencies/checks are still unresolved; do not mark a member's package finished because its folders or draft contracts exist.
+
 ## PA3 source of truth and scope
 
 - PA3 is the React front-end milestone. The PA3 rubric and the ClubFlow final project brief define the required C1–C11 flow and the Fix these list. Where the rubric leaves a product decision open, obtain and cite the team's decision in `FRONTEND.md`; do not invent one.

@@ -1,10 +1,10 @@
 # ClubFlow - Team AI Usage Log
 
-Course: CSC13008, PA2. Repository: https://github.com/tranhkmy/wad-clubflow. Tools recorded below: Codex and the tools named in individual contributions. Entries distinguish assistant checks from human review; no blanket claim of completed human review is made.
+Course: CSC13008. The existing entries below are PA2 history; PA3 entries are appended under `## PA#3`. Repository: https://github.com/tranhkmy/wad-clubflow. Tools recorded below: Codex and the tools named in individual contributions. Entries distinguish assistant checks from human review; no blanket claim of completed human review is made.
 
 ## Campaign implementation and revisions
 
-Tool: Codex. Actual requests and executed implementation checks are preserved in [checks/campaign-ai-log.md](checks/campaign-ai-log.md) and brief.md. Files: index.html, styles.css, css/campaign.css, js/campaign.js, assigned brief/rules and campaign evidence. Changed: static campaign form, browser-local draft/publication, preview, responsive dashboard; later user-requested compaction and removal of redundant progress cards. Found/corrected: Unicode corruption caught visually; error-summary focus outline; exact evidence and limitations are in the linked campaign record. User's separate personal revision log is not included in this repository upload.
+Tool: Codex. Actual requests and executed implementation checks are preserved in [checks/campaign-ai-log.md](archive/pa2/checks/campaign-ai-log.md) and brief.md. Files: index.html, styles.css, css/campaign.css, js/campaign.js, assigned brief/rules and campaign evidence. Changed: static campaign form, browser-local draft/publication, preview, responsive dashboard; later user-requested compaction and removal of redundant progress cards. Found/corrected: Unicode corruption caught visually; error-summary focus outline; exact evidence and limitations are in the linked campaign record. User's separate personal revision log is not included in this repository upload.
 
 ## Scheduling implementation
 
@@ -223,3 +223,115 @@ Changed: pulled remote branches and fast-forwarded the local checkout to de6b8c8
 Rejected: fabricating real student CVs, claiming server persistence or cross-page synchronization, rewriting historical prompts/test results, or claiming the self-assessment has team approval. New CV/timestamp content is explicitly illustrative. Personal Thuy_AI-LOG.md was not edited.
 
 Verification: nine full-page no-JavaScript screenshots refreshed; viewport/overflow/link/label/target checks passed. Browser assertions passed for CV disclosure, note editing, zero-shortlist block and restored navigation. Official W3C Nu returned zero errors/warnings on all three updated pages. Evidence: checks/integration-results.txt, checks/integration-review.md and current validator files/screenshots. Remaining manual review and cross-screen state limitations are listed in PROTOTYPE.md. No human review or commit/push is claimed for these uncommitted integration edits.
+
+## PA#3
+
+### 2026-11-29 — Repository preparation and plan review
+
+Tool: Codex. Request: exact user prompt is recorded in `brief.md`, PA3 section.
+
+Changed: preserved the original PA2 self-assessment byte-for-byte in `docs/pa2/`; replaced the root report with an unscored PA3 draft; created a pending-decision FRONTEND.md; updated README and the stale static-only .gitignore comment; annotated the implementation plan with the observed baseline, missing source files, decision status and current scheduling caveat. Preserved PA2 source and earlier log/prompt history. Added the PA3 setup review and evidence reading guide.
+
+Rejected: carrying PA2's 90/100 or checked archive claims into PA3; inventing rubric weights, approvals, credentials, test results or missing course files; installing libraries or implementing contracts/mock/client during this documentation setup. No commit, push or PR was made. The requested work is kept as a reviewable diff under the rule requiring explicit Git authorization; no historical checkpoint was fabricated.
+
+Checks: inspected Git status/history, repository files, .gitignore, plan, README, PROTOTYPE, self-assessment and prompt/log records. Initial shell calls did not enter the repository due to access denial; subsequent reads used explicit authorized repository access. These were tooling failures, not application test results. Final document and preservation checks are recorded in `checks/PA3-SETUP-REVIEW.md`. PA3 runtime, contract, build, browser and validator checks remain untested because their implementation/tool inputs are absent.
+
+
+### 2026-11-29 — Cross-check the plan against supplied assignment sources
+
+Tool: Codex. Request: source cross-check prompt and four file paths in `brief.md`.
+
+Changed: read the rubric and final brief via pdftotext, and the checker README/source; reported mismatches in brief replacement, exact PA#3 log heading, product-owner citation authority, checker prerequisites, example lifecycle ordering, scheduling rules, endpoint inventory and C9 checks. This review turn changed no files.
+
+Rejected: beginning app implementation before the requested cross-check; treating a checker PASS as browser-flow proof; treating team product proposals as approved owner answers. No runtime or checker PASS claimed.
+
+Checks: compared the plan and setup drafts with rubric sections What you hand in, FRONTEND, criteria 1–9, and final brief sections 3–6. Source inspection confirmed the checker has no offline-only mode, sends examples in one stateful run, reads the actual Demo accounts table, and reports value differences as notes by default. Contract/mock are absent, so live verification was not run.
+
+### 2026-11-29 — Apply cross-check corrections to setup documentation
+
+Tool: Codex. Request: user replied `ok` to the cross-check findings; actual request sequence in `brief.md`.
+
+Changed: revised the plan against official sources, added confirmed criterion maxima and deadline, replaced the expired timetable with dependency gates, clarified unresolved lifecycle/endpoint decisions, first-available scheduling fixtures and C9 prerequisites. Replaced root brief with PA3 requests, preserved the committed PA2 brief unchanged under docs/pa2, and used the exact `## PA#3` log heading. Updated README, FRONTEND, self-assessment and setup review to distinguish external source availability from files still absent in the repo.
+
+Rejected: the previous setup's choice to append PA3 to a PA2 root brief, its `## PA3` heading, and the plan's pre-mock checker gate; these were caught by the supplied rubric and checker source. Corrected documentation does not invent runtime failures, implementation commits, product-owner answers or passing app checks. Kept technical choices pending and claimed scores unassessed.
+
+Checks: documentation/preservation/diff checks recorded in checks/PA3-SETUP-REVIEW.md. No contract, mock, client, dependencies or Git history were changed. Runtime, contract execution, browser, build and rendered HTML checks remain untested.
+
+Preservation follow-up: byte comparison caught CRLF/LF differences between the copied PA2 report and its Git blob. Verified identical text after newline normalization and saved the exact HEAD blob; the repeated byte comparison passed. This is an archive verification fix, not a PA3 application test.
+
+
+### 2026-11-29 — Runnable scaffold and three-member work allocation
+
+Tool: Codex. Actual requests and user-selected BrowserRouter/plain CSS are recorded in brief.md.
+
+Changed: created a buildable Vite/React client without endpoint callers; selected router and locally bundled CSS; added both proxies, package-lock and dist. Copied original checker/README and official PDFs. Added planning-only API/mock workspaces and docs/TEAM-WORK.md with named steps, contracts/fixtures, feature folders and handoffs for all three members. Updated setup status and run instructions.
+
+Rejected: inventing approved demo accounts/product answers, implementing a mock before contract review/commit, showing fake campaign/role data, treating empty folders as finished features, adding optional libraries, creating commits without request or claiming that build/HTTP tests validate the C1–C11 flow.
+
+Checks: npm metadata/Node compatibility; npm install, clean npm ci and production builds succeeded. Build warnings about React Router use-client directives retained. Eleven actual dev/preview/proxy/preservation checks passed with temporary services stopped afterward; checker syntax and byte-copy checks passed. Evidence: checks/PA3-SCAFFOLD.md and checks/pa3-scaffold-checks.json. Browser/main-flow/contract execution/validator tests remain untested. No human approval of member ownership, Git commit, push or PR is claimed.
+
+
+### 2026-11-29 — Thuý campaign/applicant contract-first slice
+
+Tool: Codex. Request: user identified themself as Thuý, asked to do their part, and accepted the proposed demo accounts/error envelope for this review; exact text in brief.md.
+
+Changed: added eight draft endpoints across campaign, submission/own applications and notifications; defined fields/types/limits, roles, success/error shapes, 14 scenario-labelled request/answer blocks, draft account table and handoff/state ledger. Updated partial-contract status without claiming other owners' agreement or implementation.
+
+Rejected: treating the startup published/A01/A02 scenario and draft-save examples as an already valid global sequence; overlooking new-vs-duplicate precedence in the closed example; hard-coding auth/availability/CV endpoints before the other owners define them; inventing product-owner wording or a test-only reset API. Contract-design review caught these issues before any caller/mock implementation. They remain explicit shared decisions rather than fabricated runtime fixes.
+
+Checks: official parser functions in an isolated temporary static audit parsed 8 indexed endpoints/14 pairs, JSON, curl/account references, error envelopes and limited applicant-safe response checks; rerun issues:[]. A custom escape predicate initially produced false positives and was corrected after inspecting actual backslash counts. Generator length/newline failures were also corrected; none is presented as a browser bug. Preservation and link checks in checks/PA3-THUY-CONTRACT.md passed. Official checker file unchanged. No live checker/build/browser/validator rerun or commit/push/PR. API Changes entries describe all actual draft changes; mock untouched.
+
+
+### 2026-11-29 — Organize folders for PA3
+
+Tool: Codex. Request: exact user prompt in brief.md, `ê tổ chức folder lại theo pa3 đi`.
+
+Changed: moved static prototype/assets and PA2 checks/screenshots/docs into archive/pa2; moved current plans to docs/planning, Thuý handoff/ledger to docs/handoffs/thuy, and PA3 evidence to checks/pa3. Updated current relative links, documentation map and root README; kept required submission files/checker/client/API/mock paths. Added relocation manifest and checks. Historical paths in retained transcript text refer to their original checkpoint; PA2 files are now resolved from archive/pa2.
+
+Rejected: deleting PA2 evidence, rewriting historical results, leaving root index.html that could be mistaken for the React app, moving required submission documents away from root, or changing API behavior during organization. API Changes records link-only edits. No commit/push/PR.
+
+Checks: pre/post-move SHA256 matches for all 81 archived PA2 files; HTML resource/navigation and current Markdown-link checks, required-path/ignore/checker preservation checks. Initial link scan ran before this report existed and was repeated after writing it. Build and final results are recorded in checks/pa3/PA3-FOLDER-REORGANIZATION.md and adjacent JSON; no new browser or live-contract PASS claimed.
+
+
+### 2026-11-29 — Common instructions for teammates' agents
+
+Tool: Codex. Request: user asked to put the agent reading/assignment guidance in one file; actual prompt in brief.md.
+
+Changed: added Agent entry point near the top of root AGENTS.md: reading order with real document links, developer-member identity rules, My/Thuý/Tiến steps/folders, shared-file coordination, contract/mock/client gates and current archive/evidence locations. Kept the existing rules below intact. Appended the required actual-prompt/task log records.
+
+Rejected: guessing member authorization from a Git account, claiming the proposed split has every member's approval, claiming My/Tiến handoff files already exist, or treating a draft/static check as working API/UI. No new dependency, app, contract/mock behavior or commit/push/PR.
+
+Checks: all onboarding Markdown links/folder targets exist; member steps match docs/planning/TEAM-WORK.md; removing the added section reproduces the prior AGENTS.md content; git diff --check. Documentation-only change, so build/browser/API tests were not repeated.
+
+
+### 2026-11-29 — Authorized setup/Thuý-contract branch publication
+
+Tool: Codex. Request: user approved the branch/message and explicitly requested push; actual authorization in brief.md.
+
+Changed: prepared the accumulated setup, folder organization, agent instructions and Thuý review-draft contracts for branch feat-pa3-setup-and-thuy-contract using message `feat: setup PA3 and add Thuy contract`. Actual Git identity remains jsapalebluedot. This is the current checkpoint, not invented earlier history.
+
+Rejected: including ignored node_modules/.tmp/env files, force-pushing, changing the approved message, or presenting the draft contract/scaffold as completed C1–C11. No merge or PR requested.
+
+Checks before commit: whitespace check, empty initial index, dist inclusion and excluded temporary/dependency files. Existing build/static/preservation results remain recorded in checks/pa3. Staged file inspection and push outcomes are verified during publication and reported to the user; this entry does not pre-claim a successful remote push.
+
+
+### 2026-11-29 — Draft My/Tiến contracts and integrate all resources
+
+Tool: Codex. Request: `tạo contract luon cho 2 đứa này đi`; exact context in brief.md. Push was paused by the user's preceding message and remains on hold.
+
+Changed: added 01-auth, 03-interview-setup, 05-schedule, 06-interviews and 07-results; extended 04-applications with Executive review/protected CV; aligned 08 Applicant final reads and shared errors/index. Full resource review draft now covers 27 endpoints in 8 files with 43 scenario examples. Added My/Tiến handoff documents and an all-member integration review; updated agent entry, current docs and self-assessment gaps. All resource edits have Changes entries.
+
+Rejected: crediting generated contracts as My/Tiến-authored or approved; leaking private review/draft-result data into own/Interviewer projections; labelling same-student adjacent slots as a conflict; blocking C10/C11 with the source-data lock; silently inventing a clock/reset endpoint or product-owner policy to declare the stateful sequence solved. Proposed completion/retry/edit policies remain explicitly reviewable rather than asserted owner decisions.
+
+Checks: original parser functions used only statically: 27 endpoints/8 resources/43 pairs, JSON/curl/account/index/errors/privacy projections/Changes with issues:[]. Static cross-resource checks verify sample slot/date/duration/room/interviewer agreement, real conflict and adjacent non-overlap. Preservation/link/HEAD checks passed; original checker and client/mock unchanged. Evidence: checks/pa3/PA3-ALL-CONTRACTS.md and adjacent JSON. No live API/browser/validator/build rerun, no new commit/push/PR. All live lifecycle acceptance remains pending.
+
+
+### 2026-11-29 — Publish short PA3 setup/contracts branch
+
+Tool: Codex. Request: user explicitly requested push with a simple PA3 setup/contracts branch and message; exact text in brief.md.
+
+Changed: prepared remaining all-member contract drafts/documentation on feat-pa3-setup-contract for commit `feat: PA3 setup and contracts`. Existing setup checkpoint f1f9173 is preserved. No claim that My/Tiến or Thuý business UI/mock is implemented.
+
+Rejected: rewriting/amending the earlier setup commit, force-pushing, adding node_modules/.tmp/env files, or describing resource drafts/static coverage as completed runtime features. No merge/PR requested.
+
+Checks before publication: static parser recheck found 27 endpoints, 8 resources and 43 examples with no issues; whitespace check passed. Staged path exclusion/dist checks and remote push are verified during execution and reported separately; this log does not pre-claim remote success.

@@ -1,0 +1,193 @@
+# Assigned interviews and assessments — Tiến (C10)
+
+**Status: contract draft for team review, prepared at Thuý's request for the assigned owner below. Not a claimed contribution/approval by that member. No mock or endpoint-calling UI implemented; no live checker PASS.**
+
+[Shared conventions/errors](README.md) apply. All error envelopes include code/message/fields. Resolve [the integrated lifecycle](../planning/CONTRACT-INTEGRATION.md) and actual product-owner answers before final acceptance. Example clock/state prerequisites are stated rather than silently reset.
+
+## Interview / Assessment types and visibility
+
+Interview: {id:string,campaignId:string,applicationId:string,applicant:{id,fullName},position:{id,title},startsAt:ISO-string,endsAt:ISO-string,room:{id,name},cv:CV-metadata,assessment:null|Assessment}. Return only the assigned confirmed interview and its relevant applicant/CV metadata. Never include reviewerNotes, draftResult or other users' interviews.
+
+Assessment: {id:string,interviewId:string,notes:string,recommendation:pass|fail,submittedAt:ISO-string}. One record per interview. These fields are a proposed minimal evaluation form; no score scale is invented. Executive final decision is independent of interviewer recommendation. Submitted notes are nonblank; request fields and matching 400 errors use notes/recommendation.
+
+Proposed completion rule for review: server time >= interview.endsAt (Asia/Saigon timestamp comparison). No interviewer-controlled completion checkbox/test-clock API is introduced. Product-owner completion clarification is still needed before final acceptance if it differs. Only confirmed schedules are visible to Interviewer.
+
+## GET /api/interviews/mine
+
+Interviewer only; no query/body/userId. 200 `{interviews:Interview[]}` sorted startsAt/id ascending, only caller-assigned records from confirmed schedule. Before confirmation/no assignments/empty mode returns 200 empty array, not another user's draft interviews. 401/403/500; no 404 for an empty list.
+
+### INTERVIEWS-MINE — after C9, before assessment
+
+```http
+GET /api/interviews/mine
+Authorization: Bearer {{token:int-content}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "interviews": [
+    {
+      "id": "I01",
+      "campaignId": "CF-2026-01",
+      "applicationId": "A01",
+      "applicant": {
+        "id": "studentA",
+        "fullName": "Student A"
+      },
+      "position": {
+        "id": "content-member",
+        "title": "Content Member"
+      },
+      "startsAt": "2026-12-01T09:00:00+07:00",
+      "endsAt": "2026-12-01T09:20:00+07:00",
+      "room": {
+        "id": "R01",
+        "name": "Room 1"
+      },
+      "cv": {
+        "id": "cv-A01",
+        "fileName": "CV_StudentA_A01.pdf",
+        "mimeType": "application/pdf",
+        "sizeBytes": 1024
+      },
+      "assessment": null
+    }
+  ]
+}
+```
+
+## GET /api/interviews/:interviewId
+
+Interviewer only, required ID, no query/body. 200 `{interview:Interview}`. 401 missing/invalid; 403 wrong role; 404 absent/not-assigned/not-yet-confirmed with `Interview not found.`; 500. Link to protected CV GET from 04-applications with bearer header, not a public blob path. Refresh/detail view includes the actual saved assessment after submit.
+
+### INTERVIEW-DETAIL
+
+```http
+GET /api/interviews/I01
+Authorization: Bearer {{token:int-content}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "interview": {
+    "id": "I01",
+    "campaignId": "CF-2026-01",
+    "applicationId": "A01",
+    "applicant": {
+      "id": "studentA",
+      "fullName": "Student A"
+    },
+    "position": {
+      "id": "content-member",
+      "title": "Content Member"
+    },
+    "startsAt": "2026-12-01T09:00:00+07:00",
+    "endsAt": "2026-12-01T09:20:00+07:00",
+    "room": {
+      "id": "R01",
+      "name": "Room 1"
+    },
+    "cv": {
+      "id": "cv-A01",
+      "fileName": "CV_StudentA_A01.pdf",
+      "mimeType": "application/pdf",
+      "sizeBytes": 1024
+    },
+    "assessment": null
+  }
+}
+```
+
+### INTERVIEW-NOT-ASSIGNED — no applicant data returned
+
+```http
+GET /api/interviews/I02
+Authorization: Bearer {{token:int-content}}
+```
+
+```http
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "Interview not found.",
+    "fields": {}
+  }
+}
+```
+
+## PUT /api/interviews/:interviewId/assessment
+
+Assigned Interviewer only. Required ID, no query. JSON {notes:string,recommendation:pass|fail}, both required, no client-selected author/application ID. Only a completed confirmed interview can be assessed.
+
+201 `{assessment:Assessment}` on first create. Proposed idempotency policy: retry of identical saved input returns 200 with the existing assessment/time; a different second assessment returns 409 ASSESSMENT_EXISTS instead of replacing it. Client disables submit while pending and renders API answer. Idempotency preserves one record and is a reviewable technical policy, not a claimed owner decision.
+
+400 VALIDATION_ERROR field messages; 401; 403 wrong role; 404 absent/unassigned/unconfirmed; 409 INTERVIEW_NOT_COMPLETED before completion or ASSESSMENT_EXISTS on a different second assessment; 500. No Executive can submit on behalf of the assigned Interviewer through this route.
+
+### ASSESSMENT-CONTENT — after I01 completion, first assessment
+
+```http
+PUT /api/interviews/I01/assessment
+Authorization: Bearer {{token:int-content}}
+Content-Type: application/json
+
+{
+  "notes": "Clear examples and relevant experience.",
+  "recommendation": "pass"
+}
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{
+  "assessment": {
+    "id": "AS01",
+    "interviewId": "I01",
+    "notes": "Clear examples and relevant experience.",
+    "recommendation": "pass",
+    "submittedAt": "2026-12-01T12:00:00+07:00"
+  }
+}
+```
+
+### ASSESSMENT-COMMS — separately assigned account/application
+
+```http
+PUT /api/interviews/I02/assessment
+Authorization: Bearer {{token:int-comms}}
+Content-Type: application/json
+
+{
+  "notes": "Communication examples need more detail.",
+  "recommendation": "fail"
+}
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{
+  "assessment": {
+    "id": "AS02",
+    "interviewId": "I02",
+    "notes": "Communication examples need more detail.",
+    "recommendation": "fail",
+    "submittedAt": "2026-12-01T12:00:00+07:00"
+  }
+}
+```
+
+## Changes
+
+- 2026-11-29: Added Tiến-assigned own confirmed interviews, role/CV boundaries and one-assessment draft. Completion-time and identical-retry policies explicitly proposed for review, not invented product-owner answers. No server implementation.

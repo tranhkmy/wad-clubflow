@@ -1,42 +1,43 @@
-# Self-assessment — PA#2
+# Self-assessment — PA3 (draft)
 
-**Submitted by:**  
-- 24127086 — Trần Hoàng Khánh My
-- 24127248 — Nguyễn Trần Phương Thuý
-- 24127308 — Nguyễn Hoàng Tiến
+**Status:** Repository preparation only, reviewed November 29, 2026 (Asia/Saigon). A client scaffold builds and serves; no PA3 business-flow implementation or rendered-browser check is complete.
 
-**Total we claim:** 90 / 100
+| Team member | Student ID |
+|---|---|
+| Trần Hoàng Khánh My | 24127086 |
+| Nguyễn Trần Phương Thuý | 24127248 |
+| Nguyễn Hoàng Tiến | 24127308 |
 
-The submitter selected a total of 90/100 on November 9, 2026. The criterion allocation below totals 90; remaining limitations are explicitly recorded. This is a self-assessment, not a guaranteed instructor mark. In particular, criterion 1 may receive a lower mark because cross-screen state and locking remain incomplete; the total is retained as selected by the submitter.
+**Total we claim:** Not assessed. No PA3 score is claimed.
+
+The PA2 report and its 90/100 claim are preserved unchanged in [archive/pa2/SELF_ASSESSMENT_REPORT.md](archive/pa2/SELF_ASSESSMENT_REPORT.md). PA2 source, tests and submission claims do not establish PA3 completion.
 
 ## Criterion-by-criterion assessment
 
-| # | Criterion | Max | We claim | Evidence |
-|---|---|---:|---:|---|
-| 1 | Three linked screens that trace back to the ClubFlow brief | 20 | 18 | index.html, applications.html, schedule.html; checks/integration-results.txt and checks/integration-review.md. Claimed 18/20 for the three linked, populated screens; the 2-point deduction reflects independent page state and incomplete cross-screen locking. These are genuine brief limitations, and the instructor may deduct more. See PROTOTYPE.md section 5 and the limitations below. |
-| 2 | Responsive at 360, 768 and 1280 px | 25 | 24 | [`screenshots/` — nine full-page images; horizontal-scroll and clipped-content checks] |
-| 3 | Semantic, valid HTML | 20 | 19 | checks/validator-{index,applications,schedule}.txt (zero errors/warnings); checks/integration-results.txt; manual Accessibility-pane review still pending. |
-| 4 | Design you can check | 10 | 9 | styles.css and css/{campaign,applications,schedule}.css; checks/integration-results.txt; earlier contrast evidence in checks/applications-accessibility.txt and checks/campaign-redesign-extra-results.txt. |
-| 5 | The brief and the rules file | 10 | 9 | brief.md actual prompt history; AGENTS.md current stack, filenames and integration rules. |
-| 6 | `AI-LOG.md` | 10 | 7 | AI-LOG.md, checks/campaign-ai-log.md, checks/schedule-local-tests.md, checks/integration-review.md; historical versus fresh evidence distinguished. |
-| 7 | Commit history | 5 | 4 | Rules-first ce08a64; pages de677ab/e33c518/57b95ad; scheduling responsive pass 53230d5; evidence cc2e3e4/85a1d26/75ab9d6. Integration source fixes and refreshed evidence: 520e5cd; inspect git log for the recorded source changes. |
-| **Total** | | **100** | **90** | |
+The following criterion names and maximum marks were verified against the user-supplied PA3 rubric on November 29, 2026. Maximum marks total 100; claimed marks remain unassessed until implementation and verification provide evidence.
 
-## What we did not manage
+| # | Criterion | Maximum | Claimed | Current evidence and gaps |
+|---|---|---|---|---|
+| 1 | The whole main flow, in React | 25 | Not assessed | Setup/not-found React components only; no PA3 C1–C11 flow verification. |
+| 2 | Routing, sign-in and shared state | 10 | Not assessed | BrowserRouter scaffold exists; auth context/guards and rendered navigation checks are not implemented/verified. |
+| 3 | Data from the API: loading, errors, empty lists | 10 | Not assessed | No PA3 API client or mock. |
+| 4 | Forms | 10 | Not assessed | PA2 forms do not establish PA3 form or API error behavior. |
+| 5 | The contract and the mock | 15 | Not assessed | 27 all-member endpoint drafts/8 resources/43 parsed examples; lifecycle/policy acceptance incomplete. No mock server or live checker run; static checks do not claim rubric completion. |
+| 6 | Responsive, semantic, valid | 5 | Not assessed | Existing evidence covers PA2 only; PA3 rendered routes untested. |
+| 7 | The brief and the rules file | 10 | Not assessed | `AGENTS.md` covers PA3; actual setup prompt recorded in `brief.md`; implementation prompts remain future work. |
+| 8 | AI-LOG.md | 10 | Not assessed | PA2 history retained; PA3 setup entry in `AI-LOG.md`; no PA3 runtime checks claimed. |
+| 9 | Commit history | 5 | Not assessed | Setup/Thuý draft checkpoint f1f9173 exists; My/Tiến contract additions are uncommitted. No reconstructed pre-request history or live feature completion claimed. |
+| **Total** | | **100** | **Not assessed** | Complete implementation and collect evidence before assigning a total. |
 
-The prototype has independent page-local state: edited application decisions are not transferred to Scheduling, and confirmation does not lock Campaign/Application Review. Resources use predefined common availability. Notes are not saved across reloads; CV content is illustrative. Manual Accessibility-pane, screen-reader and physical-device review remain pending. The submitter selected the claimed total; final course submission remains the team's responsibility.
+## What is not done
 
-## What we would do differently
+Business-feature React application, executable contracts/mock, account/shared-schema/product decisions, browser/main-flow verification and final archive. A scaffold build and original checker are present; checks/pa3/PA3-SCAFFOLD.md records their limited verification scope. See [FRONTEND.md](FRONTEND.md) and [checks/pa3/PA3-SETUP-REVIEW.md](checks/pa3/PA3-SETUP-REVIEW.md).
 
-Merge teammate evidence earlier, agree on one set of filenames and recheck every CTA after integration. Keep stage-specific results and source versions explicit. Commit UI revisions separately where practical rather than grouping all refinements into a single page commit.
+## Submission checks still required
 
-## Submission check
-
-- [x] All seven claimed scores are numbers between 0 and the criterion maximum.
-- [x] The seven scores sum to the claimed total out of 100.
-- [x] Every evidence cell refers to **real** files, screenshots, checks, or commits.
-- [x] The zip contains the repository folder including its hidden `.git` directory (exclude `node_modules`).
-- [x] The zip filename uses ascending student IDs and the same total, `24127086-24127248-24127308_90.zip`.
-- [x] This report is saved as `SELF_ASSESSMENT_REPORT.md` at the repository root.
-
-> **Honesty reminder:** The claimed total is compared with the actual mark. The PA#2 rubric states that a gap within ±10 points has no adjustment; larger overclaims may incur deductions. Missing this report incurs a 10-point deduction. Do not claim evidence that does not exist.
+- [x] Confirm all nine official criterion names and maximum marks against the supplied rubric (25/10/10/10/15/5/10/10/5).
+- [ ] Assign evidence-backed marks and verify the total.
+- [ ] Complete C1–C11, route, role, mock-mode, form, responsive and rendered HTML checks.
+- [ ] Build and verify `client/dist/` through Vite preview with the API proxy.
+- [ ] Inspect the actual archive for `.git`, `client/dist/` and absence of `node_modules/`.
+- [ ] Confirm the final archive name and submission against official instructions.
