@@ -153,3 +153,31 @@ th giờ push kêu là PA3 set up và contract đi, commit message tương tự 
 ```
 
 Authorized scope: create the short branch feat-pa3-setup-contract, commit new all-member contract/documentation changes with `feat: PA3 setup and contracts`, and push that branch to origin. Keep the existing f1f9173 checkpoint/history; no amend, force-push, merge or PR. Draft contracts remain subject to the documented lifecycle/owner review and live verification.
+
+
+## 2026-11-29 — Implement Thuý components only
+
+Tool: Codex. Actual user request:
+
+```text
+ok làm phần t đi m
+```
+
+The assistant asked whether it could add missing shared auth/router/API/mock foundation to make Thuý's flow runnable, or only write the assigned components. Actual selected answer:
+
+```text
+Chỉ viết component Thuý, để My nối auth/mock/router
+```
+
+Authorized scope: implement the campaign/applicant component modules and local validation under Thuý's feature folders, test them in an isolated component harness, and document callback/data integration for My. Do not modify shared auth/router/styles/API infrastructure, contract or mock, deploy a Site, or claim routed/live C1–C11 completion. No new dependency, commit or push requested.
+
+
+## 2026-11-29 — Publish Thuý component branch
+
+Tool: Codex. Actual user request after component-only implementation:
+
+```text
+push lên nhánh feat: thuy (ten chuc nang gi do) đi
+```
+
+Scope: create/push feat-thuy-campaign-applicant (Git branch names cannot contain a colon), commit existing Thuý component/documentation/evidence changes with `feat: Thuy campaign and applicant components`. Preserve prior setup/contract history. No shared auth/mock/router implementation, merge or PR requested.

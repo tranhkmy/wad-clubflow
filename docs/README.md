@@ -5,7 +5,7 @@
 | [assignment/](assignment/) | Supplied official rubric and final brief PDFs |
 | [api/](api/README.md) | All-member resource drafts for team review; no extra handoff files here because the checker reads every .md |
 | [planning/](planning/TEAM-WORK.md) | Implementation plan, member ownership and handoff gates |
-| [handoffs/thuy/](handoffs/thuy/README.md) | Thuý contract handoff and original example-state ledger |
+| [handoffs/thuy/](handoffs/thuy/README.md) | Thuý contract/component handoffs and original example-state ledger |
 | [handoffs/my/](handoffs/my/README.md) | My auth/scheduling/integration handoff |
 | [handoffs/tien/](handoffs/tien/README.md) | Tiến setup/review/assessment/results handoff |
 

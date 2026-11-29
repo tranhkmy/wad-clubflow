@@ -1,6 +1,6 @@
 # ClubFlow — PA3 Front-End
 
-**Status:** Buildable development scaffold, November 29, 2026 (Asia/Saigon). C1–C11, authentication and API integration are not implemented.
+**Status:** Buildable scaffold plus implemented standalone Thuý campaign/applicant components, November 29, 2026 (Asia/Saigon). The user explicitly left auth/mock/router integration to My; routed/API-backed C1–C11 is not implemented.
 
 ## 1. Team
 
@@ -101,7 +101,9 @@ Versions were checked against npm metadata and locked in client/package-lock.jso
 ## 7. Not done and verification
 
 - All-member resource drafts now define 27 endpoints across 8 files, with 43 parsed examples. Auth/setup/review/CV/schedule/assessment/results definitions exist, but final lifecycle/product policies, committed acceptance, mock and live verification remain pending; see docs/planning/CONTRACT-INTEGRATION.md.
-- mock/server.mjs, fixtures, C1–C11, auth context/guards, form validation and API state handling are not implemented.
+- Thuý components now implement campaign viewing/editing, applicant submission/list/detail/notifications and local form/data-state behavior via props/callbacks. See [component integration](docs/handoffs/thuy/COMPONENT-INTEGRATION.md). The user chose component-only scope; no route, auth/API/mock integration or live C1–C11 completion is claimed.
+- Model checks (7) and browser component checks (61) passed; build of both new feature entries and existing scaffold passed. Harness screenshots/results are in checks/pa3/THUY-COMPONENTS.md and adjacent files. The production dist still shows the setup page because router changes were expressly left to My.
+- mock/server.mjs, fixtures, auth context/guards and real API state handling remain unimplemented. Rendered component checks do not establish the final app's role/route/flow behavior.
 - Build/npm ci, dev/preview HTTP fallback, asset serving and proxy transport checks passed. Proxy used a temporary probe service, not a ClubFlow mock. See checks/pa3/PA3-SCAFFOLD.md and checks/pa3/pa3-scaffold-checks.json.
 - Browser role/navigation/form/responsive checks, main-flow contract execution and W3C rendered HTML remain untested. No PA3 feature score or archive readiness claimed.
 - Official PDFs are in docs/assignment; supplied checker and README are at root. Deadline: November 30, 2026, 22:00 Asia/Saigon.

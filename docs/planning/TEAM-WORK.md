@@ -53,3 +53,8 @@ The user identified themself as Thuý and requested work on that allocation. Eig
 ## All-member contract draft update
 
 The user subsequently requested My/Tiến contracts as well. Resource drafts now cover 27 endpoints across 8 files; see [CONTRACT-INTEGRATION.md](CONTRACT-INTEGRATION.md), [My handoff](../handoffs/my/README.md) and [Tiến handoff](../handoffs/tien/README.md). This does not invent named-owner approval/contributions. Existing checkpoint f1f9173 remains local; new draft changes are uncommitted and push is on hold. Final lifecycle/product policies and live mock verification remain pending.
+
+
+## Thuý component-only handoff
+
+After the contract branch was published, the user requested Thuý implementation and selected component-only scope. Six screen modules and local validation now exist in Thuý's feature folders. My still owns auth/API/mock/router wiring. See [component integration](../handoffs/thuy/COMPONENT-INTEGRATION.md) and checks/pa3/THUY-COMPONENTS.md. No live flow/role/contract PASS or new commit/push claimed.

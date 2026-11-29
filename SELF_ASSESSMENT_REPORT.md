@@ -1,6 +1,6 @@
 # Self-assessment — PA3 (draft)
 
-**Status:** Repository preparation only, reviewed November 29, 2026 (Asia/Saigon). A client scaffold builds and serves; no PA3 business-flow implementation or rendered-browser check is complete.
+**Status:** Repository preparation only, reviewed November 29, 2026 (Asia/Saigon). Scaffold and standalone Thuý components build; isolated component browser checks pass. Auth/API/router integration and full PA3 flow checks remain pending.
 
 | Team member | Student ID |
 |---|---|
@@ -18,15 +18,15 @@ The following criterion names and maximum marks were verified against the user-s
 
 | # | Criterion | Maximum | Claimed | Current evidence and gaps |
 |---|---|---|---|---|
-| 1 | The whole main flow, in React | 25 | Not assessed | Setup/not-found React components only; no PA3 C1–C11 flow verification. |
+| 1 | The whole main flow, in React | 25 | Not assessed | Thuý screen components implemented/tested in isolation; not registered or API-connected. No full C1–C11 verification. |
 | 2 | Routing, sign-in and shared state | 10 | Not assessed | BrowserRouter scaffold exists; auth context/guards and rendered navigation checks are not implemented/verified. |
 | 3 | Data from the API: loading, errors, empty lists | 10 | Not assessed | No PA3 API client or mock. |
-| 4 | Forms | 10 | Not assessed | PA2 forms do not establish PA3 form or API error behavior. |
+| 4 | Forms | 10 | Not assessed | Campaign/application component validation, field errors/input retention and pending guards tested with synthetic callbacks; live API form behavior unverified. |
 | 5 | The contract and the mock | 15 | Not assessed | 27 all-member endpoint drafts/8 resources/43 parsed examples; lifecycle/policy acceptance incomplete. No mock server or live checker run; static checks do not claim rubric completion. |
-| 6 | Responsive, semantic, valid | 5 | Not assessed | Existing evidence covers PA2 only; PA3 rendered routes untested. |
+| 6 | Responsive, semantic, valid | 5 | Not assessed | Six Thuý component screens checked at 360/768/1280 in isolated harness; actual routed screens/W3C validation remain untested. |
 | 7 | The brief and the rules file | 10 | Not assessed | `AGENTS.md` covers PA3; actual setup prompt recorded in `brief.md`; implementation prompts remain future work. |
 | 8 | AI-LOG.md | 10 | Not assessed | PA2 history retained; PA3 setup entry in `AI-LOG.md`; no PA3 runtime checks claimed. |
-| 9 | Commit history | 5 | Not assessed | Setup/Thuý draft checkpoint f1f9173 exists; My/Tiến contract additions are uncommitted. No reconstructed pre-request history or live feature completion claimed. |
+| 9 | Commit history | 5 | Not assessed | Setup and all-member contract checkpoint 4721057 is published. Thuý component changes are uncommitted; no reconstructed checkpoint or live-feature completion claimed. |
 | **Total** | | **100** | **Not assessed** | Complete implementation and collect evidence before assigning a total. |
 
 ## What is not done

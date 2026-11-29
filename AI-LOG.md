@@ -335,3 +335,27 @@ Changed: prepared remaining all-member contract drafts/documentation on feat-pa3
 Rejected: rewriting/amending the earlier setup commit, force-pushing, adding node_modules/.tmp/env files, or describing resource drafts/static coverage as completed runtime features. No merge/PR requested.
 
 Checks before publication: static parser recheck found 27 endpoints, 8 resources and 43 examples with no issues; whitespace check passed. Staged path exclusion/dist checks and remote push are verified during execution and reported separately; this log does not pre-claim remote success.
+
+
+### 2026-11-29 — Implement Thuý campaign/applicant components only
+
+Tool: Codex. Actual request and chosen boundary in brief.md: user asked to do Thuý's part, then selected `Chỉ viết component Thuý, để My nối auth/mock/router`. Used the Sites skill's local-only workflow in the existing requested Vite/React checkout; no registration, hosting, publication or app integration.
+
+Changed: implemented PublicCampaign/CampaignEditor and ApplicationForm/MyApplications/ApplicationDetail/ApplicantNotifications, scoped CSS and local models under Thuý's two feature folders. Components accept API-derived props/callbacks, never issue endpoint calls or create another auth/session. Implemented dynamic rows, draft versus publish checks, canonical-response preview, error mapping/input/file retention, synchronous duplicate-submit guards, PDF/5 MiB/300-word checks, duplicate record opening, own-list search/pagination and explicit own-result/notification fields. Added My integration guide and reproducible model/browser harness checks.
+
+Rejected: extending My's auth/API/mock/router after the user chose component-only work; writing sample entities/counts/tokens in product components; calling draft APIs before the mock/integration gate; claiming the unchanged setup app now has routed C1–C11. Published-edit policy remains an adapter gate, not an invented product-owner decision.
+
+Checks: 7 meaningful model tests passed; 61 Chrome harness assertions passed for six screens at 360/768/1280, labels/headings/targets, loading/error/empty and async validation/retention/duplicate cases. Initial viewport assertions counted Windows native scrollbar width (13 false failures); changed only the browser test's scrollbar rendering to test exact CSS widths. A removal-test selector quoting error was fixed, then final run passed. During code review, fixed focus-on-every-edit and disabled-slot-Retry risks; final tests confirm typing focus/Retry. These are distinguished from fabricated earlier app failures. Evidence: checks/pa3/THUY-COMPONENTS.md, thuy-components-browser.json and screenshots. Separate feature-entry Vite bundle and unchanged scaffold build passed; existing React Router use-client warnings remain.
+
+No production route/API/auth/mock code, contract or dependency changed. Final scope/diff/link/process checks accompany the evidence. No live checker, full-flow/role/reload/Back or W3C app validation claimed; no new commit/push/PR.
+
+
+### 2026-11-29 — Publish Thuý campaign/applicant components
+
+Tool: Codex. Request: user explicitly asked to push Thuý's named feature branch; actual prompt in brief.md.
+
+Changed: prepared the existing component-only changes and integration/evidence documents for feat-thuy-campaign-applicant, message `feat: Thuy campaign and applicant components`, under the existing contributor identity. Existing setup/contract commits are preserved.
+
+Rejected: a colon in the Git branch name, force-push/amend, inclusion of ignored harness fixtures/dependencies, or claiming shared auth/mock/router/live flow completion. No merge/PR requested.
+
+Checks before commit: whitespace, clean initial index, 61 recorded passing browser component assertions and no changes to protected API/mock/shared infrastructure. Staged path checks and remote verification are performed during publication and reported separately; this entry does not pre-claim push success.
