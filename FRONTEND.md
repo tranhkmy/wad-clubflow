@@ -1,0 +1,108 @@
+# ClubFlow — PA3 Front-End
+
+**Status:** Buildable development scaffold, November 29, 2026 (Asia/Saigon). C1–C11, authentication and API integration are not implemented.
+
+## 1. Team
+
+| Full name | Student ID | Proposed PA3 responsibility |
+|---|---|---|
+| Trần Hoàng Khánh My | 24127086 | Shared foundation/auth (C2), scheduling/confirmation (C8/C9), integration and final build |
+| Nguyễn Trần Phương Thuý | 24127248 | Visitor/campaign (C1/C3), application/own views (C5/C6), applicant results/notification (C11) |
+| Nguyễn Hoàng Tiến | 24127308 | Interview setup (C4), review (C7), interviewer assessments (C10), Executive results (C11) |
+
+Detailed ownership, contract/fixture work and handoff checks: [docs/planning/TEAM-WORK.md](docs/planning/TEAM-WORK.md). This allocation follows the existing plan; individual member confirmation is pending.
+
+## 2. Run and preview instructions
+
+The client requires Node `^20.19.0 || >=22.12.0`; checked locally with Node 24.17.0 and npm 11.13.0. From the repository root:
+
+```sh
+cd client
+npm ci
+npm run dev
+```
+
+Open the local address Vite prints (normally http://127.0.0.1:5173). It currently shows the setup page only.
+
+```sh
+# from client/
+npm run build
+npx vite preview --host 127.0.0.1
+```
+
+Preview normally runs at http://127.0.0.1:4173. `client/dist/` contains the build. Both development and preview forward `/api` to `http://localhost:3001`.
+
+The mock is not implemented. After the reviewed contract and mock are ready, use a separate terminal from the repository root:
+
+```sh
+node mock/server.mjs
+```
+
+That future command is not runnable yet. The original checker is available now:
+
+```sh
+node contract-check.mjs --help
+# After the complete contract and a freshly started mock exist:
+node contract-check.mjs --repo .
+```
+
+Use MOCK_MODE normal/slow/error/empty when the mock is implemented and restart it before each full checker run. See contract-check-README.md for syntax and comparison limits.
+
+The historical PA2 prototype is now in archive/pa2/; see its PROTOTYPE.md.
+
+## 3. Demo accounts
+
+No PA3 account is implemented. The user accepted these proposed credentials for Thuý's contract draft/team review on November 29; shared approval and My's login contract/mock remain pending. This table does not claim working sign-in.
+
+| Name in examples | Role | E-mail | Password |
+|---|---|---|---|
+| exec | Executive | exec@clubflow.test | exec-demo |
+| studentA | Applicant | studenta@clubflow.test | studenta-demo |
+| int-content | Interviewer (Content) | int-content@clubflow.test | int-content-demo |
+| int-comms | Interviewer (Communications) | int-comms@clubflow.test | int-comms-demo |
+
+No simulated identity appears in components. See docs/handoffs/thuy/README.md for dependencies before examples can run.
+
+## 4. Routes, roles, steps and endpoints
+
+| Browser path | Access | C1–C11 steps | Endpoints | Current behavior |
+|---|---|---|---|---|
+| `/` | Public | None yet | None | Development setup page; C1 not implemented |
+| Unknown paths | Public | None | None | React not-found component |
+
+The transport check confirms direct paths receive the Vite HTML fallback. Rendered-browser routing/Back and all three viewport checks have not been run. The proposed business-route inventory remains in docs/planning/PA3-IMPLEMENTATION-PLAN.md D0.7; add routes here only as implemented, with startup IDs and any after-C9/C11 prerequisite.
+
+## 5. Product-owner decisions and team technical choices
+
+| Decision | Status | Evidence |
+|---|---|---|
+| Prepare PA3 workspace and work allocation | Requested | Actual prompt in brief.md: `rồi set up đi r xem cả 3 thành viên phải làm gì` |
+| BrowserRouter + plain CSS | Selected by the user on November 29 | Actual response in brief.md: `BrowserRouter + CSS thuần (đề xuất)` |
+| Optional libraries | None added | Package manifest contains only React/React DOM/React Router and Vite |
+| Accounts/shared error envelope | Accepted for Thuý draft review; shared integration pending | User selection in brief.md |
+| Business routes/lifecycle | Pending integration | docs/handoffs/thuy/EXAMPLE-LEDGER.md |
+| Applicant rejection/under-review text and notification details | Pending product-owner post | No owner answer supplied |
+| Completed interview and published-campaign edit rules | Pending product-owner post | No owner answer supplied |
+
+For open product behavior, cite real post links and answers from the course product owners (final brief section 6). Technical stack selection does not approve product behavior. Confirmed-schedule access restrictions already come from the brief.
+
+## 6. Libraries
+
+| Package / approach | Installed version | Purpose |
+|---|---|---|
+| react | 19.3.1 | Required React UI |
+| react-dom | 19.3.1 | Render React into the browser |
+| react-router-dom | 7.18.7 | Required router; selected BrowserRouter |
+| vite | 8.4.0 | Required dev server, production build and preview |
+| Plain CSS | Not a package | User-selected styling; bundled locally |
+
+Versions were checked against npm metadata and locked in client/package-lock.json. No form/UI/icon/testing library was added. Vite handles the JSX used here without a separate React plugin. Build completes with dependency warnings about React Router's `use client` directives; warnings are retained and documented in checks/pa3/PA3-SCAFFOLD.md.
+
+## 7. Not done and verification
+
+- Eight Thuý-owned draft endpoints now exist for campaign, submission/own views and notifications. Full auth/setup/review/schedule/publication resources, lifecycle/precedence and live example verification remain pending; see docs/handoffs/thuy/README.md.
+- mock/server.mjs, fixtures, C1–C11, auth context/guards, form validation and API state handling are not implemented.
+- Build/npm ci, dev/preview HTTP fallback, asset serving and proxy transport checks passed. Proxy used a temporary probe service, not a ClubFlow mock. See checks/pa3/PA3-SCAFFOLD.md and checks/pa3/pa3-scaffold-checks.json.
+- Browser role/navigation/form/responsive checks, main-flow contract execution and W3C rendered HTML remain untested. No PA3 feature score or archive readiness claimed.
+- Official PDFs are in docs/assignment; supplied checker and README are at root. Deadline: November 30, 2026, 22:00 Asia/Saigon.
+- Existing PA2 checks/screenshots are preserved under archive/pa2/ and remain historical evidence only. No real persistence, production security or external notifications are claimed.

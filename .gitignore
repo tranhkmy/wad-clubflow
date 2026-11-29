@@ -12,5 +12,5 @@ node_modules/
 *.log
 .tmp/
 
-# IMPORTANT: Do not ignore checks/, screenshots/, or the three HTML pages.
-# This setup uses static HTML/CSS, so no dist/ folder is needed.
+# Keep PA3 checks/ and the preserved archive/pa2/ source/evidence in the submission.
+# PA3 submission must retain client/dist/. Do not add a dist/ ignore rule.

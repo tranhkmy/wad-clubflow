@@ -1,0 +1,107 @@
+{
+  "scope": "Static document parsing/shape/account/index checks, not live API verification",
+  "officialSourceUnmodified": true,
+  "endpointCount": 8,
+  "exampleCount": 14,
+  "examples": [
+    {
+      "where": "02-campaigns.md:39",
+      "request": "GET /api/campaigns/current",
+      "expectedStatus": 200,
+      "requestParsed": true,
+      "responseJsonParsed": true
+    },
+    {
+      "where": "02-campaigns.md:116",
+      "request": "GET /api/campaigns/CF-2026-01",
+      "expectedStatus": 200,
+      "requestParsed": true,
+      "responseJsonParsed": true
+    },
+    {
+      "where": "02-campaigns.md:203",
+      "request": "PUT /api/campaigns/current",
+      "expectedStatus": 200,
+      "requestParsed": true,
+      "responseJsonParsed": true
+    },
+    {
+      "where": "02-campaigns.md:326",
+      "request": "PUT /api/campaigns/current",
+      "expectedStatus": 400,
+      "requestParsed": true,
+      "responseJsonParsed": true
+    },
+    {
+      "where": "02-campaigns.md:405",
+      "request": "POST /api/campaigns/CF-2026-01/publish",
+      "expectedStatus": 200,
+      "requestParsed": true,
+      "responseJsonParsed": true
+    },
+    {
+      "where": "04-applications.md:32",
+      "request": "GET /api/applications/mine",
+      "expectedStatus": 200,
+      "requestParsed": true,
+      "responseJsonParsed": true
+    },
+    {
+      "where": "04-applications.md:113",
+      "request": "GET /api/applications/mine/A01",
+      "expectedStatus": 200,
+      "requestParsed": true,
+      "responseJsonParsed": true
+    },
+    {
+      "where": "04-applications.md:158",
+      "request": "GET /api/applications/mine/A01",
+      "expectedStatus": 403,
+      "requestParsed": true,
+      "responseJsonParsed": true
+    },
+    {
+      "where": "04-applications.md:178",
+      "request": "GET /api/applications/mine/NOT-OWNED",
+      "expectedStatus": 404,
+      "requestParsed": true,
+      "responseJsonParsed": true
+    },
+    {
+      "where": "04-applications.md:217",
+      "request": "POST /api/campaigns/CF-2026-01/applications",
+      "expectedStatus": 200,
+      "requestParsed": true,
+      "responseJsonParsed": true
+    },
+    {
+      "where": "04-applications.md:270",
+      "request": "POST /api/campaigns/CF-2026-01/applications",
+      "expectedStatus": 400,
+      "requestParsed": true,
+      "responseJsonParsed": true
+    },
+    {
+      "where": "04-applications.md:301",
+      "request": "POST /api/campaigns/CF-2026-01/applications",
+      "expectedStatus": 201,
+      "requestParsed": true,
+      "responseJsonParsed": true
+    },
+    {
+      "where": "04-applications.md:356",
+      "request": "POST /api/campaigns/CF-2026-01/applications",
+      "expectedStatus": 409,
+      "requestParsed": true,
+      "responseJsonParsed": true
+    },
+    {
+      "where": "08-notifications.md:27",
+      "request": "GET /api/notifications/mine",
+      "expectedStatus": 200,
+      "requestParsed": true,
+      "responseJsonParsed": true
+    }
+  ],
+  "issues": []
+}

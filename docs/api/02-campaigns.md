@@ -1,0 +1,496 @@
+# Campaigns — Thuý (C1/C3)
+
+**Status: Thuý contract draft for team review; not implemented, not live-verified, not ready for client callers.** The user accepted the proposed demo accounts/error envelope for this review; My/Tiến integration and open product decisions remain pending. Field names and sample content are proposals, not product-owner answers.
+
+[API conventions](README.md) · [Thuý handoff](../handoffs/thuy/README.md) · [Example state ledger](../handoffs/thuy/EXAMPLE-LEDGER.md). Scenario blocks below do not yet form one verified full checker run.
+
+## Fields
+
+Sample application dates: November 20–30, 2026 (+07:00); interview setup uses December 1. These are proposed PA3 data, not edits to historical PA2 dates.
+
+| Field | Type | Requirement / limit |
+|---|---|---|
+| id | string, server-owned | Stable campaign ID |
+| name, description, instructions | string | Nonblank for publish; may be blank in draft |
+| hostClub | {id:string,name:string} | One existing club, API-returned; no club creation |
+| opensAt, closesAt | ISO string or null in draft | Explicit offset; both required for publish, opensAt < closesAt |
+| status | draft or published | Publication state, separate from date-based closure |
+| acceptingApplications | boolean, server-derived | Published AND opensAt <= serverTime < closesAt, false after confirmation |
+| scheduleConfirmed | boolean, server-owned | C9 lock; no config editing after confirmation |
+| departments | Department[] | [] allowed in draft; nonempty for publish |
+| Department.id | string or null for new request row | Existing ID preserved; server assigns new stable ID |
+| Department.name | string | Nonblank for publish |
+| Department.positions | Position[] | Editable rows; at least one valid position for publish |
+| Position.id | string or null for new request row | Existing ID preserved; server assigns new stable ID |
+| Position.title, description, requirements | string | Nonblank for publish |
+| Position.quota | positive integer or null in draft | Required positive integer for publish |
+| serverTime | ISO string in success envelope | Server/mock reference time; not a hard-coded client clock |
+
+IDs are unique within their collection and belong to this campaign. Draft input is typed even when incomplete. Post-publication editing and removal of rows referenced by existing applications require shared lifecycle agreement; no silent deletion/unpublication is specified.
+
+## GET /api/campaigns/current
+
+Roles: Visitor, Applicant, Interviewer, Executive. No parameters/body. Optional Authorization must be valid if supplied. Executive can see the current draft; other callers see only a published campaign.
+
+Success 200: `{campaign:Campaign,serverTime:ISO-string}`; no applicant/private-note data. Error 401 invalid supplied token; 404 no visible campaign; 500 mock error mode. No 400/403/409 on this valid parameterless read. Empty mode empties nested lists while the single campaign still answers.
+
+### CAM-READ-PUBLIC — published/open scenario
+
+```http
+GET /api/campaigns/current
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "campaign": {
+    "id": "CF-2026-01",
+    "name": "ClubFlow Recruitment 2026",
+    "hostClub": {
+      "id": "club-tech-media",
+      "name": "Tech & Media Club"
+    },
+    "description": "Recruiting members for Content, Communications and Design.",
+    "opensAt": "2026-11-20T00:00:00+07:00",
+    "closesAt": "2026-11-30T18:00:00+07:00",
+    "instructions": "Submit a PDF CV, a motivation statement and your available interview slots.",
+    "status": "published",
+    "acceptingApplications": true,
+    "scheduleConfirmed": false,
+    "departments": [
+      {
+        "id": "dept-content",
+        "name": "Content",
+        "positions": [
+          {
+            "id": "content-member",
+            "title": "Content Member",
+            "quota": 3,
+            "description": "Contribute to club content activities.",
+            "requirements": "Describe your relevant experience."
+          }
+        ]
+      },
+      {
+        "id": "dept-communications",
+        "name": "Communications",
+        "positions": [
+          {
+            "id": "communications-member",
+            "title": "Communications Member",
+            "quota": 3,
+            "description": "Contribute to club communications activities.",
+            "requirements": "Describe your relevant experience."
+          }
+        ]
+      },
+      {
+        "id": "dept-design",
+        "name": "Design",
+        "positions": [
+          {
+            "id": "design-member",
+            "title": "Design Member",
+            "quota": 2,
+            "description": "Contribute to club design activities.",
+            "requirements": "Describe your relevant experience."
+          }
+        ]
+      }
+    ]
+  },
+  "serverTime": "2026-11-29T09:00:00+07:00"
+}
+```
+
+## GET /api/campaigns/:campaignId
+
+Executive only. Required campaignId string; no query/body. Used to load saved draft/preview from API without publishing.
+
+Success 200 uses the same envelope. Errors: 401 missing/invalid token; 403 wrong role; 404 unknown campaign; 500 error mode.
+
+### CAM-READ-DRAFT — editable draft scenario
+
+```http
+GET /api/campaigns/CF-2026-01
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "campaign": {
+    "id": "CF-2026-01",
+    "name": "ClubFlow Recruitment 2026",
+    "hostClub": {
+      "id": "club-tech-media",
+      "name": "Tech & Media Club"
+    },
+    "description": "Recruiting members for Content, Communications and Design.",
+    "opensAt": "2026-11-20T00:00:00+07:00",
+    "closesAt": "2026-11-30T18:00:00+07:00",
+    "instructions": "Submit a PDF CV, a motivation statement and your available interview slots.",
+    "status": "draft",
+    "acceptingApplications": false,
+    "scheduleConfirmed": false,
+    "departments": [
+      {
+        "id": "dept-content",
+        "name": "Content",
+        "positions": [
+          {
+            "id": "content-member",
+            "title": "Content Member",
+            "quota": 3,
+            "description": "Contribute to club content activities.",
+            "requirements": "Describe your relevant experience."
+          }
+        ]
+      },
+      {
+        "id": "dept-communications",
+        "name": "Communications",
+        "positions": [
+          {
+            "id": "communications-member",
+            "title": "Communications Member",
+            "quota": 3,
+            "description": "Contribute to club communications activities.",
+            "requirements": "Describe your relevant experience."
+          }
+        ]
+      },
+      {
+        "id": "dept-design",
+        "name": "Design",
+        "positions": [
+          {
+            "id": "design-member",
+            "title": "Design Member",
+            "quota": 2,
+            "description": "Contribute to club design activities.",
+            "requirements": "Describe your relevant experience."
+          }
+        ]
+      }
+    ]
+  },
+  "serverTime": "2026-11-29T09:00:00+07:00"
+}
+```
+
+## PUT /api/campaigns/current
+
+Executive only; no path/query parameters. JSON body replaces editable draft fields; creates the single draft if no current campaign exists, otherwise updates the current editable draft. Does not create a second active campaign or mutate applications/interview setup. Success 201 on create, 200 on save, complete saved resource/IDs in the envelope.
+
+| Request field | Type | Requirement / limit |
+|---|---|---|
+| hostClubId | string | Required existing single-club ID |
+| name, description, instructions | string | Required keys; blank allowed for draft |
+| opensAt, closesAt | ISO string or null | Required keys; parse supplied timestamps and order supplied dates |
+| departments | Department[] | Required; editable full collection; follows types above |
+
+Unknown/read-only fields or invalid types/IDs/dates return 400. Field paths include `departments.0.positions.0.quota`. Save permits incomplete drafts; publish separately enforces completeness.
+
+Errors: 400 VALIDATION_ERROR with fields; 401 missing/invalid token; 403 wrong role; 409 CAMPAIGN_LOCKED after C9; 500 error mode. No 404 for absence, because this method creates a draft. Published/unconfirmed save behavior is explicitly unresolved: finalize it before implementing this endpoint.
+
+### CAM-SAVE — editable draft scenario
+
+```http
+PUT /api/campaigns/current
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{
+  "name": "ClubFlow Recruitment 2026",
+  "description": "Recruiting members for Content, Communications and Design.",
+  "opensAt": "2026-11-20T00:00:00+07:00",
+  "closesAt": "2026-11-30T18:00:00+07:00",
+  "instructions": "Submit a PDF CV, a motivation statement and your available interview slots.",
+  "departments": [
+    {
+      "id": "dept-content",
+      "name": "Content",
+      "positions": [
+        {
+          "id": "content-member",
+          "title": "Content Member",
+          "quota": 3,
+          "description": "Contribute to club content activities.",
+          "requirements": "Describe your relevant experience."
+        }
+      ]
+    },
+    {
+      "id": "dept-communications",
+      "name": "Communications",
+      "positions": [
+        {
+          "id": "communications-member",
+          "title": "Communications Member",
+          "quota": 3,
+          "description": "Contribute to club communications activities.",
+          "requirements": "Describe your relevant experience."
+        }
+      ]
+    },
+    {
+      "id": "dept-design",
+      "name": "Design",
+      "positions": [
+        {
+          "id": "design-member",
+          "title": "Design Member",
+          "quota": 2,
+          "description": "Contribute to club design activities.",
+          "requirements": "Describe your relevant experience."
+        }
+      ]
+    }
+  ],
+  "hostClubId": "club-tech-media"
+}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "campaign": {
+    "id": "CF-2026-01",
+    "name": "ClubFlow Recruitment 2026",
+    "hostClub": {
+      "id": "club-tech-media",
+      "name": "Tech & Media Club"
+    },
+    "description": "Recruiting members for Content, Communications and Design.",
+    "opensAt": "2026-11-20T00:00:00+07:00",
+    "closesAt": "2026-11-30T18:00:00+07:00",
+    "instructions": "Submit a PDF CV, a motivation statement and your available interview slots.",
+    "status": "draft",
+    "acceptingApplications": false,
+    "scheduleConfirmed": false,
+    "departments": [
+      {
+        "id": "dept-content",
+        "name": "Content",
+        "positions": [
+          {
+            "id": "content-member",
+            "title": "Content Member",
+            "quota": 3,
+            "description": "Contribute to club content activities.",
+            "requirements": "Describe your relevant experience."
+          }
+        ]
+      },
+      {
+        "id": "dept-communications",
+        "name": "Communications",
+        "positions": [
+          {
+            "id": "communications-member",
+            "title": "Communications Member",
+            "quota": 3,
+            "description": "Contribute to club communications activities.",
+            "requirements": "Describe your relevant experience."
+          }
+        ]
+      },
+      {
+        "id": "dept-design",
+        "name": "Design",
+        "positions": [
+          {
+            "id": "design-member",
+            "title": "Design Member",
+            "quota": 2,
+            "description": "Contribute to club design activities.",
+            "requirements": "Describe your relevant experience."
+          }
+        ]
+      }
+    ]
+  },
+  "serverTime": "2026-11-29T09:00:00+07:00"
+}
+```
+
+### CAM-SAVE-INVALID — no mutation
+
+```http
+PUT /api/campaigns/current
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{
+  "name": "ClubFlow Recruitment 2026",
+  "description": "Recruiting members for Content, Communications and Design.",
+  "opensAt": "2026-11-20T00:00:00+07:00",
+  "closesAt": "2026-11-19T18:00:00+07:00",
+  "instructions": "Submit a PDF CV, a motivation statement and your available interview slots.",
+  "departments": [
+    {
+      "id": "dept-content",
+      "name": "Content",
+      "positions": [
+        {
+          "id": "content-member",
+          "title": "Content Member",
+          "quota": 3,
+          "description": "Contribute to club content activities.",
+          "requirements": "Describe your relevant experience."
+        }
+      ]
+    },
+    {
+      "id": "dept-communications",
+      "name": "Communications",
+      "positions": [
+        {
+          "id": "communications-member",
+          "title": "Communications Member",
+          "quota": 3,
+          "description": "Contribute to club communications activities.",
+          "requirements": "Describe your relevant experience."
+        }
+      ]
+    },
+    {
+      "id": "dept-design",
+      "name": "Design",
+      "positions": [
+        {
+          "id": "design-member",
+          "title": "Design Member",
+          "quota": 2,
+          "description": "Contribute to club design activities.",
+          "requirements": "Describe your relevant experience."
+        }
+      ]
+    }
+  ],
+  "hostClubId": "club-tech-media"
+}
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Correct the highlighted fields.",
+    "fields": {
+      "closesAt": "Closing time must be after opening time."
+    }
+  }
+}
+```
+
+## POST /api/campaigns/:campaignId/publish
+
+Executive only. Required campaignId string, no query/body. Validates the saved draft's required fields/dates/rows/quotas; failure leaves it unchanged. The client stays on screen with accessible field errors and retains unsaved input. No silent save of a different form body.
+
+Success 200 envelope has status published. Errors: 400 VALIDATION_ERROR for incomplete/invalid publication fields; 401 missing/invalid token; 403 wrong role; 404 unknown campaign; 409 CAMPAIGN_LOCKED after C9; 500 error mode. Repeated publish and published-edit behavior remain product/integration decisions, not an invented publish-once rule.
+
+### CAM-PUBLISH — complete saved draft scenario
+
+```http
+POST /api/campaigns/CF-2026-01/publish
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "campaign": {
+    "id": "CF-2026-01",
+    "name": "ClubFlow Recruitment 2026",
+    "hostClub": {
+      "id": "club-tech-media",
+      "name": "Tech & Media Club"
+    },
+    "description": "Recruiting members for Content, Communications and Design.",
+    "opensAt": "2026-11-20T00:00:00+07:00",
+    "closesAt": "2026-11-30T18:00:00+07:00",
+    "instructions": "Submit a PDF CV, a motivation statement and your available interview slots.",
+    "status": "published",
+    "acceptingApplications": true,
+    "scheduleConfirmed": false,
+    "departments": [
+      {
+        "id": "dept-content",
+        "name": "Content",
+        "positions": [
+          {
+            "id": "content-member",
+            "title": "Content Member",
+            "quota": 3,
+            "description": "Contribute to club content activities.",
+            "requirements": "Describe your relevant experience."
+          }
+        ]
+      },
+      {
+        "id": "dept-communications",
+        "name": "Communications",
+        "positions": [
+          {
+            "id": "communications-member",
+            "title": "Communications Member",
+            "quota": 3,
+            "description": "Contribute to club communications activities.",
+            "requirements": "Describe your relevant experience."
+          }
+        ]
+      },
+      {
+        "id": "dept-design",
+        "name": "Design",
+        "positions": [
+          {
+            "id": "design-member",
+            "title": "Design Member",
+            "quota": 2,
+            "description": "Contribute to club design activities.",
+            "requirements": "Describe your relevant experience."
+          }
+        ]
+      }
+    ]
+  },
+  "serverTime": "2026-11-29T09:00:00+07:00"
+}
+```
+
+### Incomplete draft validation (non-executable body example)
+
+HTTP 400 body below requires a corresponding incomplete saved-draft precondition in the integrated ledger; it is not falsely presented as an extra live-verified example.
+
+```json
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Correct the highlighted fields.",
+    "fields": {
+      "name": "Enter a campaign name.",
+      "departments.0.positions.0.quota": "Enter a positive quota."
+    }
+  }
+}
+```
+
+## Changes
+
+- 2026-11-29: Added Thuý's C1/C3 review draft, typed draft/save/publish fields, roles/errors and scenario-labelled examples. Shared approval, initial lifecycle, published-edit policy and live verification remain pending; no mock/client code changed.
+
+- 2026-11-29: Updated documentation links for the PA3 folder reorganization; endpoints, schemas, permissions and executable example contents unchanged.
