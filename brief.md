@@ -181,3 +181,11 @@ push lên nhánh feat: thuy (ten chuc nang gi do) đi
 ```
 
 Scope: create/push feat-thuy-campaign-applicant (Git branch names cannot contain a colon), commit existing Thuý component/documentation/evidence changes with `feat: Thuy campaign and applicant components`. Preserve prior setup/contract history. No shared auth/mock/router implementation, merge or PR requested.
+
+## 2026-11-29 — Integrate My's PA3 work after Thuý's mergeTool: Codex. Actual user request:
+
+```text
+Thật ra mình chưa push gì hết, bạn hãy kiểm tra lại repo vì bạn mình mới push xong phần bạn mình và làm lại các file mình cần làm , cần commit và cần push
+```
+
+Scope: integrate C2 sign-in and role routing, C8–C9 scheduling and confirmation, and the shared mock/API adapters required to connect Thuý's screens. Preserve the merged API contract and teammate components. Record actual preview and checker results and list the remaining integration work.
