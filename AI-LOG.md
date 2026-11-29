@@ -359,3 +359,13 @@ Changed: prepared the existing component-only changes and integration/evidence d
 Rejected: a colon in the Git branch name, force-push/amend, inclusion of ignored harness fixtures/dependencies, or claiming shared auth/mock/router/live flow completion. No merge/PR requested.
 
 Checks before commit: whitespace, clean initial index, 61 recorded passing browser component assertions and no changes to protected API/mock/shared infrastructure. Staged path checks and remote verification are performed during publication and reported separately; this entry does not pre-claim push success.
+
+### 2026-11-29 — Integrate My's PA3 work after Thuý's merge
+
+Tool: Codex. Request: update My's implementation on the merged branch and prepare the commit and push instructions. See the request summary in brief.md.
+
+Changed: integrated C2 auth and role routing, C8–C9 scheduling and confirmation, and Thuý's campaign and applicant screens through shared router and API adapters. Added fixture-backed applicant reads for existing applications, interview slots and notifications. Preserved the merged contract and Thuý's component source.
+
+Rejected: treating the component harness or fixture-based checks as evidence that campaign writes, new applications, live C4/C7 data or result publication are complete.
+
+Checks: Vite build passed. Chromium verified the public campaign, protected sign-in, automatic redirect to the existing A01 application, empty notifications, browser Back, CSV export and the schedule editor at 360/768/1280 px. The course checker passed 12/43 examples. Evidence: checks/pa3/MY-C2-C8-C9.md.

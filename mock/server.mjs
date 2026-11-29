@@ -1,0 +1,151 @@
+import { createServer } from 'node:http'
+import { readFileSync } from 'node:fs'
+import { setTimeout as delay } from 'node:timers/promises'
+import { createScheduling } from './schedule.mjs'
+
+const read = (file) => JSON.parse(readFileSync(new URL(`./data/${file}.json`, import.meta.url)))
+const accounts = read('accounts')
+const { setup, applications, campaign: current } = read('scheduling')
+const mode = process.env.MOCK_MODE ?? 'normal'
+const fixedTime = process.env.MOCK_NOW
+if (!['normal', 'slow', 'error', 'empty'].includes(mode)) throw new Error('Invalid MOCK_MODE')
+if (fixedTime && !Number.isFinite(Date.parse(fixedTime))) throw new Error('Invalid MOCK_NOW timestamp')
+const now = () => fixedTime || new Date().toISOString()
+const scheduler = createScheduling({ campaign: current.campaign, setup, applications, now })
+const accountByToken = new Map(accounts.map((account) => [`Bearer token-${account.id}`, account]))
+const ok = (body) => ({ status: 200, body })
+const fail = (status, code, message, fields = {}) => ({ status, body: { error: { code, message, fields } } })
+const invalid = (fields) => fail(400, 'VALIDATION_ERROR', 'Correct the highlighted fields.', fields)
+const missing = (message = 'Resource not found.') => fail(404, 'NOT_FOUND', message)
+const locked = () => fail(409, 'CAMPAIGN_LOCKED', 'This campaign is read-only after schedule confirmation.')
+const internal = () => fail(500, 'INTERNAL_ERROR', 'The request could not be completed. Try again.')
+
+async function readBody(req) {
+  const chunks = []
+  let size = 0
+  for await (const chunk of req) {
+    size += chunk.length
+    if (size <= 64 * 1024) chunks.push(chunk)
+  }
+  if (size > 64 * 1024) return null
+  try { return JSON.parse(Buffer.concat(chunks).toString('utf8')) } catch { return null }
+}
+
+async function login(req) {
+  const body = await readBody(req)
+  const email = typeof body?.email === 'string' ? body.email.trim().toLowerCase() : ''
+  const password = body?.password
+  const fields = {}
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fields.email = 'Enter a valid email address.'
+  if (typeof password !== 'string' || !password) fields.password = 'Enter your password.'
+  if (body && Object.keys(body).some((key) => !['email', 'password'].includes(key))) fields.body = 'Use email and password only.'
+  if (Object.keys(fields).length) return invalid(fields)
+  const account = accounts.find((entry) => entry.email === email && entry.password === password)
+  if (!account) return fail(401, 'INVALID_CREDENTIALS', 'Email or password is incorrect.')
+  const { password: ignored, ...user } = account
+  return ok({ token: `token-${user.id}`, user })
+}
+
+function campaignResponse() {
+  return ok({
+    serverTime: now(),
+    campaign: {
+      ...current.campaign,
+      acceptingApplications: !scheduler.locked && Date.parse(now()) >= Date.parse(current.campaign.opensAt) &&
+        Date.parse(now()) < Date.parse(current.campaign.closesAt),
+      scheduleConfirmed: scheduler.locked,
+    },
+  })
+}
+
+async function route(req, path) {
+  const method = req.method
+  if (method === 'POST' && path === '/api/auth/login') return login(req)
+  if (mode === 'error') return internal()
+  if (method === 'GET' && path === '/api/campaigns/current') return campaignResponse()
+  const ownPath = /^\/api\/applications\/mine(?:\/([^/]+))?$/.exec(path)
+  const slotsPath = /^\/api\/campaigns\/([^/]+)\/interview-slots$/.exec(path)
+  if (method === 'GET' && (ownPath || slotsPath || path === '/api/notifications/mine')) {
+    const user = accountByToken.get(req.headers.authorization)
+    if (!user) return fail(401, 'UNAUTHORIZED', 'Sign in to continue.')
+    if (user.role !== 'applicant') return fail(403, 'FORBIDDEN', 'This action is not available for your role.')
+    if (slotsPath) return slotsPath[1] === current.campaign.id
+      ? ok({ slots: setup.slots }) : missing('Campaign not found.')
+    if (!ownPath) return ok({ notifications: [] })
+    const schedule = scheduler.view().schedule
+    const own = applications.filter((app) => app.applicant.id === user.id).map((app) => {
+      const { id, campaignId, campaignName, position, applicant, cv, motivation, availabilitySlotIds, submittedAt, status, result } = app
+      const row = schedule.state === 'confirmed' && schedule.assignments.find((item) => item.applicationId === id)
+      const interview = row ? { id: "interview-" + id, startsAt: row.startsAt, endsAt: row.endsAt, room: row.room } : null
+      return { id, campaignId, campaignName, position, applicant, cv, motivation, availabilitySlotIds, submittedAt, status, interview, result }
+    })
+    if (!ownPath[1]) return ok({ applications: own })
+    const application = own.find((app) => app.id === ownPath[1])
+    return application ? ok({ application }) : missing('Application not found.')
+  }
+  const match = /^\/api\/campaigns\/([^/]+)\/(interview-setup|schedule)(?:\/(generate|validate|confirm))?$/.exec(path)
+  if (!match) return missing()
+
+  const [, campaignId, resource, action] = match
+  const user = accountByToken.get(req.headers.authorization)
+  if (!user) return fail(401, 'UNAUTHORIZED', 'Sign in to continue.')
+  if (user.role !== 'executive') return fail(403, 'FORBIDDEN', 'This action is not available for your role.')
+  if (campaignId !== current.campaign.id) return missing('Campaign not found.')
+
+  if (resource === 'interview-setup') {
+    return method === 'GET' && !action ? ok({ setup: { ...setup, readOnly: scheduler.locked } }) : missing()
+  }
+  if (method === 'GET' && !action) return ok(scheduler.view())
+  const editing = method === 'POST' && ['generate', 'validate', 'confirm'].includes(action) ||
+    method === 'PUT' && !action
+  if (!editing) return missing()
+  if (scheduler.locked) return locked()
+  if (action === 'generate') {
+    if (!setup.interviewDate || !setup.slots.length || !setup.selectedRoomIds.length || !setup.interviewers.length) {
+      return invalid({ interviewDate: 'Complete interview setup before generating a schedule.' })
+    }
+    return ok(scheduler.generate())
+  }
+  if (action === 'confirm') {
+    const { confirmation } = scheduler.view().schedule
+    if (!confirmation.canConfirm) {
+      const fields = {}
+      for (const blocker of confirmation.blockers) {
+        const keys = blocker.applicationIds.length ? blocker.applicationIds.map((id) => `assignments.${id}`) :
+          [blocker.code === 'CAMPAIGN_OPEN' ? 'campaign' : 'assignments']
+        for (const key of keys) fields[key] = [fields[key], blocker.message].filter(Boolean).join(' ')
+      }
+      return fail(409, 'SCHEDULE_NOT_READY', 'The schedule cannot be confirmed yet.', fields)
+    }
+    return ok(scheduler.confirm())
+  }
+  const body = await readBody(req)
+  if (scheduler.locked) return locked()
+  const { fields, next } = scheduler.validate(body)
+  if (Object.keys(fields).length) return invalid(fields)
+  return ok(action === 'validate' ? scheduler.view(next) : scheduler.save(next))
+}
+
+function emptyLists(value) {
+  if (Array.isArray(value)) return []
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, emptyLists(item)]))
+  }
+  return value
+}
+
+createServer(async (req, res) => {
+  const path = (req.url ?? '/').split('?')[0]
+  let result
+  try {
+    await delay(mode === 'slow' ? 2000 : 150)
+    result = await route(req, path)
+  } catch (error) {
+    console.error(error)
+    result = internal()
+  }
+  const body = mode === 'empty' && result.status === 200 ? emptyLists(result.body) : result.body
+  res.writeHead(result.status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' })
+  res.end(JSON.stringify(body))
+  console.log(req.method, path, result.status)
+}).listen(Number(process.env.PORT ?? 3001), () => console.log(`ClubFlow mock (${mode})`))

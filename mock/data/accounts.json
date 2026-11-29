@@ -1,0 +1,30 @@
+[
+  {
+    "id": "exec",
+    "email": "exec@clubflow.test",
+    "password": "exec-demo",
+    "role": "executive",
+    "name": "Executive"
+  },
+  {
+    "id": "studentA",
+    "email": "studenta@clubflow.test",
+    "password": "studenta-demo",
+    "role": "applicant",
+    "name": "Student A"
+  },
+  {
+    "id": "int-content",
+    "email": "int-content@clubflow.test",
+    "password": "int-content-demo",
+    "role": "interviewer",
+    "name": "Content Interviewer"
+  },
+  {
+    "id": "int-comms",
+    "email": "int-comms@clubflow.test",
+    "password": "int-comms-demo",
+    "role": "interviewer",
+    "name": "Communications Interviewer"
+  }
+]
