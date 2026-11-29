@@ -108,3 +108,19 @@ Versions were checked against npm metadata and locked in client/package-lock.jso
 - Browser role/navigation/form/responsive checks, main-flow contract execution and W3C rendered HTML remain untested. No PA3 feature score or archive readiness claimed.
 - Official PDFs are in docs/assignment; supplied checker and README are at root. Deadline: November 30, 2026, 22:00 Asia/Saigon.
 - Existing PA2 checks/screenshots are preserved under archive/pa2/ and remain historical evidence only. No real persistence, production security or external notifications are claimed.
+
+## My integration update — after PR #8
+
+Start the fixture mock with `MOCK_NOW=2026-11-29T09:00:00+07:00 node mock/server.mjs` to demo an open campaign, or use `MOCK_NOW=2026-11-30T18:05:00+07:00` for schedule confirmation. Start Vite in a separate terminal. See [My's verification](checks/pa3/MY-C2-C8-C9.md).
+
+| Path | Role | Current behavior |
+|---|---|---|
+| / | Public | Published campaign from mock |
+| /sign-in | Public | Demo auth and protected return |
+| /exec/campaigns/current | Executive | Thuý editor connected to API adapter, fixture is published and read-only |
+| /apply/:positionId | Applicant | Campaign, own applications and slot reads, existing application redirect |
+| /applications and /applications/:applicationId | Applicant | Scoped own views and confirmed schedule projection |
+| /notifications | Applicant | Empty notification state from the mock |
+| /exec/campaigns/current/schedule | Executive | Generate, validate, edit, save, export and confirm fixture schedule |
+
+Campaign writes, new application submission, CV retrieval, live C4/C7 data, interviewer screens, and result publication remain integration work. The original setup notes above describe the earlier checkpoint.
