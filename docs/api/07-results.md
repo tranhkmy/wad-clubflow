@@ -60,6 +60,65 @@ Content-Type: application/json
 }
 ```
 
+### RESULTS-READ-401
+
+```http
+GET /api/campaigns/CF-2026-01/results
+```
+
+```http
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "UNAUTHORIZED",
+    "message": "Sign in to continue.",
+    "fields": {}
+  }
+}
+```
+
+### RESULTS-READ-403
+
+```http
+GET /api/campaigns/CF-2026-01/results
+Authorization: Bearer {{token:studentA}}
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "FORBIDDEN",
+    "message": "This action is not available for your role.",
+    "fields": {}
+  }
+}
+```
+
+### RESULTS-READ-404
+
+```http
+GET /api/campaigns/CF-9999/results
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "Campaign not found.",
+    "fields": {}
+  }
+}
+```
+
 ## PATCH /api/applications/:applicationId/result
 
 Executive only; required applicationId; JSON `{decision:pass|fail}`, required, no query or author field. 200 `{applicationId:string,decision:pass|fail,publishedAt:null}` stores an unpublished final decision for that application only. Applicant reads remain result:null until publish; no notification yet. An assessment recommendation does not itself publish or auto-pass a record.
@@ -130,6 +189,107 @@ Content-Type: application/json
 }
 ```
 
+### RESULT-PATCH-400
+
+```http
+PATCH /api/applications/A01/result
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{
+  "decision": "maybe"
+}
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Correct the highlighted fields.",
+    "fields": {
+      "decision": "Choose pass or fail."
+    }
+  }
+}
+```
+
+### RESULT-PATCH-401
+
+```http
+PATCH /api/applications/A01/result
+Content-Type: application/json
+
+{
+  "decision": "pass"
+}
+```
+
+```http
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "UNAUTHORIZED",
+    "message": "Sign in to continue.",
+    "fields": {}
+  }
+}
+```
+
+### RESULT-PATCH-403
+
+```http
+PATCH /api/applications/A01/result
+Authorization: Bearer {{token:studentA}}
+Content-Type: application/json
+
+{
+  "decision": "pass"
+}
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "FORBIDDEN",
+    "message": "This action is not available for your role.",
+    "fields": {}
+  }
+}
+```
+
+### RESULT-PATCH-404
+
+```http
+PATCH /api/applications/A99/result
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{
+  "decision": "pass"
+}
+```
+
+```http
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "Application not found.",
+    "fields": {}
+  }
+}
+```
+
 ## POST /api/campaigns/:campaignId/results/publish
 
 Executive only; required campaignId, no query/body. Proposed prerequisites: confirmed schedule; all scheduled interviews completed with their one assessment; every application has a draft pass/fail decision. Screened-out applications do not require a fabricated interview/assessment. These checks implement the described after-interview workflow; final policy and repeated-publication behavior require group/product-owner review.
@@ -160,6 +320,67 @@ Content-Type: application/json
 }
 ```
 
+### PUBLISH-401
+
+```http
+POST /api/campaigns/CF-2026-01/results/publish
+```
+
+```http
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "UNAUTHORIZED",
+    "message": "Sign in to continue.",
+    "fields": {}
+  }
+}
+```
+
+### PUBLISH-403
+
+```http
+POST /api/campaigns/CF-2026-01/results/publish
+Authorization: Bearer {{token:int-content}}
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "FORBIDDEN",
+    "message": "This action is not available for your role.",
+    "fields": {}
+  }
+}
+```
+
+### PUBLISH-404
+
+```http
+POST /api/campaigns/CF-9999/results/publish
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "Campaign not found.",
+    "fields": {}
+  }
+}
+```
+
 ## Changes
 
 - 2026-11-29: Added Executive result read/per-application draft decision/publication contract, keeping unpublished values private and allowing post-C9 workflow writes. Eligibility/retry/edit policy is explicitly a review proposal; no live results or notification delivery claimed.
+
+- 2026-11-29: Added 400/401/403/404 examples for the result PATCH and 401/403/404 examples for results read and publish, so every endpoint in this file has its applicable error answers. Decision, publication and A03 examples are unchanged; the publication policy is still a review proposal.
