@@ -356,3 +356,16 @@ proceed with step 4: mock for my endpoints
 `
 
 Scope: mock/ only (new mock/tiene.mjs, mock/data/tiene.json, one hook and raw-response support in mock/server.mjs, mock/README.md Changes). No docs/api, client or commit changes.
+## 2026-11-30 — Step 5: client plumbing for Tiến features
+
+Tool: opencode, opencode-go/claude-haiku-5-5. Actual user request:
+
+```text
+proceed: Step 5. Client plumbing for my features.
+- Reuse shared/api.js and useAuth. Do not add a second session system.
+- Create a route for each screen in FeatureRoutes.jsx, and register each one only after agreement with My.
+- Use DataState, Field, and ErrorSummary. Either import them from features/campaign/FeatureUi.jsx or move them to shared/ with agreement.
+- Rubric: criteria 2 and 3.
+```
+
+Scope: client/src/app/FeatureRoutes.jsx (route components only), new screen shells in client/src/features/{interview-setup,review,interviewer,results}/. No App.jsx registration (needs My's agreement), no move of shared components, no mock or docs/api change.

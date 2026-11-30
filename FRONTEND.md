@@ -144,3 +144,5 @@ Campaign writes, new application submission, CV retrieval, live C4/C7 data, inte
 The mock accepts Executive interview setup and review updates. Schedule generation uses the saved setup and current shortlist. Confirmation locks both updates.
 
 The C4/C7 React screens still need to be connected and verified in the browser. See [integration checks](checks/pa3/MY-C4-C7-INTEGRATION.md).
+
+- 2026-11-30: Step 5. Added route components InterviewSetupRoute, ApplicationReviewRoute, ResultsRoute, InterviewListRoute and InterviewDetailRoute in client/src/app/FeatureRoutes.jsx, and screen shells for C4, C7, C10 and C11 under client/src/features/. The routes are NOT registered in App.jsx yet (needs My's agreement), so /exec/campaigns/current/interview-setup, /applications, /exec/campaigns/current/results, /interviews and /interviews/:interviewId still show the placeholder panel. Why: step 5 plumbing; screen content is steps 6 to 9.
