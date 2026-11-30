@@ -156,6 +156,7 @@ export function createScheduling({ campaign, setup, applications, now }) {
   return {
     get locked() { return confirmedAt !== null },
     view, generate, validate,
+    remove(applicationId) { draft.delete(applicationId) },
     save(next) { draft = next; return view() },
     confirm() { confirmedAt = now(); return view() },
   }

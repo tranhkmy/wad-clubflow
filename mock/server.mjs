@@ -2,6 +2,7 @@ import { createServer } from 'node:http'
 import { readFileSync } from 'node:fs'
 import { setTimeout as delay } from 'node:timers/promises'
 import { createScheduling } from './schedule.mjs'
+import { prepareSetup } from './interview-setup.mjs'
 
 const read = (file) => JSON.parse(readFileSync(new URL(`./data/${file}.json`, import.meta.url)))
 const accounts = read('accounts')
@@ -10,7 +11,11 @@ const mode = process.env.MOCK_MODE ?? 'normal'
 const fixedTime = process.env.MOCK_NOW
 if (!['normal', 'slow', 'error', 'empty'].includes(mode)) throw new Error('Invalid MOCK_MODE')
 if (fixedTime && !Number.isFinite(Date.parse(fixedTime))) throw new Error('Invalid MOCK_NOW timestamp')
-const now = () => fixedTime || new Date().toISOString()
+let fixtureTime = current.serverTime
+const now = () => fixedTime || fixtureTime
+const advanceClock = (value) => {
+  if (!fixedTime) fixtureTime = value
+}
 const scheduler = createScheduling({ campaign: current.campaign, setup, applications, now })
 const accountByToken = new Map(accounts.map((account) => [`Bearer token-${account.id}`, account]))
 const ok = (body) => ({ status: 200, body })
@@ -83,6 +88,41 @@ async function route(req, path) {
     const application = own.find((app) => app.id === ownPath[1])
     return application ? ok({ application }) : missing('Application not found.')
   }
+  const review = /^\/api\/applications\/([^/]+)(?:\/(review))?$/.exec(path)
+  const applicationList = /^\/api\/campaigns\/([^/]+)\/applications$/.exec(path)
+  if ((applicationList && method === 'GET') || (review && (review[2] ? method === 'PATCH' : method === 'GET'))) {
+    const user = accountByToken.get(req.headers.authorization)
+    if (!user) return fail(401, 'UNAUTHORIZED', 'Sign in to continue.')
+    if (user.role !== 'executive') return fail(403, 'FORBIDDEN', 'This action is not available for your role.')
+    if (applicationList) {
+      if (applicationList[1] !== current.campaign.id) return missing('Campaign not found.')
+      return ok({ applications: applications.map(({ id, position, submittedAt, status, applicant }) => ({
+        id, position, submittedAt, status, applicant: { id: applicant.id, fullName: applicant.fullName },
+      })) })
+    }
+    const app = applications.find(({ id }) => id === review[1])
+    if (!app) return missing('Application not found.')
+    if (method === 'PATCH') {
+      if (scheduler.locked) return locked()
+      const payload = await readBody(req)
+      if (scheduler.locked) return locked()
+      if (!payload || typeof payload !== 'object' || !Object.keys(payload).length ||
+        Object.keys(payload).some((key) => !['status', 'reviewerNotes'].includes(key))) {
+        return invalid({ body: 'Provide a status or reviewer note.' })
+      }
+      const fields = {}
+      if (Object.hasOwn(payload, 'status') && !['shortlisted', 'rejected'].includes(payload.status)) {
+        fields.status = 'Choose shortlisted or rejected.'
+      }
+      if (Object.hasOwn(payload, 'reviewerNotes') && typeof payload.reviewerNotes !== 'string') {
+        fields.reviewerNotes = 'Provide reviewer notes as text.'
+      }
+      if (Object.keys(fields).length) return invalid(fields)
+      if (payload.status === 'rejected') scheduler.remove(app.id)
+      Object.assign(app, payload)
+    }
+    return ok({ application: { reviewerNotes: '', assessment: null, draftResult: null, ...app } })
+  }
   const match = /^\/api\/campaigns\/([^/]+)\/(interview-setup|schedule)(?:\/(generate|validate|confirm))?$/.exec(path)
   if (!match) return missing()
 
@@ -93,7 +133,18 @@ async function route(req, path) {
   if (campaignId !== current.campaign.id) return missing('Campaign not found.')
 
   if (resource === 'interview-setup') {
-    return method === 'GET' && !action ? ok({ setup: { ...setup, readOnly: scheduler.locked } }) : missing()
+    if (action) return missing()
+    if (method === 'GET') return ok({ setup: { ...setup, readOnly: scheduler.locked } })
+    if (method !== 'PUT') return missing()
+    if (scheduler.locked) return locked()
+    const body = await readBody(req)
+    if (scheduler.locked) return locked()
+    const { fields, conflict, next } = prepareSetup(body, setup, current.campaign, applications, scheduler.view().schedule)
+    if (fields) return invalid(fields)
+    if (conflict) return fail(409, 'CONFLICT', 'Resolve the conflicting resource references.',
+      { slotDurationMinutes: 'Existing applications or schedule assignments refer to these slots.' })
+    Object.assign(setup, next)
+    return ok({ setup: { ...setup, readOnly: false } })
   }
   if (method === 'GET' && !action) return ok(scheduler.view())
   const editing = method === 'POST' && ['generate', 'validate', 'confirm'].includes(action) ||
@@ -104,6 +155,7 @@ async function route(req, path) {
     if (!setup.interviewDate || !setup.slots.length || !setup.selectedRoomIds.length || !setup.interviewers.length) {
       return invalid({ interviewDate: 'Complete interview setup before generating a schedule.' })
     }
+    advanceClock(current.campaign.closesAt)
     return ok(scheduler.generate())
   }
   if (action === 'confirm') {
@@ -117,7 +169,9 @@ async function route(req, path) {
       }
       return fail(409, 'SCHEDULE_NOT_READY', 'The schedule cannot be confirmed yet.', fields)
     }
-    return ok(scheduler.confirm())
+    const confirmed = scheduler.confirm()
+    advanceClock(setup.slots.at(-1)?.endsAt ?? now())
+    return ok(confirmed)
   }
   const body = await readBody(req)
   if (scheduler.locked) return locked()
