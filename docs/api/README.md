@@ -62,7 +62,7 @@ These are team technical decisions, not product-owner answers. The 02 draft-vs-p
 | GET | /api/campaigns/:campaignId/interview-slots | Applicant | [03-interview-setup.md](03-interview-setup.md) |
 | GET | /api/applications/mine | Applicant (owner only) | [04-applications.md](04-applications.md) |
 | GET | /api/applications/mine/:applicationId | Applicant (owner only) | [04-applications.md](04-applications.md) |
-| POST | /api/campaigns/:campaignId/applications | Executive | [04-applications.md](04-applications.md) |
+| POST | /api/campaigns/:campaignId/applications | Applicant | [04-applications.md](04-applications.md) |
 | GET | /api/campaigns/:campaignId/applications | Executive | [04-applications.md](04-applications.md) |
 | GET | /api/applications/:applicationId | Executive | [04-applications.md](04-applications.md) |
 | PATCH | /api/applications/:applicationId/review | Executive | [04-applications.md](04-applications.md) |
@@ -102,3 +102,5 @@ The shared initial campaign/draft/publication history, the scripted open-to-clos
 - 2026-11-29: User requested contracts for My/Tiến too. Expanded index to 27 endpoint drafts; added auth/setup/review/CV/schedule/interview/result definitions and shared error codes. Updated own-result examples and privacy/shared interfaces; unresolved lifecycle/policies remain explicit. No mock/client implementation or teammate approval fabricated.
 
 - 2026-11-30: Recorded the team decisions D2–D7 and D8 pending; resolved the duplicate closed/locked precedence as closed/locked 409 before duplicate lookup with GET-to-open-existing; documented the scripted clock and noted that the cross-file 02/05 edits and the 04 APP-CLOSED move still need My/Thuý review. Why: unblock the mock/client phase without inventing product-owner answers. No mock/client changes.
+
+- 2026-11-30: Fixed the POST /api/campaigns/:campaignId/applications role from Executive to Applicant, matching 04-applications.md and C5 (applicants submit; Executive reviews). Why: the mock and client would otherwise follow a wrong role. No other endpoint row changed.

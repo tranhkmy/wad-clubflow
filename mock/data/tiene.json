@@ -1,0 +1,32 @@
+{
+  "screened": [
+    {
+      "id": "A03",
+      "campaignId": "CF-2026-01",
+      "campaignName": "ClubFlow Recruitment 2026",
+      "position": {
+        "id": "design-member",
+        "title": "Design Member"
+      },
+      "applicant": {
+        "id": "studentA",
+        "fullName": "Student A",
+        "studentId": "24120001",
+        "email": "studenta@clubflow.test"
+      },
+      "cv": {
+        "id": "cv-A03",
+        "fileName": "CV_StudentA_A03.pdf",
+        "mimeType": "application/pdf",
+        "sizeBytes": 1024
+      },
+      "motivation": "I would like to contribute to the club through this position.",
+      "availabilitySlotIds": [
+        "slot-0900",
+        "slot-0920"
+      ],
+      "submittedAt": "2026-11-28T10:00:00+07:00",
+      "status": "rejected"
+    }
+  ]
+}

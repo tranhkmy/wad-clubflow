@@ -9,10 +9,16 @@ import { SchedulePage } from '../features/schedule/SchedulePage.jsx'
 
 import {
   CampaignRoute, CampaignEditorRoute, ApplyRoute, OwnApplicationsRoute, OwnApplicationRoute, NotificationsRoute,
+  InterviewSetupRoute, ApplicationReviewRoute, ResultsRoute, InterviewListRoute, InterviewDetailRoute,
 } from './FeatureRoutes.jsx'
 
 const screens = {
   '/exec/campaigns/current': CampaignEditorRoute,
+  '/exec/campaigns/current/interview-setup': InterviewSetupRoute,
+  '/exec/campaigns/current/applications': ApplicationReviewRoute,
+  '/exec/campaigns/current/results': ResultsRoute,
+  '/interviews': InterviewListRoute,
+  '/interviews/:interviewId': InterviewDetailRoute,
   '/exec/campaigns/current/schedule': SchedulePage,
   '/apply/:positionId': ApplyRoute,
   '/applications': OwnApplicationsRoute,

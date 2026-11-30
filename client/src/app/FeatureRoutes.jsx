@@ -2,6 +2,11 @@ import React, { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { PublicCampaign, CampaignEditor } from '../features/campaign/index.js'
 import { ApplicationForm, MyApplications, ApplicationDetail, ApplicantNotifications } from '../features/applicant/index.js'
+import { InterviewSetupScreen } from '../features/interview-setup/index.js'
+import { ApplicationReviewScreen } from '../features/review/index.js'
+import { InterviewListScreen, InterviewDetailScreen } from '../features/interviewer/index.js'
+import { ResultsScreen } from '../features/results/index.js'
+import '../features/tiene.css'
 import { useAuth } from '../features/auth/auth.jsx'
 import { api } from '../shared/api.js'
 
@@ -78,4 +83,47 @@ export function NotificationsRoute() {
   const { session } = useAuth()
   const { data, ...resource } = useResource('/api/notifications/mine', session.token)
   return <ApplicantNotifications {...resource} notifications={data?.notifications} />
+}
+
+// Campaign-scoped Executive resource: resolves the current campaign ID first, then loads the
+// resource under it. A missing campaign is an empty state, not an error.
+function useCampaignResource(suffix, token) {
+  const campaign = useResource(currentCampaign, token, true)
+  const id = campaign.data?.campaign?.id
+  const resource = useResource(id ? campaignPath(id) + suffix : null, token)
+  if (campaign.state === 'error') return { state: 'error', error: campaign.error, onRetry: campaign.onRetry, noCampaign: false, campaign: null }
+  if (campaign.state === 'ready' && !id) return { state: 'ready', data: null, campaign: null, noCampaign: true }
+  return { ...resource, campaign: campaign.data?.campaign ?? null, noCampaign: false }
+}
+
+export function InterviewSetupRoute() {
+  const { session } = useAuth()
+  const { data, campaign, ...resource } = useCampaignResource('/interview-setup', session.token)
+  const positions = campaign?.departments?.flatMap((department) => department.positions) ?? []
+  return <InterviewSetupScreen {...resource} setup={data?.setup} positions={positions} />
+}
+
+export function ApplicationReviewRoute() {
+  const { session } = useAuth()
+  const { data, campaign, ...resource } = useCampaignResource('/applications', session.token)
+  return <ApplicationReviewScreen {...resource} applications={data?.applications} campaignId={campaign?.id} />
+}
+
+export function ResultsRoute() {
+  const { session } = useAuth()
+  const { data, ...resource } = useCampaignResource('/results', session.token)
+  return <ResultsScreen {...resource} results={data?.applications} publishedAt={data?.publishedAt} campaignId={data?.campaignId} />
+}
+
+export function InterviewListRoute() {
+  const { session } = useAuth()
+  const { data, ...resource } = useResource('/api/interviews/mine', session.token)
+  return <InterviewListScreen {...resource} interviews={data?.interviews} />
+}
+
+export function InterviewDetailRoute() {
+  const { session } = useAuth()
+  const { interviewId } = useParams()
+  const { data, ...resource } = useResource('/api/interviews/' + encodeURIComponent(interviewId), session.token)
+  return <InterviewDetailScreen {...resource} interview={data?.interview} />
 }

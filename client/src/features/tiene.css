@@ -1,0 +1,120 @@
+/* Styles for Tiến's PA3 screens: interview setup, review, interviewer and results. */
+.tiene-screen {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.tiene-screen fieldset {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  border: 1px solid #9a9a9a;
+  padding: 0.75rem;
+}
+
+.tiene-screen legend {
+  font-weight: 600;
+  padding: 0 0.25rem;
+}
+
+.tiene-screen input,
+.tiene-screen select,
+.tiene-screen textarea {
+  max-width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+.tiene-screen textarea {
+  width: 100%;
+  min-height: 6rem;
+}
+
+.tiene-screen button,
+.tiene-screen .tiene-button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.5rem 0.9rem;
+}
+
+.tiene-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.tiene-table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 36rem;
+}
+
+.tiene-table th,
+.tiene-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.5rem;
+  border-bottom: 1px solid #c8c8c8;
+}
+
+.tiene-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+
+.tiene-toolbar > div {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.tiene-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.tiene-checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+}
+
+.tiene-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tiene-split {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+
+.tiene-drawer {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  border: 1px solid #9a9a9a;
+  padding: 1rem;
+}
+
+.tiene-cv {
+  width: 100%;
+  min-height: 22rem;
+  border: 1px solid #9a9a9a;
+}
+
+@media (min-width: 960px) {
+  .tiene-split {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
