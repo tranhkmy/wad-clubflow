@@ -369,3 +369,33 @@ proceed: Step 5. Client plumbing for my features.
 ```
 
 Scope: client/src/app/FeatureRoutes.jsx (route components only), new screen shells in client/src/features/{interview-setup,review,interviewer,results}/. No App.jsx registration (needs My's agreement), no move of shared components, no mock or docs/api change.
+
+## 2026-11-30 — C4, C7, C10, C11
+
+Tool: opencode, opencode-go/claude-haiku-5-5. Actual user request:
+
+```text
+Step 6. C4 interview setup (client/src/features/interview-setup/).
+- Build the form for interviewers per position, slots, rooms from the API list only, and one 15/20/30-minute duration.
+- Field errors beside each input. Map API 400 field names to inputs. Keep values after an error. Disable submit while pending.
+- Loading, retryable error, and empty states on every load.
+- Check: slow, error, and empty modes; no hard-coded room or interviewer data.
+- Rubric: criteria 1 and 4.
+Step 7. C7 application review (client/src/features/review/).
+- List with statistics, search (debounced), filter, sort, pagination, and CSV export. Counts derive from the returned rows.
+- Drawer with CV and statement beside the list. Internal note, Shortlist, and Reject change only that application.
+- Closing the drawer keeps filters. "Continue to Interview Scheduling" is enabled once one application is shortlisted.
+- Check: A01 and A02 stay independent. The drawer is readable at 360 px.
+- Rubric: criteria 1, 2, and 3.
+Step 8. C10 interviewer (client/src/features/interviewer/).
+- Assigned interviews only, and the CVs of those applications only.
+- One assessment per interview. Show the 409 message if a second submit is attempted.
+- Check: log a second assessment and confirm 409 is shown.
+- Rubric: criterion 1, the "assessments" part of the flow.
+Step 9. C11 results (client/src/features/results/, Executive side).
+- Pass or Fail for each application. Publish. Republish. Show RESULTS_PUBLISHED.
+- Check: A01 and A02 decisions are independent.
+- Applicant notification is Thuý's side of C11, so it is on the inherited list.
+```
+
+Scope: register the five Tiến routes in client/src/app/App.jsx (user confirmed My's agreement), build the C4, C7, C10 and C11 screens, shared feature CSS, and the verification and records for them. No contract or mock change; no commit.

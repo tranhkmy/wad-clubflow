@@ -146,3 +146,15 @@ The mock accepts Executive interview setup and review updates. Schedule generati
 The C4/C7 React screens still need to be connected and verified in the browser. See [integration checks](checks/pa3/MY-C4-C7-INTEGRATION.md).
 
 - 2026-11-30: Step 5. Added route components InterviewSetupRoute, ApplicationReviewRoute, ResultsRoute, InterviewListRoute and InterviewDetailRoute in client/src/app/FeatureRoutes.jsx, and screen shells for C4, C7, C10 and C11 under client/src/features/. The routes are NOT registered in App.jsx yet (needs My's agreement), so /exec/campaigns/current/interview-setup, /applications, /exec/campaigns/current/results, /interviews and /interviews/:interviewId still show the placeholder panel. Why: step 5 plumbing; screen content is steps 6 to 9.
+
+## 8. Tiến screens, steps 6-9 (2026-11-30)
+
+| Browser path | Access | Steps | Endpoints | Status |
+|---|---|---|---|---|
+| /exec/campaigns/current/interview-setup | Executive | C4 | GET/PUT /api/campaigns/:id/interview-setup; GET /api/campaigns/current | Built; browser checks not run |
+| /exec/campaigns/current/applications | Executive | C7 | GET /api/campaigns/:id/applications; GET /api/applications/:id; PATCH /api/applications/:id/review; GET /api/applications/:id/cv | Built; A03 missing from the mock review list |
+| /exec/campaigns/current/results | Executive | C11 | GET /api/campaigns/:id/results; PATCH /api/applications/:id/result; POST /api/campaigns/:id/results/publish | Built; results show application IDs only |
+| /interviews | Interviewer | C10 | GET /api/interviews/mine | Built |
+| /interviews/:interviewId | Interviewer | C10 | GET /api/interviews/:id; GET /api/applications/:id/cv; PUT /api/interviews/:id/assessment | Built |
+
+Not done: browser route checks (direct open, reload, Back, 360/768/1280 px), the four MOCK_MODE runs through the UI, W3C validation, and the mock gap for A03 in the review list. The UI cannot reach a fresh mock on port 3001 while PID 38440 holds it.

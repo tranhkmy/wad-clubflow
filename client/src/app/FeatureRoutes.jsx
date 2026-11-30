@@ -6,6 +6,7 @@ import { InterviewSetupScreen } from '../features/interview-setup/index.js'
 import { ApplicationReviewScreen } from '../features/review/index.js'
 import { InterviewListScreen, InterviewDetailScreen } from '../features/interviewer/index.js'
 import { ResultsScreen } from '../features/results/index.js'
+import '../features/tiene.css'
 import { useAuth } from '../features/auth/auth.jsx'
 import { api } from '../shared/api.js'
 
@@ -90,27 +91,28 @@ function useCampaignResource(suffix, token) {
   const campaign = useResource(currentCampaign, token, true)
   const id = campaign.data?.campaign?.id
   const resource = useResource(id ? campaignPath(id) + suffix : null, token)
-  if (campaign.state === 'error') return { state: 'error', error: campaign.error, onRetry: campaign.onRetry }
-  if (campaign.state === 'ready' && !id) return { state: 'ready', data: null, noCampaign: true }
-  return { ...resource, noCampaign: false }
+  if (campaign.state === 'error') return { state: 'error', error: campaign.error, onRetry: campaign.onRetry, noCampaign: false, campaign: null }
+  if (campaign.state === 'ready' && !id) return { state: 'ready', data: null, campaign: null, noCampaign: true }
+  return { ...resource, campaign: campaign.data?.campaign ?? null, noCampaign: false }
 }
 
 export function InterviewSetupRoute() {
   const { session } = useAuth()
-  const { data, ...resource } = useCampaignResource('/interview-setup', session.token)
-  return <InterviewSetupScreen {...resource} setup={data?.setup} />
+  const { data, campaign, ...resource } = useCampaignResource('/interview-setup', session.token)
+  const positions = campaign?.departments?.flatMap((department) => department.positions) ?? []
+  return <InterviewSetupScreen {...resource} setup={data?.setup} positions={positions} />
 }
 
 export function ApplicationReviewRoute() {
   const { session } = useAuth()
-  const { data, ...resource } = useCampaignResource('/applications', session.token)
-  return <ApplicationReviewScreen {...resource} applications={data?.applications} />
+  const { data, campaign, ...resource } = useCampaignResource('/applications', session.token)
+  return <ApplicationReviewScreen {...resource} applications={data?.applications} campaignId={campaign?.id} />
 }
 
 export function ResultsRoute() {
   const { session } = useAuth()
   const { data, ...resource } = useCampaignResource('/results', session.token)
-  return <ResultsScreen {...resource} results={data?.applications} publishedAt={data?.publishedAt} />
+  return <ResultsScreen {...resource} results={data?.applications} publishedAt={data?.publishedAt} campaignId={data?.campaignId} />
 }
 
 export function InterviewListRoute() {
