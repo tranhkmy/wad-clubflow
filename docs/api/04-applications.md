@@ -485,7 +485,7 @@ Content-Type: application/json
 
 ```http
 GET /api/campaigns/CF-2026-01/applications
-Authorization: Bearer {{token:studenta}}
+Authorization: Bearer {{token:studentA}}
 ```
 
 ```http
@@ -588,7 +588,7 @@ Content-Type: application/json
 
 ```http
 GET /api/applications/A01
-Authorization: Bearer {{token:studenta}}
+Authorization: Bearer {{token:studentA}}
 ```
 
 ```http
@@ -833,7 +833,7 @@ Content-Type: application/json
 
 ```http
 PATCH /api/applications/A01/review
-Authorization: Bearer {{token:studenta}}
+Authorization: Bearer {{token:studentA}}
 Content-Type: application/json
 
 {
@@ -947,3 +947,5 @@ Content-Type: application/json
 - 2026-11-29: Added a review proposal for closed/locked versus duplicate POST precedence, while keeping duplicate UI navigation through own GET and keeping clock/lifecycle approval explicit.
 
 - 2026-11-30: Finalized the Executive list/detail/review and protected-CV sections: added executable 400/401/403/404 examples, a labelled non-executable 409 CAMPAIGN_LOCKED shape, and noted that 403 is not applicable to a permitted CV read because each role can be authorized by ownership or assignment. Why: the contract checklist requires every endpoint's applicable error answers. Thuý's submission/own-read/A03 sections and the D3 precedence wording were left unchanged for her review; no mock/client behavior changed.
+
+- 2026-11-30: Build step 2a (Tien, Executive section only): changed the three wrong-role example tokens from {{token:studenta}} to {{token:studentA}} (GET applications list, GET application detail, PATCH review) so the checker resolves them against the FRONTEND account table. Why: the account name is studentA. Submission and own-read sections left unchanged for Thuy.

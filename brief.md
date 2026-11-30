@@ -309,3 +309,14 @@ Follow docs/api/ as the contract. Call only endpoints listed there. Do not edit 
 ```
 
 Scope: edit only docs/api/03-interview-setup.md and docs/api/05-schedule.md, plus the log files. No mock, client, FRONTEND, commit, build or live checker run.
+
+## 2026-11-30 - Implement pending fixes before step 3 (05 order, 04 tokens)
+
+Tool: opencode, opencode-go/claude-haiku-5-5. Actual user request:
+
+```text
+implement fixes before step 3
+ask for clarification if any
+```
+
+Scope given: fix the items left open before step 3 that are inside Tien's files or the schedule example order; ask about items in Thuy's files (02 startup state, decision C, APP-CLOSED move). Do not commit.

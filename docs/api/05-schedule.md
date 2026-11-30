@@ -14,14 +14,43 @@ Real overlap uses half-open intervals [startsAt,endsAt): adjacent interviews are
 
 **Mock progression (D2, team decision; not a product-owner answer).** The mock campaign starts open. A successful `POST .../schedule/generate` moves it to closed (applications stop; see 02). A successful `POST .../schedule/confirm` moves it to after-interviews, the state in which 06 and 07 run. An explicit `MOCK_NOW` disables this progression for manual checks. No test-clock or reset endpoint exists.
 
-## GET /api/campaigns/:campaignId/schedule
+## POST /api/campaigns/:campaignId/schedule/confirm - order step 1 (refused while open)
 
-Executive only; required campaignId, no body/query. 200 schedule. 401/403/404/500; no mutation or 409. Confirmation blockers also supply the summary and affected applications.
-
-### SCHEDULE-READ — after shortlist/generation scenario
+### SCHEDULE-CONFIRM-OPEN — refused, no mutation
 
 ```http
-GET /api/campaigns/CF-2026-01/schedule
+POST /api/campaigns/CF-2026-01/schedule/confirm
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "SCHEDULE_NOT_READY",
+    "message": "The schedule cannot be confirmed yet.",
+    "fields": {
+      "campaign": "Generate the schedule to close applications before confirmation."
+    }
+  }
+}
+```
+
+
+## POST /api/campaigns/:campaignId/schedule/generate
+
+Executive only, required campaignId, no body/query. Reads the saved interview setup (date/window/duration/slots/catalogues) and only shortlisted applications. The scheduling form saves any setup changes through the contracted setup PUT before this request; no second conflicting duration source.
+
+Sequentially pick the first available combination of time slot, qualified interviewer and selected available room. Resolved tie order (D5, November 30): shortlisted applications by submittedAt then id, slots chronologically, interviewers by id, rooms by id. Check both parties' availability and every reserved resource; fixed PA3 mock answers are permitted if they obey this rule. Empty inputs generate no fabricated data. Re-generation replaces the mutable draft, never a confirmed schedule.
+
+200 canonical schedule. 400 incomplete/invalid setup with matching setup fields; 401/403/404; 409 CAMPAIGN_LOCKED after confirmation; 500. Generate closes applications (D2): a successful generate makes acceptingApplications false (see 02), so no new submissions are accepted after it. Closure is then a precondition for confirmation.
+
+### SCHEDULE-GENERATE — A01/A02 shortlisted, A03 rejected
+
+```http
+POST /api/campaigns/CF-2026-01/schedule/generate
 Authorization: Bearer {{token:exec}}
 ```
 
@@ -87,32 +116,22 @@ Content-Type: application/json
     ],
     "conflicts": [],
     "confirmation": {
-      "canConfirm": false,
-      "blockers": [
-        {
-          "code": "CAMPAIGN_OPEN",
-          "applicationIds": [],
-          "message": "Applications are still open; generate the schedule to close them before confirmation."
-        }
-      ]
+      "canConfirm": true,
+      "blockers": []
     },
     "confirmedAt": null
   }
 }
 ```
 
-## POST /api/campaigns/:campaignId/schedule/generate
+## GET /api/campaigns/:campaignId/schedule
 
-Executive only, required campaignId, no body/query. Reads the saved interview setup (date/window/duration/slots/catalogues) and only shortlisted applications. The scheduling form saves any setup changes through the contracted setup PUT before this request; no second conflicting duration source.
+Executive only; required campaignId, no body/query. 200 schedule. 401/403/404/500; no mutation or 409. Confirmation blockers also supply the summary and affected applications.
 
-Sequentially pick the first available combination of time slot, qualified interviewer and selected available room. Resolved tie order (D5, November 30): shortlisted applications by submittedAt then id, slots chronologically, interviewers by id, rooms by id. Check both parties' availability and every reserved resource; fixed PA3 mock answers are permitted if they obey this rule. Empty inputs generate no fabricated data. Re-generation replaces the mutable draft, never a confirmed schedule.
-
-200 canonical schedule. 400 incomplete/invalid setup with matching setup fields; 401/403/404; 409 CAMPAIGN_LOCKED after confirmation; 500. Generate closes applications (D2): a successful generate makes acceptingApplications false (see 02), so no new submissions are accepted after it. Closure is then a precondition for confirmation.
-
-### SCHEDULE-GENERATE — A01/A02 shortlisted, A03 rejected
+### SCHEDULE-READ — after shortlist/generation scenario
 
 ```http
-POST /api/campaigns/CF-2026-01/schedule/generate
+GET /api/campaigns/CF-2026-01/schedule
 Authorization: Bearer {{token:exec}}
 ```
 
@@ -473,28 +492,6 @@ Executive only; required campaignId, no body/query. Rechecks CLOSED campaign, EV
 
 **After confirmation (D2, team assumption).** The 200 answer above is the state after the advance to after-interviews. Confirmation does not change `closesAt` or the interview date. Assessments (06) and results (07) stay usable by their assigned roles after confirmation, as the C10 and C11 rules require.
 
-### SCHEDULE-CONFIRM-OPEN — refused, no mutation
-
-```http
-POST /api/campaigns/CF-2026-01/schedule/confirm
-Authorization: Bearer {{token:exec}}
-```
-
-```http
-HTTP/1.1 409 Conflict
-Content-Type: application/json
-
-{
-  "error": {
-    "code": "SCHEDULE_NOT_READY",
-    "message": "The schedule cannot be confirmed yet.",
-    "fields": {
-      "campaign": "Generate the schedule to close applications before confirmation."
-    }
-  }
-}
-```
-
 ### SCHEDULE-CONFIRM — same campaign after closure, reviews/assignments valid
 
 Requires the agreed clock/lifecycle transition. Do not claim this happened just because the example appears later in this file.
@@ -585,3 +582,5 @@ Client exports its API-backed schedule table, not an uncontracted download endpo
 - 2026-11-30: Requested by Tien, file owned by My: added the D2 mock progression note and the after-confirm note, resolved the D5 tie-order wording, and replaced the "closure is not needed to generate" sentence with the closure-on-generate rule. Why: keep the schedule contract consistent with closure on generate. Not changed here and still inconsistent with D2: the CAMPAIGN_OPEN blockers and "Applications must close before confirmation" messages in the generate, validate, save and confirm-open examples, and the ALREADY_CONFIRMED shape in the confirm example. My to resolve.
 
 - 2026-11-30: Build step 2 and blocker fix (requested by Tien): reworded the pre-generate CAMPAIGN_OPEN blocker to say that generating closes applications (D2); generate and save answers now have canConfirm true and no blockers; the validate answer keeps only APPLICANT_OVERLAP; the confirm answer's ALREADY_CONFIRMED blocker became an empty list; the confirm-open field message matches D2; added the executable SETUP-SAVE-409-SLOT-CHANGE example moved from 03 after generate. Not changed: example order. SCHEDULE-CONFIRM-OPEN still sits after GENERATE in this file, so a single fresh-mock run would not produce its 409; reordering is pending.
+
+- 2026-11-30: Build step 2b (requested by Tien, file owned by My): reordered the schedule examples into the one-run order: SCHEDULE-CONFIRM-OPEN (409 while open) before generate; SCHEDULE-GENERATE closes applications; SCHEDULE-READ moved after generate and now shows canConfirm true with no blockers (its pre-generate CAMPAIGN_OPEN blocker was removed); then SETUP-SAVE-409-SLOT-CHANGE, VALIDATE-CONFLICT, SAVE and SCHEDULE-CONFIRM. Why: under D2 an open-campaign blocker is only valid before generate, and the one-run order must not confirm before generate. Not moved: APP-CLOSED is still in 04 (Thuy's file) and is not yet in this sequence. No field, status or 409 example changed beyond the READ blocker.
