@@ -209,3 +209,76 @@ Task: edit only these three files
 ```
 
 Scope: edit only docs/api/03-interview-setup.md, 06-interviews.md and 07-results.md for 400/401/403/404 examples, the PUT setup 400 rules and a proposed notes limit. No mock, client or commit changes authorised.
+
+## 2026-11-30 — Finalize Tiến contracts and shared decisions
+
+Tool: opencode, opencode/deepseek-v4.1-flash-free
+
+```text
+Read AGENTS.md, docs/api/README.md, docs/api/03-interview-setup.md,
+docs/api/04-applications.md (Executive review and CV sections only),
+docs/api/06-interviews.md, docs/api/07-results.md,
+docs/planning/CONTRACT-INTEGRATION.md,
+docs/handoffs/thuy/EXAMPLE-LEDGER.md and FRONTEND.md.
+Follow docs/api/README.md as the convention source.
+
+Task: settle the shared decisions and finalize only Tiến's contract resources.
+Apply these confirmed resolutions:
+- D2 clock: the mock starts open, advances to closed on
+  POST /api/campaigns/:id/schedule/generate, and to after-interviews on
+  POST /api/campaigns/:id/schedule/confirm. Explicit MOCK_NOW disables this
+  progression. Do not invent a test-clock or reset endpoint.
+- D3 duplicate: closed/locked 409 before duplicate lookup; the UI opens an
+  existing application via GET.
+- D4 slot change: reject with 409 CONFLICT; no silent migration.
+- D5 tie order: submittedAt then id; slots chronological; interviewer id; room id.
+- D6: completion is server time >= endsAt; notes 1-1000 trimmed characters;
+  identical retry returns 200, a different second assessment returns 409.
+- D7: a screened-out application needs a decision but no interview/assessment;
+  identical republish returns the same 200; post-publish edits return
+  RESULTS_PUBLISHED; unpublished edits are allowed.
+- D8 product-owner wording: no post was supplied. Keep neutral wording and mark
+  it PENDING. Do not invent a link or an answer.
+
+Edit only:
+- docs/api/03-interview-setup.md
+- docs/api/04-applications.md, Executive review and CV sections only
+  (do not change Thuý's submission/own-read/A03 sections)
+- docs/api/06-interviews.md
+- docs/api/07-results.md
+- docs/api/README.md only if precedence or error wording changes
+- shared decision records: docs/planning/CONTRACT-INTEGRATION.md,
+  docs/handoffs/thuy/EXAMPLE-LEDGER.md and FRONTEND.md section 5; mark these
+  as proposed for My/Thuý review.
+
+Constraints:
+- Follow docs/api/README.md exactly; keep endpoint paths, role names and error
+  codes unchanged.
+- Do not edit mock/ or client/.
+- Do not change 02-campaigns.md, 05-schedule.md or 08-notifications.md. List the
+  cross-file changes My/Thuý must make instead (02 draft-vs-published lifecycle,
+  05 CONFIRM-OPEN/VALIDATE-CONFLICT blockers, 04 APP-CLOSED move).
+- Do not invent product behavior or owner citations; mark unresolved items PENDING.
+- Every endpoint needs a success example and each applicable 409, or a clearly
+  labelled non-executable shape when the scripted clock cannot produce it honestly.
+- Add a dated line under ## Changes in every file you edit, saying what changed
+  and why.
+- Do not commit, amend, push or create a branch.
+
+Done when:
+1. Each changed file lists fields, limits, success and applicable error answers.
+2. Field names match the planned mock fixture (mock/data/scheduling.json) where
+   they overlap.
+3. The ledger proves one ordered fresh-mock story: open submissions -> generate
+   (closed) -> confirm (after interviews) -> assessments -> publication, with
+   A01 and A02 independent.
+4. A static cross-file pass finds no endpoint missing from README, no example
+   for an unlisted endpoint, and no leftover D8 claim.
+5. No mock/client files changed; the build and the live checker are not run here.
+
+At the end, list every changed file with line ranges, the decisions you applied,
+and each item still PENDING or needing another owner. Record this task in
+brief.md and AI-LOG.md with Changed, Rejected and the checks actually run.
+```
+
+Scope: finalize only docs/api/03-interview-setup.md, the Executive/CV sections of docs/api/04-applications.md, docs/api/06-interviews.md and docs/api/07-results.md; update docs/api/README.md, docs/planning/CONTRACT-INTEGRATION.md, docs/handoffs/thuy/EXAMPLE-LEDGER.md and FRONTEND.md section 5; list the cross-file 02/05/04/08 changes for My/Thuý. No mock, client, commit, build or live checker run.
