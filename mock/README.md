@@ -1,13 +1,14 @@
 # ClubFlow mock workspace
 
-**Status:** Directory setup only. `server.mjs` is not implemented. No request can be sent here yet.
+Run `node mock/server.mjs` using Node. The server uses port 3001 by default, reads fixtures from `data/` and resets in-memory schedule changes on restart.
 
-After the reviewed contract has its separately authorized commit, implement `server.mjs` using Node built-ins only and fixtures in `data/`. Required configuration: PORT (default 3001), MOCK_MODE normal/slow/error/empty, stable tokens, in-memory mutations reset on restart and method/path/status request logs. Use the supplied checker against a freshly started server; do not change contracts silently to match code.
+`MOCK_MODE` supports normal, slow, error and empty. Sign-in remains available in error mode. Use `MOCK_NOW` with an ISO timestamp to reproduce a specific fixture date. Without it, the server uses the current clock.
 
-Ownership and acceptance checks: [TEAM-WORK.md](../docs/planning/TEAM-WORK.md).
+The current fixture contains a published campaign, a saved C4 setup and two shortlisted C7 records. The mock exposes login, current campaign, interview-setup read and the five scheduling operations. Current campaign and setup reads reflect the confirmation lock. The fixture assumes earlier steps have already run. The campaign and application handlers, setup writes, role-specific confirmed projections, results and notifications remain team integration work.
 
 ## Changes
 
-- 2026-11-29: Added workspace instructions and an empty data directory during setup; no server or fixture behavior implemented.
+- 2026-11-29 — Established the PA3 mock directory during scaffolding.
+- 2026-11-29 — Added stable demo sign-in, the scheduling fixture and mock handlers. Added an optional test clock to cover the open and closed confirmation paths using separate runs.
 
-- 2026-11-29: Updated the work-allocation link after moving planning documents; no mock behavior or fixture changes.
+- 2026-11-29 — Connected the merged Thuý screens to fixture-backed Applicant reads: own applications, own detail, interview slots and empty notifications. Only the owner receives their confirmed interview projection. Write handlers and CV/result publication integration remain pending.
