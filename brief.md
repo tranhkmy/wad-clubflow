@@ -296,3 +296,16 @@ Follow docs/api/ as the contract for this task. Call only endpoints listed there
 ```
 
 Scope: edit only docs/api/02-campaigns.md, docs/api/05-schedule.md, FRONTEND.md section 5 and its Changes, and docs/planning/CONTRACT-INTEGRATION.md; log files for this task. No mock, client, commit, build or live checker run.
+
+## 2026-11-30 - Blocker fix in 05 and step 2 (setup 409 moved to 05)
+
+Tool: opencode, opencode-go/claude-haiku-5-5. Actual user request:
+
+```text
+Follow docs/api/ as the contract. Call only endpoints listed there. Do not edit mock/ or any client file. Do not commit.
+1. docs/api/05-schedule.md (My's file, requested by Tien): fix the blocker text to match D2 (closure on generate). Keep CAMPAIGN_OPEN only in the pre-generate read; generate and save answers return canConfirm true with no blockers; the validate answer keeps only APPLICANT_OVERLAP; replace the ALREADY_CONFIRMED blocker in the confirm answer with an empty list; make the confirm-open field message match D2. Add a dated Changes line. Do not reorder examples in this step.
+2. docs/api/03-interview-setup.md (step 2): move the executable SETUP-SAVE-409-SLOT-CHANGE request to 05-schedule.md after schedule generation (D4); keep a labelled non-executable 409 shape in 03 pointing to 05. No setup schema change. Confirm token names match the FRONTEND account table. Add a dated Changes line.
+3. Check that every http answer in the edited files parses as JSON and that the files keep CRLF.
+```
+
+Scope: edit only docs/api/03-interview-setup.md and docs/api/05-schedule.md, plus the log files. No mock, client, FRONTEND, commit, build or live checker run.

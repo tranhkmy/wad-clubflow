@@ -92,7 +92,7 @@ Content-Type: application/json
         {
           "code": "CAMPAIGN_OPEN",
           "applicationIds": [],
-          "message": "Applications must close before confirmation."
+          "message": "Applications are still open; generate the schedule to close them before confirmation."
         }
       ]
     },
@@ -178,19 +178,71 @@ Content-Type: application/json
     ],
     "conflicts": [],
     "confirmation": {
-      "canConfirm": false,
-      "blockers": [
-        {
-          "code": "CAMPAIGN_OPEN",
-          "applicationIds": [],
-          "message": "Applications must close before confirmation."
-        }
-      ]
+      "canConfirm": true,
+      "blockers": []
     },
     "confirmedAt": null
   }
 }
 ```
+
+### SETUP-SAVE-409-SLOT-CHANGE — moved from 03; requested slots already referenced (runs after generate)
+
+```http
+PUT /api/campaigns/CF-2026-01/interview-setup
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{
+  "interviewDate": "2026-12-01",
+  "windowStart": "09:20",
+  "windowEnd": "10:00",
+  "slotDurationMinutes": 20,
+  "selectedRoomIds": [
+    "R01",
+    "R02"
+  ],
+  "interviewerAssignments": [
+    {
+      "interviewerId": "int-content",
+      "positionIds": [
+        "content-member",
+        "design-member"
+      ],
+      "availabilitySlotIds": [
+        "slot-0920",
+        "slot-0940"
+      ]
+    },
+    {
+      "interviewerId": "int-comms",
+      "positionIds": [
+        "communications-member"
+      ],
+      "availabilitySlotIds": [
+        "slot-0920",
+        "slot-0940"
+      ]
+    }
+  ]
+}
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "CONFLICT",
+    "message": "This setup change would invalidate existing application availability or schedule references.",
+    "fields": {
+      "windowStart": "This change would remove slots already selected by applicants or used by the schedule."
+    }
+  }
+}
+```
+
 
 ## POST /api/campaigns/:campaignId/schedule/validate
 
@@ -298,11 +350,6 @@ Content-Type: application/json
       "canConfirm": false,
       "blockers": [
         {
-          "code": "CAMPAIGN_OPEN",
-          "applicationIds": [],
-          "message": "Applications must close before confirmation."
-        },
-        {
           "code": "APPLICANT_OVERLAP",
           "applicationIds": [
             "A01",
@@ -408,14 +455,8 @@ Content-Type: application/json
     ],
     "conflicts": [],
     "confirmation": {
-      "canConfirm": false,
-      "blockers": [
-        {
-          "code": "CAMPAIGN_OPEN",
-          "applicationIds": [],
-          "message": "Applications must close before confirmation."
-        }
-      ]
+      "canConfirm": true,
+      "blockers": []
     },
     "confirmedAt": null
   }
@@ -448,7 +489,7 @@ Content-Type: application/json
     "code": "SCHEDULE_NOT_READY",
     "message": "The schedule cannot be confirmed yet.",
     "fields": {
-      "campaign": "Applications must close before confirmation."
+      "campaign": "Generate the schedule to close applications before confirmation."
     }
   }
 }
@@ -526,13 +567,7 @@ Content-Type: application/json
     "conflicts": [],
     "confirmation": {
       "canConfirm": false,
-      "blockers": [
-        {
-          "code": "ALREADY_CONFIRMED",
-          "applicationIds": [],
-          "message": "Schedule is already confirmed and read-only."
-        }
-      ]
+      "blockers": []
     },
     "confirmedAt": "2026-11-30T18:05:00+07:00"
   }
@@ -548,3 +583,5 @@ Client exports its API-backed schedule table, not an uncontracted download endpo
 - 2026-11-29: Added My-assigned read/generate/validate/save/confirm draft, true resource overlaps, first-available ordering proposal and explicit C9 gates. Date/slot settings reuse C4. Clock transition and deterministic tie order require team review; no algorithm/mock/client implemented.
 
 - 2026-11-30: Requested by Tien, file owned by My: added the D2 mock progression note and the after-confirm note, resolved the D5 tie-order wording, and replaced the "closure is not needed to generate" sentence with the closure-on-generate rule. Why: keep the schedule contract consistent with closure on generate. Not changed here and still inconsistent with D2: the CAMPAIGN_OPEN blockers and "Applications must close before confirmation" messages in the generate, validate, save and confirm-open examples, and the ALREADY_CONFIRMED shape in the confirm example. My to resolve.
+
+- 2026-11-30: Build step 2 and blocker fix (requested by Tien): reworded the pre-generate CAMPAIGN_OPEN blocker to say that generating closes applications (D2); generate and save answers now have canConfirm true and no blockers; the validate answer keeps only APPLICANT_OVERLAP; the confirm answer's ALREADY_CONFIRMED blocker became an empty list; the confirm-open field message matches D2; added the executable SETUP-SAVE-409-SLOT-CHANGE example moved from 03 after generate. Not changed: example order. SCHEDULE-CONFIRM-OPEN still sits after GENERATE in this file, so a single fresh-mock run would not produce its 409; reordering is pending.
