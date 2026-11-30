@@ -124,6 +124,37 @@ Content-Type: application/json
 }
 ```
 
+## POST /api/campaigns/:campaignId/applications — closed campaign after generation (moved from 04)
+
+### APP-CLOSED — after generation, no mutation (D3: closure is reported before duplicate lookup)
+
+Runs after SCHEDULE-GENERATE closes applications (D2). studentA already has the Design application A03 from APP-NEW in 04-applications.md, so this request also tests D3: the closed campaign is reported before the duplicate check.
+
+```sh
+curl -i http://localhost:3001/api/campaigns/CF-2026-01/applications \
+  -H "Authorization: Bearer {{token:studentA}}" \
+  -F "positionId=design-member" \
+  -F "fullName=Student A" \
+  -F "studentId=24120001" \
+  -F "email=studenta@clubflow.test" \
+  -F "motivation=I would like to contribute to the club through this position." \
+  -F 'availabilitySlotIds=["slot-0900","slot-0920"]' \
+  -F "cv=@{{file:cv.pdf:1KB}};type=application/pdf"
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "CAMPAIGN_CLOSED",
+    "message": "This campaign is closed for applications.",
+    "fields": {}
+  }
+}
+```
+
 ## GET /api/campaigns/:campaignId/schedule
 
 Executive only; required campaignId, no body/query. 200 schedule. 401/403/404/500; no mutation or 409. Confirmation blockers also supply the summary and affected applications.
@@ -533,7 +564,7 @@ Content-Type: application/json
         "slotId": "slot-0900",
         "startsAt": "2026-12-01T09:00:00+07:00",
         "endsAt": "2026-12-01T09:20:00+07:00",
-        "status": "proposed",
+        "status": "confirmed",
         "reason": null
       },
       {
@@ -557,7 +588,7 @@ Content-Type: application/json
         "slotId": "slot-0920",
         "startsAt": "2026-12-01T09:20:00+07:00",
         "endsAt": "2026-12-01T09:40:00+07:00",
-        "status": "proposed",
+        "status": "confirmed",
         "reason": null
       }
     ],
@@ -584,3 +615,5 @@ Client exports its API-backed schedule table, not an uncontracted download endpo
 - 2026-11-30: Build step 2 and blocker fix (requested by Tien): reworded the pre-generate CAMPAIGN_OPEN blocker to say that generating closes applications (D2); generate and save answers now have canConfirm true and no blockers; the validate answer keeps only APPLICANT_OVERLAP; the confirm answer's ALREADY_CONFIRMED blocker became an empty list; the confirm-open field message matches D2; added the executable SETUP-SAVE-409-SLOT-CHANGE example moved from 03 after generate. Not changed: example order. SCHEDULE-CONFIRM-OPEN still sits after GENERATE in this file, so a single fresh-mock run would not produce its 409; reordering is pending.
 
 - 2026-11-30: Build step 2b (requested by Tien, file owned by My): reordered the schedule examples into the one-run order: SCHEDULE-CONFIRM-OPEN (409 while open) before generate; SCHEDULE-GENERATE closes applications; SCHEDULE-READ moved after generate and now shows canConfirm true with no blockers (its pre-generate CAMPAIGN_OPEN blocker was removed); then SETUP-SAVE-409-SLOT-CHANGE, VALIDATE-CONFLICT, SAVE and SCHEDULE-CONFIRM. Why: under D2 an open-campaign blocker is only valid before generate, and the one-run order must not confirm before generate. Not moved: APP-CLOSED is still in 04 (Thuy's file) and is not yet in this sequence. No field, status or 409 example changed beyond the READ blocker.
+
+- 2026-11-30: Confirmed assignment status is now "confirmed" in SCHEDULE-CONFIRM (was "proposed" on 2 rows), because the schedule state is confirmed after the 200 answer. Added APP-CLOSED after SCHEDULE-GENERATE (moved from 04, where it could not run in order): the closed POST returns 409 CAMPAIGN_CLOSED while studentA already has A03 from APP-NEW, which proves D3 precedence. No other field, status or endpoint changed.

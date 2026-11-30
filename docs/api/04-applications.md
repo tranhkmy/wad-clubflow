@@ -210,7 +210,7 @@ All fields required. Client rejects non-PDF/oversize/overlong statement before s
 
 Success 201 `{application:Application,created:true}`. Duplicate authenticated user + campaign + position returns 200 `{application:existingApplication,created:false}`; no overwrites of CV, statement, availability or status. Client opens existing record instead. No quota-reached submission cap is introduced.
 
-Errors: 400 VALIDATION_ERROR with fields; 401 missing/invalid token; 403 wrong role; 404 invisible/absent campaign or unknown position; 409 CAMPAIGN_CLOSED for new submission outside accepting window or CAMPAIGN_LOCKED after C9; 500 error mode. Proposed precedence for integration review: authenticate/authorize, reject closed/locked new POST requests, validate form fields, then detect an open-campaign duplicate. The UI opens an existing own application via GET before posting again. Final precedence still needs group review. The UI can look up an existing application before posting again; the final server policy must be agreed before implementation.
+Errors: 400 VALIDATION_ERROR with fields; 401 missing/invalid token; 403 wrong role; 404 invisible/absent campaign or unknown position; 409 CAMPAIGN_CLOSED for new submission outside accepting window or CAMPAIGN_LOCKED after C9; 500 error mode. Precedence (D3, team technical decision, 2026-11-30): authenticate/authorize, reject closed/locked new POST requests with 409 before any duplicate lookup, validate form fields, then detect an open-campaign duplicate. The UI opens an existing own application via GET before posting again.
 
 ### APP-DUPLICATE — open campaign, A01 exists
 
@@ -349,34 +349,9 @@ Content-Type: application/json
 }
 ```
 
-### APP-CLOSED — separate closed-campaign scenario, no mutation
+### APP-CLOSED — moved to 05-schedule.md
 
-Requires a new application attempt: in this scenario A03 does not already exist. The proposed closed-before-duplicate POST policy makes closure explicit, while the UI opens existing records via GET. The integrated ledger still must provide an actual clock/closure transition before this request. No reset/clock/close endpoint is invented to conceal that dependency.
-
-```sh
-curl -i http://localhost:3001/api/campaigns/CF-2026-01/applications \
-  -H "Authorization: Bearer {{token:studentA}}" \
-  -F "positionId=design-member" \
-  -F "fullName=Student A" \
-  -F "studentId=24120001" \
-  -F "email=studenta@clubflow.test" \
-  -F "motivation=I would like to contribute to the club through this position." \
-  -F 'availabilitySlotIds=["slot-0900","slot-0920"]' \
-  -F "cv=@{{file:cv.pdf:1KB}};type=application/pdf"
-```
-
-```http
-HTTP/1.1 409 Conflict
-Content-Type: application/json
-
-{
-  "error": {
-    "code": "CAMPAIGN_CLOSED",
-    "message": "This campaign is closed for applications.",
-    "fields": {}
-  }
-}
-```
+The closed-campaign POST runs in 05-schedule.md after SCHEDULE-GENERATE closes applications (D2), so the one-run order reaches it in a closed campaign. It is not repeated here.
 
 ### After C9/C11 (non-executable shape example)
 
@@ -395,7 +370,7 @@ Actual assignment/result values require the shared schedule/publication resource
   },
   "result": {
     "decision": "pass",
-    "publishedAt": "2026-12-01T14:00:00+07:00"
+    "publishedAt": "2026-12-01T10:05:00+07:00"
   }
 }
 ```
@@ -404,7 +379,7 @@ Actual assignment/result values require the shared schedule/publication resource
 
 Added at the user's request alongside Thuý's own-view definitions. Executive responses below are a separate projection; never reuse them directly as Applicant/Interviewer response serializers.
 
-**Section status (2026-11-30): the Executive list/detail/review and protected-CV endpoints below are finalized for implementation. Thuý's submission/own-read/A03 sections and the D3 precedence sentence still await her edit; see the integration record.**
+**Section status (2026-11-30): the Executive list/detail/review and protected-CV endpoints below are finalized for implementation. Thuý's submission/own-read/A03 sections and the D3 precedence sentence was updated 2026-11-30 (see Changes). Thuy still reviews these sections.**
 
 ### GET /api/campaigns/:campaignId/applications
 
@@ -949,3 +924,5 @@ Content-Type: application/json
 - 2026-11-30: Finalized the Executive list/detail/review and protected-CV sections: added executable 400/401/403/404 examples, a labelled non-executable 409 CAMPAIGN_LOCKED shape, and noted that 403 is not applicable to a permitted CV read because each role can be authorized by ownership or assignment. Why: the contract checklist requires every endpoint's applicable error answers. Thuý's submission/own-read/A03 sections and the D3 precedence wording were left unchanged for her review; no mock/client behavior changed.
 
 - 2026-11-30: Build step 2a (Tien, Executive section only): changed the three wrong-role example tokens from {{token:studenta}} to {{token:studentA}} (GET applications list, GET application detail, PATCH review) so the checker resolves them against the FRONTEND account table. Why: the account name is studentA. Submission and own-read sections left unchanged for Thuy.
+
+- 2026-11-30: Moved the closed-campaign POST example (APP-CLOSED) out of this file into 05-schedule.md, after schedule generation (D2), so the one-run order sees a closed campaign. Applied D3 to the submission precedence sentence (closed/locked 409 before duplicate lookup). Aligned the non-executable own-result shape publishedAt from 14:00 to 10:05 (1 occurrence(s)) to match 07-results.md. Why: the sentence and timeline must match the decided policy and clock. No status or field changed in Thuy's submission sections.

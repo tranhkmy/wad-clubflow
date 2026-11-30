@@ -113,7 +113,7 @@ Executive only. Required campaignId string; no query/body. Used to load saved dr
 
 Success 200 uses the same envelope. Errors: 401 missing/invalid token; 403 wrong role; 404 unknown campaign; 500 error mode.
 
-### CAM-READ-DRAFT — editable draft scenario
+### CAM-READ-DRAFT — Executive read of the published, open startup campaign
 
 ```http
 GET /api/campaigns/CF-2026-01
@@ -136,8 +136,8 @@ Content-Type: application/json
     "opensAt": "2026-11-20T00:00:00+07:00",
     "closesAt": "2026-11-30T18:00:00+07:00",
     "instructions": "Submit a PDF CV, a motivation statement and your available interview slots.",
-    "status": "draft",
-    "acceptingApplications": false,
+    "status": "published",
+    "acceptingApplications": true,
     "scheduleConfirmed": false,
     "departments": [
       {
@@ -200,9 +200,9 @@ Unknown/read-only fields or invalid types/IDs/dates return 400. Field paths incl
 
 Errors: 400 VALIDATION_ERROR with fields; 401 missing/invalid token; 403 wrong role; 409 CAMPAIGN_LOCKED after C9; 500 error mode. No 404 for absence, because this method creates a draft. Published/unconfirmed save behavior is explicitly unresolved: finalize it before implementing this endpoint.
 
-### CAM-SAVE — editable draft scenario
+### CAM-SAVE — non-executable: needs a saved draft (startup campaign is published)
 
-```http
+```text
 PUT /api/campaigns/current
 Authorization: Bearer {{token:exec}}
 Content-Type: application/json
@@ -258,7 +258,7 @@ Content-Type: application/json
 }
 ```
 
-```http
+```text
 HTTP/1.1 200 OK
 Content-Type: application/json
 
@@ -402,14 +402,14 @@ Executive only. Required campaignId string, no query/body. Validates the saved d
 
 Success 200 envelope has status published. Errors: 400 VALIDATION_ERROR for incomplete/invalid publication fields; 401 missing/invalid token; 403 wrong role; 404 unknown campaign; 409 CAMPAIGN_LOCKED after C9; 500 error mode. Repeated publish and published-edit behavior remain product/integration decisions, not an invented publish-once rule.
 
-### CAM-PUBLISH — complete saved draft scenario
+### CAM-PUBLISH — non-executable: needs a saved draft (startup campaign is published)
 
-```http
+```text
 POST /api/campaigns/CF-2026-01/publish
 Authorization: Bearer {{token:exec}}
 ```
 
-```http
+```text
 HTTP/1.1 200 OK
 Content-Type: application/json
 
@@ -500,3 +500,5 @@ HTTP 400 body below requires a corresponding incomplete saved-draft precondition
 - 2026-11-29: Updated status references because My/Tiến resource drafts now exist; campaign schema/examples unchanged. Final lifecycle and owner review remain pending.
 
 - 2026-11-30: Added the closure note and the acceptingApplications definition: applications close on schedule generation (team assumption D2, requested by Tien), and closesAt is the advertised deadline rather than the closing trigger. Why: a single fixed mock clock cannot show the campaign as open and closed under the same closesAt rule without a timeline contradiction. No example, endpoint or field name changed.
+
+- 2026-11-30: Lifecycle alignment with the startup published/open campaign (CONTRACT-INTEGRATION item 1, D2). CAM-READ-DRAFT now reads the published startup campaign as Executive (status published, acceptingApplications true). CAM-SAVE and CAM-PUBLISH need a saved draft, which a fresh startup does not have, so their fences are text and their headings say non-executable; request and answer bodies are unchanged. Still open: no executable 200 example exists for PUT /api/campaigns/current or POST /api/campaigns/:campaignId/publish until the team decides whether a published campaign can be edited or republished. Why: a fresh one-run mock cannot produce a draft. No endpoint, field or status rule changed.

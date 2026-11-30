@@ -39,22 +39,22 @@ Content-Type: application/json
       "id": "N03",
       "applicationId": "A03",
       "kind": "application_result",
-      "message": "…",
-      "createdAt": "2026-12-01T14:00:00+07:00"
+      "message": "The result for application A03 has been published. Open it to view the decision.",
+      "createdAt": "2026-12-01T10:05:00+07:00"
     },
     {
       "id": "N02",
       "applicationId": "A02",
       "kind": "application_result",
-      "message": "…",
-      "createdAt": "2026-12-01T14:00:00+07:00"
+      "message": "The result for application A02 has been published. Open it to view the decision.",
+      "createdAt": "2026-12-01T10:05:00+07:00"
     },
     {
       "id": "N01",
       "applicationId": "A01",
       "kind": "application_result",
-      "message": "…",
-      "createdAt": "2026-12-01T14:00:00+07:00"
+      "message": "The result for application A01 has been published. Open it to view the decision.",
+      "createdAt": "2026-12-01T10:05:00+07:00"
     }
   ]
 }
@@ -110,7 +110,7 @@ Content-Type: application/json
     },
     "result": {
       "decision": "pass",
-      "publishedAt": "2026-12-01T14:00:00+07:00"
+      "publishedAt": "2026-12-01T10:05:00+07:00"
     }
   }
 }
@@ -129,3 +129,7 @@ Content-Type: application/json
 - 2026-11-29: Updated documentation links for the PA3 folder reorganization; endpoints, schemas, permissions and executable example contents unchanged.
 
 - 2026-11-29: Aligned applicant post-publication reads with My/Tiến draft resources: three own notifications and A01's own confirmed interview/result; no private notes/unpublished values. Exact notification text remains owner review.
+
+- 2026-11-30: Aligned the notification createdAt and own-result publishedAt from 14:00 to 10:05 (4 occurrence(s)) to match the publication time in 07-results.md (RESULTS-PUBLISH). Why: one timeline on every screen. Notification message values remain the neutral placeholder; product-owner wording (D8) is still pending and no owner answer was supplied. No endpoint, field or permission changed.
+
+- 2026-11-30: Replaced the three placeholder message values (an ellipsis character) with neutral, factual text naming the application and that its result is published (N01 for A01, N02 for A02, N03 for A03). Why: a placeholder cannot be checked in the UI. The text claims no decision and no owner wording; product-owner wording (D8) is still pending and must replace it when answered. No endpoint, field, permission or timestamp changed.
