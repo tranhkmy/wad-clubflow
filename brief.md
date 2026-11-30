@@ -282,3 +282,56 @@ brief.md and AI-LOG.md with Changed, Rejected and the checks actually run.
 ```
 
 Scope: finalize only docs/api/03-interview-setup.md, the Executive/CV sections of docs/api/04-applications.md, docs/api/06-interviews.md and docs/api/07-results.md; update docs/api/README.md, docs/planning/CONTRACT-INTEGRATION.md, docs/handoffs/thuy/EXAMPLE-LEDGER.md and FRONTEND.md section 5; list the cross-file 02/05/04/08 changes for My/Thuý. No mock, client, commit, build or live checker run.
+
+## 2026-11-30 - Closure note in 02, progression notes in 05, step 1 decisions
+
+Tool: opencode, opencode-go/claude-haiku-5-5. Actual user request:
+
+```text
+Follow docs/api/ as the contract for this task. Call only endpoints listed there. Do not edit mock/ or any client file. Do not commit.
+1. docs/api/02-campaigns.md: add the closure note. Applications close when the Executive generates the schedule; closesAt stays the advertised deadline; acceptingApplications is false from generate onward. Add a dated Changes line.
+2. docs/api/05-schedule.md (My's file, requested by Tien): add the D2 mock progression note (generate closes; confirm advances to after-interviews; MOCK_NOW disables progression), resolve the D5 tie-order wording, and add the after-confirm note. Add a dated Changes line. Do not change statuses or fields in the examples.
+3. Record decisions B, C and D in FRONTEND.md section 5 and docs/planning/CONTRACT-INTEGRATION.md as team assumptions with no product-owner post cited.
+4. Check: git diff -- docs/api mock shows only the files named above; CRLF is kept; no replacement characters. If an example still contradicts the closure rule, report it; do not silently rewrite it.
+```
+
+Scope: edit only docs/api/02-campaigns.md, docs/api/05-schedule.md, FRONTEND.md section 5 and its Changes, and docs/planning/CONTRACT-INTEGRATION.md; log files for this task. No mock, client, commit, build or live checker run.
+
+## 2026-11-30 - Blocker fix in 05 and step 2 (setup 409 moved to 05)
+
+Tool: opencode, opencode-go/claude-haiku-5-5. Actual user request:
+
+```text
+Follow docs/api/ as the contract. Call only endpoints listed there. Do not edit mock/ or any client file. Do not commit.
+1. docs/api/05-schedule.md (My's file, requested by Tien): fix the blocker text to match D2 (closure on generate). Keep CAMPAIGN_OPEN only in the pre-generate read; generate and save answers return canConfirm true with no blockers; the validate answer keeps only APPLICANT_OVERLAP; replace the ALREADY_CONFIRMED blocker in the confirm answer with an empty list; make the confirm-open field message match D2. Add a dated Changes line. Do not reorder examples in this step.
+2. docs/api/03-interview-setup.md (step 2): move the executable SETUP-SAVE-409-SLOT-CHANGE request to 05-schedule.md after schedule generation (D4); keep a labelled non-executable 409 shape in 03 pointing to 05. No setup schema change. Confirm token names match the FRONTEND account table. Add a dated Changes line.
+3. Check that every http answer in the edited files parses as JSON and that the files keep CRLF.
+```
+
+Scope: edit only docs/api/03-interview-setup.md and docs/api/05-schedule.md, plus the log files. No mock, client, FRONTEND, commit, build or live checker run.
+
+## 2026-11-30 - Implement pending fixes: 05 order, 04 tokens
+
+Tool: opencode, opencode-go/claude-haiku-5-5. Actual user request:
+
+```text
+implement fixes before step 3
+ask for clarification if any
+```
+
+Scope given: fix the items left open before step 3 that are inside Tien's files or the schedule example order; ask about items in Thuy's files (02 startup state, decision C, APP-CLOSED move). Do not commit.
+
+## 2026-11-30 - 06 and 07 contract, Executive 04 and 02 verification
+
+Tool: opencode, opencode-go/claude-haiku-5-5. Actual user request:
+
+```text
+Follow docs/api/ as the contract. Call only endpoints listed there. Do not edit mock/ or any client file. Do not commit.
+Step 3: docs/api/06-interviews.md (Tien's file). Make the examples executable in file order after SCHEDULE-CONFIRM. Define the after-interviews clock, state the precedence of 400 validation before ASSESSMENT_EXISTS, and keep timestamps no later than the clock. Add a dated Changes line.
+Step 4: docs/api/07-results.md (Tien's file). Apply D7 and keep A01/A02 independent. Align timestamps with the clock. Add a dated Changes line.
+Step 5: verify the Executive sections of docs/api/04-applications.md (Tien's part) use valid account names; do not edit Thuy's submission or own-read sections.
+Step 6: verify the 02 closure note; do not change Thuy's startup state or decision C without approval.
+Verification: write a static parser over docs/api (27 endpoints, missing, unlisted, pairing, token names, error codes) and record it under checks/pa3/. Check CRLF and replacement characters.
+```
+
+Scope: edit only docs/api/06-interviews.md and docs/api/07-results.md; add the checker under checks/pa3/ and its output; log files. No mock, client, README, 02 or 04 edits in this step (04 and 02 verified only).

@@ -66,3 +66,5 @@ After review and explicitly authorized contract commit: My integrates a Node-bui
 ## Changes
 
 - 2026-11-30: Recorded the resolved team decisions D2–D7 and D8 pending, and listed the cross-file 02/05 edits plus the 04 APP-CLOSED move and the 08 wording alignment. Why: unblock the mock/client phase without inventing product-owner answers. Proposed for My/Thuý review; no mock/client changes.
+
+- 2026-11-30: Recorded, as team assumptions with no product-owner post cited, the requested decisions: B closure on schedule generation with closesAt as the advertised deadline (02 note); C the publish-validation example is a non-executable shape (recorded; the executable example itself is not changed in this step); D confirmation advances to after-interviews (05 mock progression note). Requested by Tien. Pending My/Thuy review.

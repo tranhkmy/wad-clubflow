@@ -10,7 +10,7 @@ Interview: {id:string,campaignId:string,applicationId:string,applicant:{id,fullN
 
 Assessment: {id:string,interviewId:string,notes:string,recommendation:pass|fail,submittedAt:ISO-string}. One record per interview. These fields are a proposed minimal evaluation form; no score scale is invented. Executive final decision is independent of interviewer recommendation. Submitted notes are nonblank; request fields and matching 400 errors use notes/recommendation.
 
-Completion rule (team technical decision, 2026-11-30): server time >= interview.endsAt (Asia/Saigon timestamp comparison). No interviewer-controlled completion checkbox/test-clock API is introduced. The product-owner completion clarification remains pending (D8); if it differs, update this rule before final acceptance. Only confirmed schedules are visible to Interviewer.
+Completion rule (team technical decision, 2026-11-30): server time >= interview.endsAt (Asia/Saigon timestamp comparison). After-interviews clock (D2): once SCHEDULE-CONFIRM succeeds the mock serverTime is fixed at 2026-12-01T10:00:00+07:00, after the last sample slot ends (10:00); every sample interview is then complete. Interview IDs I01 (A01, 09:00-09:20) and I02 (A02, 09:20-09:40) exist from confirmation; the example answers use this clock for submittedAt. No interviewer-controlled completion checkbox/test-clock API is introduced. The product-owner completion clarification remains pending (D8); if it differs, update this rule before final acceptance. Only confirmed schedules are visible to Interviewer.
 
 ## GET /api/interviews/mine
 
@@ -206,7 +206,7 @@ Content-Type: application/json
 
 Assigned Interviewer only. Required ID, no query. JSON {notes:string,recommendation:pass|fail}, both required, no client-selected author/application ID. Notes limit (team decision D6): 1 to 1000 characters after trimming whitespace. Only a completed confirmed interview can be assessed.
 
-201 `{assessment:Assessment}` on first create. Idempotency policy (team decision D6): retry of identical saved input returns 200 with the existing assessment/time; a different second assessment returns 409 ASSESSMENT_EXISTS instead of replacing it. Client disables submit while pending and renders API answer. Idempotency preserves one record and is a reviewable technical policy, not a claimed owner decision.
+201 `{assessment:Assessment}` on first create. Idempotency policy (team decision D6): retry of identical saved input returns 200 with the existing assessment/time; a different second assessment returns 409 ASSESSMENT_EXISTS instead of replacing it. Precedence (team clarification, 2026-11-30): request validation (400) runs before the existing-assessment check, so a malformed body sent for an already-assessed interview returns 400, not 409. Client disables submit while pending and renders API answer. Idempotency preserves one record and is a reviewable technical policy, not a claimed owner decision.
 
 400 VALIDATION_ERROR field messages; 401; 403 wrong role; 404 absent/unassigned/unconfirmed; 409 INTERVIEW_NOT_COMPLETED before completion or ASSESSMENT_EXISTS on a different second assessment; 500. No Executive can submit on behalf of the assigned Interviewer through this route.
 
@@ -233,7 +233,7 @@ Content-Type: application/json
     "interviewId": "I01",
     "notes": "Clear examples and relevant experience.",
     "recommendation": "pass",
-    "submittedAt": "2026-12-01T12:00:00+07:00"
+    "submittedAt": "2026-12-01T10:00:00+07:00"
   }
 }
 ```
@@ -261,7 +261,7 @@ Content-Type: application/json
     "interviewId": "I01",
     "notes": "Clear examples and relevant experience.",
     "recommendation": "pass",
-    "submittedAt": "2026-12-01T12:00:00+07:00"
+    "submittedAt": "2026-12-01T10:00:00+07:00"
   }
 }
 ```
@@ -323,7 +323,7 @@ Content-Type: application/json
     "interviewId": "I02",
     "notes": "Communication examples need more detail.",
     "recommendation": "fail",
-    "submittedAt": "2026-12-01T12:00:00+07:00"
+    "submittedAt": "2026-12-01T10:00:00+07:00"
   }
 }
 ```
@@ -441,3 +441,5 @@ Content-Type: application/json
 - 2026-11-29: Added 401/403/404 examples for mine, detail and assessment, and a 400 assessment example; proposed a 1 to 1000 character notes limit, labelled as a proposal and not an owner decision. Why: the contract checklist requires limits and applicable error examples. The completion rule, idempotency policy and the empty mine-list case were not changed or added as examples.
 
 - 2026-11-30: Applied team decisions D6 as technical decisions (completion at server time >= endsAt; notes 1-1000 characters after trimming; identical retry returns 200 and a different second assessment returns 409 ASSESSMENT_EXISTS); added executable identical-retry and 409 ASSESSMENT_EXISTS examples and a labelled non-executable 409 INTERVIEW_NOT_COMPLETED shape. Why: finalize the contract for the mock/client phase. The D8 product-owner completion clarification remains pending; the empty mine-list case remains prose only.
+
+- 2026-11-30: Build step 3 (Tien, requested): defined the after-interviews clock (2026-12-01T10:00:00+07:00 after SCHEDULE-CONFIRM) and the interview IDs created at confirmation; changed the three assessment submittedAt examples from 12:00 to 10:00 so no timestamp is later than the clock; stated the precedence rule (400 validation before ASSESSMENT_EXISTS) that the ASSESSMENT-400 example depends on. Why: the one-run order must not contain a future timestamp or an example whose status depends on an unstated check order. No endpoint, field, status or other example changed.

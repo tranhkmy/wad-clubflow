@@ -15,7 +15,7 @@ Sample application dates: November 20–30, 2026 (+07:00); interview setup uses 
 | hostClub | {id:string,name:string} | One existing club, API-returned; no club creation |
 | opensAt, closesAt | ISO string or null in draft | Explicit offset; both required for publish, opensAt < closesAt |
 | status | draft or published | Publication state, separate from date-based closure |
-| acceptingApplications | boolean, server-derived | Published AND opensAt <= serverTime < closesAt, false after confirmation |
+| acceptingApplications | boolean, server-derived | Published AND opensAt <= serverTime AND no schedule generated yet (closure on generate, D2 team assumption); false from schedule/generate onward, and after confirmation |
 | scheduleConfirmed | boolean, server-owned | C9 lock; no config editing after confirmation |
 | departments | Department[] | [] allowed in draft; nonempty for publish |
 | Department.id | string or null for new request row | Existing ID preserved; server assigns new stable ID |
@@ -27,6 +27,8 @@ Sample application dates: November 20–30, 2026 (+07:00); interview setup uses 
 | serverTime | ISO string in success envelope | Server/mock reference time; not a hard-coded client clock |
 
 IDs are unique within their collection and belong to this campaign. Draft input is typed even when incomplete. Post-publication editing and removal of rows referenced by existing applications require shared lifecycle agreement; no silent deletion/unpublication is specified.
+
+**Closure and advertised dates (D2, team assumption; not a product-owner decision; no post cited).** Applications close when the Executive generates the interview schedule (`POST /api/campaigns/:campaignId/schedule/generate`), not when serverTime reaches `closesAt`. `closesAt` stays the advertised closing date. From generation onward `acceptingApplications` is `false` even when serverTime is before `closesAt`, and the client shows a "Closed for applications" state rather than presenting `closesAt` as an open deadline.
 
 ## GET /api/campaigns/current
 
@@ -496,3 +498,5 @@ HTTP 400 body below requires a corresponding incomplete saved-draft precondition
 - 2026-11-29: Updated documentation links for the PA3 folder reorganization; endpoints, schemas, permissions and executable example contents unchanged.
 
 - 2026-11-29: Updated status references because My/Tiến resource drafts now exist; campaign schema/examples unchanged. Final lifecycle and owner review remain pending.
+
+- 2026-11-30: Added the closure note and the acceptingApplications definition: applications close on schedule generation (team assumption D2, requested by Tien), and closesAt is the advertised deadline rather than the closing trigger. Why: a single fixed mock clock cannot show the campaign as open and closed under the same closesAt rule without a timeline contradiction. No example, endpoint or field name changed.

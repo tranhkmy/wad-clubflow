@@ -382,61 +382,12 @@ Content-Type: application/json
 }
 ```
 
-### SETUP-SAVE-409-SLOT-CHANGE — requested slots already referenced
+### SETUP-SAVE-409-SLOT-CHANGE — non-executable shape (executable example moved to 05-schedule.md)
 
-```http
-PUT /api/campaigns/CF-2026-01/interview-setup
-Authorization: Bearer {{token:exec}}
-Content-Type: application/json
+The executable request is in 05-schedule.md, after schedule generation. Before generation no schedule references the 09:00 slot, and the same change must run only when the schedule already references it (D4). This block documents the 409 answer only.
 
-{
-  "interviewDate": "2026-12-01",
-  "windowStart": "09:20",
-  "windowEnd": "10:00",
-  "slotDurationMinutes": 20,
-  "selectedRoomIds": [
-    "R01",
-    "R02"
-  ],
-  "interviewerAssignments": [
-    {
-      "interviewerId": "int-content",
-      "positionIds": [
-        "content-member",
-        "design-member"
-      ],
-      "availabilitySlotIds": [
-        "slot-0920",
-        "slot-0940"
-      ]
-    },
-    {
-      "interviewerId": "int-comms",
-      "positionIds": [
-        "communications-member"
-      ],
-      "availabilitySlotIds": [
-        "slot-0920",
-        "slot-0940"
-      ]
-    }
-  ]
-}
-```
-
-```http
-HTTP/1.1 409 Conflict
-Content-Type: application/json
-
-{
-  "error": {
-    "code": "CONFLICT",
-    "message": "This setup change would invalidate existing application availability or schedule references.",
-    "fields": {
-      "windowStart": "This change would remove slots already selected by applicants or used by the schedule."
-    }
-  }
-}
+```json
+{"error":{"code":"CONFLICT","message":"This setup change would invalidate existing application availability or schedule references.","fields":{"windowStart":"This change would remove slots already selected by applicants or used by the schedule."}}}
 ```
 
 ### SETUP-SAVE-409-LOCKED — non-executable shape (requires C9)
@@ -649,3 +600,5 @@ Content-Type: application/json
 - 2026-11-29: Added 401/403/404 examples for GET and PUT interview-setup and GET interview-slots, and 400 examples for the HH:mm format and window, duration and room rules; stated those PUT field rules in the PUT section. Why: the contract checklist requires every applicable error answer to have an example. No product behavior changed.
 
 - 2026-11-30: Applied team decisions D4 (reject date/window/duration changes that would invalidate referenced application availability or schedule references with 409 CONFLICT; no silent migration) and the C9 setup lock; added an executable 409 CONFLICT example and a labelled non-executable 409 CAMPAIGN_LOCKED shape. Why: finalize the contract for the mock/client phase. No product-owner wording invented; D8 pending.
+
+- 2026-11-30: Build step 2 (Tien): moved the executable SETUP-SAVE-409-SLOT-CHANGE example to 05-schedule.md, after schedule generation, when the referenced slots exist (D4); kept a labelled non-executable 409 shape here. Why: the conflict cannot occur before a schedule references the slots. No setup schema, endpoint, field or other example changed. Token names checked: studentA, exec, int-content and int-comms only.
