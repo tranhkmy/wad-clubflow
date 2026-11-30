@@ -453,3 +453,13 @@ Changed: client/src/app/App.jsx (five routes added to the screens map and import
 Rejected: moving DataState/Field/ErrorSummary to shared/ (import kept); reviewer-note and assessment limits beyond the contract; a second session or local role check (useAuth and api only); editing the mock to make A03 appear in the review list (mock gap, see Checks).
 Checks: npm.cmd run build in client/ exits 0 (existing "use client" warnings only). Fresh mock on port 3002, normal mode, driven with the same request bodies the screens send: C4 PUT 200; C7 list 200 (2 rows), shortlist A01 and A02 200, note 200, CV 200; C8 generate 200; C9 confirm 200 (a first run returned 409 only because my test setup omitted the Communications interviewer, which the blocker correctly reports); C10 list per interviewer (I01 content, I02 communications), other interviewer's detail 404, CV 200, assessment 201, different second assessment 409, blank notes 400; C11 publish before decisions 409, decisions 200, publish 200, republish 200, edit after publish 409; applicant notifications 3. Not run: browser checks (direct open, reload, Back, three widths, W3C) and the four MOCK_MODE runs through the UI. Port 3001 is held by PID 38440 and the Vite proxy is fixed to 3001, so the UI cannot reach a fresh mock.
 Known gaps: the mock review list (GET /api/campaigns/:id/applications) and PATCH review omit the screened-out A03, so C7 shows A01 and A02 only; results rows have no applicant names, so C11 shows application IDs.
+
+### 2026-11-30 — Complete PA3 verification and address contract failures
+
+Tool: ChatGPT (Codex). Request: run the rubric checks and resolve the failing contract examples.
+
+Changed: added mock multipart application submission, including duplicate and closed-campaign handling. Matched schedule and review response fields to the contract, added Executive campaign reads and date validation, and documented the unknown-campaign publish response.
+
+Rejected: treating fixture-based publication coverage as proof that a new campaign draft can be created and published. The remaining review response mismatch was corrected after the intermediate run reached 87/88.
+
+Checks: the default checker passed 88/88 examples on a fresh mock. The production preview passed smoke checks in four mock modes and opened A03 after a new PDF application. Direct routes were audited at 360, 768 and 1280 px in normal mode. Evidence: checks/pa3/FULL-CHECK.md.

@@ -158,3 +158,12 @@ The C4/C7 React screens still need to be connected and verified in the browser. 
 | /interviews/:interviewId | Interviewer | C10 | GET /api/interviews/:id; GET /api/applications/:id/cv; PUT /api/interviews/:id/assessment | Built |
 
 Not done: browser route checks (direct open, reload, Back, 360/768/1280 px), the four MOCK_MODE runs through the UI, W3C validation, and the mock gap for A03 in the review list. The UI cannot reach a fresh mock on port 3001 while PID 38440 holds it.
+
+## Final verification update (2026-11-30)
+
+This update supersedes earlier status notes for the tested configuration: main at `5bf5e44` with the full-check patch applied.
+
+- The production build and Vite preview passed. All four demo accounts signed in, and the normal-mode route audit checked 360, 768 and 1280 px with external browser requests blocked. Assigned interview details opened after schedule confirmation.
+- Preview smoke checks passed in normal, slow, error and empty modes. In normal mode, submitting a new Design application with a PDF opened A03.
+- The official default checker passed 88/88 examples on a freshly started mock, with examples for all 27 indexed endpoints. See [FULL-CHECK.md](checks/pa3/FULL-CHECK.md).
+- The mock starts with a published campaign. Creating, saving and publishing a new draft remain incomplete. The publication example checks the unknown-campaign response. Strict value matching, full screen coverage in every mode and formal rendered HTML validation were not verified.
