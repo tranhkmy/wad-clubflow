@@ -80,11 +80,16 @@ The transport check confirms direct paths receive the Vite HTML fallback. Render
 | BrowserRouter + plain CSS | Selected by the user on November 29 | Actual response in brief.md: `BrowserRouter + CSS thuần (đề xuất)` |
 | Optional libraries | None added | Package manifest contains only React/React DOM/React Router and Vite |
 | Accounts/shared error envelope | Accepted for Thuý draft review; shared integration pending | User selection in brief.md |
-| Business routes/lifecycle | Pending integration | docs/handoffs/thuy/EXAMPLE-LEDGER.md |
-| Applicant rejection/under-review text and notification details | Pending product-owner post | No owner answer supplied |
-| Completed interview and published-campaign edit rules | Pending product-owner post | No owner answer supplied |
+| Business routes/lifecycle | Startup published/open and scripted progression decided (D2); 02/05 owner edits pending | docs/planning/CONTRACT-INTEGRATION.md; docs/handoffs/thuy/EXAMPLE-LEDGER.md |
+| Duplicate/submission precedence | Team technical decision (D3), November 30 | closed/locked 409 before duplicate lookup; UI opens existing via GET; 04 wording edit pending Thuý |
+| Slot-change handling | Team technical decision (D4), November 30 | 409 CONFLICT; no silent migration |
+| Schedule tie order | Team technical decision (D5), November 30 | submittedAt then id; slots chronological; interviewer id; room id |
+| Completed interview and assessment rules | Team technical decision (D6), November 30; product-owner completion clarification pending (D8) | now >= endsAt; notes 1–1000 characters trimmed; identical retry 200; different second assessment 409 |
+| Result publication and post-publication edits | Team technical decision (D7), November 30 | screened-out A03 gets a decision without interview/assessment; identical republish 200; post-publication edits 409; unpublished edits allowed |
+| Applicant rejection/under-review text and notification details | Pending product-owner post (D8) | No owner answer supplied |
+| Cross-file 02/05/04/08 edits | Pending My/Thuý review | docs/planning/CONTRACT-INTEGRATION.md |
 
-For open product behavior, cite real post links and answers from the course product owners (final brief section 6). Technical stack selection does not approve product behavior. Confirmed-schedule access restrictions already come from the brief.
+For open product behavior, cite real post links and answers from the course product owners (final brief section 6). Technical stack selection does not approve product behavior. Confirmed-schedule access restrictions already come from the brief. The D2–D7 rows are team technical decisions for the mock/client, not product-owner answers; D8 remains pending.
 
 ## 6. Libraries
 
@@ -100,7 +105,7 @@ Versions were checked against npm metadata and locked in client/package-lock.jso
 
 ## 7. Not done and verification
 
-- All-member resource drafts now define 27 endpoints across 8 files, with 43 parsed examples. Auth/setup/review/CV/schedule/assessment/results definitions exist, but final lifecycle/product policies, committed acceptance, mock and live verification remain pending; see docs/planning/CONTRACT-INTEGRATION.md.
+- All-member resource drafts now define 27 endpoints across 8 files, with request/answer examples. The 2026-11-30 team decisions resolved Tiến's C4/C7/C10 rules; cross-file 02/05/04/08 edits, mock and live verification remain pending; see docs/planning/CONTRACT-INTEGRATION.md.
 - Thuý components now implement campaign viewing/editing, applicant submission/list/detail/notifications and local form/data-state behavior via props/callbacks. See [component integration](docs/handoffs/thuy/COMPONENT-INTEGRATION.md). The user chose component-only scope; no route, auth/API/mock integration or live C1–C11 completion is claimed.
 - Model checks (7) and browser component checks (61) passed; build of both new feature entries and existing scaffold passed. Harness screenshots/results are in checks/pa3/THUY-COMPONENTS.md and adjacent files. The production dist still shows the setup page because router changes were expressly left to My.
 - mock/server.mjs, fixtures, auth context/guards and real API state handling remain unimplemented. Rendered component checks do not establish the final app's role/route/flow behavior.
@@ -124,3 +129,7 @@ Start the fixture mock with `MOCK_NOW=2026-11-29T09:00:00+07:00 node mock/server
 | /exec/campaigns/current/schedule | Executive | Generate, validate, edit, save, export and confirm fixture schedule |
 
 Campaign writes, new application submission, CV retrieval, live C4/C7 data, interviewer screens, and result publication remain integration work. The original setup notes above describe the earlier checkpoint.
+
+## Changes
+
+- 2026-11-30: Recorded the resolved D2–D7 technical choices and D8 pending in section 5, and updated the lifecycle not-done line. Why: keep FRONTEND's decisions and not-done items truthful after the contract finalization. Cross-file owner edits and live checks remain pending.

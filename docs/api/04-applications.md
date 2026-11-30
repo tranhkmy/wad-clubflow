@@ -404,6 +404,8 @@ Actual assignment/result values require the shared schedule/publication resource
 
 Added at the user's request alongside Thuý's own-view definitions. Executive responses below are a separate projection; never reuse them directly as Applicant/Interviewer response serializers.
 
+**Section status (2026-11-30): the Executive list/detail/review and protected-CV endpoints below are finalized for implementation. Thuý's submission/own-read/A03 sections and the D3 precedence sentence still await her edit; see the integration record.**
+
 ### GET /api/campaigns/:campaignId/applications
 
 Executive only, required campaignId string, no body/query. Returns 200 `{applications:ApplicationSummary[]}`; each summary has id, applicant:{id,fullName}, position:{id,title}, submittedAt, status. [] is meaningful empty. The list contains all campaign rows so local search/filter/sort/pagination/CSV can work without one request per keystroke; counts/unique applicants derive from these API rows, including rows outside the current client page/filter as labelled. Export excludes private notes unless explicitly approved; base CSV uses the displayed safe summary columns.
@@ -464,6 +466,59 @@ Content-Type: application/json
 }
 ```
 
+```http
+GET /api/campaigns/CF-2026-01/applications
+```
+
+```http
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "UNAUTHORIZED",
+    "message": "Sign in to continue.",
+    "fields": {}
+  }
+}
+```
+
+```http
+GET /api/campaigns/CF-2026-01/applications
+Authorization: Bearer {{token:studenta}}
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "FORBIDDEN",
+    "message": "This action is not available for your role.",
+    "fields": {}
+  }
+}
+```
+
+```http
+GET /api/campaigns/CF-9999/applications
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "Campaign not found.",
+    "fields": {}
+  }
+}
+```
+
 ### GET /api/applications/:applicationId
 
 Executive only. Required ID, no query/body. 200 `{application:ExecutiveApplication}`: Applicant-safe application fields above plus reviewerNotes:string, assessment:null|Assessment and draftResult:null|pass|fail. CV bytes come from the CV endpoint. Errors 401/403/404/500. Keeps list/filter state in the client when closing the drawer; GET does not mutate.
@@ -510,6 +565,59 @@ Content-Type: application/json
     "reviewerNotes": "",
     "assessment": null,
     "draftResult": null
+  }
+}
+```
+
+```http
+GET /api/applications/A01
+```
+
+```http
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "UNAUTHORIZED",
+    "message": "Sign in to continue.",
+    "fields": {}
+  }
+}
+```
+
+```http
+GET /api/applications/A01
+Authorization: Bearer {{token:studenta}}
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "FORBIDDEN",
+    "message": "This action is not available for your role.",
+    "fields": {}
+  }
+}
+```
+
+```http
+GET /api/applications/A99
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "Application not found.",
+    "fields": {}
   }
 }
 ```
@@ -676,11 +784,112 @@ Content-Type: application/json
 }
 ```
 
+```http
+PATCH /api/applications/A01/review
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{
+  "status": "maybe"
+}
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Correct the highlighted fields.",
+    "fields": {
+      "status": "Status must be shortlisted or rejected."
+    }
+  }
+}
+```
+
+```http
+PATCH /api/applications/A01/review
+Content-Type: application/json
+
+{
+  "status": "shortlisted"
+}
+```
+
+```http
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "UNAUTHORIZED",
+    "message": "Sign in to continue.",
+    "fields": {}
+  }
+}
+```
+
+```http
+PATCH /api/applications/A01/review
+Authorization: Bearer {{token:studenta}}
+Content-Type: application/json
+
+{
+  "status": "shortlisted"
+}
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "FORBIDDEN",
+    "message": "This action is not available for your role.",
+    "fields": {}
+  }
+}
+```
+
+```http
+PATCH /api/applications/A99/review
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{
+  "status": "shortlisted"
+}
+```
+
+```http
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "Application not found.",
+    "fields": {}
+  }
+}
+```
+
+### PATCH review 409 CAMPAIGN_LOCKED — non-executable shape (requires C9)
+
+The ordered mock run confirms the schedule in 05-schedule.md, after this file. This shape documents the locked answer; it is not an executable example.
+
+```json
+{"error":{"code":"CAMPAIGN_LOCKED","message":"This campaign is read-only after schedule confirmation.","fields":{}}}
+```
+
 ### GET /api/applications/:applicationId/cv
 
 Executive for any campaign application; Applicant for own application; Interviewer only when assigned to that application in the confirmed schedule. Required ID, no query/body or token in URL. 200 Content-Type application/pdf with bytes; Content-Disposition inline/attachment may use the sanitized original file name. Fetch with bearer auth and create/revoke a browser object URL for viewing/downloading; no public permanent file URL is promised. A mock may use a PDF stand-in, not claim an actual student's document.
 
-401 missing/invalid token; 403 unsupported role; 404 absent/not-owned/not-assigned/not-yet-confirmed or no available CV, with generic `CV not found.`; 500 error mode. Never return reviewer notes, arbitrary filesystem paths or another application's bytes. No 400/409 for a valid read. Non-JSON example intentionally compares status only under the checker.
+401 missing/invalid token; 403 unsupported role (not reachable for this endpoint because each role is potentially permitted; use the generic 404 when ownership or assignment fails); 404 absent/not-owned/not-assigned/not-yet-confirmed or no available CV, with generic `CV not found.`; 500 error mode. Never return reviewer notes, arbitrary filesystem paths or another application's bytes. No 400/409 for a valid read. Non-JSON example intentionally compares status only under the checker.
 
 ```http
 GET /api/applications/A01/cv
@@ -710,6 +919,23 @@ Content-Type: application/json
 }
 ```
 
+```http
+GET /api/applications/A01/cv
+```
+
+```http
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "UNAUTHORIZED",
+    "message": "Sign in to continue.",
+    "fields": {}
+  }
+}
+```
+
 ## Changes
 
 - 2026-11-29: Added Thuý's submission/own-read draft, multipart validation, duplicate-open semantics and private-data boundaries. Closure/duplicate precedence, slots, CV access and integrated example lifecycle remain explicit dependencies. No review/mock/client implementation changed.
@@ -719,3 +945,5 @@ Content-Type: application/json
 - 2026-11-29: At the user's explicit request, added Tiến-assigned Executive list/detail/review and protected CV endpoints. Reused the existing own-view schema and excluded private fields from Applicant responses. No server/client behavior changed.
 
 - 2026-11-29: Added a review proposal for closed/locked versus duplicate POST precedence, while keeping duplicate UI navigation through own GET and keeping clock/lifecycle approval explicit.
+
+- 2026-11-30: Finalized the Executive list/detail/review and protected-CV sections: added executable 400/401/403/404 examples, a labelled non-executable 409 CAMPAIGN_LOCKED shape, and noted that 403 is not applicable to a permitted CV read because each role can be authorized by ownership or assignment. Why: the contract checklist requires every endpoint's applicable error answers. Thuý's submission/own-read/A03 sections and the D3 precedence wording were left unchanged for her review; no mock/client behavior changed.

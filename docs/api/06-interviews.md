@@ -1,8 +1,8 @@
 # Assigned interviews and assessments — Tiến (C10)
 
-**Status: contract draft for team review, prepared at Thuý's request for the assigned owner below. Not a claimed contribution/approval by that member. No mock or endpoint-calling UI implemented; no live checker PASS.**
+**Status: contract prepared for implementation after the 2026-11-30 team decisions; completion, notes-limit and idempotency rules are resolved as technical decisions. Product-owner completion clarification (D8) remains pending. No mock or endpoint-calling UI implemented; no live checker PASS.**
 
-[Shared conventions/errors](README.md) apply. All error envelopes include code/message/fields. Resolve [the integrated lifecycle](../planning/CONTRACT-INTEGRATION.md) and actual product-owner answers before final acceptance. Example clock/state prerequisites are stated rather than silently reset.
+[Shared conventions/errors](README.md) apply. All error envelopes include code/message/fields. The integrated lifecycle decisions are recorded in [the contract integration review](../planning/CONTRACT-INTEGRATION.md); the product-owner completion clarification (D8) remains pending. Example clock/state prerequisites are stated rather than silently reset.
 
 ## Interview / Assessment types and visibility
 
@@ -10,7 +10,7 @@ Interview: {id:string,campaignId:string,applicationId:string,applicant:{id,fullN
 
 Assessment: {id:string,interviewId:string,notes:string,recommendation:pass|fail,submittedAt:ISO-string}. One record per interview. These fields are a proposed minimal evaluation form; no score scale is invented. Executive final decision is independent of interviewer recommendation. Submitted notes are nonblank; request fields and matching 400 errors use notes/recommendation.
 
-Proposed completion rule for review: server time >= interview.endsAt (Asia/Saigon timestamp comparison). No interviewer-controlled completion checkbox/test-clock API is introduced. Product-owner completion clarification is still needed before final acceptance if it differs. Only confirmed schedules are visible to Interviewer.
+Completion rule (team technical decision, 2026-11-30): server time >= interview.endsAt (Asia/Saigon timestamp comparison). No interviewer-controlled completion checkbox/test-clock API is introduced. The product-owner completion clarification remains pending (D8); if it differs, update this rule before final acceptance. Only confirmed schedules are visible to Interviewer.
 
 ## GET /api/interviews/mine
 
@@ -204,9 +204,9 @@ Content-Type: application/json
 
 ## PUT /api/interviews/:interviewId/assessment
 
-Assigned Interviewer only. Required ID, no query. JSON {notes:string,recommendation:pass|fail}, both required, no client-selected author/application ID. Proposed notes limit (a proposal, not an owner decision): 1 to 1000 characters after trimming whitespace. Only a completed confirmed interview can be assessed.
+Assigned Interviewer only. Required ID, no query. JSON {notes:string,recommendation:pass|fail}, both required, no client-selected author/application ID. Notes limit (team decision D6): 1 to 1000 characters after trimming whitespace. Only a completed confirmed interview can be assessed.
 
-201 `{assessment:Assessment}` on first create. Proposed idempotency policy: retry of identical saved input returns 200 with the existing assessment/time; a different second assessment returns 409 ASSESSMENT_EXISTS instead of replacing it. Client disables submit while pending and renders API answer. Idempotency preserves one record and is a reviewable technical policy, not a claimed owner decision.
+201 `{assessment:Assessment}` on first create. Idempotency policy (team decision D6): retry of identical saved input returns 200 with the existing assessment/time; a different second assessment returns 409 ASSESSMENT_EXISTS instead of replacing it. Client disables submit while pending and renders API answer. Idempotency preserves one record and is a reviewable technical policy, not a claimed owner decision.
 
 400 VALIDATION_ERROR field messages; 401; 403 wrong role; 404 absent/unassigned/unconfirmed; 409 INTERVIEW_NOT_COMPLETED before completion or ASSESSMENT_EXISTS on a different second assessment; 500. No Executive can submit on behalf of the assigned Interviewer through this route.
 
@@ -236,6 +236,68 @@ Content-Type: application/json
     "submittedAt": "2026-12-01T12:00:00+07:00"
   }
 }
+```
+
+### ASSESSMENT-RETRY-IDENTICAL — same input, existing record kept
+
+```http
+PUT /api/interviews/I01/assessment
+Authorization: Bearer {{token:int-content}}
+Content-Type: application/json
+
+{
+  "notes": "Clear examples and relevant experience.",
+  "recommendation": "pass"
+}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "assessment": {
+    "id": "AS01",
+    "interviewId": "I01",
+    "notes": "Clear examples and relevant experience.",
+    "recommendation": "pass",
+    "submittedAt": "2026-12-01T12:00:00+07:00"
+  }
+}
+```
+
+### ASSESSMENT-409-EXISTS — different second assessment is not replaced
+
+```http
+PUT /api/interviews/I01/assessment
+Authorization: Bearer {{token:int-content}}
+Content-Type: application/json
+
+{
+  "notes": "Changed view after the interview.",
+  "recommendation": "fail"
+}
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "ASSESSMENT_EXISTS",
+    "message": "This interview already has an assessment.",
+    "fields": {}
+  }
+}
+```
+
+### ASSESSMENT-409-NOT-COMPLETED — non-executable shape
+
+The ordered mock run reaches the after-interviews clock only after confirmation, so this file cannot honestly produce an interview that has not completed. This shape documents the answer; it is not an executable example.
+
+```json
+{"error":{"code":"INTERVIEW_NOT_COMPLETED","message":"The interview has not completed yet.","fields":{}}}
 ```
 
 ### ASSESSMENT-COMMS — separately assigned account/application
@@ -377,3 +439,5 @@ Content-Type: application/json
 - 2026-11-29: Added Tiến-assigned own confirmed interviews, role/CV boundaries and one-assessment draft. Completion-time and identical-retry policies explicitly proposed for review, not invented product-owner answers. No server implementation.
 
 - 2026-11-29: Added 401/403/404 examples for mine, detail and assessment, and a 400 assessment example; proposed a 1 to 1000 character notes limit, labelled as a proposal and not an owner decision. Why: the contract checklist requires limits and applicable error examples. The completion rule, idempotency policy and the empty mine-list case were not changed or added as examples.
+
+- 2026-11-30: Applied team decisions D6 as technical decisions (completion at server time >= endsAt; notes 1-1000 characters after trimming; identical retry returns 200 and a different second assessment returns 409 ASSESSMENT_EXISTS); added executable identical-retry and 409 ASSESSMENT_EXISTS examples and a labelled non-executable 409 INTERVIEW_NOT_COMPLETED shape. Why: finalize the contract for the mock/client phase. The D8 product-owner completion clarification remains pending; the empty mine-list case remains prose only.

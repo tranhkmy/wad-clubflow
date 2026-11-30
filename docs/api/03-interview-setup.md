@@ -1,6 +1,6 @@
 # Interview setup and club slots — Tiến (C4/C5)
 
-**Status: contract draft for team review, prepared at Thuý's request for the assigned owner below. Not a claimed contribution/approval by that member. No mock or endpoint-calling UI implemented; no live checker PASS.**
+**Status: contract prepared for implementation after the 2026-11-30 team decisions recorded in docs/planning/CONTRACT-INTEGRATION.md; setup lock and slot-change rules are resolved. Product-owner wording (D8) remains pending. No mock or endpoint-calling UI implemented; no live checker PASS.**
 
 [Shared conventions/errors](README.md) apply. All error envelopes include code/message/fields. Resolve [the integrated lifecycle](../planning/CONTRACT-INTEGRATION.md) and actual product-owner answers before final acceptance. Example clock/state prerequisites are stated rather than silently reset.
 
@@ -20,7 +20,7 @@ All rooms/interviewers come from existing server lists. Interviewers are differe
 | slots | Array of {id,startsAt,endsAt}, explicit +07:00 timestamps, stable for the current configuration |
 | readOnly | Boolean, true after C9 |
 
-No overlapping/duplicate slot IDs. Positions belong to campaign. Each assigned interviewer has at least one qualified position; availability and room slots reference valid campaign slots. Date/duration changes must not silently discard applicant availability; migration/rejection of already-referenced slot changes needs shared agreement before implementation. Empty mode empties all lists including nested availability arrays; single setup still answers.
+No overlapping/duplicate slot IDs. Positions belong to campaign. Each assigned interviewer has at least one qualified position; availability and room slots reference valid campaign slots. Date/duration/slot changes that would invalidate existing application availability or schedule references are rejected with 409 CONFLICT; there is no silent migration. Empty mode empties all lists including nested availability arrays; single setup still answers.
 
 ## GET /api/campaigns/:campaignId/interview-setup
 
@@ -180,7 +180,7 @@ Content-Type: application/json
 
 Executive only. Required campaignId; JSON request keys: interviewDate, windowStart, windowEnd, slotDurationMinutes, selectedRoomIds and interviewerAssignments. Each assignment is {interviewerId:string,positionIds:string[],availabilitySlotIds:string[]}; names/accounts/rooms cannot be created via this body. Required types/limits follow table. Draft saves may contain the documented null settings/empty selections; Generate enforces readiness. Non-null malformed dates/times/duration and unknown references still yield 400. PUT field rules (400 VALIDATION_ERROR, one message per path): windowStart and windowEnd must be HH:mm in 24-hour time (for example 09:00); windowStart must be before windowEnd; slotDurationMinutes, when non-null, must be exactly 15, 20 or 30; selectedRoomIds must not repeat a room ID. The success example is complete.
 
-200 returns the canonical saved setup, not the caller's unchecked body. Errors: 400 VALIDATION_ERROR with paths such as interviewerAssignments.0.positionIds or selectedRoomIds; 401; 403; 404; 409 CAMPAIGN_LOCKED after confirmation or CONFLICT for changes invalidating referenced application/assignment slots until the team agrees an explicit migration; 500. Changing a slot duration updates the one shared setting; clients must reload returned slots and cannot keep stale IDs.
+200 returns the canonical saved setup, not the caller's unchecked body. Errors: 400 VALIDATION_ERROR with paths such as interviewerAssignments.0.positionIds or selectedRoomIds; 401; 403; 404; 409 CAMPAIGN_LOCKED after confirmation, or 409 CONFLICT when a date/window/duration change would remove slots referenced by existing applications or the schedule (no silent migration); 500. Changing a slot duration updates the one shared setting; clients must reload returned slots and cannot keep stale IDs.
 
 ### SETUP-SAVE — before C9, no incompatible existing references
 
@@ -380,6 +380,71 @@ Content-Type: application/json
     }
   }
 }
+```
+
+### SETUP-SAVE-409-SLOT-CHANGE — requested slots already referenced
+
+```http
+PUT /api/campaigns/CF-2026-01/interview-setup
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{
+  "interviewDate": "2026-12-01",
+  "windowStart": "09:20",
+  "windowEnd": "10:00",
+  "slotDurationMinutes": 20,
+  "selectedRoomIds": [
+    "R01",
+    "R02"
+  ],
+  "interviewerAssignments": [
+    {
+      "interviewerId": "int-content",
+      "positionIds": [
+        "content-member",
+        "design-member"
+      ],
+      "availabilitySlotIds": [
+        "slot-0920",
+        "slot-0940"
+      ]
+    },
+    {
+      "interviewerId": "int-comms",
+      "positionIds": [
+        "communications-member"
+      ],
+      "availabilitySlotIds": [
+        "slot-0920",
+        "slot-0940"
+      ]
+    }
+  ]
+}
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "CONFLICT",
+    "message": "This setup change would invalidate existing application availability or schedule references.",
+    "fields": {
+      "windowStart": "This change would remove slots already selected by applicants or used by the schedule."
+    }
+  }
+}
+```
+
+### SETUP-SAVE-409-LOCKED — non-executable shape (requires C9)
+
+The ordered mock run confirms the schedule in 05-schedule.md, after this file. This shape documents the locked answer; it is not an executable example.
+
+```json
+{"error":{"code":"CAMPAIGN_LOCKED","message":"This campaign is read-only after schedule confirmation.","fields":{}}}
 ```
 
 ### SETUP-SAVE-401
@@ -582,3 +647,5 @@ Content-Type: application/json
 - 2026-11-29: Made unconfigured date/time/duration nullability and draft-versus-generation validation explicit; avoided fabricated defaults. Live fixture behavior remains unimplemented.
 
 - 2026-11-29: Added 401/403/404 examples for GET and PUT interview-setup and GET interview-slots, and 400 examples for the HH:mm format and window, duration and room rules; stated those PUT field rules in the PUT section. Why: the contract checklist requires every applicable error answer to have an example. No product behavior changed.
+
+- 2026-11-30: Applied team decisions D4 (reject date/window/duration changes that would invalidate referenced application availability or schedule references with 409 CONFLICT; no silent migration) and the C9 setup lock; added an executable 409 CONFLICT example and a labelled non-executable 409 CAMPAIGN_LOCKED shape. Why: finalize the contract for the mock/client phase. No product-owner wording invented; D8 pending.
