@@ -12,6 +12,8 @@ Assignment fields are applicationId:string, applicant:{id,fullName}, position:{i
 
 Real overlap uses half-open intervals [startsAt,endsAt): adjacent interviews are allowed. Check same applicant, interviewer or room only inside this campaign. Distinct Student A records A01/A02 still share the same applicant resource. Qualification/availability and selected room slots apply even with no overlaps.
 
+**Mock progression (D2, team decision; not a product-owner answer).** The mock campaign starts open. A successful `POST .../schedule/generate` moves it to closed (applications stop; see 02). A successful `POST .../schedule/confirm` moves it to after-interviews, the state in which 06 and 07 run. An explicit `MOCK_NOW` disables this progression for manual checks. No test-clock or reset endpoint exists.
+
 ## GET /api/campaigns/:campaignId/schedule
 
 Executive only; required campaignId, no body/query. 200 schedule. 401/403/404/500; no mutation or 409. Confirmation blockers also supply the summary and affected applications.
@@ -103,9 +105,9 @@ Content-Type: application/json
 
 Executive only, required campaignId, no body/query. Reads the saved interview setup (date/window/duration/slots/catalogues) and only shortlisted applications. The scheduling form saves any setup changes through the contracted setup PUT before this request; no second conflicting duration source.
 
-Sequentially pick the first available combination of time slot, qualified interviewer and selected available room. Proposed deterministic ordering for integration: shortlisted applications by submittedAt/id, slots chronologically, interviewers by id, rooms by id. Check both parties' availability and every reserved resource; fixed PA3 mock answers are permitted if they obey this rule. Empty inputs generate no fabricated data. Re-generation replaces the mutable draft, never a confirmed schedule.
+Sequentially pick the first available combination of time slot, qualified interviewer and selected available room. Resolved tie order (D5, November 30): shortlisted applications by submittedAt then id, slots chronologically, interviewers by id, rooms by id. Check both parties' availability and every reserved resource; fixed PA3 mock answers are permitted if they obey this rule. Empty inputs generate no fabricated data. Re-generation replaces the mutable draft, never a confirmed schedule.
 
-200 canonical schedule. 400 incomplete/invalid setup with matching setup fields; 401/403/404; 409 CAMPAIGN_LOCKED after confirmation; 500. Do not require applications closed merely to generate; closure is required for confirmation.
+200 canonical schedule. 400 incomplete/invalid setup with matching setup fields; 401/403/404; 409 CAMPAIGN_LOCKED after confirmation; 500. Generate closes applications (D2): a successful generate makes acceptingApplications false (see 02), so no new submissions are accepted after it. Closure is then a precondition for confirmation.
 
 ### SCHEDULE-GENERATE — A01/A02 shortlisted, A03 rejected
 
@@ -428,6 +430,8 @@ Executive only; required campaignId, no body/query. Rechecks CLOSED campaign, EV
 
 401/403/404/500; 409 SCHEDULE_NOT_READY on prerequisites, with fields.campaign and/or fields['assignments.A01'] etc naming each affected record/reason; 409 CAMPAIGN_LOCKED on an already confirmed mutation. No arbitrary 400 for an empty valid bodyless request.
 
+**After confirmation (D2, team assumption).** The 200 answer above is the state after the advance to after-interviews. Confirmation does not change `closesAt` or the interview date. Assessments (06) and results (07) stay usable by their assigned roles after confirmation, as the C10 and C11 rules require.
+
 ### SCHEDULE-CONFIRM-OPEN — refused, no mutation
 
 ```http
@@ -542,3 +546,5 @@ Client exports its API-backed schedule table, not an uncontracted download endpo
 ## Changes
 
 - 2026-11-29: Added My-assigned read/generate/validate/save/confirm draft, true resource overlaps, first-available ordering proposal and explicit C9 gates. Date/slot settings reuse C4. Clock transition and deterministic tie order require team review; no algorithm/mock/client implemented.
+
+- 2026-11-30: Requested by Tien, file owned by My: added the D2 mock progression note and the after-confirm note, resolved the D5 tie-order wording, and replaced the "closure is not needed to generate" sentence with the closure-on-generate rule. Why: keep the schedule contract consistent with closure on generate. Not changed here and still inconsistent with D2: the CAMPAIGN_OPEN blockers and "Applications must close before confirmation" messages in the generate, validate, save and confirm-open examples, and the ALREADY_CONFIRMED shape in the confirm example. My to resolve.

@@ -87,6 +87,9 @@ The transport check confirms direct paths receive the Vite HTML fallback. Render
 | Completed interview and assessment rules | Team technical decision (D6), November 30; product-owner completion clarification pending (D8) | now >= endsAt; notes 1–1000 characters trimmed; identical retry 200; different second assessment 409 |
 | Result publication and post-publication edits | Team technical decision (D7), November 30 | screened-out A03 gets a decision without interview/assessment; identical republish 200; post-publication edits 409; unpublished edits allowed |
 | Applicant rejection/under-review text and notification details | Pending product-owner post (D8) | No owner answer supplied |
+| Closure on schedule generation (B) | Team assumption, no product-owner post cited | docs/api/02-campaigns.md closure note; closesAt is the advertised deadline |
+| Publish validation example is a non-executable shape (C) | Team decision, November 30; the executable impossible-date 400 still has to move onto the published PUT | docs/api/02-campaigns.md |
+| Confirmation advances to after-interviews (D) | Team assumption, no product-owner post cited | docs/api/05-schedule.md mock progression note |
 | Cross-file 02/05/04/08 edits | Pending My/Thuý review | docs/planning/CONTRACT-INTEGRATION.md |
 
 For open product behavior, cite real post links and answers from the course product owners (final brief section 6). Technical stack selection does not approve product behavior. Confirmed-schedule access restrictions already come from the brief. The D2–D7 rows are team technical decisions for the mock/client, not product-owner answers; D8 remains pending.
@@ -133,3 +136,5 @@ Campaign writes, new application submission, CV retrieval, live C4/C7 data, inte
 ## Changes
 
 - 2026-11-30: Recorded the resolved D2–D7 technical choices and D8 pending in section 5, and updated the lifecycle not-done line. Why: keep FRONTEND's decisions and not-done items truthful after the contract finalization. Cross-file owner edits and live checks remain pending.
+
+- 2026-11-30: Added section 5 rows for decisions B, C and D as team assumptions with no product-owner post cited (step 1). Why: keep the decisions cited and labelled. No route, endpoint or not-done item changed.

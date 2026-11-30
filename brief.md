@@ -282,3 +282,17 @@ brief.md and AI-LOG.md with Changed, Rejected and the checks actually run.
 ```
 
 Scope: finalize only docs/api/03-interview-setup.md, the Executive/CV sections of docs/api/04-applications.md, docs/api/06-interviews.md and docs/api/07-results.md; update docs/api/README.md, docs/planning/CONTRACT-INTEGRATION.md, docs/handoffs/thuy/EXAMPLE-LEDGER.md and FRONTEND.md section 5; list the cross-file 02/05/04/08 changes for My/Thuý. No mock, client, commit, build or live checker run.
+
+## 2026-11-30 - Closure note in 02, progression notes in 05, step 1 decisions
+
+Tool: opencode, opencode-go/claude-haiku-5-5. Actual user request:
+
+```text
+Follow docs/api/ as the contract for this task. Call only endpoints listed there. Do not edit mock/ or any client file. Do not commit.
+1. docs/api/02-campaigns.md: add the closure note. Applications close when the Executive generates the schedule; closesAt stays the advertised deadline; acceptingApplications is false from generate onward. Add a dated Changes line.
+2. docs/api/05-schedule.md (My's file, requested by Tien): add the D2 mock progression note (generate closes; confirm advances to after-interviews; MOCK_NOW disables progression), resolve the D5 tie-order wording, and add the after-confirm note. Add a dated Changes line. Do not change statuses or fields in the examples.
+3. Record decisions B, C and D in FRONTEND.md section 5 and docs/planning/CONTRACT-INTEGRATION.md as team assumptions with no product-owner post cited.
+4. Check: git diff -- docs/api mock shows only the files named above; CRLF is kept; no replacement characters. If an example still contradicts the closure rule, report it; do not silently rewrite it.
+```
+
+Scope: edit only docs/api/02-campaigns.md, docs/api/05-schedule.md, FRONTEND.md section 5 and its Changes, and docs/planning/CONTRACT-INTEGRATION.md; log files for this task. No mock, client, commit, build or live checker run.
