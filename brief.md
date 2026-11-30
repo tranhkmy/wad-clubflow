@@ -320,3 +320,18 @@ ask for clarification if any
 ```
 
 Scope given: fix the items left open before step 3 that are inside Tien's files or the schedule example order; ask about items in Thuy's files (02 startup state, decision C, APP-CLOSED move). Do not commit.
+
+## 2026-11-30 - 06 and 07 contract, Executive 04 and 02 verification
+
+Tool: opencode, opencode-go/claude-haiku-5-5. Actual user request:
+
+```text
+Follow docs/api/ as the contract. Call only endpoints listed there. Do not edit mock/ or any client file. Do not commit.
+Step 3: docs/api/06-interviews.md (Tien's file). Make the examples executable in file order after SCHEDULE-CONFIRM. Define the after-interviews clock, state the precedence of 400 validation before ASSESSMENT_EXISTS, and keep timestamps no later than the clock. Add a dated Changes line.
+Step 4: docs/api/07-results.md (Tien's file). Apply D7 and keep A01/A02 independent. Align timestamps with the clock. Add a dated Changes line.
+Step 5: verify the Executive sections of docs/api/04-applications.md (Tien's part) use valid account names; do not edit Thuy's submission or own-read sections.
+Step 6: verify the 02 closure note; do not change Thuy's startup state or decision C without approval.
+Verification: write a static parser over docs/api (27 endpoints, missing, unlisted, pairing, token names, error codes) and record it under checks/pa3/. Check CRLF and replacement characters.
+```
+
+Scope: edit only docs/api/06-interviews.md and docs/api/07-results.md; add the checker under checks/pa3/ and its output; log files. No mock, client, README, 02 or 04 edits in this step (04 and 02 verified only).

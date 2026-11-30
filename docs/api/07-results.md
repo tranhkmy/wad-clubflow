@@ -32,7 +32,7 @@ Content-Type: application/json
         "interviewId": "I01",
         "notes": "Clear examples and relevant experience.",
         "recommendation": "pass",
-        "submittedAt": "2026-12-01T12:00:00+07:00"
+        "submittedAt": "2026-12-01T10:00:00+07:00"
       },
       "decision": null
     },
@@ -45,7 +45,7 @@ Content-Type: application/json
         "interviewId": "I02",
         "notes": "Communication examples need more detail.",
         "recommendation": "fail",
-        "submittedAt": "2026-12-01T12:00:00+07:00"
+        "submittedAt": "2026-12-01T10:00:00+07:00"
       },
       "decision": null
     },
@@ -335,7 +335,7 @@ Executive only; required campaignId, no query/body. Publication prerequisites (t
 
 200 `{campaignId:string,publishedAt:ISO-string,publishedApplicationIds:string[]}`. Atomic publication exposes each own application.result and its own in-app notification together. One application's result never updates another's decision. Applicants/Interviewers cannot call this endpoint. No external email/push/persistent delivery claimed.
 
-401/403/404/500; 409 RESULTS_NOT_READY with fields['applications.A01'] etc identifying missing decision/assessment/completion, no partial publish. Repeat publication of unchanged already-published results returns the same 200/timestamp/IDs without duplicate notifications (team decision D7); later decision edits return RESULTS_PUBLISHED until owners explicitly agree another workflow.
+401/403/404/500; 409 RESULTS_NOT_READY with fields['applications.A01'] etc identifying missing decision/assessment/completion, no partial publish. Publication runs on the after-interviews clock defined in 06 (examples use 2026-12-01T10:05:00+07:00, after every sample interview has ended). Repeat publication of unchanged already-published results returns the same 200/timestamp/IDs without duplicate notifications (team decision D7); later decision edits return RESULTS_PUBLISHED until owners explicitly agree another workflow.
 
 ### RESULTS-PUBLISH — all three decisions entered, interviews completed
 
@@ -350,7 +350,7 @@ Content-Type: application/json
 
 {
   "campaignId": "CF-2026-01",
-  "publishedAt": "2026-12-01T14:00:00+07:00",
+  "publishedAt": "2026-12-01T10:05:00+07:00",
   "publishedApplicationIds": [
     "A01",
     "A02",
@@ -431,7 +431,7 @@ Content-Type: application/json
 
 {
   "campaignId": "CF-2026-01",
-  "publishedAt": "2026-12-01T14:00:00+07:00",
+  "publishedAt": "2026-12-01T10:05:00+07:00",
   "publishedApplicationIds": [
     "A01",
     "A02",
@@ -472,3 +472,5 @@ Content-Type: application/json
 - 2026-11-29: Added 400/401/403/404 examples for the result PATCH and 401/403/404 examples for results read and publish, so every endpoint in this file has its applicable error answers. Decision, publication and A03 examples are unchanged; the publication policy is still a review proposal.
 
 - 2026-11-30: Applied team decisions D7 as technical decisions (screened-out A03 requires a decision but no interview/assessment; unpublished edits allowed; identical republish returns the same 200; post-publication edits return 409 RESULTS_PUBLISHED); added an executable 409 RESULTS_NOT_READY example before decisions, an identical-republish example, an executable 409 RESULTS_PUBLISHED example, and labelled non-executable SCHEDULE_NOT_READY/INTERVIEW_NOT_COMPLETED shapes. Why: finalize the contract for the mock/client phase. Product-owner wording remains pending (D8).
+
+- 2026-11-30: Build step 4 (Tien, requested): aligned the timestamps with the after-interviews clock in 06 (assessments submittedAt 2026-12-01T10:00:00+07:00 in RESULTS-READ; publication publishedAt 2026-12-01T10:05:00+07:00 in RESULTS-PUBLISH and PUBLISH-REPEAT, which were 12:00 and 14:00). Why: a future timestamp would contradict the clock. Checked: A01 and A02 are separate records in every example; A03 has no interview or assessment; no notes or unpublished decisions appear in applicant responses (applicant notifications are in 08, Thuy's file, not changed here). No endpoint, status or other example changed.
