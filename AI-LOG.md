@@ -402,7 +402,7 @@ Changed: docs/api/05-schedule.md (pre-generate read keeps CAMPAIGN_OPEN with tex
 Rejected: reordering the 05 examples (CONFIRM-OPEN still sits after GENERATE, so a single fresh-mock run would not produce its 409) because the request covered blocker text and step 2 only; changing the 04 token names (outside step 2); changing 02 (not requested).
 Checks: all http answers in 03 (14) and 05 (7) parse as JSON; no CAMPAIGN_OPEN blocker remains after generate; no ALREADY_CONFIRMED blocker remains. Incident: a first attempt used a helper named Rd, which PowerShell resolves to the Remove-Item alias, deleting docs/api/03-interview-setup.md from disk. It was restored from HEAD with git checkout (the file had no local changes before that, as git status showed) and the edit was re-run with a different helper name. Git HEAD had already moved to 6c1d704 (step 1 committed under the Tien identity on docs/pa3-tien-branch) before this step; this step did not commit. Not run: contract-check.mjs and the 27-endpoint parser (no mock/server.mjs exists yet).
 
-### 2026-11-30 - Fix 05 example order and 04 Executive token names before step 3
+### 2026-11-30 - Fix 05 example order and 04 Executive token names
 
 Tool: opencode, opencode-go/claude-haiku-5-5
 Request: reorder the schedule examples to the one-run order (confirm-open 409 before generate, read after generate), remove the stale pre-generate CAMPAIGN_OPEN from the read, and correct the three {{token:studenta}} wrong-role examples in the Executive section of 04.
