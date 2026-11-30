@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { setTimeout as delay } from 'node:timers/promises'
 import { createScheduling } from './schedule.mjs'
 import { prepareSetup } from './interview-setup.mjs'
+import { readSubmission } from './submission.mjs'
 import { createTiene } from './tiene.mjs'
 
 const read = (file) => JSON.parse(readFileSync(new URL(`./data/${file}.json`, import.meta.url)))
@@ -73,6 +74,64 @@ async function route(req, path) {
   const tieneResult = await tiene.handle(req, path, readBody)
   if (tieneResult) return tieneResult
   if (method === 'GET' && path === '/api/campaigns/current') return campaignResponse()
+  const campaignRoute = /^\/api\/campaigns\/([^/]+)(?:\/(publish))?$/.exec(path)
+  if (campaignRoute && ((method === 'GET' && !campaignRoute[2]) ||
+    (method === 'POST' && campaignRoute[2]) || (method === 'PUT' && campaignRoute[1] === 'current' && !campaignRoute[2]))) {
+    const user = accountByToken.get(req.headers.authorization)
+    if (!user) return fail(401, 'UNAUTHORIZED', 'Sign in to continue.')
+    if (user.role !== 'executive') return fail(403, 'FORBIDDEN', 'This action is not available for your role.')
+    if (campaignRoute[1] !== current.campaign.id && !(method === 'PUT' && campaignRoute[1] === 'current')) {
+      return missing('Campaign not found.')
+    }
+    if (method === 'GET') return campaignResponse()
+    if (scheduler.locked) return locked()
+    if (method === 'POST') return campaignResponse()
+    const body = await readBody(req)
+    if (scheduler.locked) return locked()
+    if (!body || typeof body !== 'object' || Array.isArray(body)) return invalid({ body: 'Provide campaign fields.' })
+    const fields = {}
+    for (const key of ['opensAt', 'closesAt']) {
+      if (body[key] !== null && (typeof body[key] !== 'string' || !Number.isFinite(Date.parse(body[key])))) {
+        fields[key] = 'Provide a valid timestamp.'
+      }
+    }
+    if (!fields.opensAt && !fields.closesAt && body.opensAt && body.closesAt &&
+      Date.parse(body.closesAt) <= Date.parse(body.opensAt)) fields.closesAt = 'Closing time must be after opening time.'
+    if (Object.keys(fields).length) return invalid(fields)
+    return fail(409, 'CONFLICT', 'The published campaign is read-only in this preview.')
+  }
+  const submission = /^\/api\/campaigns\/([^/]+)\/applications$/.exec(path)
+  if (method === 'POST' && submission) {
+    const user = accountByToken.get(req.headers.authorization)
+    if (!user) return fail(401, 'UNAUTHORIZED', 'Sign in to continue.')
+    if (user.role !== 'applicant') return fail(403, 'FORBIDDEN', 'This action is not available for your role.')
+    const campaign = current.campaign
+    if (submission[1] !== campaign.id || campaign.status !== 'published') return missing('Campaign not found.')
+    const checkAvailability = () => scheduler.locked ? locked() :
+      campaignResponse().body.campaign.acceptingApplications ? null :
+        fail(409, 'CAMPAIGN_CLOSED', 'This campaign is closed for applications.')
+    const initialError = checkAvailability()
+    if (initialError) return initialError
+    const data = await readSubmission(req, campaign, setup.slots)
+    const latestError = checkAvailability()
+    if (latestError) return latestError
+    if (data.fields) return invalid(data.fields)
+    const ownProjection = ({ reviewerNotes, ...app }) => ({
+      ...app, interview: tiene.interviewFor(app.id), result: tiene.resultFor(app.id),
+    })
+    const existing = applications.find((app) => app.applicant.id === user.id && app.position.id === data.position.id)
+    if (existing) return ok({ application: ownProjection(existing), created: false })
+    const id = 'A' + String(Math.max(0, ...applications.map((app) => Number(app.id.slice(1)))) + 1).padStart(2, '0')
+    const application = {
+      id, campaignId: campaign.id, campaignName: campaign.name, position: data.position,
+      applicant: { id: user.id, fullName: data.fullName, studentId: data.studentId, email: data.email },
+      cv: { id: 'cv-' + id, fileName: data.cv.name, mimeType: data.cv.type, sizeBytes: data.cv.size },
+      motivation: data.motivation, availabilitySlotIds: data.availabilitySlotIds, submittedAt: now(),
+      status: 'submitted',
+    }
+    applications.push(application)
+    return { status: 201, body: { application: ownProjection(application), created: true } }
+  }
   const ownPath = /^\/api\/applications\/mine(?:\/([^/]+))?$/.exec(path)
   const slotsPath = /^\/api\/campaigns\/([^/]+)\/interview-slots$/.exec(path)
   if (method === 'GET' && (ownPath || slotsPath)) {
@@ -123,7 +182,7 @@ async function route(req, path) {
       if (payload.status === 'rejected') scheduler.remove(app.id)
       Object.assign(app, payload)
     }
-    return ok({ application: { reviewerNotes: '', assessment: null, draftResult: null, ...app } })
+    return ok({ application: { reviewerNotes: '', assessment: null, draftResult: null, ...app, interview: tiene.interviewFor(app.id), result: tiene.resultFor(app.id) } })
   }
   const match = /^\/api\/campaigns\/([^/]+)\/(interview-setup|schedule)(?:\/(generate|validate|confirm))?$/.exec(path)
   if (!match) return missing()
@@ -143,8 +202,11 @@ async function route(req, path) {
     if (scheduler.locked) return locked()
     const { fields, conflict, next } = prepareSetup(body, setup, current.campaign, applications, scheduler.view().schedule)
     if (fields) return invalid(fields)
-    if (conflict) return fail(409, 'CONFLICT', 'Resolve the conflicting resource references.',
-      { slotDurationMinutes: 'Existing applications or schedule assignments refer to these slots.' })
+    if (conflict) {
+      const key = ['windowStart', 'windowEnd', 'interviewDate', 'slotDurationMinutes'].find((field) => setup[field] !== body[field])
+      return fail(409, 'CONFLICT', 'This setup change would invalidate existing application availability or schedule references.',
+        { [key]: 'Existing applications or schedule assignments refer to these slots.' })
+    }
     Object.assign(setup, next)
     return ok({ setup: { ...setup, readOnly: false } })
   }
@@ -162,6 +224,11 @@ async function route(req, path) {
   }
   if (action === 'confirm') {
     const { confirmation } = scheduler.view().schedule
+    if (confirmation.blockers.some((item) => item.code === 'CAMPAIGN_OPEN')) {
+      return fail(409, 'SCHEDULE_NOT_READY', 'The schedule cannot be confirmed yet.', {
+        campaign: 'Generate the schedule to close applications before confirmation.',
+      })
+    }
     if (!confirmation.canConfirm) {
       const fields = {}
       for (const blocker of confirmation.blockers) {

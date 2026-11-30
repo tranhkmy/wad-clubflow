@@ -16,7 +16,8 @@ const messageFor = (applicationId) =>
 
 export function createTiene({ scheduler, now, advanceClock, applications, campaign, user }) {
   const screened = data.screened.map((app) => structuredClone(app))
-  const everyApp = () => [...applications, ...screened]
+  const remainingFixtures = () => screened.filter((item) => !applications.some((app) => app.id === item.id))
+  const everyApp = () => [...applications, ...remainingFixtures()]
   const findApp = (id) => everyApp().find((app) => app.id === id)
   const assessments = new Map()
   const decisions = new Map()
@@ -242,7 +243,7 @@ export function createTiene({ scheduler, now, advanceClock, applications, campai
     },
     // Screened-out applications are visible to the applicant only after publication.
     visibleScreened() {
-      return publication ? screened : []
+      return publication ? remainingFixtures() : []
     },
   }
 }

@@ -502,3 +502,21 @@ HTTP 400 body below requires a corresponding incomplete saved-draft precondition
 - 2026-11-30: Added the closure note and the acceptingApplications definition: applications close on schedule generation (team assumption D2, requested by Tien), and closesAt is the advertised deadline rather than the closing trigger. Why: a single fixed mock clock cannot show the campaign as open and closed under the same closesAt rule without a timeline contradiction. No example, endpoint or field name changed.
 
 - 2026-11-30: Lifecycle alignment with the startup published/open campaign (CONTRACT-INTEGRATION item 1, D2). CAM-READ-DRAFT now reads the published startup campaign as Executive (status published, acceptingApplications true). CAM-SAVE and CAM-PUBLISH need a saved draft, which a fresh startup does not have, so their fences are text and their headings say non-executable; request and answer bodies are unchanged. Still open: no executable 200 example exists for PUT /api/campaigns/current or POST /api/campaigns/:campaignId/publish until the team decides whether a published campaign can be edited or republished. Why: a fresh one-run mock cannot produce a draft. No endpoint, field or status rule changed.
+
+### CAM-PUBLISH-404 — unknown campaign
+
+```http
+POST /api/campaigns/CF-9999/publish
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{"error":{"code":"NOT_FOUND","message":"Campaign not found.","fields":{}}}
+```
+
+## Changes — checker follow-up
+
+- 2026-11-30 — Added the supported unknown-campaign publication example. The published startup fixture still does not exercise creating or publishing a new draft.

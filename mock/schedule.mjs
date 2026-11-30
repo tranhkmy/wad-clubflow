@@ -29,7 +29,7 @@ export function createScheduling({ campaign, setup, applications, now }) {
     const room = setup.availableRooms.find((item) => item.id === input?.roomId)
     const assigned = Boolean(slot && interviewer && room)
     return {
-      applicationId: app.id, applicant: app.applicant, position: app.position,
+      applicationId: app.id, applicant: { id: app.applicant.id, fullName: app.applicant.fullName }, position: app.position,
       interviewer: assigned ? { id: interviewer.id, name: interviewer.name } : null,
       room: assigned ? { id: room.id, name: room.name } : null,
       slotId: assigned ? slot.id : null, startsAt: assigned ? slot.startsAt : null,

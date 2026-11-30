@@ -18,3 +18,5 @@ The current fixture contains a published campaign, a saved C4 setup and two shor
 ## Changes
 
 - 2026-11-30: Added mock/tiene.mjs (Tiến endpoints: CV GET, GET /api/interviews/mine and /:id, PUT assessment, GET results, PATCH result, POST results/publish, GET notifications/mine), mock/data/tiene.json (screened-out application A03), and one dispatch hook plus raw-response support in server.mjs. The applicant own-read now takes interview and result from the new module and lists A03 only after publication. Why: step 4 mock for Tiến's contract (03, 04, 06, 07, 08). Contract files were not changed by this step.
+
+- 2026-11-30 — Added multipart application submission and duplicate/closed behavior, Executive campaign reads and date validation, and aligned schedule response projections with the API contract.
