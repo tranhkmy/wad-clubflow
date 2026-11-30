@@ -59,6 +59,45 @@ Content-Type: application/json
 }
 ```
 
+### INTERVIEWS-MINE-401
+
+```http
+GET /api/interviews/mine
+```
+
+```http
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "UNAUTHORIZED",
+    "message": "Sign in to continue.",
+    "fields": {}
+  }
+}
+```
+
+### INTERVIEWS-MINE-403
+
+```http
+GET /api/interviews/mine
+Authorization: Bearer {{token:studentA}}
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "FORBIDDEN",
+    "message": "This action is not available for your role.",
+    "fields": {}
+  }
+}
+```
+
 ## GET /api/interviews/:interviewId
 
 Interviewer only, required ID, no query/body. 200 `{interview:Interview}`. 401 missing/invalid; 403 wrong role; 404 absent/not-assigned/not-yet-confirmed with `Interview not found.`; 500. Link to protected CV GET from 04-applications with bearer header, not a public blob path. Refresh/detail view includes the actual saved assessment after submit.
@@ -124,9 +163,48 @@ Content-Type: application/json
 }
 ```
 
+### INTERVIEW-DETAIL-401
+
+```http
+GET /api/interviews/I01
+```
+
+```http
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "UNAUTHORIZED",
+    "message": "Sign in to continue.",
+    "fields": {}
+  }
+}
+```
+
+### INTERVIEW-DETAIL-403
+
+```http
+GET /api/interviews/I01
+Authorization: Bearer {{token:studentA}}
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "FORBIDDEN",
+    "message": "This action is not available for your role.",
+    "fields": {}
+  }
+}
+```
+
 ## PUT /api/interviews/:interviewId/assessment
 
-Assigned Interviewer only. Required ID, no query. JSON {notes:string,recommendation:pass|fail}, both required, no client-selected author/application ID. Only a completed confirmed interview can be assessed.
+Assigned Interviewer only. Required ID, no query. JSON {notes:string,recommendation:pass|fail}, both required, no client-selected author/application ID. Proposed notes limit (a proposal, not an owner decision): 1 to 1000 characters after trimming whitespace. Only a completed confirmed interview can be assessed.
 
 201 `{assessment:Assessment}` on first create. Proposed idempotency policy: retry of identical saved input returns 200 with the existing assessment/time; a different second assessment returns 409 ASSESSMENT_EXISTS instead of replacing it. Client disables submit while pending and renders API answer. Idempotency preserves one record and is a reviewable technical policy, not a claimed owner decision.
 
@@ -188,6 +266,114 @@ Content-Type: application/json
 }
 ```
 
+### ASSESSMENT-400
+
+```http
+PUT /api/interviews/I01/assessment
+Authorization: Bearer {{token:int-content}}
+Content-Type: application/json
+
+{
+  "notes": "   ",
+  "recommendation": "maybe"
+}
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Correct the highlighted fields.",
+    "fields": {
+      "notes": "Enter notes of 1 to 1000 characters.",
+      "recommendation": "Choose pass or fail."
+    }
+  }
+}
+```
+
+### ASSESSMENT-401
+
+```http
+PUT /api/interviews/I01/assessment
+Content-Type: application/json
+
+{
+  "notes": "Clear examples and relevant experience.",
+  "recommendation": "pass"
+}
+```
+
+```http
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "UNAUTHORIZED",
+    "message": "Sign in to continue.",
+    "fields": {}
+  }
+}
+```
+
+### ASSESSMENT-403
+
+```http
+PUT /api/interviews/I01/assessment
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{
+  "notes": "Clear examples and relevant experience.",
+  "recommendation": "pass"
+}
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "FORBIDDEN",
+    "message": "This action is not available for your role.",
+    "fields": {}
+  }
+}
+```
+
+### ASSESSMENT-404
+
+```http
+PUT /api/interviews/I02/assessment
+Authorization: Bearer {{token:int-content}}
+Content-Type: application/json
+
+{
+  "notes": "Clear examples and relevant experience.",
+  "recommendation": "pass"
+}
+```
+
+```http
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "Interview not found.",
+    "fields": {}
+  }
+}
+```
+
 ## Changes
 
 - 2026-11-29: Added Tiến-assigned own confirmed interviews, role/CV boundaries and one-assessment draft. Completion-time and identical-retry policies explicitly proposed for review, not invented product-owner answers. No server implementation.
+
+- 2026-11-29: Added 401/403/404 examples for mine, detail and assessment, and a 400 assessment example; proposed a 1 to 1000 character notes limit, labelled as a proposal and not an owner decision. Why: the contract checklist requires limits and applicable error examples. The completion rule, idempotency policy and the empty mine-list case were not changed or added as examples.

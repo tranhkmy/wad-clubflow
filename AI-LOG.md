@@ -369,3 +369,11 @@ Changed: integrated C2 auth and role routing, C8–C9 scheduling and confirmatio
 Rejected: treating the component harness or fixture-based checks as evidence that campaign writes, new applications, live C4/C7 data or result publication are complete.
 
 Checks: Vite build passed. Chromium verified the public campaign, protected sign-in, automatic redirect to the existing A01 application, empty notifications, browser Back, CSV export and the schedule editor at 360/768/1280 px. The course checker passed 12/43 examples. Evidence: checks/pa3/MY-C2-C8-C9.md.
+
+### 2026-11-29 — Add error examples and PUT rules to Tien contract files
+
+Tool: opencode, opencode-go/claude-haiku-5-5
+Request: add applicable 400/401/403/404 http examples to the 03, 06 and 07 contract files, state the PUT interview-setup 400 rules in 03, and add a proposed (labelled) notes limit in 06; edit only those three files, no commit.
+Changed: docs/api/03-interview-setup.md (error examples for GET/PUT interview-setup and GET interview-slots, PUT field-rule sentence, dated Changes line); docs/api/06-interviews.md (401/403 for mine and detail, 400/401/403/404 for assessment, proposed notes limit 1 to 1000 characters after trimming, dated Changes line); docs/api/07-results.md (401/403/404 for results read and publish, 400/401/403/404 for result PATCH, dated Changes line). No mock or client files changed.
+Rejected: the 200 empty-list example for GET interviews/mine (true only before confirmation, which would fail on the single ordered mock run); the optional 409 RESULTS_NOT_READY example (depends on the unresolved publication policy); changes to completion rule, idempotency, publication policy and A03 examples.
+Checks: git diff --stat -- docs/api mock showed only the three files; counted error examples per file (03: 11, 06: 9, 07: 10); line ranges listed. Not run: contract-check.mjs, because no mock/server.mjs existed when this entry was written; no live PASS is claimed.

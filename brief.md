@@ -189,3 +189,23 @@ Thật ra mình chưa push gì hết, bạn hãy kiểm tra lại repo vì bạn
 ```
 
 Scope: integrate C2 sign-in and role routing, C8–C9 scheduling and confirmation, and the shared mock/API adapters required to connect Thuý's screens. Preserve the merged API contract and teammate components. Record actual preview and checker results and list the remaining integration work.
+
+## 2026-11-29 — Add error examples and PUT rules to Tien contract files
+
+Tool: opencode, opencode-go/claude-haiku-5-5. Actual user request:
+
+```text
+Read AGENTS.md, docs/api/README.md, docs/api/03-interview-setup.md, docs/api/06-interviews.md and docs/api/07-results.md. Follow docs/api/README.md as the convention source.
+Task: edit only these three files
+1. For every endpoint in these files, add an http request/answer example for each applicable 400, 401, 403 and 404 answer, using the error shape in README.md.
+2. In 03, state the PUT interview-setup 400 rules: HH:mm format, windowStart before windowEnd, slotDurationMinutes in {15, 20, 30} when non-null, selectedRoomIds unique.
+3. In 06, add a limit for notes (propose a value and label it as a proposal) and add the examples listed below.
+4. In 07, add the examples listed below.
+5. Do not decide product behaviour. Leave the completion rule, idempotency, publication policy and A03 examples as they are.
+6. Keep endpoint paths, role names and error codes exactly as in README.md. If an endpoint or field is missing from README, stop and report it.
+7. Do not edit mock/ or client/. Do not commit.
+8. Add a dated line under ## Changes in each file you change, saying what changed and why.
+9. At the end, list every changed file and line range
+```
+
+Scope: edit only docs/api/03-interview-setup.md, 06-interviews.md and 07-results.md for 400/401/403/404 examples, the PUT setup 400 rules and a proposed notes limit. No mock, client or commit changes authorised.
