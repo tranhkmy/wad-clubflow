@@ -1,6 +1,6 @@
 # ClubFlow API contract — full resource review draft
 
-**Status:** Resource drafts now cover all three members' C1–C11 interfaces, prepared at the user's request. This is not final group/product-owner approval or a live-verified executable contract. No mock/server.mjs or feature caller exists. Resolve integration policies and one-fresh-mock example state order before acceptance; see [CONTRACT-INTEGRATION.md](../planning/CONTRACT-INTEGRATION.md).
+**Status:** Resource drafts cover all three members' C1–C11 interfaces. The 2026-11-30 team decisions for Tiến's C4/C7/C10 resources are recorded; cross-file edits in 02/05 and the shared lifecycle still need My/Thuý review. This is not final group/product-owner approval or a live-verified executable contract. No mock/server.mjs or feature caller exists. See [CONTRACT-INTEGRATION.md](../planning/CONTRACT-INTEGRATION.md).
 
 ## Base path and identity
 
@@ -35,7 +35,18 @@ Always `{error:{code:string,message:string,fields:object}}`. fields is {} for no
 
 404 messages: Application not found. / Campaign not found. / Interview not found. / CV not found. as appropriate. Unknown and inaccessible records use the same resource message; no other owner's existence/identity is disclosed. All resource error statuses inherit this envelope unless an exact more specific field/message example is shown. Mock error mode 500 does not revoke tokens.
 
-Same-position open-campaign duplicate submission returns 200 created:false instead of creating a second record. Proposed closed/locked POST precedence and GET-to-open-existing behavior are identified for review in the application resource and integration ledger, not silently assumed final.
+Same-position open-campaign duplicate submission returns 200 created:false instead of creating a second record. Resolved 2026-11-30 (D3): closed/locked checks return 409 before duplicate lookup; the UI opens an existing application through GET. The submission section in 04 still carries the older review wording and needs Thuý's edit; see the integration record.
+
+## Resolved mock time progression and action policies (2026-11-30)
+
+- D2: the mock starts open, advances to closed on `POST /api/campaigns/:campaignId/schedule/generate`, and to after-interviews on `POST /api/campaigns/:campaignId/schedule/confirm`; explicit `MOCK_NOW` disables this progression. No test-clock or reset endpoint.
+- D4: slot/date/window/duration changes that would invalidate existing application or schedule references return 409 CONFLICT; no silent migration.
+- D5: generation tie order is submittedAt then id; slots chronological; interviewer id; room id.
+- D6: interview completion is server time >= endsAt; notes 1–1000 characters after trimming; identical retry 200, different second assessment 409 ASSESSMENT_EXISTS.
+- D7: screened-out A03 requires a decision but no interview/assessment; identical republish returns 200; post-publication edits return 409 RESULTS_PUBLISHED; unpublished edits are allowed.
+- D8: product-owner wording is still pending; no citation or link is invented.
+
+These are team technical decisions, not product-owner answers. The 02 draft-vs-published lifecycle, the 05 CONFIRM-OPEN/VALIDATE-CONFLICT blockers and the 04 APP-CLOSED placement still need My/Thuý edits, listed in the integration record.
 
 ## Endpoint index — all resource drafts
 
@@ -79,7 +90,7 @@ normal ~150 ms; slow ~2 s; error 500 except login; empty makes every list (inclu
 
 Official checker sends README examples first, then resource files alphabetically, each top to bottom, to one freshly started API. It compares status/field names; read value-difference notes. --strict-values is optional additional checking, not a replacement for UI flow tests. Every indexed method/path has a parsed scenario example; this is not evidence that all scenarios already run on one mutable mock.
 
-The shared initial campaign/draft/publication history, open-to-closed time progression and after-interview completion need the explicit state ledger. These drafts do not introduce a reset/test-clock API, silently reopen a published campaign or weaken C9 to fake that progression. Review/finalize policy/example ordering, explicitly commit reviewed endpoints, implement mock, restart and run `node contract-check.mjs --repo .` before client callers. No live PASS claimed here.
+The shared initial campaign/draft/publication history, the scripted open-to-closed/after-interview progression (D2) and after-interview completion (D6) are recorded in the integration record and ledger. These drafts do not introduce a reset/test-clock API, silently reopen a published campaign or weaken C9 to fake that progression. Review and commit the cross-file 02/05 edits with My/Thuý, then implement mock, restart and run `node contract-check.mjs --repo .` before client callers. No live PASS claimed here.
 
 ## Changes
 
@@ -89,3 +100,5 @@ The shared initial campaign/draft/publication history, open-to-closed time progr
 - 2026-11-29: Updated documentation links for the PA3 folder reorganization; endpoints, schemas, permissions and executable example contents unchanged.
 
 - 2026-11-29: User requested contracts for My/Tiến too. Expanded index to 27 endpoint drafts; added auth/setup/review/CV/schedule/interview/result definitions and shared error codes. Updated own-result examples and privacy/shared interfaces; unresolved lifecycle/policies remain explicit. No mock/client implementation or teammate approval fabricated.
+
+- 2026-11-30: Recorded the team decisions D2–D7 and D8 pending; resolved the duplicate closed/locked precedence as closed/locked 409 before duplicate lookup with GET-to-open-existing; documented the scripted clock and noted that the cross-file 02/05 edits and the 04 APP-CLOSED move still need My/Thuý review. Why: unblock the mock/client phase without inventing product-owner answers. No mock/client changes.

@@ -1,8 +1,8 @@
 # Executive final decisions and publication — Tiến / My integration (C11)
 
-**Status: contract draft for team review, prepared at Thuý's request for the assigned owner below. Not a claimed contribution/approval by that member. No mock or endpoint-calling UI implemented; no live checker PASS.**
+**Status: contract prepared for implementation after the 2026-11-30 team decisions; publication prerequisites, repeat-publication and post-publication edit rules are resolved as technical decisions. Product-owner wording (D8) remains pending. No mock or endpoint-calling UI implemented; no live checker PASS.**
 
-[Shared conventions/errors](README.md) apply. All error envelopes include code/message/fields. Resolve [the integrated lifecycle](../planning/CONTRACT-INTEGRATION.md) and actual product-owner answers before final acceptance. Example clock/state prerequisites are stated rather than silently reset.
+[Shared conventions/errors](README.md) apply. All error envelopes include code/message/fields. The integrated lifecycle decisions are recorded in [the contract integration review](../planning/CONTRACT-INTEGRATION.md); the D8 product-owner wording remains pending. Example clock/state prerequisites are stated rather than silently reset.
 
 ## GET /api/campaigns/:campaignId/results
 
@@ -119,13 +119,40 @@ Content-Type: application/json
 }
 ```
 
+### RESULTS-PUBLISH-409-NOT-READY — decisions missing
+
+This probe runs before the draft decisions below (examples execute top to bottom); it proves publication is refused without a partial publish.
+
+```http
+POST /api/campaigns/CF-2026-01/results/publish
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "RESULTS_NOT_READY",
+    "message": "Results cannot be published yet.",
+    "fields": {
+      "applications.A01": "Enter a final decision.",
+      "applications.A02": "Enter a final decision.",
+      "applications.A03": "Enter a final decision."
+    }
+  }
+}
+```
+
 ## PATCH /api/applications/:applicationId/result
 
 Executive only; required applicationId; JSON `{decision:pass|fail}`, required, no query or author field. 200 `{applicationId:string,decision:pass|fail,publishedAt:null}` stores an unpublished final decision for that application only. Applicant reads remain result:null until publish; no notification yet. An assessment recommendation does not itself publish or auto-pass a record.
 
 400 invalid/missing decision; 401/403/404; 409 SCHEDULE_NOT_READY before confirmed schedule, INTERVIEW_NOT_COMPLETED for an assigned interview that has not completed under the reviewed completion rule, RESULTS_PUBLISHED if already published; 500. No interview/assessment is fabricated for a screened-out application. This route is a post-C9 workflow write and is not accidentally disabled by the campaign/source-data lock.
 
-Policy still requiring team/product-owner review: whether a screened-out record is constrained to final fail and whether unpublished decisions may be edited. The examples use fail for A03; do not infer an unapproved rule or early disclosure from that example. Proposed draft-decision edits replace only this unpublished field until publication.
+Team decision D7 (2026-11-30): a screened-out application (A03) requires a final decision but has no fabricated interview or assessment; unpublished decisions may be edited; publication freezes decisions. The A03 example therefore uses fail without implying an early or public decision. No notification is created before publication.
+
 ```http
 PATCH /api/applications/A01/result
 Authorization: Bearer {{token:exec}}
@@ -290,13 +317,25 @@ Content-Type: application/json
 }
 ```
 
+### RESULT-PATCH-409-NON-EXECUTABLE — schedule/completion shapes
+
+The ordered mock run reaches this file only after schedule confirmation and interview completion, so these answers cannot be produced honestly here. They document the remaining 409 shapes; they are not executable examples.
+
+```json
+{"error":{"code":"SCHEDULE_NOT_READY","message":"The schedule cannot be confirmed yet.","fields":{}}}
+```
+
+```json
+{"error":{"code":"INTERVIEW_NOT_COMPLETED","message":"The interview has not completed yet.","fields":{}}}
+```
+
 ## POST /api/campaigns/:campaignId/results/publish
 
-Executive only; required campaignId, no query/body. Proposed prerequisites: confirmed schedule; all scheduled interviews completed with their one assessment; every application has a draft pass/fail decision. Screened-out applications do not require a fabricated interview/assessment. These checks implement the described after-interview workflow; final policy and repeated-publication behavior require group/product-owner review.
+Executive only; required campaignId, no query/body. Publication prerequisites (team decision D7, 2026-11-30): confirmed schedule; all scheduled interviews completed with their one assessment; every application has a draft pass/fail decision. Screened-out applications do not require a fabricated interview/assessment. These checks implement the described after-interview workflow; the D8 product-owner wording remains pending.
 
 200 `{campaignId:string,publishedAt:ISO-string,publishedApplicationIds:string[]}`. Atomic publication exposes each own application.result and its own in-app notification together. One application's result never updates another's decision. Applicants/Interviewers cannot call this endpoint. No external email/push/persistent delivery claimed.
 
-401/403/404/500; 409 RESULTS_NOT_READY with fields['applications.A01'] etc identifying missing decision/assessment/completion, no partial publish. Proposed technical retry behavior: repeated publish of unchanged already-published results returns the same 200/timestamp/IDs without duplicate notifications; later decision edits return RESULTS_PUBLISHED until owners explicitly agree another workflow. This is a proposal, not the earlier unapproved publish-once rule.
+401/403/404/500; 409 RESULTS_NOT_READY with fields['applications.A01'] etc identifying missing decision/assessment/completion, no partial publish. Repeat publication of unchanged already-published results returns the same 200/timestamp/IDs without duplicate notifications (team decision D7); later decision edits return RESULTS_PUBLISHED until owners explicitly agree another workflow.
 
 ### RESULTS-PUBLISH — all three decisions entered, interviews completed
 
@@ -379,8 +418,57 @@ Content-Type: application/json
 }
 ```
 
+### PUBLISH-REPEAT — unchanged repeat returns the same publication
+
+```http
+POST /api/campaigns/CF-2026-01/results/publish
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "campaignId": "CF-2026-01",
+  "publishedAt": "2026-12-01T14:00:00+07:00",
+  "publishedApplicationIds": [
+    "A01",
+    "A02",
+    "A03"
+  ]
+}
+```
+
+### RESULT-PATCH-409-PUBLISHED — edits after publication
+
+```http
+PATCH /api/applications/A01/result
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{
+  "decision": "fail"
+}
+```
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "RESULTS_PUBLISHED",
+    "message": "Published results cannot be edited.",
+    "fields": {}
+  }
+}
+```
+
 ## Changes
 
 - 2026-11-29: Added Executive result read/per-application draft decision/publication contract, keeping unpublished values private and allowing post-C9 workflow writes. Eligibility/retry/edit policy is explicitly a review proposal; no live results or notification delivery claimed.
 
 - 2026-11-29: Added 400/401/403/404 examples for the result PATCH and 401/403/404 examples for results read and publish, so every endpoint in this file has its applicable error answers. Decision, publication and A03 examples are unchanged; the publication policy is still a review proposal.
+
+- 2026-11-30: Applied team decisions D7 as technical decisions (screened-out A03 requires a decision but no interview/assessment; unpublished edits allowed; identical republish returns the same 200; post-publication edits return 409 RESULTS_PUBLISHED); added an executable 409 RESULTS_NOT_READY example before decisions, an identical-republish example, an executable 409 RESULTS_PUBLISHED example, and labelled non-executable SCHEDULE_NOT_READY/INTERVIEW_NOT_COMPLETED shapes. Why: finalize the contract for the mock/client phase. Product-owner wording remains pending (D8).

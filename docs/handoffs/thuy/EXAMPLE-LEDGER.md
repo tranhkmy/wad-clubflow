@@ -35,3 +35,28 @@ A01 Content and A02 Communications belong to studentA and must exist on fresh-mo
 6. Cite actual product-owner posts for open rejection/under-review wording, notification and published-edit behavior. None was supplied.
 
 These are contract-design findings caught before implementation. Record later contract fixes truthfully in resource Changes sections.
+
+## Integrated one-run ledger (2026-11-30, proposed)
+
+**Status: target order for one freshly started mock; not yet executed or a PASS.** It supersedes the execution order above pending My/Thuý review. The 02/05/04 owner edits listed in [the integration record](../../planning/CONTRACT-INTEGRATION.md) must land before this sequence can be checked.
+
+| Order | Examples | Resource | Clock/state | Effect |
+|---|---|---|---|---|
+| 1 | Login and role failures | 01 | Fresh mock, open | Stable tokens; no mutation |
+| 2 | Campaign reads; owner-rewritten lifecycle examples | 02 | Startup published/open | No submissions seeded into a never-published draft |
+| 3 | Setup read/save, interviewed slots, slot-change 409 | 03 | Open | Setup saved; a change removing referenced slots is rejected |
+| 4 | Own reads A01/A02, wrong role, duplicate, CV-too-large, A03 create | 04 (Thuý) | Open | A03 created; A01/A02 unchanged |
+| 5 | Executive list/detail, A01/A02 shortlist, A03 reject, CV reads | 04 (Tiến) | Open | Screening complete; A01/A02 remain independent |
+| 6 | Schedule read/save, validate conflict, CONFIRM-OPEN 409 | 05 | Open | Conflict flagged; confirm refused while open |
+| 7 | Generate | 05 | Open → closed | First available valid assignments |
+| 8 | APP-CLOSED moved out of 04, retargeted content-member | 05 (owner edit pending) | Closed | 409 before duplicate lookup (D3); entered values preserved |
+| 9 | Confirm success | 05 | Closed → after-interviews | Campaign read-only; own confirmed schedules visible |
+| 10 | Interviews mine/detail, identical retry 200, different second 409 | 06 | After interviews | One assessment per interview |
+| 11 | Results read, publish not-ready 409, A01 pass / A02 fail / A03 fail, publish | 07 | After interviews | Atomic own results and notifications |
+| 12 | Repeat publish 200, post-publication edit 409, own result/notification reads | 07, 08 | Published | Same publication; no duplicate notification |
+
+A01 (Content) and A02 (Communications) stay distinct throughout: shortlisting, scheduling, assessment and final decisions never update the sibling record. A03 is screened out, receives a final decision, and has no fabricated interview or assessment.
+
+## Changes
+
+- 2026-11-30: Added the integrated one-run target ledger for the resolved D2–D7 decisions; kept the historical Thuý-only ledger and agreements. Why: prove the intended open → generate (closed) → confirm (after interviews) → assessment → publication order with A01/A02 independent. Not executed; 02/05/04 owner edits pending.
