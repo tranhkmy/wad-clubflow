@@ -427,3 +427,11 @@ Changed: connected setup and review updates to scheduling and enforced read-only
 Rejected: treating passing API checks as proof that the C4/C7 React screens are integrated.
 
 Checks: the targeted HTTP walkthrough passed on the patch baseline. The full contract checker passed 38/89 examples. See checks/pa3/MY-C4-C7-INTEGRATION.md.
+
+### 2026-11-30 — Step 4: mock for Tiến endpoints
+
+Tool: opencode, opencode-go/claude-haiku-5-5
+Request: implement the mock for the Tiến endpoints (CV, interviews, assessment, results, result PATCH, publish, applicant notifications) with the four MOCK_MODE values, without changing the contract.
+Changed: mock/tiene.mjs (new handlers and in-memory state: assessments, decisions, publication, notifications); mock/data/tiene.json (A03 screened out, no interview); mock/server.mjs (one dispatch hook before the other routes, raw CV response with Content-Type application/pdf, applicant own-read takes interview and result from the module, A03 listed only after publication, the old hard-coded notifications answer removed); mock/README.md (Changes line). Interview IDs follow confirmation (I01 for A01, I02 for A02); the clock advances to 2026-12-01T10:05 on publish when MOCK_NOW is unset.
+Rejected: listing A03 in the applicant's own list before publication, because 04 APP-MINE expects only A01 and A02 at startup; a fixture-only fix for A03 in the review handler, because review is out of this step; changing any contract example to match the mock.
+Checks: node --check on mock/server.mjs and mock/tiene.mjs. Fresh mock on port 3002 (normal) with node contract-check.mjs --repo . --base http://localhost:3002: 73 of 87 examples answered as written; 03 14/14, 06 15/15, 07 18/18, 08 2/2, 04 21/25. Remaining failures outside this step: 04 POST applications x3 (Thuy, not mocked), 04 PATCH review A03 (review handler), 05 x8 (schedule fields and CAMPAIGN_CLOSED path), 02 x2 (campaign draft routes). Modes: normal, slow (2.0 s), error (500 envelope), empty (lists []) checked on GET interviews/mine and GET results. git diff -- docs/api unchanged by this step. Not run: W3C and browser checks; contract-check.mjs is not the grader's run.

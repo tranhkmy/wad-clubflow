@@ -341,3 +341,18 @@ Scope: edit only docs/api/06-interviews.md and docs/api/07-results.md; add the c
 Tool: ChatGPT (Codex). Request summary: review the team's latest changes and connect the Executive setup and review APIs to the scheduling workflow.
 
 Scope: use saved setup and shortlist data for schedule generation, enforce confirmation locks, and verify the API flow against a fresh mock.
+## 2026-11-30 — Step 4: mock for Tiến endpoints
+
+Tool: opencode, opencode-go/claude-haiku-5-5. Actual user request:
+
+`	ext
+proceed with step 4: mock for my endpoints
+- Add mock/tiene.mjs or similar, with a single dispatch hook in server.mjs.
+- Implement: CV GET (multipart is ignored; return a fixed PDF stub), /api/interviews/mine and detail with assigned-only filtering, assessment PUT with 409 rules, results GET, PATCH per application, publish POST.
+- Honour all four MOCK_MODE values: normal (about 150 ms), slow (2 s), error (500 with the shared envelope), empty (lists are []).
+- Fixtures in mock/data/: A01 and A02 are separate records; A03 is screened out; each interview has one assigned interviewer.
+- Check: each example in 03/04/06/07 returns the status and field names it shows on a fresh mock. Use git diff -- mock to confirm no change to the contract.
+- Rubric: criterion 5.
+`
+
+Scope: mock/ only (new mock/tiene.mjs, mock/data/tiene.json, one hook and raw-response support in mock/server.mjs, mock/README.md Changes). No docs/api, client or commit changes.

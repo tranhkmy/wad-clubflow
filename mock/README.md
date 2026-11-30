@@ -14,3 +14,7 @@ The current fixture contains a published campaign, a saved C4 setup and two shor
 - 2026-11-29 — Connected the merged Thuý screens to fixture-backed Applicant reads: own applications, own detail, interview slots and empty notifications. Only the owner receives their confirmed interview projection. Write handlers and CV/result publication integration remain pending.
 
 - 2026-11-30 — Added Executive interview setup save, application list/detail/review and shared scheduling state. The default demo clock begins at the fixture's open timestamp, advances to closing time on Generate and reaches the end of the interview window on Confirm. An explicit MOCK_NOW freezes the demo clock. No new endpoint controls the clock.
+
+## Changes
+
+- 2026-11-30: Added mock/tiene.mjs (Tiến endpoints: CV GET, GET /api/interviews/mine and /:id, PUT assessment, GET results, PATCH result, POST results/publish, GET notifications/mine), mock/data/tiene.json (screened-out application A03), and one dispatch hook plus raw-response support in server.mjs. The applicant own-read now takes interview and result from the new module and lists A03 only after publication. Why: step 4 mock for Tiến's contract (03, 04, 06, 07, 08). Contract files were not changed by this step.

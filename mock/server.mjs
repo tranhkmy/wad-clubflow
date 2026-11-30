@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { setTimeout as delay } from 'node:timers/promises'
 import { createScheduling } from './schedule.mjs'
 import { prepareSetup } from './interview-setup.mjs'
+import { createTiene } from './tiene.mjs'
 
 const read = (file) => JSON.parse(readFileSync(new URL(`./data/${file}.json`, import.meta.url)))
 const accounts = read('accounts')
@@ -17,6 +18,8 @@ const advanceClock = (value) => {
   if (!fixedTime) fixtureTime = value
 }
 const scheduler = createScheduling({ campaign: current.campaign, setup, applications, now })
+const accountByAuth = (header) => accountByToken.get(header)
+const tiene = createTiene({ scheduler, now, advanceClock, applications, campaign: current.campaign, user: accountByAuth })
 const accountByToken = new Map(accounts.map((account) => [`Bearer token-${account.id}`, account]))
 const ok = (body) => ({ status: 200, body })
 const fail = (status, code, message, fields = {}) => ({ status, body: { error: { code, message, fields } } })
@@ -67,22 +70,21 @@ async function route(req, path) {
   const method = req.method
   if (method === 'POST' && path === '/api/auth/login') return login(req)
   if (mode === 'error') return internal()
+  const tieneResult = await tiene.handle(req, path, readBody)
+  if (tieneResult) return tieneResult
   if (method === 'GET' && path === '/api/campaigns/current') return campaignResponse()
   const ownPath = /^\/api\/applications\/mine(?:\/([^/]+))?$/.exec(path)
   const slotsPath = /^\/api\/campaigns\/([^/]+)\/interview-slots$/.exec(path)
-  if (method === 'GET' && (ownPath || slotsPath || path === '/api/notifications/mine')) {
+  if (method === 'GET' && (ownPath || slotsPath)) {
     const user = accountByToken.get(req.headers.authorization)
     if (!user) return fail(401, 'UNAUTHORIZED', 'Sign in to continue.')
     if (user.role !== 'applicant') return fail(403, 'FORBIDDEN', 'This action is not available for your role.')
     if (slotsPath) return slotsPath[1] === current.campaign.id
       ? ok({ slots: setup.slots }) : missing('Campaign not found.')
-    if (!ownPath) return ok({ notifications: [] })
-    const schedule = scheduler.view().schedule
-    const own = applications.filter((app) => app.applicant.id === user.id).map((app) => {
-      const { id, campaignId, campaignName, position, applicant, cv, motivation, availabilitySlotIds, submittedAt, status, result } = app
-      const row = schedule.state === 'confirmed' && schedule.assignments.find((item) => item.applicationId === id)
-      const interview = row ? { id: "interview-" + id, startsAt: row.startsAt, endsAt: row.endsAt, room: row.room } : null
-      return { id, campaignId, campaignName, position, applicant, cv, motivation, availabilitySlotIds, submittedAt, status, interview, result }
+    const own = [...applications, ...tiene.visibleScreened()].filter((app) => app.applicant.id === user.id).map((app) => {
+      const { id, campaignId, campaignName, position, applicant, cv, motivation, availabilitySlotIds, submittedAt, status } = app
+      return { id, campaignId, campaignName, position, applicant, cv, motivation, availabilitySlotIds, submittedAt, status,
+        interview: tiene.interviewFor(id), result: tiene.resultFor(id) }
     })
     if (!ownPath[1]) return ok({ applications: own })
     const application = own.find((app) => app.id === ownPath[1])
@@ -198,8 +200,15 @@ createServer(async (req, res) => {
     console.error(error)
     result = internal()
   }
-  const body = mode === 'empty' && result.status === 200 ? emptyLists(result.body) : result.body
-  res.writeHead(result.status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' })
-  res.end(JSON.stringify(body))
+  if (result.raw) {
+    const headers = { 'Content-Type': result.contentType, 'Cache-Control': 'no-store' }
+    if (result.disposition) headers['Content-Disposition'] = result.disposition
+    res.writeHead(result.status, headers)
+    res.end(result.raw)
+  } else {
+    const body = mode === 'empty' && result.status === 200 ? emptyLists(result.body) : result.body
+    res.writeHead(result.status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' })
+    res.end(JSON.stringify(body))
+  }
   console.log(req.method, path, result.status)
 }).listen(Number(process.env.PORT ?? 3001), () => console.log(`ClubFlow mock (${mode})`))
