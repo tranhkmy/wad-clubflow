@@ -335,3 +335,9 @@ Verification: write a static parser over docs/api (27 endpoints, missing, unlist
 ```
 
 Scope: edit only docs/api/06-interviews.md and docs/api/07-results.md; add the checker under checks/pa3/ and its output; log files. No mock, client, README, 02 or 04 edits in this step (04 and 02 verified only).
+
+## 2026-11-30 — Connect setup and review to scheduling
+
+Tool: ChatGPT (Codex). Request summary: review the team's latest changes and connect the Executive setup and review APIs to the scheduling workflow.
+
+Scope: use saved setup and shortlist data for schedule generation, enforce confirmation locks, and verify the API flow against a fresh mock.

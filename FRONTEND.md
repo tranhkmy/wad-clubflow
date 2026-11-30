@@ -138,3 +138,9 @@ Campaign writes, new application submission, CV retrieval, live C4/C7 data, inte
 - 2026-11-30: Recorded the resolved D2–D7 technical choices and D8 pending in section 5, and updated the lifecycle not-done line. Why: keep FRONTEND's decisions and not-done items truthful after the contract finalization. Cross-file owner edits and live checks remain pending.
 
 - 2026-11-30: Added section 5 rows for decisions B, C and D as team assumptions with no product-owner post cited (step 1). Why: keep the decisions cited and labelled. No route, endpoint or not-done item changed.
+
+## 2026-11-30 — Scheduling integration update
+
+The mock accepts Executive interview setup and review updates. Schedule generation uses the saved setup and current shortlist. Confirmation locks both updates.
+
+The C4/C7 React screens still need to be connected and verified in the browser. See [integration checks](checks/pa3/MY-C4-C7-INTEGRATION.md).

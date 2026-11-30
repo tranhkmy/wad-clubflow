@@ -12,3 +12,5 @@ The current fixture contains a published campaign, a saved C4 setup and two shor
 - 2026-11-29 — Added stable demo sign-in, the scheduling fixture and mock handlers. Added an optional test clock to cover the open and closed confirmation paths using separate runs.
 
 - 2026-11-29 — Connected the merged Thuý screens to fixture-backed Applicant reads: own applications, own detail, interview slots and empty notifications. Only the owner receives their confirmed interview projection. Write handlers and CV/result publication integration remain pending.
+
+- 2026-11-30 — Added Executive interview setup save, application list/detail/review and shared scheduling state. The default demo clock begins at the fixture's open timestamp, advances to closing time on Generate and reaches the end of the interview window on Confirm. An explicit MOCK_NOW freezes the demo clock. No new endpoint controls the clock.

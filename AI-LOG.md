@@ -417,3 +417,13 @@ Request: finish 06 (interviews) and 07 (results), verify the Executive 04 sectio
 Changed: docs/api/06-interviews.md (defined the after-interviews clock 2026-12-01T10:00:00+07:00 and the interview IDs created at confirmation; stated that request validation runs before the ASSESSMENT_EXISTS check; three assessment submittedAt values moved from 12:00 to 10:00; dated Changes line); docs/api/07-results.md (assessment submittedAt 10:00 in RESULTS-READ; publishedAt 10:05 in RESULTS-PUBLISH and PUBLISH-REPEAT, previously 14:00; sentence tying publication to the clock; dated Changes line); checks/pa3/static-contract-check.mjs (new static parser, Node built-ins only); checks/pa3/static-contract-2026-11-30.txt (its output). No edits to 02, 03, 04, 05, 08, README, mock or client in this step.
 Rejected: changing the 02 draft-start examples and decision C (Thuy's file; not approved); moving APP-CLOSED out of 04 (Thuy's file); editing the README POST applications role, which still says Executive but should say Applicant (My's file; reported only); adding notifications to 07 (08 is Thuy's file); running the live checker (no mock exists yet).
 Checks: static parser over docs/api: 27 indexed endpoints, 0 missing examples, 0 unlisted example requests, 0 request/answer pairing problems, 89 executable pairs, every token name is a FRONTEND demo account, every answer JSON parses, every error code appears in the README table; output saved to checks/pa3/static-contract-2026-11-30.txt. git diff -- mock is empty; 06 and 07 have CRLF on every line and no replacement characters. Not run: contract-check.mjs and any fresh-mock run, because no mock/server.mjs exists yet. The parser is a local check and is not the grader's checker; no live PASS is claimed.
+
+### 2026-11-30 — Connect setup and review to scheduling
+
+Tool: ChatGPT (Codex). Request: implement the next integration step for C4/C7 and C8–C9.
+
+Changed: connected setup and review updates to scheduling and enforced read-only behavior after confirmation.
+
+Rejected: treating passing API checks as proof that the C4/C7 React screens are integrated.
+
+Checks: the targeted HTTP walkthrough passed on the patch baseline. The full contract checker passed 38/89 examples. See checks/pa3/MY-C4-C7-INTEGRATION.md.
