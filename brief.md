@@ -399,3 +399,9 @@ Step 9. C11 results (client/src/features/results/, Executive side).
 ```
 
 Scope: register the five Tiến routes in client/src/app/App.jsx (user confirmed My's agreement), build the C4, C7, C10 and C11 screens, shared feature CSS, and the verification and records for them. No contract or mock change; no commit.
+
+## 2026-11-30 — Complete PA3 verification and address contract failures
+
+Tool: ChatGPT (Codex). Request summary: execute the rubric checks against a fresh mock and correct the API behavior behind the failing contract examples.
+
+Scope: verify the production preview, demo accounts, direct routes and mock modes. Address multipart application submission and schedule response fields, rerun the official checker, and document the remaining campaign draft limitation.
