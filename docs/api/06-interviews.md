@@ -1,6 +1,6 @@
 # Assigned interviews and assessments — Tiến (C10)
 
-**Status: contract prepared for implementation after the 2026-11-30 team decisions; completion, notes-limit and idempotency rules are resolved as technical decisions. Product-owner completion clarification (D8) remains pending. No mock or endpoint-calling UI implemented; no live checker PASS.**
+**Status:** PA4 interview contract. The revised examples have not been verified against a live PA4 API. Product-owner clarification (D8) remains pending.
 
 [Shared conventions/errors](README.md) apply. All error envelopes include code/message/fields. The integrated lifecycle decisions are recorded in [the contract integration review](../planning/CONTRACT-INTEGRATION.md); the product-owner completion clarification (D8) remains pending. Example clock/state prerequisites are stated rather than silently reset.
 
@@ -11,6 +11,70 @@ Interview: {id:string,campaignId:string,applicationId:string,applicant:{id,fullN
 Assessment: {id:string,interviewId:string,notes:string,recommendation:pass|fail,submittedAt:ISO-string}. One record per interview. These fields are a proposed minimal evaluation form; no score scale is invented. Executive final decision is independent of interviewer recommendation. Submitted notes are nonblank; request fields and matching 400 errors use notes/recommendation.
 
 Completion rule (team technical decision, 2026-11-30): server time >= interview.endsAt (Asia/Saigon timestamp comparison). After-interviews clock (D2): once SCHEDULE-CONFIRM succeeds the mock serverTime is fixed at 2026-12-01T10:00:00+07:00, after the last sample slot ends (10:00); every sample interview is then complete. Interview IDs I01 (A01, 09:00-09:20) and I02 (A02, 09:20-09:40) exist from confirmation; the example answers use this clock for submittedAt. No interviewer-controlled completion checkbox/test-clock API is introduced. The product-owner completion clarification remains pending (D8); if it differs, update this rule before final acceptance. Only confirmed schedules are visible to Interviewer.
+
+## Fresh-seed prelude — shortlist, generate, confirm
+
+The seed has complete interview setup, submitted A01/A02 and rejected A03. Confirming creates I01/I02 and advances the clock to the end of the interview window.
+
+```http
+PATCH /api/applications/A01/review
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"status":"shortlisted"}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"application":{"id":"A01","campaignId":"CF-2026-01","campaignName":"ClubFlow Recruitment 2026","position":{"id":"content-member","title":"Content Member"},"applicant":{"id":"studentA","fullName":"Student A","studentId":"24120001","email":"studenta@clubflow.test"},"cv":{"id":"cv-A01","fileName":"CV_StudentA_A01.pdf","mimeType":"application/pdf","sizeBytes":1024},"motivation":"I would like to contribute to the club through this position.","availabilitySlotIds":["slot-0900","slot-0920"],"submittedAt":"2026-11-28T10:00:00+07:00","status":"shortlisted","interview":null,"result":null,"reviewerNotes":"Relevant writing experience.","assessment":null,"draftResult":null}}
+```
+
+```http
+PATCH /api/applications/A02/review
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"status":"shortlisted"}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"application":{"id":"A02","campaignId":"CF-2026-01","campaignName":"ClubFlow Recruitment 2026","position":{"id":"communications-member","title":"Communications Member"},"applicant":{"id":"studentA","fullName":"Student A","studentId":"24120001","email":"studenta@clubflow.test"},"cv":{"id":"cv-A02","fileName":"CV_StudentA_A02.pdf","mimeType":"application/pdf","sizeBytes":1024},"motivation":"I would like to contribute to the club through this position.","availabilitySlotIds":["slot-0900","slot-0920"],"submittedAt":"2026-11-28T10:00:00+07:00","status":"shortlisted","interview":null,"result":null,"reviewerNotes":"","assessment":null,"draftResult":null}}
+```
+
+```http
+POST /api/campaigns/CF-2026-01/schedule/generate
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"schedule":{"campaignId":"CF-2026-01","state":"draft","interviewDate":"2026-12-01","slotDurationMinutes":20,"assignments":[
+  {"applicationId":"A01","applicant":{"id":"studentA","fullName":"Student A"},"position":{"id":"content-member","title":"Content Member"},"interviewer":{"id":"int-content","name":"Content Interviewer"},"room":{"id":"R01","name":"Room 1"},"slotId":"slot-0900","startsAt":"2026-12-01T09:00:00+07:00","endsAt":"2026-12-01T09:20:00+07:00","status":"proposed","reason":null},
+  {"applicationId":"A02","applicant":{"id":"studentA","fullName":"Student A"},"position":{"id":"communications-member","title":"Communications Member"},"interviewer":{"id":"int-comms","name":"Communications Interviewer"},"room":{"id":"R01","name":"Room 1"},"slotId":"slot-0920","startsAt":"2026-12-01T09:20:00+07:00","endsAt":"2026-12-01T09:40:00+07:00","status":"proposed","reason":null}
+],"conflicts":[],"confirmation":{"canConfirm":true,"blockers":[]},"confirmedAt":null}}
+```
+
+```http
+POST /api/campaigns/CF-2026-01/schedule/confirm
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"schedule":{"campaignId":"CF-2026-01","state":"confirmed","interviewDate":"2026-12-01","slotDurationMinutes":20,"assignments":[
+  {"applicationId":"A01","applicant":{"id":"studentA","fullName":"Student A"},"position":{"id":"content-member","title":"Content Member"},"interviewer":{"id":"int-content","name":"Content Interviewer"},"room":{"id":"R01","name":"Room 1"},"slotId":"slot-0900","startsAt":"2026-12-01T09:00:00+07:00","endsAt":"2026-12-01T09:20:00+07:00","status":"confirmed","reason":null},
+  {"applicationId":"A02","applicant":{"id":"studentA","fullName":"Student A"},"position":{"id":"communications-member","title":"Communications Member"},"interviewer":{"id":"int-comms","name":"Communications Interviewer"},"room":{"id":"R01","name":"Room 1"},"slotId":"slot-0920","startsAt":"2026-12-01T09:20:00+07:00","endsAt":"2026-12-01T09:40:00+07:00","status":"confirmed","reason":null}
+],"conflicts":[],"confirmation":{"canConfirm":false,"blockers":[]},"confirmedAt":"2026-11-30T18:00:00+07:00"}}
+```
 
 ## GET /api/interviews/mine
 
@@ -294,7 +358,7 @@ Content-Type: application/json
 
 ### ASSESSMENT-409-NOT-COMPLETED — non-executable shape
 
-The ordered mock run reaches the after-interviews clock only after confirmation, so this file cannot honestly produce an interview that has not completed. This shape documents the answer; it is not an executable example.
+This file's confirmation prelude advances directly past interview completion. This shape documents the answer; it is not an executable example.
 
 ```json
 {"error":{"code":"INTERVIEW_NOT_COMPLETED","message":"The interview has not completed yet.","fields":{}}}
@@ -443,3 +507,5 @@ Content-Type: application/json
 - 2026-11-30: Applied team decisions D6 as technical decisions (completion at server time >= endsAt; notes 1-1000 characters after trimming; identical retry returns 200 and a different second assessment returns 409 ASSESSMENT_EXISTS); added executable identical-retry and 409 ASSESSMENT_EXISTS examples and a labelled non-executable 409 INTERVIEW_NOT_COMPLETED shape. Why: finalize the contract for the mock/client phase. The D8 product-owner completion clarification remains pending; the empty mine-list case remains prose only.
 
 - 2026-11-30: Build step 3 (Tien, requested): defined the after-interviews clock (2026-12-01T10:00:00+07:00 after SCHEDULE-CONFIRM) and the interview IDs created at confirmation; changed the three assessment submittedAt examples from 12:00 to 10:00 so no timestamp is later than the clock; stated the precedence rule (400 validation before ASSESSMENT_EXISTS) that the ASSESSMENT-400 example depends on. Why: the one-run order must not contain a future timestamp or an example whose status depends on an unstated check order. No endpoint, field, status or other example changed.
+
+- 2026-12-04: Added a fresh-seed prelude that shortlists A01/A02, generates the schedule and confirms it before interview reads or assessments. The not-completed response remains a non-executable shape because this prelude advances the clock past interview completion.

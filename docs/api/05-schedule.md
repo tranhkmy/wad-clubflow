@@ -1,6 +1,6 @@
 # Scheduling and confirmation — My (C8/C9)
 
-**Status: contract draft for team review, prepared at Thuý's request for the assigned owner below. Not a claimed contribution/approval by that member. No mock or endpoint-calling UI implemented; no live checker PASS.**
+**Status:** PA4 scheduling contract. The revised examples have not been verified against a live PA4 API.
 
 [Shared conventions/errors](README.md) apply. All error envelopes include code/message/fields. Resolve [the integrated lifecycle](../planning/CONTRACT-INTEGRATION.md) and actual product-owner answers before final acceptance. Example clock/state prerequisites are stated rather than silently reset.
 
@@ -8,11 +8,11 @@
 
 Success envelope `{schedule:Schedule}`. Fields: campaignId:string, state:draft|confirmed, interviewDate:YYYY-MM-DD, slotDurationMinutes:15|20|30, assignments:Assignment[], conflicts:Conflict[], confirmation:{canConfirm:boolean,blockers:Blocker[]}, confirmedAt:null|ISO-string. An existing campaign without a generated draft returns draft/empty assignments and meaningful blockers; no fake assignments. Empty mode empties every list, not single schedule objects.
 
-Assignment fields are applicationId:string, applicant:{id,fullName}, position:{id,title}, interviewer:null|{id,name}, room:null|{id,name}, slotId:null|string, startsAt/endsAt:null|ISO-string, status:proposed|unassigned|conflict, reason:null|string. An unassigned row remains present with its reason (no qualified interviewer/shared slot/room), null assignment references, never auto-rejected. Conflict has code:APPLICANT_OVERLAP|INTERVIEWER_OVERLAP|ROOM_OVERLAP, applicationIds:string[], resourceId:string, message:string. Blocker has code:string,applicationIds:string[],message:string. Counts derive from assignments, not display constants.
+Assignment fields are applicationId:string, applicant:{id,fullName}, position:{id,title}, interviewer:null|{id,name}, room:null|{id,name}, slotId:null|string, startsAt/endsAt:null|ISO-string, status:proposed|unassigned|conflict|confirmed, reason:null|string. An unassigned row remains present with its reason (no qualified interviewer/shared slot/room), null assignment references, never auto-rejected. Conflict has code:APPLICANT_OVERLAP|INTERVIEWER_OVERLAP|ROOM_OVERLAP, applicationIds:string[], resourceId:string, message:string. Blocker has code:string,applicationIds:string[],message:string. Counts derive from assignments, not display constants.
 
 Real overlap uses half-open intervals [startsAt,endsAt): adjacent interviews are allowed. Check same applicant, interviewer or room only inside this campaign. Distinct Student A records A01/A02 still share the same applicant resource. Qualification/availability and selected room slots apply even with no overlaps.
 
-**Mock progression (D2, team decision; not a product-owner answer).** The mock campaign starts open. A successful `POST .../schedule/generate` moves it to closed (applications stop; see 02). A successful `POST .../schedule/confirm` moves it to after-interviews, the state in which 06 and 07 run. An explicit `MOCK_NOW` disables this progression for manual checks. No test-clock or reset endpoint exists.
+**PA4 progression (D2, team decision).** The fresh campaign starts open with its interview setup already saved. Generation closes it at `closesAt`. Confirmation records that closed-state timestamp, then advances the example clock to the end of the interview window. Files 06–08 perform their own transitions. No test-clock or reset endpoint is used.
 
 ## POST /api/campaigns/:campaignId/schedule/confirm - order step 1 (refused while open)
 
@@ -38,6 +38,40 @@ Content-Type: application/json
 }
 ```
 
+
+## Fresh-seed prelude — shortlist A01 and A02
+
+A03 is already rejected. Slot, room and interviewer configuration is seeded, so no setup write is needed.
+
+```http
+PATCH /api/applications/A01/review
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"status":"shortlisted"}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"application":{"id":"A01","campaignId":"CF-2026-01","campaignName":"ClubFlow Recruitment 2026","position":{"id":"content-member","title":"Content Member"},"applicant":{"id":"studentA","fullName":"Student A","studentId":"24120001","email":"studenta@clubflow.test"},"cv":{"id":"cv-A01","fileName":"CV_StudentA_A01.pdf","mimeType":"application/pdf","sizeBytes":1024},"motivation":"I would like to contribute to the club through this position.","availabilitySlotIds":["slot-0900","slot-0920"],"submittedAt":"2026-11-28T10:00:00+07:00","status":"shortlisted","interview":null,"result":null,"reviewerNotes":"Relevant writing experience.","assessment":null,"draftResult":null}}
+```
+
+```http
+PATCH /api/applications/A02/review
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"status":"shortlisted"}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"application":{"id":"A02","campaignId":"CF-2026-01","campaignName":"ClubFlow Recruitment 2026","position":{"id":"communications-member","title":"Communications Member"},"applicant":{"id":"studentA","fullName":"Student A","studentId":"24120001","email":"studenta@clubflow.test"},"cv":{"id":"cv-A02","fileName":"CV_StudentA_A02.pdf","mimeType":"application/pdf","sizeBytes":1024},"motivation":"I would like to contribute to the club through this position.","availabilitySlotIds":["slot-0900","slot-0920"],"submittedAt":"2026-11-28T10:00:00+07:00","status":"shortlisted","interview":null,"result":null,"reviewerNotes":"","assessment":null,"draftResult":null}}
+```
 
 ## POST /api/campaigns/:campaignId/schedule/generate
 
@@ -128,12 +162,12 @@ Content-Type: application/json
 
 ### APP-CLOSED — after generation, no mutation (D3: closure is reported before duplicate lookup)
 
-Runs after SCHEDULE-GENERATE closes applications (D2). studentA already has the Design application A03 from APP-NEW in 04-applications.md, so this request also tests D3: the closed campaign is reported before the duplicate check.
+Runs after SCHEDULE-GENERATE closes applications (D2). StudentA already owns Content application A01 from the seed, so the request demonstrates that closure takes precedence over duplicate lookup.
 
 ```sh
 curl -i http://localhost:3001/api/campaigns/CF-2026-01/applications \
   -H "Authorization: Bearer {{token:studentA}}" \
-  -F "positionId=design-member" \
+  -F "positionId=content-member" \
   -F "fullName=Student A" \
   -F "studentId=24120001" \
   -F "email=studenta@clubflow.test" \
@@ -597,7 +631,7 @@ Content-Type: application/json
       "canConfirm": false,
       "blockers": []
     },
-    "confirmedAt": "2026-11-30T18:05:00+07:00"
+    "confirmedAt": "2026-11-30T18:00:00+07:00"
   }
 }
 ```
@@ -617,3 +651,5 @@ Client exports its API-backed schedule table, not an uncontracted download endpo
 - 2026-11-30: Build step 2b (requested by Tien, file owned by My): reordered the schedule examples into the one-run order: SCHEDULE-CONFIRM-OPEN (409 while open) before generate; SCHEDULE-GENERATE closes applications; SCHEDULE-READ moved after generate and now shows canConfirm true with no blockers (its pre-generate CAMPAIGN_OPEN blocker was removed); then SETUP-SAVE-409-SLOT-CHANGE, VALIDATE-CONFLICT, SAVE and SCHEDULE-CONFIRM. Why: under D2 an open-campaign blocker is only valid before generate, and the one-run order must not confirm before generate. Not moved: APP-CLOSED is still in 04 (Thuy's file) and is not yet in this sequence. No field, status or 409 example changed beyond the READ blocker.
 
 - 2026-11-30: Confirmed assignment status is now "confirmed" in SCHEDULE-CONFIRM (was "proposed" on 2 rows), because the schedule state is confirmed after the 200 answer. Added APP-CLOSED after SCHEDULE-GENERATE (moved from 04, where it could not run in order): the closed POST returns 409 CAMPAIGN_CLOSED while studentA already has A03 from APP-NEW, which proves D3 precedence. No other field, status or endpoint changed.
+
+- 2026-12-04: Added in-file requests to shortlist the seeded A01/A02 before generation. APP-CLOSED now repeats A01's Content position to demonstrate that closure takes precedence over duplicate lookup. Set `confirmedAt` to the closure instant (`2026-11-30T18:00:00+07:00`) and documented `confirmed` as an assignment status.

@@ -1,12 +1,106 @@
 # Executive final decisions and publication — Tiến / My integration (C11)
 
-**Status: contract prepared for implementation after the 2026-11-30 team decisions; publication prerequisites, repeat-publication and post-publication edit rules are resolved as technical decisions. Product-owner wording (D8) remains pending. No mock or endpoint-calling UI implemented; no live checker PASS.**
+**Status:** PA4 results contract. The revised examples have not been verified against a live PA4 API. Product-owner wording (D8) remains pending.
 
 [Shared conventions/errors](README.md) apply. All error envelopes include code/message/fields. The integrated lifecycle decisions are recorded in [the contract integration review](../planning/CONTRACT-INTEGRATION.md); the D8 product-owner wording remains pending. Example clock/state prerequisites are stated rather than silently reset.
 
+## Fresh-seed prelude — shortlist, generate, confirm, assess
+
+The seed already has the interview setup. A03 (studentB) is rejected at seed and needs neither an assignment nor an assessment.
+
+```http
+PATCH /api/applications/A01/review
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"status":"shortlisted"}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"application":{"id":"A01","campaignId":"CF-2026-01","campaignName":"ClubFlow Recruitment 2026","position":{"id":"content-member","title":"Content Member"},"applicant":{"id":"studentA","fullName":"Student A","studentId":"24120001","email":"studenta@clubflow.test"},"cv":{"id":"cv-A01","fileName":"CV_StudentA_A01.pdf","mimeType":"application/pdf","sizeBytes":1024},"motivation":"I would like to contribute to the club through this position.","availabilitySlotIds":["slot-0900","slot-0920"],"submittedAt":"2026-11-28T10:00:00+07:00","status":"shortlisted","interview":null,"result":null,"reviewerNotes":"Relevant writing experience.","assessment":null,"draftResult":null}}
+```
+
+```http
+PATCH /api/applications/A02/review
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"status":"shortlisted"}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"application":{"id":"A02","campaignId":"CF-2026-01","campaignName":"ClubFlow Recruitment 2026","position":{"id":"communications-member","title":"Communications Member"},"applicant":{"id":"studentA","fullName":"Student A","studentId":"24120001","email":"studenta@clubflow.test"},"cv":{"id":"cv-A02","fileName":"CV_StudentA_A02.pdf","mimeType":"application/pdf","sizeBytes":1024},"motivation":"I would like to contribute to the club through this position.","availabilitySlotIds":["slot-0900","slot-0920"],"submittedAt":"2026-11-28T10:00:00+07:00","status":"shortlisted","interview":null,"result":null,"reviewerNotes":"","assessment":null,"draftResult":null}}
+```
+
+```http
+POST /api/campaigns/CF-2026-01/schedule/generate
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"schedule":{"campaignId":"CF-2026-01","state":"draft","interviewDate":"2026-12-01","slotDurationMinutes":20,"assignments":[
+  {"applicationId":"A01","applicant":{"id":"studentA","fullName":"Student A"},"position":{"id":"content-member","title":"Content Member"},"interviewer":{"id":"int-content","name":"Content Interviewer"},"room":{"id":"R01","name":"Room 1"},"slotId":"slot-0900","startsAt":"2026-12-01T09:00:00+07:00","endsAt":"2026-12-01T09:20:00+07:00","status":"proposed","reason":null},
+  {"applicationId":"A02","applicant":{"id":"studentA","fullName":"Student A"},"position":{"id":"communications-member","title":"Communications Member"},"interviewer":{"id":"int-comms","name":"Communications Interviewer"},"room":{"id":"R01","name":"Room 1"},"slotId":"slot-0920","startsAt":"2026-12-01T09:20:00+07:00","endsAt":"2026-12-01T09:40:00+07:00","status":"proposed","reason":null}
+],"conflicts":[],"confirmation":{"canConfirm":true,"blockers":[]},"confirmedAt":null}}
+```
+
+```http
+POST /api/campaigns/CF-2026-01/schedule/confirm
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"schedule":{"campaignId":"CF-2026-01","state":"confirmed","interviewDate":"2026-12-01","slotDurationMinutes":20,"assignments":[
+  {"applicationId":"A01","applicant":{"id":"studentA","fullName":"Student A"},"position":{"id":"content-member","title":"Content Member"},"interviewer":{"id":"int-content","name":"Content Interviewer"},"room":{"id":"R01","name":"Room 1"},"slotId":"slot-0900","startsAt":"2026-12-01T09:00:00+07:00","endsAt":"2026-12-01T09:20:00+07:00","status":"confirmed","reason":null},
+  {"applicationId":"A02","applicant":{"id":"studentA","fullName":"Student A"},"position":{"id":"communications-member","title":"Communications Member"},"interviewer":{"id":"int-comms","name":"Communications Interviewer"},"room":{"id":"R01","name":"Room 1"},"slotId":"slot-0920","startsAt":"2026-12-01T09:20:00+07:00","endsAt":"2026-12-01T09:40:00+07:00","status":"confirmed","reason":null}
+],"conflicts":[],"confirmation":{"canConfirm":false,"blockers":[]},"confirmedAt":"2026-11-30T18:00:00+07:00"}}
+```
+
+```http
+PUT /api/interviews/I01/assessment
+Authorization: Bearer {{token:int-content}}
+Content-Type: application/json
+
+{"notes":"Clear examples and relevant experience.","recommendation":"pass"}
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{"assessment":{"id":"AS01","interviewId":"I01","notes":"Clear examples and relevant experience.","recommendation":"pass","submittedAt":"2026-12-01T10:00:00+07:00"}}
+```
+
+```http
+PUT /api/interviews/I02/assessment
+Authorization: Bearer {{token:int-comms}}
+Content-Type: application/json
+
+{"notes":"Communication examples need more detail.","recommendation":"fail"}
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{"assessment":{"id":"AS02","interviewId":"I02","notes":"Communication examples need more detail.","recommendation":"fail","submittedAt":"2026-12-01T10:00:00+07:00"}}
+```
+
 ## GET /api/campaigns/:campaignId/results
 
-Executive only; required campaignId, no query/body. 200 `{campaignId:string,publishedAt:null|ISO-string,applications:ResultRow[]}`. Row has applicationId:string,screeningStatus:submitted|shortlisted|rejected,interviewId:null|string,assessment:null|Assessment,decision:null|pass|fail. Reads every application, not merely shortlisted ones; no CV-screening decision is overwritten by result entry. [] is valid empty list. 401/403/404 unknown campaign/500; no mutation/409 for read.
+Executive only; required campaignId, no query/body. 200 `{campaignId:string,publishedAt:null|ISO-string,applications:ResultRow[]}`. Each row has `applicationId:string`, `applicant:{id:string,fullName:string}`, `position:{id:string,title:string}`, `screeningStatus:submitted|shortlisted|rejected`, `interviewId:null|string`, `assessment:null|Assessment`, and `decision:null|pass|fail`. Reads every application, not merely shortlisted ones; no CV-screening decision is overwritten by result entry. `[]` is valid. Errors: 401/403/404/500.
 
 ### RESULTS-READ — after interviews/assessments, before decisions
 
@@ -25,6 +119,8 @@ Content-Type: application/json
   "applications": [
     {
       "applicationId": "A01",
+      "applicant": {"id":"studentA","fullName":"Student A"},
+      "position": {"id":"content-member","title":"Content Member"},
       "screeningStatus": "shortlisted",
       "interviewId": "I01",
       "assessment": {
@@ -38,6 +134,8 @@ Content-Type: application/json
     },
     {
       "applicationId": "A02",
+      "applicant": {"id":"studentA","fullName":"Student A"},
+      "position": {"id":"communications-member","title":"Communications Member"},
       "screeningStatus": "shortlisted",
       "interviewId": "I02",
       "assessment": {
@@ -51,6 +149,8 @@ Content-Type: application/json
     },
     {
       "applicationId": "A03",
+      "applicant": {"id":"studentB","fullName":"Student B"},
+      "position": {"id":"design-member","title":"Design Member"},
       "screeningStatus": "rejected",
       "interviewId": null,
       "assessment": null,
@@ -319,7 +419,7 @@ Content-Type: application/json
 
 ### RESULT-PATCH-409-NON-EXECUTABLE — schedule/completion shapes
 
-The ordered mock run reaches this file only after schedule confirmation and interview completion, so these answers cannot be produced honestly here. They document the remaining 409 shapes; they are not executable examples.
+The in-file prelude passes confirmation and interview completion before any result requests. These are non-executable response shapes.
 
 ```json
 {"error":{"code":"SCHEDULE_NOT_READY","message":"The schedule cannot be confirmed yet.","fields":{}}}
@@ -474,3 +574,5 @@ Content-Type: application/json
 - 2026-11-30: Applied team decisions D7 as technical decisions (screened-out A03 requires a decision but no interview/assessment; unpublished edits allowed; identical republish returns the same 200; post-publication edits return 409 RESULTS_PUBLISHED); added an executable 409 RESULTS_NOT_READY example before decisions, an identical-republish example, an executable 409 RESULTS_PUBLISHED example, and labelled non-executable SCHEDULE_NOT_READY/INTERVIEW_NOT_COMPLETED shapes. Why: finalize the contract for the mock/client phase. Product-owner wording remains pending (D8).
 
 - 2026-11-30: Build step 4 (Tien, requested): aligned the timestamps with the after-interviews clock in 06 (assessments submittedAt 2026-12-01T10:00:00+07:00 in RESULTS-READ; publication publishedAt 2026-12-01T10:05:00+07:00 in RESULTS-PUBLISH and PUBLISH-REPEAT, which were 12:00 and 14:00). Why: a future timestamp would contradict the clock. Checked: A01 and A02 are separate records in every example; A03 has no interview or assessment; no notes or unpublished decisions appear in applicant responses (applicant notifications are in 08, Thuy's file, not changed here). No endpoint, status or other example changed.
+
+- 2026-12-04: Added a fresh-seed prelude that shortlists A01/A02, generates and confirms the schedule, and submits both assessments before the results examples. Added `applicant` and `position` to each result row and identified studentB as the owner of A03.

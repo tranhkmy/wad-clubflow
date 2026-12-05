@@ -1,10 +1,10 @@
-# ClubFlow API contract — full resource review draft
+# ClubFlow API contract
 
-**Status:** Resource drafts cover all three members' C1–C11 interfaces. The 2026-11-30 team decisions for Tiến's C4/C7/C10 resources are recorded; cross-file edits in 02/05 and the shared lifecycle still need My/Thuý review. This is not final group/product-owner approval or a live-verified executable contract. No mock/server.mjs or feature caller exists. See [CONTRACT-INTEGRATION.md](../planning/CONTRACT-INTEGRATION.md).
+**Status:** The PA3 React client and in-memory mock exist. The examples below specify the PA4 API; the PA3 mock does not implement all of the revised behavior, and this revision has not been verified against a live PA4 server. See [the integration record](../planning/CONTRACT-INTEGRATION.md) for historical decisions.
 
 ## Base path and identity
 
-Base `/api`; front end calls relative paths only. Authenticated requests send `Authorization: Bearer <token>`. Role strings: executive/applicant/interviewer; never infer role/identity from URLs or client-submitted user IDs. [01-auth.md](01-auth.md) defines login and stable mock token bindings. FRONTEND.md contains the proposed demo-account table accepted by the user for group review. Stable tokens survive restarts across four mock modes.
+Base `/api`; front end calls relative paths only. Authenticated requests send `Authorization: Bearer <token>`. Role strings: executive/applicant/interviewer; never infer role/identity from URLs or client-submitted user IDs. Resolve `{{token:<name>}}` by signing in with the corresponding account from [FRONTEND.md](../../FRONTEND.md) and using the returned token. PA4 uses JWTs; literal `token-*` values in examples are illustrative mock values.
 
 JSON uses application/json except multipart application upload. CV bytes use application/pdf. ISO timestamps include explicit offsets; date/time windows use Asia/Saigon. Counts derive from API records; no client sample entities or role identity. No production security, durable persistence or external delivery claimed.
 
@@ -25,6 +25,7 @@ Always `{error:{code:string,message:string,fields:object}}`. fields is {} for no
 | 404 | NOT_FOUND | Resource not found.; resource-specific generic wording documented below |
 | 409 | CAMPAIGN_CLOSED | This campaign is closed for applications.; fields:{} |
 | 409 | CAMPAIGN_LOCKED | This campaign is read-only after schedule confirmation.; fields:{} |
+| 409 | APPLICATION_EXISTS | You already have an application for this position.; `error.applicationId` and `fields.positionId` |
 | 409 | CONFLICT | Resolve the conflicting resource references.; relevant fields named |
 | 409 | SCHEDULE_NOT_READY | The schedule cannot be confirmed yet.; campaign/assignments/application IDs in fields |
 | 409 | INTERVIEW_NOT_COMPLETED | The interview has not completed yet.; fields:{} |
@@ -35,18 +36,20 @@ Always `{error:{code:string,message:string,fields:object}}`. fields is {} for no
 
 404 messages: Application not found. / Campaign not found. / Interview not found. / CV not found. as appropriate. Unknown and inaccessible records use the same resource message; no other owner's existence/identity is disclosed. All resource error statuses inherit this envelope unless an exact more specific field/message example is shown. Mock error mode 500 does not revoke tokens.
 
-Same-position open-campaign duplicate submission returns 200 created:false instead of creating a second record. Resolved 2026-11-30 (D3): closed/locked checks return 409 before duplicate lookup; the UI opens an existing application through GET. The submission section in 04 still carries the older review wording and needs Thuý's edit; see the integration record.
+R3: submitting again for the same open position returns `409 APPLICATION_EXISTS` with the caller's existing application ID (`A01` in the example) and `fields.positionId`. Closed/locked checks precede duplicate lookup. The client can use the ID to open the existing own application. Submitting for another position is allowed.
 
-## Resolved mock time progression and action policies (2026-11-30)
+## PA4 fresh seed, lifecycle and action policies
 
-- D2: the mock starts open, advances to closed on `POST /api/campaigns/:campaignId/schedule/generate`, and to after-interviews on `POST /api/campaigns/:campaignId/schedule/confirm`; explicit `MOCK_NOW` disables this progression. No test-clock or reset endpoint.
+- The fresh seed starts at `APP_TODAY=2026-11-29T09:00:00+07:00` with a published, open campaign and complete interview setup. StudentA owns submitted A01 (Content) and A02 (Communications); studentB owns rejected A03 (Design). Only file 04 creates A04 for studentA's separate Design submission. A01's seeded screening note is Executive-only. No schedule, assessment, final decision or notification is seeded.
+- The Executive can save a published, unconfirmed campaign back to draft and publish a complete draft. An incomplete publish returns 400 without changing the draft. `PUT /api/campaigns/current` can create a draft if none exists; creation is API-only. Confirmation locks campaign configuration.
+- D2: generation closes applications at `2026-11-30T18:00:00+07:00`. Confirmation records that instant and advances the example clock to `2026-12-01T10:00:00+07:00`. Results publication occurs at `2026-12-01T10:05:00+07:00`. No test-clock or reset endpoint.
 - D4: slot/date/window/duration changes that would invalidate existing application or schedule references return 409 CONFLICT; no silent migration.
 - D5: generation tie order is submittedAt then id; slots chronological; interviewer id; room id.
 - D6: interview completion is server time >= endsAt; notes 1–1000 characters after trimming; identical retry 200, different second assessment 409 ASSESSMENT_EXISTS.
 - D7: screened-out A03 requires a decision but no interview/assessment; identical republish returns 200; post-publication edits return 409 RESULTS_PUBLISHED; unpublished edits are allowed.
 - D8: product-owner wording is still pending; no citation or link is invented.
 
-These are team technical decisions, not product-owner answers. The 02 draft-vs-published lifecycle, the 05 CONFIRM-OPEN/VALIDATE-CONFLICT blockers and the 04 APP-CLOSED placement still need My/Thuý edits, listed in the integration record.
+These scenario conventions do not claim product-owner approval.
 
 ## Endpoint index — all resource drafts
 
@@ -84,13 +87,11 @@ These are team technical decisions, not product-owner answers. The 02 draft-vs-p
 
 C4 owns the one date/duration/slot catalogue used in C5/C8. C7 review notes appear only in Executive projections. C9 locks configuration/submissions/screening/schedule but permits subsequent assessment/outcome workflow writes. C11 publication exposes only each user's own result/notification; no unpublished decisions leak.
 
-normal ~150 ms; slow ~2 s; error 500 except login; empty makes every list (including nested arrays) [] while single objects answer. Changes reset on restart. Missing assignments in normal mode block confirmation; empty-mode behavior must not be confused with a successful real confirmation. Existing reference IDs/metadata never invent another club/account/room.
+The PA3 mock supports normal, slow, error and empty modes and resets on restart. Those modes and restart semantics are mock-only; the PA4 backend persists changes across ordinary restarts.
 
 ## Execution order and current limits
 
-Official checker sends README examples first, then resource files alphabetically, each top to bottom, to one freshly started API. It compares status/field names; read value-difference notes. --strict-values is optional additional checking, not a replacement for UI flow tests. Every indexed method/path has a parsed scenario example; this is not evidence that all scenarios already run on one mutable mock.
-
-The shared initial campaign/draft/publication history, the scripted open-to-closed/after-interview progression (D2) and after-interview completion (D6) are recorded in the integration record and ledger. These drafts do not introduce a reset/test-clock API, silently reopen a published campaign or weaken C9 to fake that progression. Review and commit the cross-file 02/05 edits with My/Thuý, then implement mock, restart and run `node contract-check.mjs --repo .` before client callers. No live PASS claimed here.
+For PA4, stop the API, reseed and restart before **each** resource file. Run `node contract-check.mjs --repo . --only <file.md>` against that fresh instance. Each file executes its examples top to bottom and supplies its own prerequisite requests where needed. Do not run the stateful files as one sequence: for example, A04 from 04 must not carry into 05–08. Labelled non-executable shapes are illustrative and are not HTTP pairs.
 
 ## Changes
 
@@ -104,3 +105,5 @@ The shared initial campaign/draft/publication history, the scripted open-to-clos
 - 2026-11-30: Recorded the team decisions D2–D7 and D8 pending; resolved the duplicate closed/locked precedence as closed/locked 409 before duplicate lookup with GET-to-open-existing; documented the scripted clock and noted that the cross-file 02/05 edits and the 04 APP-CLOSED move still need My/Thuý review. Why: unblock the mock/client phase without inventing product-owner answers. No mock/client changes.
 
 - 2026-11-30: Fixed the POST /api/campaigns/:campaignId/applications role from Executive to Applicant, matching 04-applications.md and C5 (applicants submit; Executive reviews). Why: the mock and client would otherwise follow a wrong role. No other endpoint row changed.
+
+- 2026-12-04: Documented per-file execution from a fresh seed, the campaign lifecycle and clock progression, studentB's seeded A03 and studentA's new A04. Added the R3 `409 APPLICATION_EXISTS` response and its precedence rules, and distinguished the PA3 mock from the PA4 API target and JWT handling.

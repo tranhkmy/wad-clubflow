@@ -1,8 +1,8 @@
 # Campaigns — Thuý (C1/C3)
 
-**Status: Thuý contract draft for team review; not implemented, not live-verified, not ready for client callers.** The user accepted the proposed demo accounts/error envelope for this review; My/Tiến-assigned resources now have review drafts; integrated lifecycle and product decisions remain pending. Field names and sample content are proposals, not product-owner answers.
+**Status:** PA4 campaign contract. The existing PA3 mock does not implement these draft and publication transitions; the examples have not been checked against a live PA4 API.
 
-[API conventions](README.md) · [Thuý handoff](../handoffs/thuy/README.md) · [Example state ledger](../handoffs/thuy/EXAMPLE-LEDGER.md). Scenario blocks below do not yet form one verified full checker run.
+[API conventions](README.md). Run this file on its own from the published/open seed.
 
 ## Fields
 
@@ -26,7 +26,7 @@ Sample application dates: November 20–30, 2026 (+07:00); interview setup uses 
 | Position.quota | positive integer or null in draft | Required positive integer for publish |
 | serverTime | ISO string in success envelope | Server/mock reference time; not a hard-coded client clock |
 
-IDs are unique within their collection and belong to this campaign. Draft input is typed even when incomplete. Post-publication editing and removal of rows referenced by existing applications require shared lifecycle agreement; no silent deletion/unpublication is specified.
+IDs are unique within their collection and belong to this campaign. Draft input is typed even when incomplete. Saving a published, unconfirmed campaign explicitly changes it to draft; it never silently deletes existing applications or setup references.
 
 **Closure and advertised dates (D2, team assumption; not a product-owner decision; no post cited).** Applications close when the Executive generates the interview schedule (`POST /api/campaigns/:campaignId/schedule/generate`), not when serverTime reaches `closesAt`. `closesAt` stays the advertised closing date. From generation onward `acceptingApplications` is `false` even when serverTime is before `closesAt`, and the client shows a "Closed for applications" state rather than presenting `closesAt` as an open deadline.
 
@@ -187,7 +187,7 @@ Content-Type: application/json
 
 ## PUT /api/campaigns/current
 
-Executive only; no path/query parameters. JSON body replaces editable draft fields; creates the single draft if no current campaign exists, otherwise updates the current editable draft. Does not create a second active campaign or mutate applications/interview setup. Success 201 on create, 200 on save, complete saved resource/IDs in the envelope.
+Executive only; no path/query parameters. JSON body replaces editable fields. Creates the single draft if no current campaign exists (API-only; requires a separate no-campaign fixture), otherwise saves the current unconfirmed campaign as a draft. Does not create a second active campaign or mutate applications/interview setup. Success 201 on create, 200 on save, complete saved resource/IDs in the envelope.
 
 | Request field | Type | Requirement / limit |
 |---|---|---|
@@ -198,11 +198,185 @@ Executive only; no path/query parameters. JSON body replaces editable draft fiel
 
 Unknown/read-only fields or invalid types/IDs/dates return 400. Field paths include `departments.0.positions.0.quota`. Save permits incomplete drafts; publish separately enforces completeness.
 
-Errors: 400 VALIDATION_ERROR with fields; 401 missing/invalid token; 403 wrong role; 409 CAMPAIGN_LOCKED after C9; 500 error mode. No 404 for absence, because this method creates a draft. Published/unconfirmed save behavior is explicitly unresolved: finalize it before implementing this endpoint.
+Errors: 400 VALIDATION_ERROR with fields; 401 missing/invalid token; 403 wrong role; 409 CAMPAIGN_LOCKED after C9; 500 error mode. No 404 for absence, because this method creates a draft. Saving a published campaign before C9 is allowed and makes it a draft; saving after C9 is refused with 409 CAMPAIGN_LOCKED. A save while already a draft remains a draft.
 
-### CAM-SAVE — non-executable: needs a saved draft (startup campaign is published)
+### CAM-SAVE-INCOMPLETE — published, unconfirmed campaign saved with incomplete fields
 
-```text
+```http
+PUT /api/campaigns/current
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{
+  "name": "",
+  "description": "Recruiting members for Content, Communications and Design.",
+  "opensAt": "2026-11-20T00:00:00+07:00",
+  "closesAt": "2026-11-30T18:00:00+07:00",
+  "instructions": "Submit a PDF CV, a motivation statement and your available interview slots.",
+  "departments": [
+    {
+      "id": "dept-content",
+      "name": "Content",
+      "positions": [
+        {
+          "id": "content-member",
+          "title": "Content Member",
+          "quota": null,
+          "description": "Contribute to club content activities.",
+          "requirements": "Describe your relevant experience."
+        }
+      ]
+    },
+    {
+      "id": "dept-communications",
+      "name": "Communications",
+      "positions": [
+        {
+          "id": "communications-member",
+          "title": "Communications Member",
+          "quota": 3,
+          "description": "Contribute to club communications activities.",
+          "requirements": "Describe your relevant experience."
+        }
+      ]
+    },
+    {
+      "id": "dept-design",
+      "name": "Design",
+      "positions": [
+        {
+          "id": "design-member",
+          "title": "Design Member",
+          "quota": 2,
+          "description": "Contribute to club design activities.",
+          "requirements": "Describe your relevant experience."
+        }
+      ]
+    }
+  ],
+  "hostClubId": "club-tech-media"
+}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "campaign": {
+    "id": "CF-2026-01",
+    "name": "",
+    "hostClub": {
+      "id": "club-tech-media",
+      "name": "Tech & Media Club"
+    },
+    "description": "Recruiting members for Content, Communications and Design.",
+    "opensAt": "2026-11-20T00:00:00+07:00",
+    "closesAt": "2026-11-30T18:00:00+07:00",
+    "instructions": "Submit a PDF CV, a motivation statement and your available interview slots.",
+    "status": "draft",
+    "acceptingApplications": false,
+    "scheduleConfirmed": false,
+    "departments": [
+      {
+        "id": "dept-content",
+        "name": "Content",
+        "positions": [
+          {
+            "id": "content-member",
+            "title": "Content Member",
+            "quota": null,
+            "description": "Contribute to club content activities.",
+            "requirements": "Describe your relevant experience."
+          }
+        ]
+      },
+      {
+        "id": "dept-communications",
+        "name": "Communications",
+        "positions": [
+          {
+            "id": "communications-member",
+            "title": "Communications Member",
+            "quota": 3,
+            "description": "Contribute to club communications activities.",
+            "requirements": "Describe your relevant experience."
+          }
+        ]
+      },
+      {
+        "id": "dept-design",
+        "name": "Design",
+        "positions": [
+          {
+            "id": "design-member",
+            "title": "Design Member",
+            "quota": 2,
+            "description": "Contribute to club design activities.",
+            "requirements": "Describe your relevant experience."
+          }
+        ]
+      }
+    ]
+  },
+  "serverTime": "2026-11-29T09:00:00+07:00"
+}
+```
+
+### CAM-PUBLISH-INCOMPLETE — incomplete draft refuses publication and stays a draft
+
+```http
+POST /api/campaigns/CF-2026-01/publish
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Correct the highlighted fields.",
+    "fields": {
+      "name": "Enter a campaign name.",
+      "departments.0.positions.0.quota": "Enter a positive quota."
+    }
+  }
+}
+```
+
+### CAM-READ-INCOMPLETE — failed publication leaves the draft unchanged
+
+```http
+GET /api/campaigns/CF-2026-01
+Authorization: Bearer {{token:exec}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "campaign": {
+    "id": "CF-2026-01", "name": "", "hostClub": {"id":"club-tech-media","name":"Tech & Media Club"},
+    "description": "Recruiting members for Content, Communications and Design.",
+    "opensAt": "2026-11-20T00:00:00+07:00", "closesAt": "2026-11-30T18:00:00+07:00",
+    "instructions": "Submit a PDF CV, a motivation statement and your available interview slots.",
+    "status": "draft", "acceptingApplications": false, "scheduleConfirmed": false,
+    "departments": [
+      {"id":"dept-content","name":"Content","positions":[{"id":"content-member","title":"Content Member","quota":null,"description":"Contribute to club content activities.","requirements":"Describe your relevant experience."}]},
+      {"id":"dept-communications","name":"Communications","positions":[{"id":"communications-member","title":"Communications Member","quota":3,"description":"Contribute to club communications activities.","requirements":"Describe your relevant experience."}]},
+      {"id":"dept-design","name":"Design","positions":[{"id":"design-member","title":"Design Member","quota":2,"description":"Contribute to club design activities.","requirements":"Describe your relevant experience."}]}
+    ]
+  },
+  "serverTime": "2026-11-29T09:00:00+07:00"
+}
+```
+
+### CAM-SAVE — complete fields saved while remaining a draft
+
+```http
 PUT /api/campaigns/current
 Authorization: Bearer {{token:exec}}
 Content-Type: application/json
@@ -258,7 +432,7 @@ Content-Type: application/json
 }
 ```
 
-```text
+```http
 HTTP/1.1 200 OK
 Content-Type: application/json
 
@@ -400,16 +574,16 @@ Content-Type: application/json
 
 Executive only. Required campaignId string, no query/body. Validates the saved draft's required fields/dates/rows/quotas; failure leaves it unchanged. The client stays on screen with accessible field errors and retains unsaved input. No silent save of a different form body.
 
-Success 200 envelope has status published. Errors: 400 VALIDATION_ERROR for incomplete/invalid publication fields; 401 missing/invalid token; 403 wrong role; 404 unknown campaign; 409 CAMPAIGN_LOCKED after C9; 500 error mode. Repeated publish and published-edit behavior remain product/integration decisions, not an invented publish-once rule.
+Success 200 envelope has `status: published`; `acceptingApplications` follows the campaign's opening and closure rules. Errors: 400 VALIDATION_ERROR for incomplete/invalid publication fields; 401 missing/invalid token; 403 wrong role; 404 unknown campaign; 409 CAMPAIGN_LOCKED after C9; 500 error mode.
 
-### CAM-PUBLISH — non-executable: needs a saved draft (startup campaign is published)
+### CAM-PUBLISH — complete draft publishes
 
-```text
+```http
 POST /api/campaigns/CF-2026-01/publish
 Authorization: Bearer {{token:exec}}
 ```
 
-```text
+```http
 HTTP/1.1 200 OK
 Content-Type: application/json
 
@@ -474,35 +648,6 @@ Content-Type: application/json
 }
 ```
 
-### Incomplete draft validation (non-executable body example)
-
-HTTP 400 body below requires a corresponding incomplete saved-draft precondition in the integrated ledger; it is not falsely presented as an extra live-verified example.
-
-```json
-{
-  "error": {
-    "code": "VALIDATION_ERROR",
-    "message": "Correct the highlighted fields.",
-    "fields": {
-      "name": "Enter a campaign name.",
-      "departments.0.positions.0.quota": "Enter a positive quota."
-    }
-  }
-}
-```
-
-## Changes
-
-- 2026-11-29: Added Thuý's C1/C3 review draft, typed draft/save/publish fields, roles/errors and scenario-labelled examples. Shared approval, initial lifecycle, published-edit policy and live verification remain pending; no mock/client code changed.
-
-- 2026-11-29: Updated documentation links for the PA3 folder reorganization; endpoints, schemas, permissions and executable example contents unchanged.
-
-- 2026-11-29: Updated status references because My/Tiến resource drafts now exist; campaign schema/examples unchanged. Final lifecycle and owner review remain pending.
-
-- 2026-11-30: Added the closure note and the acceptingApplications definition: applications close on schedule generation (team assumption D2, requested by Tien), and closesAt is the advertised deadline rather than the closing trigger. Why: a single fixed mock clock cannot show the campaign as open and closed under the same closesAt rule without a timeline contradiction. No example, endpoint or field name changed.
-
-- 2026-11-30: Lifecycle alignment with the startup published/open campaign (CONTRACT-INTEGRATION item 1, D2). CAM-READ-DRAFT now reads the published startup campaign as Executive (status published, acceptingApplications true). CAM-SAVE and CAM-PUBLISH need a saved draft, which a fresh startup does not have, so their fences are text and their headings say non-executable; request and answer bodies are unchanged. Still open: no executable 200 example exists for PUT /api/campaigns/current or POST /api/campaigns/:campaignId/publish until the team decides whether a published campaign can be edited or republished. Why: a fresh one-run mock cannot produce a draft. No endpoint, field or status rule changed.
-
 ### CAM-PUBLISH-404 — unknown campaign
 
 ```http
@@ -517,6 +662,18 @@ Content-Type: application/json
 {"error":{"code":"NOT_FOUND","message":"Campaign not found.","fields":{}}}
 ```
 
-## Changes — checker follow-up
+## Changes
+
+- 2026-11-29: Added Thuý's C1/C3 review draft, typed draft/save/publish fields, roles/errors and scenario-labelled examples. Shared approval, initial lifecycle, published-edit policy and live verification remain pending; no mock/client code changed.
+
+- 2026-11-29: Updated documentation links for the PA3 folder reorganization; endpoints, schemas, permissions and executable example contents unchanged.
+
+- 2026-11-29: Updated status references because My/Tiến resource drafts now exist; campaign schema/examples unchanged. Final lifecycle and owner review remain pending.
+
+- 2026-11-30: Added the closure note and the acceptingApplications definition: applications close on schedule generation (team assumption D2, requested by Tien), and closesAt is the advertised deadline rather than the closing trigger. Why: a single fixed mock clock cannot show the campaign as open and closed under the same closesAt rule without a timeline contradiction. No example, endpoint or field name changed.
+
+- 2026-11-30: Lifecycle alignment with the startup published/open campaign (CONTRACT-INTEGRATION item 1, D2). CAM-READ-DRAFT now reads the published startup campaign as Executive (status published, acceptingApplications true). CAM-SAVE and CAM-PUBLISH need a saved draft, which a fresh startup does not have, so their fences are text and their headings say non-executable; request and answer bodies are unchanged. Still open: no executable 200 example exists for PUT /api/campaigns/current or POST /api/campaigns/:campaignId/publish until the team decides whether a published campaign can be edited or republished. Why: a fresh one-run mock cannot produce a draft. No endpoint, field or status rule changed.
 
 - 2026-11-30 — Added the supported unknown-campaign publication example. The published startup fixture still does not exercise creating or publishing a new draft.
+
+- 2026-12-04: Added a fresh-seed sequence that saves the published, unconfirmed campaign as an incomplete draft, gets a 400 on publication, reads back the unchanged draft, then saves and publishes a complete draft. Retained the unknown-campaign 404 and documented creation without a current campaign as API-only.

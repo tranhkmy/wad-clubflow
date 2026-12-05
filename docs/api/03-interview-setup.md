@@ -1,6 +1,6 @@
 # Interview setup and club slots — Tiến (C4/C5)
 
-**Status: contract prepared for implementation after the 2026-11-30 team decisions recorded in docs/planning/CONTRACT-INTEGRATION.md; setup lock and slot-change rules are resolved. Product-owner wording (D8) remains pending. No mock or endpoint-calling UI implemented; no live checker PASS.**
+**Status:** PA4 interview setup contract. The examples have not been verified against a live PA4 API. Product-owner wording (D8) remains pending.
 
 [Shared conventions/errors](README.md) apply. All error envelopes include code/message/fields. Resolve [the integrated lifecycle](../planning/CONTRACT-INTEGRATION.md) and actual product-owner answers before final acceptance. Example clock/state prerequisites are stated rather than silently reset.
 
@@ -392,7 +392,7 @@ The executable request is in 05-schedule.md, after schedule generation. Before g
 
 ### SETUP-SAVE-409-LOCKED — non-executable shape (requires C9)
 
-The ordered mock run confirms the schedule in 05-schedule.md, after this file. This shape documents the locked answer; it is not an executable example.
+This file starts with a complete, unconfirmed setup and does not confirm a schedule. This shape documents the locked answer; it is not an executable example.
 
 ```json
 {"error":{"code":"CAMPAIGN_LOCKED","message":"This campaign is read-only after schedule confirmation.","fields":{}}}
@@ -602,3 +602,5 @@ Content-Type: application/json
 - 2026-11-30: Applied team decisions D4 (reject date/window/duration changes that would invalidate referenced application availability or schedule references with 409 CONFLICT; no silent migration) and the C9 setup lock; added an executable 409 CONFLICT example and a labelled non-executable 409 CAMPAIGN_LOCKED shape. Why: finalize the contract for the mock/client phase. No product-owner wording invented; D8 pending.
 
 - 2026-11-30: Build step 2 (Tien): moved the executable SETUP-SAVE-409-SLOT-CHANGE example to 05-schedule.md, after schedule generation, when the referenced slots exist (D4); kept a labelled non-executable 409 shape here. Why: the conflict cannot occur before a schedule references the slots. No setup schema, endpoint, field or other example changed. Token names checked: studentA, exec, int-content and int-comms only.
+
+- 2026-12-04: Clarified that this file starts from a complete, unconfirmed setup on a fresh seed. Its post-confirmation lock example remains a non-executable response shape because this file does not confirm the schedule. No request or answer changed.

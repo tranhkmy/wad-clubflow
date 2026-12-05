@@ -52,12 +52,13 @@ The historical PA2 prototype is now in archive/pa2/; see its PROTOTYPE.md.
 
 ## 3. Demo accounts
 
-No PA3 account is implemented. The user accepted these proposed credentials for Thuý's contract draft/team review on November 29; My's login resource now has a review draft; shared acceptance and the actual mock remain pending. This table does not claim working sign-in.
+The PA3 mock supports exec, studentA, int-content and int-comms. StudentB is the additional proposed PA4 seed account and is not available in the PA3 mock.
 
 | Name in examples | Role | E-mail | Password |
 |---|---|---|---|
 | exec | Executive | exec@clubflow.test | exec-demo |
 | studentA | Applicant | studenta@clubflow.test | studenta-demo |
+| studentB | Applicant | studentb@clubflow.test | studentb-demo |
 | int-content | Interviewer (Content) | int-content@clubflow.test | int-content-demo |
 | int-comms | Interviewer (Communications) | int-comms@clubflow.test | int-comms-demo |
 

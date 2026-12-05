@@ -1,8 +1,8 @@
 # Applicant applications — Thuý (C5/C6 and applicant C11)
 
-**Status: Thuý contract draft for team review; not implemented, not live-verified, not ready for client callers.** The user accepted the proposed demo accounts/error envelope for this review; My/Tiến-assigned resources now have review drafts; integrated lifecycle and product decisions remain pending. Field names and sample content are proposals, not product-owner answers.
+**Status:** PA4 application contract. The revised examples have not been verified against a live PA4 API.
 
-[API conventions](README.md) · [Thuý handoff](../handoffs/thuy/README.md) · [Example state ledger](../handoffs/thuy/EXAMPLE-LEDGER.md). Scenario blocks below do not yet form one verified full checker run.
+[API conventions](README.md). Run this file on its own from a fresh seed.
 
 ## Ownership / applicant-safe Application
 
@@ -28,6 +28,8 @@ ConfirmedInterview: `{id:string,startsAt:ISO-string,endsAt:ISO-string,room:{id:s
 Applicant only; no query/body/userId parameter. Returns caller-owned applications ordered by submittedAt then id ascending. Success 200 `{applications:Application[]}`; empty is 200 `{applications:[]}`, also in empty mode. Errors: 401 missing/invalid token; 403 wrong role; 500 error mode. No 400/404/409 for a valid parameterless list.
 
 ### APP-MINE — A01/A02 startup records, published/open scenario
+
+On a fresh PA4 seed, studentA owns submitted A01 (Content) and A02 (Communications). StudentB owns rejected A03 (Design), which does not appear in studentA's list. A01 has the Executive-only note `Relevant writing experience.`
 
 ```http
 GET /api/applications/mine
@@ -206,9 +208,9 @@ Applicant only; required campaignId string; no query. Multipart/form-data; auth 
 | motivation | string | Nonblank, <=300 whitespace-separated words |
 | availabilitySlotIds | JSON-encoded string[] | Nonempty unique IDs from campaign's club slots |
 
-All fields required. Client rejects non-PDF/oversize/overlong statement before sending; server maps validation to matching fields (`cv`, `motivation`, etc.). The mock may ignore bytes as the rubric allows, while enforcing metadata/limits. Do not manually set multipart boundaries. Invalid submission creates no partial record and does not clear the client form.
+All fields required. Client rejects non-PDF/oversize/overlong statements before sending. The PA4 API checks the upload's bytes for the `%PDF-` signature and enforces the size limit, independently of the supplied name and MIME type. Validation maps to fields (`cv`, `motivation`, etc.). Do not manually set multipart boundaries. Invalid submission stores no file or partial record and does not clear the client form.
 
-Success 201 `{application:Application,created:true}`. Duplicate authenticated user + campaign + position returns 200 `{application:existingApplication,created:false}`; no overwrites of CV, statement, availability or status. Client opens existing record instead. No quota-reached submission cap is introduced.
+Success 201 `{application:Application,created:true}`. R3: a duplicate for the authenticated user, campaign and position returns `409 APPLICATION_EXISTS` with `error.applicationId` and `error.fields.positionId`; nothing is overwritten. The client can open the existing own application by ID and retain entered values. A different position is independent.
 
 Errors: 400 VALIDATION_ERROR with fields; 401 missing/invalid token; 403 wrong role; 404 invisible/absent campaign or unknown position; 409 CAMPAIGN_CLOSED for new submission outside accepting window or CAMPAIGN_LOCKED after C9; 500 error mode. Precedence (D3, team technical decision, 2026-11-30): authenticate/authorize, reject closed/locked new POST requests with 409 before any duplicate lookup, validate form fields, then detect an open-campaign duplicate. The UI opens an existing own application via GET before posting again.
 
@@ -227,42 +229,10 @@ curl -i http://localhost:3001/api/campaigns/CF-2026-01/applications \
 ```
 
 ```http
-HTTP/1.1 200 OK
+HTTP/1.1 409 Conflict
 Content-Type: application/json
 
-{
-  "application": {
-    "id": "A01",
-    "campaignId": "CF-2026-01",
-    "campaignName": "ClubFlow Recruitment 2026",
-    "position": {
-      "id": "content-member",
-      "title": "Content Member"
-    },
-    "applicant": {
-      "id": "studentA",
-      "fullName": "Student A",
-      "studentId": "24120001",
-      "email": "studenta@clubflow.test"
-    },
-    "cv": {
-      "id": "cv-A01",
-      "fileName": "CV_StudentA_A01.pdf",
-      "mimeType": "application/pdf",
-      "sizeBytes": 1024
-    },
-    "motivation": "I would like to contribute to the club through this position.",
-    "availabilitySlotIds": [
-      "slot-0900",
-      "slot-0920"
-    ],
-    "submittedAt": "2026-11-28T10:00:00+07:00",
-    "status": "submitted",
-    "interview": null,
-    "result": null
-  },
-  "created": false
-}
+{"error":{"code":"APPLICATION_EXISTS","message":"You already have an application for this position.","applicationId":"A01","fields":{"positionId":"Open your existing application for this position."}}}
 ```
 
 ### APP-CV-TOO-LARGE — open campaign, Design not yet applied, no mutation
@@ -296,7 +266,7 @@ Content-Type: application/json
 
 ### APP-NEW — open campaign, Design not yet applied
 
-A01/A02 must already be startup records. Additional sample Design position allows a genuine create example A03 instead of pretending to create an existing required ID. This is proposed fixture content, never a client constant.
+The seed already contains A01/A02 and studentB's A03. StudentA's separate Design submission creates A04 without changing any of those records.
 
 ```sh
 curl -i http://localhost:3001/api/campaigns/CF-2026-01/applications \
@@ -316,7 +286,7 @@ Content-Type: application/json
 
 {
   "application": {
-    "id": "A03",
+    "id": "A04",
     "campaignId": "CF-2026-01",
     "campaignName": "ClubFlow Recruitment 2026",
     "position": {
@@ -330,7 +300,7 @@ Content-Type: application/json
       "email": "studenta@clubflow.test"
     },
     "cv": {
-      "id": "cv-A03",
+      "id": "cv-A04",
       "fileName": "cv.pdf",
       "mimeType": "application/pdf",
       "sizeBytes": 1024
@@ -351,7 +321,7 @@ Content-Type: application/json
 
 ### APP-CLOSED — moved to 05-schedule.md
 
-The closed-campaign POST runs in 05-schedule.md after SCHEDULE-GENERATE closes applications (D2), so the one-run order reaches it in a closed campaign. It is not repeated here.
+The closed-campaign POST runs in 05-schedule.md after that file generates its own schedule. It is not repeated here.
 
 ### After C9/C11 (non-executable shape example)
 
@@ -426,6 +396,13 @@ Content-Type: application/json
     },
     {
       "id": "A03",
+      "position": {"id":"design-member","title":"Design Member"},
+      "submittedAt": "2026-11-29T09:00:00+07:00",
+      "status": "rejected",
+      "applicant": {"id":"studentB","fullName":"Student B"}
+    },
+    {
+      "id": "A04",
       "position": {
         "id": "design-member",
         "title": "Design Member"
@@ -537,7 +514,7 @@ Content-Type: application/json
     "status": "submitted",
     "interview": null,
     "result": null,
-    "reviewerNotes": "",
+    "reviewerNotes": "Relevant writing experience.",
     "assessment": null,
     "draftResult": null
   }
@@ -732,14 +709,14 @@ Content-Type: application/json
       "title": "Design Member"
     },
     "applicant": {
-      "id": "studentA",
-      "fullName": "Student A",
-      "studentId": "24120001",
-      "email": "studenta@clubflow.test"
+      "id": "studentB",
+      "fullName": "Student B",
+      "studentId": "24120002",
+      "email": "studentb@clubflow.test"
     },
     "cv": {
       "id": "cv-A03",
-      "fileName": "cv.pdf",
+      "fileName": "CV_StudentB_A03.pdf",
       "mimeType": "application/pdf",
       "sizeBytes": 1024
     },
@@ -757,6 +734,21 @@ Content-Type: application/json
     "draftResult": null
   }
 }
+```
+
+```http
+PATCH /api/applications/A04/review
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"status":"rejected"}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"application":{"id":"A04","campaignId":"CF-2026-01","campaignName":"ClubFlow Recruitment 2026","position":{"id":"design-member","title":"Design Member"},"applicant":{"id":"studentA","fullName":"Student A","studentId":"24120001","email":"studenta@clubflow.test"},"cv":{"id":"cv-A04","fileName":"cv.pdf","mimeType":"application/pdf","sizeBytes":1024},"motivation":"I would like to contribute to the club through this position.","availabilitySlotIds":["slot-0900","slot-0920"],"submittedAt":"2026-11-29T09:00:00+07:00","status":"rejected","interview":null,"result":null,"reviewerNotes":"","assessment":null,"draftResult":null}}
 ```
 
 ```http
@@ -854,7 +846,7 @@ Content-Type: application/json
 
 ### PATCH review 409 CAMPAIGN_LOCKED — non-executable shape (requires C9)
 
-The ordered mock run confirms the schedule in 05-schedule.md, after this file. This shape documents the locked answer; it is not an executable example.
+This file does not confirm a schedule. This shape documents the locked answer; it is not an executable example.
 
 ```json
 {"error":{"code":"CAMPAIGN_LOCKED","message":"This campaign is read-only after schedule confirmation.","fields":{}}}
@@ -926,3 +918,5 @@ Content-Type: application/json
 - 2026-11-30: Build step 2a (Tien, Executive section only): changed the three wrong-role example tokens from {{token:studenta}} to {{token:studentA}} (GET applications list, GET application detail, PATCH review) so the checker resolves them against the FRONTEND account table. Why: the account name is studentA. Submission and own-read sections left unchanged for Thuy.
 
 - 2026-11-30: Moved the closed-campaign POST example (APP-CLOSED) out of this file into 05-schedule.md, after schedule generation (D2), so the one-run order sees a closed campaign. Applied D3 to the submission precedence sentence (closed/locked 409 before duplicate lookup). Aligned the non-executable own-result shape publishedAt from 14:00 to 10:05 (1 occurrence(s)) to match 07-results.md. Why: the sentence and timeline must match the decided policy and clock. No status or field changed in Thuy's submission sections.
+
+- 2026-12-04: Documented the fresh seed with studentA's A01/A02, studentB's rejected A03 and the Executive-only note on A01. The new Design submission creates A04 with `cv-A04`, and the file screens A04 before it ends. The R3 duplicate example now returns `409 APPLICATION_EXISTS` with `error.applicationId` and `fields.positionId`; closed and locked checks still take precedence. Clarified PDF signature and size validation.
