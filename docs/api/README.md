@@ -1,6 +1,6 @@
 # ClubFlow API contract
 
-**Status:** The PA3 React client and in-memory mock exist. The examples below specify the PA4 API; the PA3 mock does not implement all of the revised behavior, and this revision has not been verified against a live PA4 server. See [the integration record](../planning/CONTRACT-INTEGRATION.md) for historical decisions.
+**Status:** The [PA3 React client](../../FRONTEND.md) runs against the in-memory mock. The mock serves the published campaign and supports demo sign-in, applications, review, scheduling, assessments, results, and notifications. The examples below target PA4; live verification is deferred. See [the integration record](../planning/CONTRACT-INTEGRATION.md) for historical decisions.
 
 ## Base path and identity
 
@@ -87,9 +87,11 @@ These scenario conventions do not claim product-owner approval.
 
 C4 owns the one date/duration/slot catalogue used in C5/C8. C7 review notes appear only in Executive projections. C9 locks configuration/submissions/screening/schedule but permits subsequent assessment/outcome workflow writes. C11 publication exposes only each user's own result/notification; no unpublished decisions leak.
 
-The PA3 mock supports normal, slow, error and empty modes and resets on restart. Those modes and restart semantics are mock-only; the PA4 backend persists changes across ordinary restarts.
+The PA3 mock supports `normal`, `slow`, `error`, and `empty`, resets fixture state on restart, and issues stable demo tokens. It does not save or publish campaign drafts, does not provide the `studentB` account, and answers an open same-position duplicate with `200` and `created: false`. PA4 persistence across ordinary restarts is a requirement, not implemented behavior.
 
 ## Execution order and current limits
+
+The [88/88 live PA3 baseline](../../checks/pa3/FULL-CHECK.md) used the PA3 contract revision. The [current static check](../../checks/pa4/STEP-2-CONTRACTS.md) covers 118 pairs across 27 endpoints and sends no live requests. Do not use the revised examples as a live acceptance check for the preserved PA3 mock.
 
 For PA4, stop the API, reseed and restart before **each** resource file. Run `node contract-check.mjs --repo . --only <file.md>` against that fresh instance. Each file executes its examples top to bottom and supplies its own prerequisite requests where needed. Do not run the stateful files as one sequence: for example, A04 from 04 must not carry into 05–08. Labelled non-executable shapes are illustrative and are not HTTP pairs.
 
@@ -107,3 +109,5 @@ For PA4, stop the API, reseed and restart before **each** resource file. Run `no
 - 2026-11-30: Fixed the POST /api/campaigns/:campaignId/applications role from Executive to Applicant, matching 04-applications.md and C5 (applicants submit; Executive reviews). Why: the mock and client would otherwise follow a wrong role. No other endpoint row changed.
 
 - 2026-12-04: Documented per-file execution from a fresh seed, the campaign lifecycle and clock progression, studentB's seeded A03 and studentA's new A04. Added the R3 `409 APPLICATION_EXISTS` response and its precedence rules, and distinguished the PA3 mock from the PA4 API target and JWT handling.
+
+- 2026-12-06: Described the implemented PA3 client/mock and clarified which behaviors and checks belong to that baseline. No endpoints, schemas, examples, or fresh-seed prerequisites changed.
