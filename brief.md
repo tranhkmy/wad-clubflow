@@ -424,3 +424,17 @@ proceed with step 2
 Scope: Review the rubric, remove the requested matrix entries, and update the Step 2 contract documents with static verification.
 
 opencode -s ses_dbe3845e6ffer0BJSeENboM4Mb
+
+## 2026-12-06 — Specify the PA4 schema and seed
+
+Tool: OpenCode, openai/gpt-6.2-sol. Actual user request:
+
+```text
+proceed with schema and seed
+File: BACKEND.md — add draft Data model, Demo accounts, and Seed and reset sections. No server/ scaffold or database setup in this step.
+- Model the workflow from the contract. Specify the relationships among accounts, campaign/departments/positions, interview setup and availability, applications and CVs, schedules, assessments, results, and notifications. Use PostgreSQL 17 as the design target. Define one application per applicant, campaign, and position, with A01 and A02 kept independent. Allow incomplete campaign drafts and conflicting draft assignments so the API can report why publication or confirmation is refused.
+- Define the exact starting state. Five demo accounts with one role each and hashed passwords in the future database; one published/open campaign with complete interview setup; studentA’s submitted A01/A02; and studentB’s rejected A03. Specify usable sample PDFs for seeded CVs and record A01’s Executive-only note, Relevant writing experience. The next new application is A04. No schedule, assessment, decision, or notification is seeded.
+- Define reset and restart separately. Future npm run seed must restore the same logical state on an empty or previously used database, including generated IDs and seed-owned CV files. APP_TODAY sets the initial clock; the workflow advances it as specified in the contract. An ordinary server restart preserves data and workflow state. Document how to verify both behaviors later.
+```
+
+Scope: design in BACKEND.md, with no backend scaffold, database setup, or live PA4 checks.

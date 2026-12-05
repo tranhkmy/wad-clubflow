@@ -473,3 +473,11 @@ Request: Check whether the PA4 rubric requires a state matrix, remove its last b
 Changed: Removed the prior standalone matrix entries from brief.md and AI-LOG.md at the user's request. Updated docs/api/ and FRONTEND.md for fresh-seed execution, campaign draft and publication examples, R3, studentB/A03 and studentA/A04, and result/notification examples.
 Rejected: Treating the optional matrix as a submission requirement or treating a static PASS as live PA4 verification.
 Checks: node checks/pa4/static-contract-check.mjs --repo . passed (118 pairs, 27 endpoints); git diff --exit-code -- mock server/test showed no changes. No live checker run.
+
+### 2026-12-06 — Specify the PA4 schema and seed
+
+Tool: OpenCode, openai/gpt-6.2-sol
+Request: Document the PostgreSQL 17 data model, starting fixtures, and seed/reset behavior as preparation for PA4.
+Changed: Added BACKEND.md with proposed relationships, demo accounts, exact seed state, clock progression, and future verification steps for reseeding and ordinary restarts.
+Rejected: Kept backend scaffolding, database setup, and live PA4 checks out of this documentation step.
+Checks: Cross-checked the seed against the committed API examples; the static checker passed 118 pairs across 27 endpoints. No live API or database verification was run.
