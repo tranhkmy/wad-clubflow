@@ -405,3 +405,22 @@ Scope: register the five Tiến routes in client/src/app/App.jsx (user confirmed
 Tool: ChatGPT (Codex). Request summary: execute the rubric checks against a fresh mock and correct the API behavior behind the failing contract examples.
 
 Scope: verify the production preview, demo accounts, direct routes and mock modes. Address multipart application submission and schedule response fields, rerun the official checker, and document the remaining campaign draft limitation.
+
+## 2026-12-04 — Revise the PA4 API contracts
+
+Tool: OpenCode, openai/gpt-6.2-sol. Actual user request:
+
+```text
+read PA4 rubric whether contract state matrix is needed. if not, remove the ai log and brief's last entry.
+then proceed with step 2
+```
+
+Continuation (repeated verbatim):
+
+```text
+proceed with step 2
+```
+
+Scope: Review the rubric, remove the requested matrix entries, and update the Step 2 contract documents with static verification.
+
+opencode -s ses_dbe3845e6ffer0BJSeENboM4Mb

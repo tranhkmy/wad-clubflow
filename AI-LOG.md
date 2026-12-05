@@ -463,3 +463,13 @@ Changed: added mock multipart application submission, including duplicate and cl
 Rejected: treating fixture-based publication coverage as proof that a new campaign draft can be created and published. The remaining review response mismatch was corrected after the intermediate run reached 87/88.
 
 Checks: the default checker passed 88/88 examples on a fresh mock. The production preview passed smoke checks in four mock modes and opened A03 after a new PDF application. Direct routes were audited at 360, 768 and 1280 px in normal mode. Evidence: checks/pa3/FULL-CHECK.md.
+
+## PA#4
+
+### 2026-12-04 — Revise the PA4 API contracts
+
+Tool: OpenCode, openai/gpt-6.2-sol
+Request: Check whether the PA4 rubric requires a state matrix, remove its last brief/log entries if it does not, and carry out Step 2 of plan.md.
+Changed: Removed the prior standalone matrix entries from brief.md and AI-LOG.md at the user's request. Updated docs/api/ and FRONTEND.md for fresh-seed execution, campaign draft and publication examples, R3, studentB/A03 and studentA/A04, and result/notification examples.
+Rejected: Treating the optional matrix as a submission requirement or treating a static PASS as live PA4 verification.
+Checks: node checks/pa4/static-contract-check.mjs --repo . passed (118 pairs, 27 endpoints); git diff --exit-code -- mock server/test showed no changes. No live checker run.
