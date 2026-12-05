@@ -1,0 +1,4 @@
+node v24.21.0
+npm 11.19.0
+head 671c11c1eb4fcacbd224bf0093d32f6727ff1f0c
+origin-main 671c11c1eb4fcacbd224bf0093d32f6727ff1f0c

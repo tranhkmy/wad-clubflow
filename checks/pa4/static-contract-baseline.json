@@ -1,0 +1,72 @@
+{
+  "repo": "F:\\C++\\web dev\\Project\\wad-clubflow",
+  "files": 9,
+  "endpoints": 27,
+  "executablePairs": 88,
+  "requestBlocks": 88,
+  "answerBlocks": 88,
+  "missingExamples": 0,
+  "unknownEndpoints": 0,
+  "unknownTokens": 0,
+  "malformedAnswers": 0,
+  "ellipsisBodies": 0,
+  "unknownCodes": 0,
+  "demoAccounts": [
+    "exec",
+    "int-comms",
+    "int-content",
+    "studentA"
+  ],
+  "failures": [],
+  "warnings": [],
+  "perFile": {
+    "README.md": {
+      "pairs": 0,
+      "requests": 0
+    },
+    "01-auth.md": {
+      "pairs": 2,
+      "requests": 2
+    },
+    "02-campaigns.md": {
+      "pairs": 4,
+      "requests": 4
+    },
+    "03-interview-setup.md": {
+      "pairs": 14,
+      "requests": 14
+    },
+    "04-applications.md": {
+      "pairs": 25,
+      "requests": 25
+    },
+    "05-schedule.md": {
+      "pairs": 8,
+      "requests": 8
+    },
+    "06-interviews.md": {
+      "pairs": 15,
+      "requests": 15
+    },
+    "07-results.md": {
+      "pairs": 18,
+      "requests": 18
+    },
+    "08-notifications.md": {
+      "pairs": 2,
+      "requests": 2
+    }
+  },
+  "nonExecutableHeadings": [
+    "02-campaigns.md:203: CAM-SAVE — non-executable: needs a saved draft (startup campaign is published)",
+    "02-campaigns.md:405: CAM-PUBLISH — non-executable: needs a saved draft (startup campaign is published)",
+    "02-campaigns.md:477: Incomplete draft validation (non-executable body example)",
+    "03-interview-setup.md:385: SETUP-SAVE-409-SLOT-CHANGE — non-executable shape (executable example moved to 05-schedule.md)",
+    "03-interview-setup.md:393: SETUP-SAVE-409-LOCKED — non-executable shape (requires C9)",
+    "04-applications.md:356: After C9/C11 (non-executable shape example)",
+    "04-applications.md:855: PATCH review 409 CAMPAIGN_LOCKED — non-executable shape (requires C9)",
+    "06-interviews.md:295: ASSESSMENT-409-NOT-COMPLETED — non-executable shape",
+    "07-results.md:320: RESULT-PATCH-409-NON-EXECUTABLE — schedule/completion shapes",
+    "08-notifications.md:119: Before publication / no notifications (non-executable shape)"
+  ]
+}

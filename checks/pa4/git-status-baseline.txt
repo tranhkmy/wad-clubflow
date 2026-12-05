@@ -1,0 +1,13 @@
+ M client/dist/assets/index-B95yXmlJ.css
+ M client/dist/assets/index-C5TjvAZI.js
+ M client/dist/index.html
+?? .opencode/
+?? CSC13008_Session10_24KTPM1.pdf
+?? CSC13008_Session8_CQ2024-31.pdf
+?? CSC13008_Session9_24KTPM1.pdf
+?? "ClubFlow-final-project-brief (1).pdf"
+?? PA3-rubric-react-front-end.pdf
+?? PA4-rubric-express-back-end.pdf
+?? PA5-rubric-harness-and-ai-dossier.pdf
+?? checks/pa4/
+?? plan.md
