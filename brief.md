@@ -91,3 +91,52 @@ The execution request authorizes foundation work under those checkpoints. It doe
 Revise the entire brief into polished, consistent English. Replace conversational phrasing and mixed-language quotations in the main document with faithful, well-structured restatements that communicate the purpose, scope and reasoning behind each request.
 
 Maintain the original chronology, technical requirements, approvals and limits of authorization. Strengthen clarity and flow without embellishing the user's intent or inventing decisions, contributions or completed work. Preserve the source wording separately and identify the main brief as an edited English account.
+
+## 2026-12-06 — Start Tiến’s P07 test-first work
+
+Tool: OpenCode, openai/gpt-6.2-sol. Actual user request:
+
+```text
+1. Write real HTTP RED tests for Executive setup GET/PUT and Applicant slots GET. Cover authorized success, malformed fields, invalid references, typed unconfigured setup, protected slot changes (`409 CONFLICT`), and a confirmed-state fixture for `readOnly` plus `409 CAMPAIGN_LOCKED`. The Applicant response contains only slots for a published campaign, with no interviewer or room availability.
+2. Implement reads from `interview_setups`, **`slots`**, and the room/selection and interviewer qualification/availability tables. Implement transactional saves with canonical responses and 15/20/30-minute slots, using T1–T3 when approved. Preserve unchanged referenced rows; reject changes that invalidate application availability or schedule references. Don’t silently migrate existing references.
+3. Run the live `03-interview-setup.md` checker from a fresh seed once the routers are registered. Hand the slot IDs and lookup behavior to Thuý and My. Verify the post-confirmation lock again through My’s actual confirmation API during integration.
+```
+
+Scope: Capture the baseline and start P07 on `feat/tien-pa4` under the reviewed decisions and the existing test-first workflow.
+
+## 2026-12-06 — Verify P07 and start P09 test-first work
+
+Tool: OpenCode, openai/gpt-6.2-sol. Actual user request:
+
+```text
+1. Write RED tests for R4 (shortlisting or editing A01 leaves A02 unchanged), current S4 coverage and protected CV reads. Include positive controls: Executive and owning Applicant can read the correct PDF; another Applicant cannot; an Interviewer can read it only after confirmation and only for their assigned application. Use an isolated confirmed-state fixture as needed.
+```
+
+Scope: Verify Tiến’s P07 implementation commit and proceed with P09 under the contract and existing test-first workflow.
+
+## 2026-12-06 — Commit the P09 checkpoint and implement screening and CV reads
+
+Tool: OpenCode, openai/gpt-6.2-sol. Actual user request:
+
+```text
+2. Implement the campaign list (including A03), Executive detail and review PATCH with role-specific projections. Support clearing a note with `""`; reject unknown fields and post-confirmation edits. Apply T1/T3 to atomically reconcile only the affected application’s placement and recompute draft diagnostics. Test that A02’s placement is untouched and verify the shared confirmation lock in integration.
+3. Authorize before opening a PDF. Resolve the server-generated `cvs.storage_key` under **`UPLOAD_DIR/clubflow`** using the T5 boundary. Serve `application/pdf` with a safe display filename and a generic 404 for unavailable or unauthorized records. Check real PDF bytes and confirm no internal path or private note is exposed. Thuý owns S5 upload rejection and safe storage; jointly verify that a genuine upload can be read through the protected route.
+4. Verify the screening list, drawer, bearer-authenticated CV view and safe CSV. Run Tiến’s available review/CV checks; the full `04-applications.md` fresh-seed run also needs Thuý’s submission and own-view endpoints. Record later-state privacy checks still pending rather than counting them as passed.
+```
+
+Scope: Implement and verify the P09 routes
+
+## 2026-12-06 — Test and implement P12 interviews and results
+
+Tool: OpenCode, openai/gpt-6.2-sol. Actual user request:
+
+```text
+proceed:
+Write the P12 tests first. Use fixtures that match the current schema and contracts in 06-interviews.md (docs/api/06-interviews.md) and 07-results.md (docs/api/07-results.md). Cover assigned interview reads, assessment timing and retries, independent decisions, and atomic publication.
+Implement and verify P12. Consume stored interview IDs and the persisted workflow clock. Create notification rows during publication; Thuý’s Applicant-facing routes will read them. Record fixture-backed results as such.
+do not write the handoff yet.
+```
+
+Scope: Test and implement P12 using isolated confirmation fixtures; defer the handoff.
+
+Outcome: Committed the four RED tests as `9dc8147` before implementing the six Express routes. The implementation reads stored interviews, uses the persisted workflow clock, and publishes results and notifications in one transaction. All 43 server tests passed, including the unchanged checkpoint tests. This verifies the fixture-backed flow; live confirmation and Applicant-facing reads still require integration.

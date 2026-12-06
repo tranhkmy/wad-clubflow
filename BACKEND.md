@@ -1,6 +1,6 @@
 # ClubFlow — PA4 Backend Foundation
 
-Status, December 6, 2026: P00–P05 foundation implemented and verified locally. The only production endpoint is POST /api/auth/login. The remaining 26 contracted endpoints and full PA4 integration are not implemented. Foundation source accompanies this checkout; the four authorized test checkpoints are recorded below. Consult actual Git history and the remote branch for publication state.
+Status, December 6, 2026: The Express app serves 14 of 27 contracted endpoints: login, P07 setup/slots, P09 screening/CV reads, and P12 assigned interviews, assessments and Executive results/publication. See [P07](checks/pa4/TIEN-P07-GREEN.md), [P09](checks/pa4/TIEN-P09-GREEN.md), and [P12](checks/pa4/TIEN-P12-GREEN.md) for verification scope.
 
 ## 1. Team
 
@@ -138,16 +138,16 @@ All rows distinguish foundation support from complete rule enforcement. Run npm 
 | R1 | Publication API not done; draft schema/seed support only | R1 seed derives the fixture calendar from APP_TODAY rather than fixed dates | npm test; no production publication check yet |
 | R2 | Submission validation/storage API not done | None for R2 | Deferred; do not treat JSON parsing as upload validation |
 | R3 | UNIQUE application constraint in migration 001; duplicate HTTP behavior not done | R3 schema rejects duplicate and cross-campaign applications while allowing incomplete and conflicting drafts | npm test; future duplicate POST must prove 409/A01 |
-| R4 | Review API/private projection not done | None for R4 | Deferred |
-| R5 | Scheduling algorithm not done | None for R5 | Deferred; seeded setup is supporting data |
+| R4 | `server/src/features/application-review/repository.mjs` updates only the selected application and reconciles its own draft placement transactionally | R4 switching A01 screening status or clearing its note preserves the A02 application; R4 re-screening removes only the affected draft placement and leaves siblings unchanged | From a fresh seed, sign in as Executive, read A02, PATCH A01 review with `{"status":"shortlisted"}`, and confirm A02 is unchanged; draft-placement behavior is also checked with fixtures |
+| R5 | `server/src/features/interview-setup/repository.mjs` provides persisted campaign slots and availability; scheduling algorithm pending | R5 unconfigured campaign has typed setup and can save canonical shared slots | npm test and live `03-interview-setup.md`; no scheduling pass claimed |
 | R6 | Conflict detection API not done; conflicting drafts representable | R3 schema rejects duplicate and cross-campaign applications while allowing incomplete and conflicting drafts | npm test supports representability only |
-| R7 | Confirmation/lock API not done; ordinary startup persistence verified | R7 ordinary listener restart preserves controlled persisted data, workflow clock and PDF bytes | npm test supports persistence only |
-| R8 | Assessment/results APIs not done; relational/uniqueness schema present | None for HTTP R8 | Deferred |
+| R7 | Setup PUT refuses changes after persisted confirmation and protects referenced slots; confirmation API pending | R7 confirmed campaign setup stays readable but rejects even an identical write; R7 setup cannot remove a slot used only by a draft schedule | npm test with isolated draft/confirmed fixtures; real P11 confirmation and cross-owner locking remain pending |
+| R8 | `server/src/features/interview-results/repository.mjs` uses the persisted clock, assigns one assessment per interview, edits decisions per application, and publishes notifications atomically | R8 assessment uses the persisted clock and one saved record across retries; R8 draft decisions belong to individual applications and do not publish or change screening; R8 publication is atomic across readiness refusals, duplicate requests and recipient-scoped notifications | `npm test` with isolated confirmed-state fixtures; live confirmation and Applicant-facing reads remain pending |
 | S1 | Login repository binds email; validation refuses operator objects/unknown inputs; future lists pending | S1 injection strings and operator objects cannot sign in or alter the account table | npm test; successful POST login followed by attack probes below |
 | S2 | env.mjs requires secret; HS256/signature/expiry controls; history audit completed within stated scope | S2 all five demo accounts receive correctly signed short-lived JWTs using actual time; S2 configuration accepts an explicit secret and refuses absent or blank JWT_SECRET | npm test; missing-secret command and audit below |
 | S3 | No CORS grant; relative Vite proxy retained | S3 real login succeeds without granting an attacker Origin wildcard or reflected access | Successful POST login with Origin: http://attacker.example |
 | S4 | Verified principal, role and owner helpers proven through harness HTTP; per-resource privacy not done | S4 JWT verification rejects tampered, unsigned, expired, wrong-key and wrong-algorithm tokens; S4 owner helper permits the verified owner and hides another applicants record | npm test; test-only protected routers, never production debug routes |
-| S5 | Production upload validation/cleanup/read API not done; private seed PDF bytes verified | S5 seed creates real synthetic PDF structures with exact private metadata | npm test supports fixture validity only; no S5 upload PASS claimed |
+| S5 | Protected CV read implemented; production upload validation/cleanup pending | S5 seed creates real synthetic PDF structures with exact private metadata; S4 CV reads return the exact PDF only to Executive, owner or confirmed assigned interviewer | From a fresh seed, Executive can GET `/api/applications/A01/cv`; non-owner Applicant receives 404. No S5 upload pass claimed |
 
 Independently runnable foundation login check: stop the API, run seed, start it, then from root run:
 
@@ -184,7 +184,7 @@ Expected exit 1: Configuration error: JWT_SECRET is required. No listener starts
 
 Local storage through UPLOAD_DIR is the approved choice; no object store or multipart library is selected/installed. The seed owns UPLOAD_DIR/clubflow, currently with generated keys seed/A01.pdf, seed/A02.pdf and seed/A03.pdf. Database metadata is 1,024 bytes, application/pdf and the table's display filenames. Each PDF was independently opened by pdftotext.
 
-The app exposes no static uploads directory and no CV endpoint yet. Future writes belong to Thuý; protected reads belong to Tiến. Later uploads must enforce the %PDF- signature and <=5,242,880 bytes, generate safe keys, leave no rejected row/file, and serve application/pdf only after role/ownership/confirmed-assignment checks. Executive, owning Applicant, and confirmed assigned Interviewer are the eventual permitted readers. Notes must never enter Applicant/Interviewer projections.
+Protected GET reads authorize the Executive, owning Applicant, or confirmed assigned Interviewer before opening the stored key under the private root. The route serves `application/pdf` with `nosniff` and no static upload URL. Future writes belong to Thuý and must enforce the `%PDF-` signature and <=5,242,880 bytes, generate safe keys, and leave no rejected row or file. Notes must never enter Applicant/Interviewer projections.
 
 ## 7. Sign-in and token storage
 
@@ -200,7 +200,7 @@ No product-owner post/link has been supplied; none is invented. The current [API
 
 ## 9. Not done
 
-The 26 non-login endpoints, full R1–R8 and per-resource S1/S4/S5, production CV write/read, frontend C1–C11 integration, expired-session UX and rebuilt client/dist are not completed. No all-contract live PASS, private-note/CV privacy PASS or final score is claimed.
+The 13 endpoints outside login, P07, P09 and P12, full R1–R8 and per-resource S1/S4/S5, production CV upload, frontend C1–C11 integration, expired-session UX and rebuilt client/dist are not completed. P12 has fixture-backed verification; final live `06`–`08` contract runs require P11 confirmation, and `08` requires Applicant-facing notification and result reads. No all-contract live pass or final score is claimed.
 
 Linux Node 22 slim and CPU/RAM/process caps, enforced external network blocking, full marking/submission packaging and deployment remain unverified. The temporary officially checksummed Windows Node 22 test tool is ignored and is not a server dependency or runtime download requirement.
 
