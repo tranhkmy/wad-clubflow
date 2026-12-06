@@ -68,6 +68,49 @@ Changed: Reworked the full brief into chronological English restatements with co
 Rejected: Did not present rewritten prose as verbatim historical prompts, add approvals, revise technical requirements, or claim implementation progress. The explicit all-English revision supersedes the earlier verbatim-at-root convention for this brief; source wording remains preserved separately.
 Checks: Reviewed current Git status and relevant diffs; checked the brief's chronology, request coverage, local links, Markdown structure and whitespace. Reviewed server/test, docs/api and mock diffs; no changes to their content were made by this task. Documentation-only edit; no runtime tests, commits or pushes.
 
+### 2026-12-06 — Start P07 test-first work
+
+Tool: OpenCode, openai/gpt-6.2-sol.
+Request: Start P07 on `feat/tien-pa4` using the reviewed decisions and lecture specifications without waiting for separate team approval.
+Changed: Added real HTTP setup/slot tests in `server/test/interview-setup.test.mjs`, clarified room availability for new slots in `docs/api/03-interview-setup.md`, and recorded baseline and RED evidence in `checks/pa4/TIEN-P07-RED.md`.
+Rejected: Did not count a missing local configuration as a feature failure or treat confirmation fixtures as live P11 evidence. Implementation awaits the separately authorized RED checkpoint.
+Checks: Verified branch/status and baseline diff. Static contract check passed before and after the changes (27 endpoints, 118 pairs). On disposable PostgreSQL 17.12 with Node 24.21.0, the configured baseline passed 25/25; after adding tests, the same 25 passed and all seven P07 tests failed on the expected missing-route 404. No commit or push.
+
+### 2026-12-06 — Verify P07 and start P09 test-first work
+
+Tool: OpenCode, openai/gpt-6.2-sol.
+Request: Proceed with Executive screening and protected CV reads (P09).
+Changed: Prepared seven real HTTP tests in `server/test/review-cv.test.mjs`. Recorded the baseline and RED results in `checks/pa4/TIEN-P09-RED.md`.
+Rejected: Did not count missing-route failures as proof of privacy or marker-rule coverage. Schedule fixtures do not substitute for P11 confirmation, and seed PDFs do not substitute for P08 upload verification. P09 implementation awaits the authorized RED commit.
+Checks: The P07 tests are unchanged since `685bcdc`. On disposable PostgreSQL 17.12 with Node 24.21.0, the baseline passed 32/32; after adding P09 tests, 32 passed and seven failed on the expected missing-route 404, with no skips or todos.
+
+### 2026-12-06 — Commit the P09 checkpoint and implement screening and CV reads
+
+Tool: OpenCode, openai/gpt-6.2-sol.
+Request: Proceed with implement screening and CV reads.
+Changed: implemented and mounted the four P09 routes, updated BACKEND.md, and recorded the verification in checks/pa4/TIEN-P09-GREEN.md.
+Rejected: Did not count fixture confirmation or the seed PDF reads as integrated P11 or P08 upload coverage.
+Checks: All 39 server tests passed with the checkpoint tests unchanged. The static checker passed. The live 04-applications checker passed 19/26 in default mode; the seven failures depend on P08 routes or the A04 record they create.
+
+### 2026-12-06 — Test and implement P12 interviews and results
+
+Tool: OpenCode, openai/gpt-6.2-sol.
+Request: Implement P12 test-first using the interview and results contracts and persisted fixtures, and defer the handoff.
+Changed: Added four real HTTP tests in `server/test/interviews-results.test.mjs` and committed RED as `9dc8147`. Implemented six Express routes for assigned interviews, assessments and Executive results, using stored interview IDs and the persisted workflow clock. Publication writes notifications atomically. Recorded the scope and results in `checks/pa4/TIEN-P12-RED.md` and `checks/pa4/TIEN-P12-GREEN.md`.
+Rejected: Fixture-backed checks do not establish live P11 confirmation or Applicant-facing verification. The handoff was deferred.
+Checks: On disposable PostgreSQL 17.12, `npm.cmd test` went from 39 passes and four expected missing-route failures to 43/43 passing with the checkpoint tests unchanged, no skips or todos. The static checker passed at 27 endpoints and 118 executable pairs.
+
+### 2026-12-07 — Prepare scheduling tests and implementation
+
+Tool: ChatGPT (Codex). Request: complete My's assigned PA4 tasks; provide separate patch checkpoints for manual commits.
+
+Changed: wrote real HTTP R5/R6/R7 tests against independent PostgreSQL schemas, ran them before writing the schedule implementation, then implemented the five scheduling routes, database-backed draft/confirmation and atomic interview creation under the existing campaign lock. Reused the existing API response shape and updated the shared client to clear an invalid JWT session, including protected CV fetches.
+
+Rejected: counting the initial 404 RED run as proof of specific overlap defects; modifying seed, contract or old tests to make the scheduling checker pass; claiming the unrelated APP-CLOSED example works before P08 is implemented.
+
+Checks: 4 new RED tests failed on absent routes, 47/47 tests passed after implementation. Fresh-seed contract files 05, 06 and 07 passed 9/10, 19/19 and 24/24 respectively. Production build and JWT rotation/restart Chromium check passed. Verified no edits to existing tests, contract, schema or mock; evidence under checks/pa4/MY-P10-P11-GREEN.md. The user will create the actual Git commits.
+
+
 ### 2026-12-07 — Begin Thuý's domain continuation: P06 review and test checkpoint
 
 Tool: Codex.
@@ -85,3 +128,4 @@ Rejected: No test/contract/checker weakening, released migration edit, teammate-
 Checks: Campaign tests 14/14 PASS; full suite 39/39 PASS; clean npm ci --offline --ignore-scripts exit 0 and clean-copy Node22 suite 39/39 PASS. Fresh-seed 02 checker with strict values 9/9 PASS, exit 0. First checker launcher had the wrong tools/ path and is retained; corrected launcher reseeded. A validation-message difference observed on the first non-strict run was corrected in implementation. Original test/oracle, docs/api, mock/client and package/lockfile diffs remain empty. No complete PA4/integration pass claimed.
 
 P08 continuation within this task: Prepared thirteen HTTP tests and a frozen current-contract oracle, plus a proposed CV storage handoff for Ti?n. Inspected busboy 1.6.0/streamsearch metadata without installing. Final candidate run: 13 FAIL, exit 1 at the missing own-read positive control; this is absent-feature evidence, not semantic security RED. Preserved the initial eleven-case run; completed additional lock/disconnect assertions and corrected a copied fixture variable before requesting the test commit. No P08 handler/dependency/contract or original assertion was changed. Details: checks/pa4/THUY-P08-SUBMISSION-CHECKPOINT.md.
+
