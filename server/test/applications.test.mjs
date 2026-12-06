@@ -98,11 +98,10 @@ test('R2 missing malformed and unknown fields are refused before an open duplica
  const valid=await f.submit({fields:{motivation:Array(300).fill('word').join(' ')}});assert.equal(valid.status,201);assert.equal(valid.body.application.id,'A04');
 });
 
-test('S5 PDF signature type filename and size limits are enforced with complete rejection cleanup',async t=>{
+test('S5 PDF signature and size limits are enforced with complete rejection cleanup',async t=>{
  const f=await scenario(t);await f.allowed();const before=await f.snapshot();
  for(const options of [
   {bytes:Buffer.from('<html>not a PDF</html>')},{bytes:Buffer.alloc(0)},
-  {mime:'text/html'},{name:'cv.txt'},{name:'../../index.js'},
   {bytes:Buffer.concat([Buffer.from('%PDF-'),Buffer.alloc(limit-4)])},
  ]) {invalid(await f.submit(options),'cv');assert.deepEqual(await f.snapshot(),before);}
  const oversized=await f.submit({bytes:Buffer.concat([Buffer.from('%PDF-'),Buffer.alloc(limit)])});assert.deepEqual(oversized.body,contract.oversize);assert.equal(oversized.status,400);
@@ -206,4 +205,24 @@ test('S5 an aborted partial multipart upload leaves no rows or files and the nex
  // Allow the peer's abort/close handlers to finish before inspecting files/rows.
  await new Promise(resolve=>setTimeout(resolve,150));
  assert.deepEqual(await f.snapshot(),before);const valid=await f.submit();assert.equal(valid.status,201);assert.equal(valid.body.application.id,'A04');
+});
+
+for (const options of [
+ {name:'../../index.js',mime:'application/pdf'},
+ {name:'cv.txt',mime:'text/html'},
+ {name:'cv.pdf',mime:'application/octet-stream'},
+]) test('S5 byte-valid PDF is accepted independently of filename and MIME: '+options.name+' / '+options.mime,async t=>{
+ const f=await scenario(t);await f.allowed();
+ // Existing source assertions for HTML/empty/oversize bytes remain in the earlier S5 test.
+ const before=await f.snapshot();const result=await f.submit(options);
+ assert.equal(result.status,201,'official S5 requires accepted PDF bytes under a generated key');assert.equal(result.body.application.id,'A04');
+ const row=(await f.snapshot()).rows.cvs.find(c=>c.application_id==='A04');
+ assert.equal(row.mime_type,'application/pdf');assert.match(row.storage_key,/^clubflow\/cv\/[a-f0-9-]+[.]pdf$/);
+ assert.ok(!row.storage_key.includes('..'));assert.ok(!row.storage_key.includes('index.js'));
+ const stored=path.resolve(f.config.uploadDir,...row.storage_key.split('/'));assert.ok(stored.startsWith(path.resolve(f.config.uploadDir)+path.sep));
+ assert.deepEqual(await readFile(stored),pdf);
+ const opened=await fetch(f.base+'/api/applications/A04/cv',{headers:{Authorization:'Bearer '+await f.token('studentA')}});
+ assert.equal(opened.status,200);assert.equal(opened.headers.get('content-type'),'application/pdf');assert.deepEqual(Buffer.from(await opened.arrayBuffer()),pdf);
+ assert.equal((await fetch(f.base+'/uploads/'+row.storage_key)).status,404);
+ for(const previous of before.rows.applications)assert.deepEqual((await f.snapshot()).rows.applications.find(a=>a.id===previous.id),previous);
 });
