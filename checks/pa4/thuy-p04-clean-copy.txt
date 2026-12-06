@@ -1,0 +1,42 @@
+No .env/upload/private files copied; config inherited only in child environment.
+COMMAND: npm.cmd ci --offline --ignore-scripts --no-audit --no-fund
+
+added 79 packages in 5s
+
+EXIT: 0
+COMMAND: npm.cmd test
+
+> clubflow-server@0.1.0 test
+> node --env-file-if-exists=.env --env-file-if-exists=.env.test --test
+
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+âœ” S1 DB helper preserves bound HTTP input including injection strings without changing tables (874.3448ms)
+âœ” S1 transaction helper commits successful writes and rolls back failed writes (20.218ms)
+âœ” S1 SQL refusal rolls back and releases the sole connection for a subsequent permitted HTTP request (45.0168ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+âœ” S2 configuration accepts an explicit secret and refuses absent or blank JWT_SECRET (827.594ms)
+âœ” S1 foundation parses valid JSON and returns field errors for malformed JSON (474.9276ms)
+âœ” S2 HTTP errors hide internal diagnostics and use the contract envelope (109.6835ms)
+âœ” S3 attacker Origin receives no wildcard or reflected CORS permission on a successful request (39.3987ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+âœ” R3 seed creates five hash-only accounts, independent A01-A03 and complete initial references (3562.9841ms)
+âœ” S5 seed creates real synthetic PDF structures with exact private metadata (15.9372ms)
+âœ” R3 repeated seed removes A04 and stale app files, restores missing PDFs and preserves unrelated files (3466.0497ms)
+âœ” R7 ordinary listener restart preserves controlled persisted data, workflow clock and PDF bytes (136.9456ms)
+âœ” R3 schema rejects duplicate and cross-campaign applications while allowing incomplete and conflicting drafts (399.7826ms)
+âœ” R1 seed derives the fixture calendar from APP_TODAY rather than fixed dates (822.2941ms)
+â„¹ tests 13
+â„¹ suites 0
+â„¹ pass 13
+â„¹ fail 0
+â„¹ cancelled 0
+â„¹ skipped 0
+â„¹ todo 0
+â„¹ duration_ms 10140.7648
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+
+EXIT: 0

@@ -1,0 +1,37 @@
+
+> clubflow-server@0.1.0 test
+> node --env-file-if-exists=.env --env-file-if-exists=.env.test --test
+
+✔ S2 all five demo accounts receive correctly signed short-lived JWTs using actual time (2474.8075ms)
+✔ S1 unknown-account and wrong-password refusals are identical after a successful login (221.2323ms)
+✔ S1 injection strings and operator objects cannot sign in or alter the account table (384.1527ms)
+✔ S1 login validates body fields and rejects caller-selected roles, identity and query input (129.8867ms)
+✔ S1 login returns contract field errors for malformed JSON without losing the allowed control (175.9924ms)
+✔ S3 real login succeeds without granting an attacker Origin wildcard or reflected access (162.771ms)
+✔ S1 DB helper preserves bound HTTP input including injection strings without changing tables (766.6491ms)
+✔ S1 transaction helper commits successful writes and rolls back failed writes (23.1242ms)
+✔ S1 SQL refusal rolls back and releases the sole connection for a subsequent permitted HTTP request (47.6865ms)
+✔ S2 configuration accepts an explicit secret and refuses absent or blank JWT_SECRET (1032.9232ms)
+✔ S1 foundation parses valid JSON and returns field errors for malformed JSON (336.1644ms)
+✔ S2 HTTP errors hide internal diagnostics and use the contract envelope (66.1154ms)
+✔ S3 attacker Origin receives no wildcard or reflected CORS permission on a successful request (41.1176ms)
+✔ S4 auth middleware permits a verified principal and rejects absent or malformed bearer tokens (2090.114ms)
+✔ S4 JWT verification rejects tampered, unsigned, expired, wrong-key and wrong-algorithm tokens (262.7176ms)
+✔ S4 JWT middleware rejects missing expiry, excessive lifetime, future issuance and unknown roles (126.2329ms)
+✔ S4 role middleware refuses applicants and interviewers despite caller-selected role query (293.7494ms)
+✔ S4 owner helper permits the verified owner and hides another applicants record (215.4978ms)
+✔ S4 app without harness injection exposes no protected test routes (100.8064ms)
+✔ R3 seed creates five hash-only accounts, independent A01-A03 and complete initial references (2302.3857ms)
+✔ S5 seed creates real synthetic PDF structures with exact private metadata (12.5661ms)
+✔ R3 repeated seed removes A04 and stale app files, restores missing PDFs and preserves unrelated files (1719.7009ms)
+✔ R7 ordinary listener restart preserves controlled persisted data, workflow clock and PDF bytes (102.6318ms)
+✔ R3 schema rejects duplicate and cross-campaign applications while allowing incomplete and conflicting drafts (246.4317ms)
+✔ R1 seed derives the fixture calendar from APP_TODAY rather than fixed dates (712.273ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6513.5922

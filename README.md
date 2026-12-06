@@ -1,16 +1,24 @@
-# ClubFlow — PA3 React Front-End
+# ClubFlow — PA4 backend foundation
 
-ClubFlow is a recruitment app for club executives, applicants, and interviewers. The routed React client runs against a Node.js mock that loads a published campaign and keeps changes in memory. The mock supports demo sign-in, PDF application submission, application review, interview setup and scheduling, interviewer assessments, and result publication with in-app notifications. Creating, saving, and publishing a campaign draft is not supported by the PA3 mock.
+The shared P00-P05 Express/PostgreSQL foundation is implemented with repeatable seed, login/JWT and shared role/owner helpers. **Only POST /api/auth/login is implemented; 26 domain endpoints remain.** Tests pass 25/25 and the auth checker passes 3/3 on Node 22. Foundation source accompanies this checkout; see Git history for its commits. The React client and production build are retained from PA3.
 
-## Run locally
+## Start here
 
-Use Node `^20.19.0 || >=22.12.0`. From the repository root, start the mock (no dependency install needed):
+Read [the supplied PA4 assignment materials](docs/assignment/README.md), [requirements guide](docs/assignment/PA4-REQUIREMENTS.md), [repository rules](AGENTS.md), [current API contract](docs/api/README.md) and [backend design](BACKEND.md). The [step-by-step PA4 planning prompt](docs/planning/PA4-PLAN-PROMPT.md) proposes the three-member workflow; it does not implement the server or claim teammate approval. My, Thuý and Tiến's original allocation is preserved in [the PA3 archive](archive/pa3/docs/planning/TEAM-WORK.md) as historical context. PA5 requirements have not been supplied.
+
+## Run the backend foundation
+
+Use Node 22+ and PostgreSQL 17. From server/, run npm ci --ignore-scripts, configure a new .env from .env.example, then npm run seed and npm start. Keep a separate disposable test database in ignored .env.test for npm test; preserve existing local files. See [BACKEND.md](BACKEND.md) for variables, commands and limits and [the teammate handoff](docs/handoffs/pa4/FOUNDATION-HANDOFF.md) for integration interfaces. [Acceptance](checks/pa4/FOUNDATION-ACCEPTANCE.md) separates verified foundation behavior from deferred PA4 features.
+
+## Run the retained frontend reference
+
+The mock remains available for frontend development; it is not graded as the PA4 backend and does not implement the revised PA4 contract. From root:
 
 ```sh
 node mock/server.mjs
 ```
 
-In a second terminal:
+In another terminal:
 
 ```sh
 cd client
@@ -18,28 +26,23 @@ npm ci
 npm run dev
 ```
 
-Open the URL Vite prints (normally `http://127.0.0.1:5173`). To build and serve the production preview instead, run from `client/`:
+Use Node `^20.19.0 || >=22.12.0` for the existing frontend. Build and preview from `client/` with `npm run build` and `npx vite preview --host 127.0.0.1`. Both Vite modes forward relative `/api` to localhost:3001. The Express foundation also uses that port by default; its domain endpoints are still pending. The mock remains the reference for existing frontend flows and does not prove PA4 integration. See [FRONTEND.md](FRONTEND.md) for routes and demo accounts.
 
-```sh
-npm run build
-npx vite preview --host 127.0.0.1
-```
-
-Both Vite modes proxy relative `/api` requests to the mock at `http://localhost:3001`. See [FRONTEND.md](FRONTEND.md) for demo accounts, routes, mock modes, and known limitations.
-
-## Verification
-
-The [PA3 verification report](checks/pa3/FULL-CHECK.md) records the production build and preview, a normal-mode browser audit at 360, 768, and 1280 px, smoke checks in all four mock modes, and 88/88 examples passing against the historical PA3 contract. The current [API contract](docs/api/README.md) targets PA4 and is not the test suite for the preserved PA3 mock. Its [static check](checks/pa4/STEP-2-CONTRACTS.md) does not establish live API compatibility.
-
-## Repository guide
+## Repository map
 
 | Location | Purpose |
 |---|---|
-| `client/` | React source and the production build in `client/dist/` |
-| `mock/` | Runnable in-memory API and PA3 fixtures |
-| [`docs/api/`](docs/api/README.md) | API conventions, endpoint index, and request/response examples |
-| [`docs/assignment/`](docs/assignment/) | PA3 rubric and final project brief |
-| [`checks/pa3/`](checks/pa3/) | PA3 build, browser, and mock verification evidence |
-| [`archive/pa2/`](archive/pa2/README.md) | Preserved PA2 prototype and historical evidence |
+| `client/`, `client/dist/` | Active React source and retained build; rebuild after real-backend integration |
+| `server/` | Shared Express/DB/seed/auth foundation; domain handlers pending |
+| `docs/api/` | Current PA4 API contracts; preserved during cleanup |
+| `docs/assignment/` | Supplied PA4 rubric and current final brief |
+| `BACKEND.md` | Foundation run guide, implemented schema/seed/auth, checks and remaining work |
+| `mock/` | Retained runnable PA3 reference for frontend work |
+| `checks/pa4/` | Foundation runtime evidence plus historical preparation/static baselines |
+| `archive/pa3/` | Previous milestone-only records and byte-preserved snapshots |
+| `archive/pa2/` | Previous prototype and evidence |
+| `contract-check.mjs`, `contract-check-README.md` | Unmodified supplied checker and instructions |
 
-See [the documentation map](docs/README.md), [team work allocation](docs/planning/TEAM-WORK.md), and [self-assessment](SELF_ASSESSMENT_REPORT.md) for project records. The PA3 submission archive retains `.git` and `client/dist/` and excludes `node_modules/`.
+Root brief, AI log and self-assessment now focus on PA4. Their previous content is preserved in the archive. At the user's instruction, old AI-log entries are archived instead of retained above PA4 in root, which differs from the rubric's wording.
+
+Deadline: December 7, 2026, 22:00 Asia/Saigon. Submission retains `.git` and rebuilt `client/dist/`, excludes dependencies, `.env` and uploaded files. Consult the rubric before packaging; no submission archive or final score has been produced.

@@ -1,0 +1,21 @@
+✔ S1 DB helper preserves bound HTTP input including injection strings without changing tables (500.671ms)
+✔ S1 transaction helper commits successful writes and rolls back failed writes (14.0413ms)
+✔ S1 SQL refusal rolls back and releases the sole connection for a subsequent permitted HTTP request (24.5643ms)
+✔ S2 configuration accepts an explicit secret and refuses absent or blank JWT_SECRET (266.6446ms)
+✔ S1 foundation parses valid JSON and returns field errors for malformed JSON (159.6415ms)
+✔ S2 HTTP errors hide internal diagnostics and use the contract envelope (57.2489ms)
+✔ S3 attacker Origin receives no wildcard or reflected CORS permission on a successful request (22.9552ms)
+✔ R3 seed creates five hash-only accounts, independent A01-A03 and complete initial references (1370.3121ms)
+✔ S5 seed creates real synthetic PDF structures with exact private metadata (12.8587ms)
+✔ R3 repeated seed removes A04 and stale app files, restores missing PDFs and preserves unrelated files (1259.0546ms)
+✔ R7 ordinary listener restart preserves controlled persisted data, workflow clock and PDF bytes (91.8963ms)
+✔ R3 schema rejects duplicate and cross-campaign applications while allowing incomplete and conflicting drafts (307.0723ms)
+✔ R1 seed derives the fixture calendar from APP_TODAY rather than fixed dates (553.0375ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4222.2739

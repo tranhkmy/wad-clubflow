@@ -1,0 +1,61 @@
+Preparation/archive committed as d35f473. Remaining foundation review paths before staging:
+ M .gitignore
+ M AGENTS.md
+ M BACKEND.md
+ M README.md
+ M SELF_ASSESSMENT_REPORT.md
+ M checks/README.md
+ M docs/README.md
+?? checks/pa4/FOUNDATION-ACCEPTANCE.md
+?? checks/pa4/THUY-FOUNDATION-REVIEW.md
+?? checks/pa4/THUY-P03-DB-CHECKPOINT.md
+?? checks/pa4/THUY-P03-HTTP-FOUNDATION.md
+?? checks/pa4/THUY-P04-SEED-CHECKPOINT.md
+?? checks/pa4/THUY-P05-AUTH-CHECKPOINT.md
+?? checks/pa4/audit-secrets.py
+?? checks/pa4/foundation-working-tree.txt
+?? checks/pa4/node22-runtime-verification.txt
+?? checks/pa4/thuy-foundation-final-static.json
+?? checks/pa4/thuy-foundation-node22-clean.txt
+?? checks/pa4/thuy-foundation-node22-startup.txt
+?? checks/pa4/thuy-foundation-review-static.json
+?? checks/pa4/thuy-foundation-secret-audit.json
+?? checks/pa4/thuy-p03-clean-copy.txt
+?? checks/pa4/thuy-p03-db-clean-copy.txt
+?? checks/pa4/thuy-p03-db-green.txt
+?? checks/pa4/thuy-p03-db-test-setup.txt
+?? checks/pa4/thuy-p03-green.txt
+?? checks/pa4/thuy-p03-http-regression.txt
+?? checks/pa4/thuy-p03-startup.txt
+?? checks/pa4/thuy-p03-test-setup.txt
+?? checks/pa4/thuy-p04-clean-copy.txt
+?? checks/pa4/thuy-p04-demo-seed-pdf.txt
+?? checks/pa4/thuy-p04-first-run.txt
+?? checks/pa4/thuy-p04-green.txt
+?? checks/pa4/thuy-p04-regression.txt
+?? checks/pa4/thuy-p04-seed-test-setup.txt
+?? checks/pa4/thuy-p05-before-implementation.txt
+?? checks/pa4/thuy-p05-clean-copy.txt
+?? checks/pa4/thuy-p05-green.txt
+?? checks/pa4/thuy-p05-live-auth-node24-first.json
+?? checks/pa4/thuy-p05-live-auth-node24-first.txt
+?? checks/pa4/thuy-p05-live-auth.json
+?? checks/pa4/thuy-p05-live-auth.txt
+?? docs/handoffs/pa4/FOUNDATION-HANDOFF.md
+?? server/.env.example
+?? server/db/migrations/001-foundation.sql
+?? server/db/seed.mjs
+?? server/db/synthetic-pdf.mjs
+?? server/package-lock.json
+?? server/package.json
+?? server/src/app.mjs
+?? server/src/config/env.mjs
+?? server/src/db/database.mjs
+?? server/src/db/namespace.mjs
+?? server/src/features/auth/repository.mjs
+?? server/src/features/auth/router.mjs
+?? server/src/middleware/auth.mjs
+?? server/src/shared/errors.mjs
+?? server/src/shared/passwords.mjs
+?? server/src/shared/validation.mjs
+?? server/src/start.mjs

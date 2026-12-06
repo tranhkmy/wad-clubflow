@@ -1,0 +1,58 @@
+Disposable copy contains package/lock/src/db/test/test-support only. No .env/upload/private files copied; database credentials passed only through child environment.
+COMMAND: npm.cmd ci --offline --ignore-scripts --no-audit --no-fund
+
+added 93 packages in 3s
+
+EXIT: 0
+COMMAND: npm.cmd test
+
+> clubflow-server@0.1.0 test
+> node --env-file-if-exists=.env --env-file-if-exists=.env.test --test
+
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+âœ” S2 all five demo accounts receive correctly signed short-lived JWTs using actual time (2388.7115ms)
+âœ” S1 unknown-account and wrong-password refusals are identical after a successful login (295.8471ms)
+âœ” S1 injection strings and operator objects cannot sign in or alter the account table (356.3738ms)
+âœ” S1 login validates body fields and rejects caller-selected roles, identity and query input (154.876ms)
+âœ” S1 login returns contract field errors for malformed JSON without losing the allowed control (197.4509ms)
+âœ” S3 real login succeeds without granting an attacker Origin wildcard or reflected access (137.6211ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+âœ” S1 DB helper preserves bound HTTP input including injection strings without changing tables (665.9313ms)
+âœ” S1 transaction helper commits successful writes and rolls back failed writes (16.6797ms)
+âœ” S1 SQL refusal rolls back and releases the sole connection for a subsequent permitted HTTP request (23.4324ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+âœ” S2 configuration accepts an explicit secret and refuses absent or blank JWT_SECRET (895.8015ms)
+âœ” S1 foundation parses valid JSON and returns field errors for malformed JSON (299.7573ms)
+âœ” S2 HTTP errors hide internal diagnostics and use the contract envelope (40.5987ms)
+âœ” S3 attacker Origin receives no wildcard or reflected CORS permission on a successful request (31.1504ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+âœ” S4 auth middleware permits a verified principal and rejects absent or malformed bearer tokens (1982.2134ms)
+âœ” S4 JWT verification rejects tampered, unsigned, expired, wrong-key and wrong-algorithm tokens (259.1998ms)
+âœ” S4 JWT middleware rejects missing expiry, excessive lifetime, future issuance and unknown roles (139.2636ms)
+âœ” S4 role middleware refuses applicants and interviewers despite caller-selected role query (303.9658ms)
+âœ” S4 owner helper permits the verified owner and hides another applicants record (183.4792ms)
+âœ” S4 app without harness injection exposes no protected test routes (104.6841ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+âœ” R3 seed creates five hash-only accounts, independent A01-A03 and complete initial references (2318.0075ms)
+âœ” S5 seed creates real synthetic PDF structures with exact private metadata (12.6587ms)
+âœ” R3 repeated seed removes A04 and stale app files, restores missing PDFs and preserves unrelated files (1642.3261ms)
+âœ” R7 ordinary listener restart preserves controlled persisted data, workflow clock and PDF bytes (101.974ms)
+âœ” R3 schema rejects duplicate and cross-campaign applications while allowing incomplete and conflicting drafts (226.3459ms)
+âœ” R1 seed derives the fixture calendar from APP_TODAY rather than fixed dates (702.4152ms)
+â„¹ tests 25
+â„¹ suites 0
+â„¹ pass 25
+â„¹ fail 0
+â„¹ cancelled 0
+â„¹ skipped 0
+â„¹ todo 0
+â„¹ duration_ms 6403.0504
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+
+EXIT: 0

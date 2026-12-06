@@ -1,0 +1,30 @@
+Disposable copy: .tmp\p03-clean-2f3863d950
+No .env files or local credentials copied.
+COMMAND: npm.cmd ci --offline --ignore-scripts --no-audit --no-fund
+
+added 65 packages in 3s
+
+EXIT: 0
+COMMAND: npm.cmd test
+
+> clubflow-server@0.1.0 test
+> node --env-file-if-exists=.env --env-file-if-exists=.env.test --test
+
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+âœ” S2 configuration accepts an explicit secret and refuses absent or blank JWT_SECRET (297.9711ms)
+âœ” S1 foundation parses valid JSON and returns field errors for malformed JSON (256.5508ms)
+âœ” S2 HTTP errors hide internal diagnostics and use the contract envelope (69.2718ms)
+âœ” S3 attacker Origin receives no wildcard or reflected CORS permission on a successful request (31.045ms)
+â„¹ tests 4
+â„¹ suites 0
+â„¹ pass 4
+â„¹ fail 0
+â„¹ cancelled 0
+â„¹ skipped 0
+â„¹ todo 0
+â„¹ duration_ms 853.5733
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+
+EXIT: 0

@@ -1,0 +1,7 @@
+Initial Windows PowerShell network-introspection probe timed out; final binding check reads server.address() directly from the same exported production startServer.
+Node22 production startServer 1: bound :: on configured PORT in 5.38 seconds.
+Demo login succeeds; test/debug/reset routes return 404; no bearer token retained.
+Node22 production startServer 2: bound :: on configured PORT in 3.52 seconds.
+Demo login succeeds; test/debug/reset routes return 404; no bearer token retained.
+Accounts/applications/persisted workflow clock unchanged across two starts, including a changed APP_TODAY config without seed.
+Missing JWT_SECRET: exit 1; Configuration error: JWT_SECRET is required.

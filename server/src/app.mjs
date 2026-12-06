@@ -1,0 +1,23 @@
+import express from 'express';
+import { errorHandler, notFound } from './shared/errors.mjs';
+import { createDatabase } from './db/database.mjs';
+import { createAuthRouter } from './features/auth/router.mjs';
+
+// The listener uses the production namespace and never supplies configureRoutes.
+// Harnesses may inject their own DB/namespace/routes without a second auth system.
+export function createApp({ config, database, schemaName = 'clubflow', configureRoutes } = {}) {
+  if (!config) throw new TypeError('App configuration is required.');
+  const app = express();
+  app.disable('x-powered-by');
+  app.locals.config = config;
+  app.locals.database = database ?? createDatabase(config);
+  app.locals.ownsDatabase = !database;
+  app.use(express.json({ limit: '100kb', strict: true }));
+  app.use('/api/auth', createAuthRouter({ config, database: app.locals.database, schemaName }));
+
+  if (configureRoutes) configureRoutes(app);
+
+  app.use(notFound);
+  app.use(errorHandler);
+  return app;
+}

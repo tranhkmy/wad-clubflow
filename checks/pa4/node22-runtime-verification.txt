@@ -1,0 +1,5 @@
+Source: https://nodejs.org/dist/latest-v22.x/node-v22.23.5-win-x64.zip
+SHA256: 4a191082e9706866830379d577d2cc8a50c776fcd9436a8d061b063ed0d9a0e3
+Official SHA256 verified before extraction.
+Runtime version used: v22.23.5 Windows x64.
+Temporary tool only; binary excluded from Git/submission and not a server dependency.

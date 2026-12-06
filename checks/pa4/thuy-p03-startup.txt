@@ -1,0 +1,5 @@
+Normal listener: HTTP 404 with exact contract envelope; ready within 0.67 seconds.
+Production listener does not register /__test__/echo: 404.
+Listener bound to all interfaces: ::.
+Missing-secret startup: exit 1; Configuration error: JWT_SECRET is required.
+No environment values or secrets printed by startup checks. No database writes performed.

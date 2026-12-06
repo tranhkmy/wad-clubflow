@@ -1,30 +1,31 @@
-# Self-assessment — PA#3
+# Self-assessment — PA#4
 
 Submitted by: 24127086 — Trần Hoàng Khánh My  
 Submitted by: 24127248 — Nguyễn Trần Phương Thuý  
 Submitted by: 24127308 — Nguyễn Hoàng Tiến
 
-**Total we claim: 79 / 100**
+**Total we claim: 0 / 100**
 
-Assessment baseline: ClubFlow `main` at `5bf5e44` (merged PR #13) plus the full-check patch, November 30, 2026.
+Preparation baseline: `5b47257` plus the December 6, 2026 repository cleanup. This is an unscored working template: zero means no PA4 marks assessed yet, not a final submission claim. Foundation implementation now has scoped runtime evidence; this is still not a final PA4 score. Assess each row against genuine evidence before submission.
 
 | Criterion | Max | We claim | Evidence |
 |---|---:|---:|---|
-| 1. The whole main flow, in React | 25 | 20 | The team manually walked the preview without a blocking screen. `client/src/app/App.jsx` registers the role screens. The fixture-based schedule, interview and results flow is available. A new PDF application was verified on preview. Creating and publishing a new campaign draft remain incomplete. |
-| 2. Routing, sign-in and shared state | 10 | 8 | `client/src/features/auth/` and `client/src/app/App.jsx` implement session persistence and protected routes. All four demo accounts signed in. The normal-mode preview audit opened routes directly at three widths. Interview details loaded for their assigned Interviewers after confirmation. |
-| 3. Data from the API: loading, errors, empty lists | 10 | 7 | `client/src/shared/api.js` and `client/src/app/FeatureRoutes.jsx` connect screens to the API. Targeted checks on `GET /api/campaigns/current` verified normal, slow, error and empty modes. Screen-by-screen coverage across all modes is incomplete. |
-| 4. Forms | 10 | 8 | `checks/pa3/THUY-COMPONENTS.md` records field validation, error handling and form retention in the component harness. The live checker exercised the assessment endpoints. A valid PDF submission opened A03 in preview. Campaign draft saving remains incomplete. |
-| 5. The contract and the mock | 15 | 12 | `docs/api/` and `mock/server.mjs` document and serve the integrated API. On a fresh mock, `node contract-check.mjs --repo .` passed 88/88 examples with zero failures and coverage of all 27 indexed endpoints. See `checks/pa3/FULL-CHECK.md`. Campaign publication coverage is limited to the unknown-campaign example. |
-| 6. Responsive, semantic, valid | 5 | 4 | The normal-mode preview audit recorded 63 direct visits at 360, 768 and 1280 px with one `h1` per view and no page-level horizontal overflow. Formal rendered HTML validation and the complete tap-target audit were not verified. |
-| 7. The brief and the rules file | 10 | 8 | `brief.md` records implementation requests and integration scope. `AGENTS.md` covers contract-first work, restricted data and verification rules. Prompt detail varies by entry. |
-| 8. AI-LOG.md | 10 | 8 | `AI-LOG.md` records tools, requests, changes, rejected approaches and checks. The Thuý component entry documents corrections from harness and code review. Verification detail varies across entries. |
-| 9. Commit history | 5 | 4 | Contract setup (`4721057`), Thuý components (`9761bce`), shared integration (PR #12) and Tiến's features (PR #13) appear in Git history. Several commits combine multiple steps. |
-| **Total** | **100** | **79** | |
+| 1. The contract, served | 15 | 0 | Not assessed. Login implemented, live auth 3/3; 26 domain endpoints remain. See checks/pa4/FOUNDATION-ACCEPTANCE.md. |
+| 2. The rules R1–R8 | 15 | 0 | Not assessed. Requires direct HTTP checks and tests of all eight rules. |
+| 3. The whole flow on the real API | 10 | 0 | Not assessed. Retained client/dist/ has not been checked against Express. |
+| 4. Structure, database and seed | 5 | 0 | Not assessed. PostgreSQL schema/seed and clean install verified for foundation; full submission rehearsal pending. |
+| 5. Sign-in, JWT and roles | 10 | 0 | Not assessed. Five-account login/JWT/helper checks pass; per-resource access and client integration pending. |
+| 6. The five security flaws S1–S5 | 15 | 0 | Not assessed. Requires attack and authorized-success requests plus code/history review. |
+| 7. Tests | 10 | 0 | Not assessed. 25 original foundation tests pass. Setup/404 failures are not meaningful security RED; genuine test-only checkpoints preserved. |
+| 8. The brief and the rules file | 5 | 0 | Not assessed. Foundation rules/run guide/handoff updated; submission brief/log completeness needs separate review. |
+| 9. AI-LOG.md | 10 | 0 | Not assessed. Existing PA4 entries retained and cleanup recorded; prior entries archived by explicit user instruction, differing from the rubric. |
+| 10. Commit history | 5 | 0 | Not assessed. Four authorized test-only checkpoints exist; preparation/implementation publication is authorized. Consult actual Git history; no final score assessed. |
+| **Total** | **100** | **0** | Working template, not a final score. |
 
 ## What we did not manage
 
-The mock starts with a published campaign. Creating, saving and publishing a new draft remain incomplete. The default checker verifies status and response shape. Strict value matching, every screen in each mock mode and formal rendered HTML validation were not verified.
+The 26 non-login endpoints, production uploads/CV privacy, full R1–R8 and per-resource S1/S4/S5, C1–C11 integration and rebuilt client/dist remain unfinished. Foundation tests, clean-copy install, seed/PDF, JWT/helper and live auth checks are recorded in checks/pa4/FOUNDATION-ACCEPTANCE.md. Node 22 Windows passed; Linux slim/resource/network-cap rehearsal and full submission packaging remain pending. BACKEND.md has nine sections with explicit not-done rows; no full PA4 completion or final score is claimed.
 
 ## What we would do differently
 
-Agree on a single runnable contract sequence earlier. Test campaign creation and a fresh applicant submission on the shared mock before relying on seeded scheduling data. Record the checker, browser and fixture results against the same commit throughout integration.
+Before each rule's implementation, write and run a meaningful failing HTTP test, record the actual failure, and commit only with explicit authorization. Keep resource ownership clear, preserve the agreed contract/seed and original assertions, and collect fresh-seed and restart evidence throughout integration.

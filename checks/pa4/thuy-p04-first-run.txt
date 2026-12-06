@@ -1,0 +1,68 @@
+
+> clubflow-server@0.1.0 test
+> node --env-file-if-exists=.env --env-file-if-exists=.env.test --test
+
+✔ S1 DB helper preserves bound HTTP input including injection strings without changing tables (571.6108ms)
+✔ S1 transaction helper commits successful writes and rolls back failed writes (29.9326ms)
+✔ S1 SQL refusal rolls back and releases the sole connection for a subsequent permitted HTTP request (45.5704ms)
+✔ S2 configuration accepts an explicit secret and refuses absent or blank JWT_SECRET (402.956ms)
+✔ S1 foundation parses valid JSON and returns field errors for malformed JSON (314.1584ms)
+✔ S2 HTTP errors hide internal diagnostics and use the contract envelope (49.1734ms)
+✔ S3 attacker Origin receives no wildcard or reflected CORS permission on a successful request (32.9557ms)
+✔ R3 seed creates five hash-only accounts, independent A01-A03 and complete initial references (1928.2308ms)
+✔ S5 seed creates real synthetic PDF structures with exact private metadata (7.0427ms)
+✖ R3 repeated seed removes A04 and stale app files, restores missing PDFs and preserves unrelated files (10.7356ms)
+✖ R7 ordinary listener restart preserves controlled persisted data, workflow clock and PDF bytes (118.7083ms)
+✔ R3 schema rejects duplicate and cross-campaign applications while allowing incomplete and conflicting drafts (235.8791ms)
+✔ R1 seed derives the fixture calendar from APP_TODAY rather than fixed dates (586.2229ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 11
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3684.4407
+
+✖ failing tests:
+
+test at test\seed.test.mjs:167:1
+✖ R3 repeated seed removes A04 and stale app files, restores missing PDFs and preserves unrelated files (10.7356ms)
+  error: null value in column "reviewer_notes" of relation "applications" violates not-null constraint
+      at D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\node_modules\pg-pool\index.js:45:11
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/seed.test.mjs:175:3)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    length: 453,
+    severity: 'ERROR',
+    code: '23502',
+    detail: 'Failing row contains (A04, CF-2026-01, studentA, applicant, design-member, Student A, 24120001, studenta@clubflow.test, I would like to contribute to the club through this position., 2026-11-29 09:00:00+07, rejected, null).',
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: 'cf_seed_2517350387e14ca69a718358f7a63902',
+    table: 'applications',
+    column: 'reviewer_notes',
+    dataType: undefined,
+    constraint: undefined,
+    file: 'execMain.c',
+    line: '2044',
+    routine: 'ExecConstraints'
+  }
+
+test at test\seed.test.mjs:190:1
+✖ R7 ordinary listener restart preserves controlled persisted data, workflow clock and PDF bytes (118.7083ms)
+  Error: ENOENT: no such file or directory, open 'C:\Users\ADMINI~1\AppData\Local\Temp\clubflow-seed-1XE79h\clubflow\seed\A01.pdf'
+      at async open (node:internal/fs/promises:640:25)
+      at async readFile (node:internal/fs/promises:1290:14)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/seed.test.mjs:196:23)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\clubflow-seed-1XE79h\\clubflow\\seed\\A01.pdf'
+  }

@@ -1,0 +1,19 @@
+
+> clubflow-server@0.1.0 test
+> node --env-file-if-exists=.env --env-file-if-exists=.env.test --test
+
+✔ S1 DB helper preserves bound HTTP input including injection strings without changing tables (632.0389ms)
+✔ S1 transaction helper commits successful writes and rolls back failed writes (17.3899ms)
+✔ S1 SQL refusal rolls back and releases the sole connection for a subsequent permitted HTTP request (40.2455ms)
+✔ S2 configuration accepts an explicit secret and refuses absent or blank JWT_SECRET (284.5748ms)
+✔ S1 foundation parses valid JSON and returns field errors for malformed JSON (210.0531ms)
+✔ S2 HTTP errors hide internal diagnostics and use the contract envelope (49.6439ms)
+✔ S3 attacker Origin receives no wildcard or reflected CORS permission on a successful request (26.6576ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1411.511
