@@ -35,6 +35,7 @@ export function errorHandler(error, _req, res, next) {
       code: publicError.code,
       message: publicError.message,
       fields: publicError.fields,
+      ...(publicError.code === 'APPLICATION_EXISTS' && typeof publicError.applicationId === 'string' ? { applicationId: publicError.applicationId } : {}),
     },
   });
 }

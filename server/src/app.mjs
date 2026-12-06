@@ -1,4 +1,5 @@
 import express from 'express';
+import { createApplicationRouter } from './features/applications/router.mjs';
 import { createCampaignRouter } from './features/campaigns/router.mjs';
 import { errorHandler, notFound } from './shared/errors.mjs';
 import { createDatabase } from './db/database.mjs';
@@ -21,6 +22,7 @@ export function createApp({ config, database, schemaName = 'clubflow', configure
   app.use('/api/auth', createAuthRouter({ config, database: app.locals.database, schemaName }));
   app.use('/api/campaigns', createInterviewSetupRouter({ config, database: app.locals.database, schemaName }));
   app.use('/api/campaigns', createSchedulingRouter({ config, database: app.locals.database, schemaName }));
+  app.use('/api', createApplicationRouter({ config, database: app.locals.database, schemaName }));
   app.use('/api', createApplicationReviewRouter({ config, database: app.locals.database, schemaName }));
   app.use('/api', createInterviewResultsRouter({ config, database: app.locals.database, schemaName }));
 

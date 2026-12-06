@@ -12,6 +12,7 @@ function ApplicationFields({ campaign, position, slots, slotsState, slotsError, 
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState(null);
+  const [duplicateId, setDuplicateId] = useState(null);
   const [focusVersion, setFocusVersion] = useState(0);
   const attempted = useRef(false);
   const pending = useRef(false);
@@ -46,6 +47,7 @@ function ApplicationFields({ campaign, position, slots, slotsState, slotsError, 
       if (!response?.application?.id || typeof response.created !== 'boolean') throw new Error('Your application could not be confirmed. Check My applications before submitting again.');
       setResult(response); onOpenApplication?.(response.application.id);
     } catch (error) {
+      if (error.code === 'APPLICATION_EXISTS' && typeof error.applicationId === 'string') setDuplicateId(error.applicationId);
       const failure = Failure(error); setErrors(failure.fields); setMessage(failure.message); setFocusVersion(v => v + 1);
     } finally { pending.current = false; setBusy(false); }
   }
@@ -60,6 +62,7 @@ function ApplicationFields({ campaign, position, slots, slotsState, slotsError, 
       {!campaign.acceptingApplications && <p className="tf-alert">This campaign is not accepting applications. Any information already entered remains below.</p>}
       {campaign.scheduleConfirmed && <p className="tf-alert">The confirmed campaign is read-only.</p>}
       <ErrorSummary errors={errors} message={message} elementRef={summary} />
+      {duplicateId && <p><Link to={applicationHref(duplicateId)}>Open existing application {duplicateId}</Link></p>}
       <form className="tf-stack" noValidate onSubmit={submit} aria-busy={busy}>
         <fieldset disabled={busy} className="tf-stack">
           <legend>Your application</legend>
