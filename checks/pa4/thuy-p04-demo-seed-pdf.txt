@@ -1,0 +1,17 @@
+Seed run 1
+
+> clubflow-server@0.1.0 seed
+> node --env-file-if-exists=.env db/seed.mjs
+
+ClubFlow seed ready (5 accounts, 3 applications, 3 CVs).
+EXIT: 0
+Seed run 2
+
+> clubflow-server@0.1.0 seed
+> node --env-file-if-exists=.env db/seed.mjs
+
+ClubFlow seed ready (5 accounts, 3 applications, 3 CVs).
+EXIT: 0
+A01: 1024 bytes; pdftotext independently opened and extracted synthetic fixture text.
+A02: 1024 bytes; pdftotext independently opened and extracted synthetic fixture text.
+A03: 1024 bytes; pdftotext independently opened and extracted synthetic fixture text.

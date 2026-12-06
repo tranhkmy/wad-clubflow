@@ -1,0 +1,16 @@
+
+> clubflow-server@0.1.0 test
+> node --env-file-if-exists=.env --env-file-if-exists=.env.test --test
+
+✔ S2 configuration accepts an explicit secret and refuses absent or blank JWT_SECRET (418.3968ms)
+✔ S1 foundation parses valid JSON and returns field errors for malformed JSON (164.5759ms)
+✔ S2 HTTP errors hide internal diagnostics and use the contract envelope (43.2673ms)
+✔ S3 attacker Origin receives no wildcard or reflected CORS permission on a successful request (21.521ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 882.4835

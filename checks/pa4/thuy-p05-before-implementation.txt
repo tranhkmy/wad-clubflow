@@ -1,0 +1,237 @@
+✖ S2 all five demo accounts receive correctly signed short-lived JWTs using actual time (993.0038ms)
+✖ S1 unknown-account and wrong-password refusals are identical after a successful login (11.3483ms)
+✖ S1 injection strings and operator objects cannot sign in or alter the account table (7.0527ms)
+✖ S1 login validates body fields and rejects caller-selected roles, identity and query input (7.1841ms)
+✖ S1 login returns contract field errors for malformed JSON without losing the allowed control (11.1267ms)
+✖ S3 real login succeeds without granting an attacker Origin wildcard or reflected access (6.4269ms)
+✖ S4 auth middleware permits a verified principal and rejects absent or malformed bearer tokens (1.0979ms)
+✖ S4 JWT verification rejects tampered, unsigned, expired, wrong-key and wrong-algorithm tokens (0.1251ms)
+✖ S4 JWT middleware rejects missing expiry, excessive lifetime, future issuance and unknown roles (0.0576ms)
+✖ S4 role middleware refuses applicants and interviewers despite caller-selected role query (0.0491ms)
+✖ S4 owner helper permits the verified owner and hides another applicants record (0.1375ms)
+✖ S4 app without harness injection exposes no protected test routes (0.0557ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 0
+ℹ fail 12
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1943.2977
+
+✖ failing tests:
+
+test at test\auth.test.mjs:25:1
+✖ S2 all five demo accounts receive correctly signed short-lived JWTs using actual time (993.0038ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  404 !== 200
+
+      at TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/auth.test.mjs:28:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\auth.test.mjs:43:1
+✖ S1 unknown-account and wrong-password refusals are identical after a successful login (11.3483ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  404 !== 200
+
+      at positiveControl (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/auth.test.mjs:13:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/auth.test.mjs:44:3)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\auth.test.mjs:56:1
+✖ S1 injection strings and operator objects cannot sign in or alter the account table (7.0527ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  404 !== 200
+
+      at positiveControl (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/auth.test.mjs:13:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/auth.test.mjs:57:3)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\auth.test.mjs:74:1
+✖ S1 login validates body fields and rejects caller-selected roles, identity and query input (7.1841ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  404 !== 200
+
+      at positiveControl (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/auth.test.mjs:13:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/auth.test.mjs:75:3)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\auth.test.mjs:86:1
+✖ S1 login returns contract field errors for malformed JSON without losing the allowed control (11.1267ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  404 !== 200
+
+      at positiveControl (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/auth.test.mjs:13:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/auth.test.mjs:87:3)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\auth.test.mjs:95:1
+✖ S3 real login succeeds without granting an attacker Origin wildcard or reflected access (6.4269ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  404 !== 200
+
+      at positiveControl (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/auth.test.mjs:13:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/auth.test.mjs:96:3)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\security.test.mjs:49:1
+✖ S4 auth middleware permits a verified principal and rejects absent or malformed bearer tokens (1.0979ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\src\middleware\auth.mjs' imported from D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\test\security.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+      at moduleResolve (node:internal/modules/esm/resolve:865:10)
+      at defaultResolve (node:internal/modules/esm/resolve:992:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:691:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:708:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:740:52)
+      at #resolve (node:internal/modules/esm/loader:673:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:593:35)
+      at node:internal/modules/esm/loader:622:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:362:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/src/middleware/auth.mjs'
+  }
+
+test at test\security.test.mjs:54:1
+✖ S4 JWT verification rejects tampered, unsigned, expired, wrong-key and wrong-algorithm tokens (0.1251ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\src\middleware\auth.mjs' imported from D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\test\security.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+      at moduleResolve (node:internal/modules/esm/resolve:865:10)
+      at defaultResolve (node:internal/modules/esm/resolve:992:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:691:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:708:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:740:52)
+      at #resolve (node:internal/modules/esm/loader:673:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:593:35)
+      at node:internal/modules/esm/loader:622:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:362:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/src/middleware/auth.mjs'
+  }
+
+test at test\security.test.mjs:68:1
+✖ S4 JWT middleware rejects missing expiry, excessive lifetime, future issuance and unknown roles (0.0576ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\src\middleware\auth.mjs' imported from D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\test\security.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+      at moduleResolve (node:internal/modules/esm/resolve:865:10)
+      at defaultResolve (node:internal/modules/esm/resolve:992:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:691:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:708:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:740:52)
+      at #resolve (node:internal/modules/esm/loader:673:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:593:35)
+      at node:internal/modules/esm/loader:622:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:362:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/src/middleware/auth.mjs'
+  }
+
+test at test\security.test.mjs:80:1
+✖ S4 role middleware refuses applicants and interviewers despite caller-selected role query (0.0491ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\src\middleware\auth.mjs' imported from D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\test\security.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+      at moduleResolve (node:internal/modules/esm/resolve:865:10)
+      at defaultResolve (node:internal/modules/esm/resolve:992:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:691:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:708:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:740:52)
+      at #resolve (node:internal/modules/esm/loader:673:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:593:35)
+      at node:internal/modules/esm/loader:622:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:362:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/src/middleware/auth.mjs'
+  }
+
+test at test\security.test.mjs:89:1
+✖ S4 owner helper permits the verified owner and hides another applicants record (0.1375ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\src\middleware\auth.mjs' imported from D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\test\security.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+      at moduleResolve (node:internal/modules/esm/resolve:865:10)
+      at defaultResolve (node:internal/modules/esm/resolve:992:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:691:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:708:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:740:52)
+      at #resolve (node:internal/modules/esm/loader:673:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:593:35)
+      at node:internal/modules/esm/loader:622:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:362:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/src/middleware/auth.mjs'
+  }
+
+test at test\security.test.mjs:100:1
+✖ S4 app without harness injection exposes no protected test routes (0.0557ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\src\middleware\auth.mjs' imported from D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\test\security.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+      at moduleResolve (node:internal/modules/esm/resolve:865:10)
+      at defaultResolve (node:internal/modules/esm/resolve:992:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:691:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:708:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:740:52)
+      at #resolve (node:internal/modules/esm/loader:673:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:593:35)
+      at node:internal/modules/esm/loader:622:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:362:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/src/middleware/auth.mjs'
+  }

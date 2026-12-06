@@ -1,0 +1,2 @@
+# Preserve the original archived bytes, including historical line endings.
+archive/pa3/** -text

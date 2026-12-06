@@ -10,7 +10,7 @@
 | Nguyễn Trần Phương Thuý | 24127248 | Visitor/campaign (C1/C3), applicant submission and own views (C5/C6), applicant results (C11) |
 | Nguyễn Hoàng Tiến | 24127308 | Interview setup (C4), review (C7), assessments (C10), Executive results (C11) |
 
-See [team work allocation and handoffs](docs/planning/TEAM-WORK.md) for the original split.
+See [team work allocation and handoffs](archive/pa3/docs/planning/TEAM-WORK.md) for the original split.
 
 ## 2. Run and preview
 
@@ -90,7 +90,7 @@ No product-owner post is cited for the open wording and behavior questions. Reje
 
 ## 7. Verification and known limits
 
-- The [PA3 full-check report](checks/pa3/FULL-CHECK.md) records a passing production build and preview, a normal-mode audit at 360, 768, and 1280 px, and smoke checks in `normal`, `slow`, `error`, and `empty`. A new Design PDF submission opened A03 in that run.
+- The [PA3 full-check report](archive/pa3/checks/FULL-CHECK.md) records a passing production build and preview, a normal-mode audit at 360, 768, and 1280 px, and smoke checks in `normal`, `slow`, `error`, and `empty`. A new Design PDF submission opened A03 in that run.
 - The default checker passed 88/88 examples across 27 endpoints against the **historical PA3 contract**. Strict value matching, full screen coverage in all four modes, and formal W3C validation of rendered HTML were not verified.
 - The mock’s published fixture does not support creating, saving, or publishing a campaign draft. Executive results display application IDs, and the separate PA3 screened-out fixture is not part of the Executive review list. CV reads serve demo data rather than durable uploads.
 - The current [API contract](docs/api/README.md) targets PA4. The preserved mock and client do not establish live coverage for the revised draft workflow, studentB and A04 seed, duplicate `409`, or PA4 session expiry handling.

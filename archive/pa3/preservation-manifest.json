@@ -1,0 +1,277 @@
+{
+  "baseline": "5b47257",
+  "date": "2026-12-06",
+  "note": "Snapshots preserve the exact pre-cleanup files, including existing PA4 entries in the mixed brief and AI log. Original paths in historical records describe their checkpoints.",
+  "files": [
+    {
+      "original": "AGENTS.md",
+      "archived": "archive/pa3/AGENTS.md",
+      "sha256": "c08f9c8d8f72d3ae2c366ed19fe09c41bafa78cf8cc02aa6eb9279a4547928ee",
+      "action": "snapshot"
+    },
+    {
+      "original": "README.md",
+      "archived": "archive/pa3/README-PA3.md",
+      "sha256": "7629c18640b8cd5b24070af0559762d9afa9b47b18fc71892dba43be49413e47",
+      "action": "snapshot"
+    },
+    {
+      "original": "FRONTEND.md",
+      "archived": "archive/pa3/FRONTEND.md",
+      "sha256": "4ca75fa069324436f11bbd548c2bbf195b7b40c1aecb72c0f709e142c8fa3761",
+      "action": "snapshot"
+    },
+    {
+      "original": "AI-LOG.md",
+      "archived": "archive/pa3/AI-LOG.md",
+      "sha256": "d5f30eb1fd1c1165ec5583bed8706d40343657b47b95e37b41c16f0c82564d3e",
+      "action": "snapshot"
+    },
+    {
+      "original": "brief.md",
+      "archived": "archive/pa3/brief.md",
+      "sha256": "e343a0fabde19a75d585057713946cc78931d7828821e698370ffaf18fe3cef6",
+      "action": "snapshot"
+    },
+    {
+      "original": "SELF_ASSESSMENT_REPORT.md",
+      "archived": "archive/pa3/SELF_ASSESSMENT_REPORT.md",
+      "sha256": "60ae5fcc6260e08d42a02691207485c6990889f10b0533f2675f567e2ec401b9",
+      "action": "snapshot"
+    },
+    {
+      "original": "checks/pa3/all-contracts-integration-static.json",
+      "archived": "archive/pa3/checks/all-contracts-integration-static.json",
+      "sha256": "c049ff303e0a33dcafc7978aff770243dae1ab6297fdac1e5d671956fb83a676",
+      "action": "move"
+    },
+    {
+      "original": "checks/pa3/all-contracts-static.json",
+      "archived": "archive/pa3/checks/all-contracts-static.json",
+      "sha256": "c891008f2b0dffccd57fd4f06fa1053b0ed79f65cb4c145d0dab4cc209183721",
+      "action": "move"
+    },
+    {
+      "original": "checks/pa3/folder-move-manifest.json",
+      "archived": "archive/pa3/checks/folder-move-manifest.json",
+      "sha256": "be9cafb4e05632acdb51057a6c9adc8ca37aa39f524452f07a76a891a7ce8dbb",
+      "action": "move"
+    },
+    {
+      "original": "checks/pa3/folder-reorganization-results.json",
+      "archived": "archive/pa3/checks/folder-reorganization-results.json",
+      "sha256": "60ef40732342323c8b51a014821df3a47a4075d8af5586defd7c402b7f3c4045",
+      "action": "move"
+    },
+    {
+      "original": "checks/pa3/FULL-CHECK.md",
+      "archived": "archive/pa3/checks/FULL-CHECK.md",
+      "sha256": "94ef3d1fa545ade107bd06a1b36d4885136927643402b5472d77f9547606ee86",
+      "action": "move"
+    },
+    {
+      "original": "checks/pa3/harness/thuy-preview.html",
+      "archived": "archive/pa3/checks/harness/thuy-preview.html",
+      "sha256": "0e85fc6a2f4d7ce479f1e078a1e8f0a0ffcc786f4c775eb409ca4d6203c958f7",
+      "action": "move"
+    },
+    {
+      "original": "checks/pa3/harness/ThuyComponentHarness.jsx",
+      "archived": "archive/pa3/checks/harness/ThuyComponentHarness.jsx",
+      "sha256": "b540423fb7c93c075a79820f46688b02c5c2428e33614e1debea369d6c7a2bd2",
+      "action": "move"
+    },
+    {
+      "original": "checks/pa3/MY-C2-C8-C9.md",
+      "archived": "archive/pa3/checks/MY-C2-C8-C9.md",
+      "sha256": "6f3216c95eb60c80405636af3eb4b1860b9830a34c93e41a8db14f8064a3e347",
+      "action": "move"
+    },
+    {
+      "original": "checks/pa3/MY-C4-C7-INTEGRATION.md",
+      "archived": "archive/pa3/checks/MY-C4-C7-INTEGRATION.md",
+      "sha256": "e9be06b7ad0810082882ee9464a6416e623342ed32cb6af7a9f700a59e81663a",
+      "action": "move"
+    },
+    {
+      "original": "checks/pa3/PA3-ALL-CONTRACTS.md",
+      "archived": "archive/pa3/checks/PA3-ALL-CONTRACTS.md",
+      "sha256": "c9e96bd0f843d345c0a0ed124ce5b956dacf5550d9d97613d41d5a3726c28397",
+      "action": "move"
+    },
+    {
+      "original": "checks/pa3/PA3-FOLDER-REORGANIZATION.md",
+      "archived": "archive/pa3/checks/PA3-FOLDER-REORGANIZATION.md",
+      "sha256": "767973e3423d6a055717a184540ec3879aa38bd6ba947a411552f72787be9d9f",
+      "action": "move"
+    },
+    {
+      "original": "checks/pa3/pa3-scaffold-checks.json",
+      "archived": "archive/pa3/checks/pa3-scaffold-checks.json",
+      "sha256": "e90a9747ae678ad562ed111c626932b647366d4c0b0042863446109388a8aff5",
+      "action": "move"
+    },
+    {
+      "original": "checks/pa3/PA3-SCAFFOLD.md",
+      "archived": "archive/pa3/checks/PA3-SCAFFOLD.md",
+      "sha256": "ffed9dab90e1966efe212b11501bd1e3f195f1bdf64bfc506fb6998a39621786",
+      "action": "move"
+    },
+    {
+      "original": "checks/pa3/PA3-SETUP-REVIEW.md",
+      "archived": "archive/pa3/checks/PA3-SETUP-REVIEW.md",
+      "sha256": "963c730c19010b8ae401b345f9fb5eb0b3ade4f31ff993e4310c30838f79d6d3",
+      "action": "move"
+    },
+    {
+      "original": "checks/pa3/pa3-thuy-contract-static.json",
+      "archived": "archive/pa3/checks/pa3-thuy-contract-static.json",
+      "sha256": "e722e8d0de892c8643636522af389ed5bb82d5d1ac4d47423cec8417506d63ca",
+      "action": "move"
+    },
+    {
+      "original": "checks/pa3/PA3-THUY-CONTRACT.md",
+      "archived": "archive/pa3/checks/PA3-THUY-CONTRACT.md",
+      "sha256": "0da5280e0fa5405c84dfe91738b13f2e93658e3143e637dd68732eed40154a87",
+      "action": "move"
+    },
+    {
+      "original": "checks/pa3/prepare-thuy-harness.mjs",
+      "archived": "archive/pa3/checks/prepare-thuy-harness.mjs",
+      "sha256": "a272d33464d9e291f604377531af6ec859e349eccdddd7e4e66ecb388b4cfd07",
+      "action": "move"
+    },
+    {
+      "original": "checks/pa3/screenshots/thuy-component-apply-360.png",
+      "archived": "archive/pa3/checks/screenshots/thuy-component-apply-360.png",
+      "sha256": "9d90df68dbb6843d5b89ea43ce87d8be2d668bc06a5e951af94b5a50feb740f9",
+      "action": "move"
+    },
+    {
+      "original": "checks/pa3/screenshots/thuy-component-detail-360.png",
+      "archived": "archive/pa3/checks/screenshots/thuy-component-detail-360.png",
+      "sha256": "600c5edaed4418810f8824504c0e535c353299525bd35a1c1e88c774e89955e7",
+      "action": "move"
+    },
+    {
+      "original": "checks/pa3/screenshots/thuy-component-editor-1280.png",
+      "archived": "archive/pa3/checks/screenshots/thuy-component-editor-1280.png",
+      "sha256": "014a951c91fcd2de10666449d6cef3e60ff9cc897914e8692d56300db817ff93",
+      "action": "move"
+    },
+    {
+      "original": "checks/pa3/screenshots/thuy-component-editor-360.png",
+      "archived": "archive/pa3/checks/screenshots/thuy-component-editor-360.png",
+      "sha256": "239224e5726b8f7e23b10eb871dd0dcc20f5ac353787063e95c76bac2f5855c4",
+      "action": "move"
+    },
+    {
+      "original": "checks/pa3/screenshots/thuy-component-list-360.png",
+      "archived": "archive/pa3/checks/screenshots/thuy-component-list-360.png",
+      "sha256": "55c93bd9859cf2477b9781d4f3fa91dfbce1f6b0b174b21afd0a64ececd0bfd7",
+      "action": "move"
+    },
+    {
+      "original": "checks/pa3/screenshots/thuy-component-notifications-360.png",
+      "archived": "archive/pa3/checks/screenshots/thuy-component-notifications-360.png",
+      "sha256": "79b6fec27ae0202739b813d4371f26853930aa761bab1494103ea573d34e612a",
+      "action": "move"
+    },
+    {
+      "original": "checks/pa3/screenshots/thuy-component-public-360.png",
+      "archived": "archive/pa3/checks/screenshots/thuy-component-public-360.png",
+      "sha256": "6a6f93e1359b4d6c90cbb360aee3059a947fe134f0614c425421163db563e89c",
+      "action": "move"
+    },
+    {
+      "original": "checks/pa3/thuy-components-browser.json",
+      "archived": "archive/pa3/checks/thuy-components-browser.json",
+      "sha256": "b0b02f5a4da94c3436eb21d14eecb04cf2c993bbab71961647a55c21c8e7bca8",
+      "action": "move"
+    },
+    {
+      "original": "checks/pa3/thuy-components-scope.json",
+      "archived": "archive/pa3/checks/thuy-components-scope.json",
+      "sha256": "438fa7f32482ac63fb356062df2e5702893241ac6b29220d466fa925cc9beca1",
+      "action": "move"
+    },
+    {
+      "original": "checks/pa3/thuy-components.browser.mjs",
+      "archived": "archive/pa3/checks/thuy-components.browser.mjs",
+      "sha256": "6cf5d737cde3d9df963449480870616f55673a83ad0097926a6c7737ffdc26f1",
+      "action": "move"
+    },
+    {
+      "original": "checks/pa3/THUY-COMPONENTS.md",
+      "archived": "archive/pa3/checks/THUY-COMPONENTS.md",
+      "sha256": "1c2338f4621bd5546caf8452cd71cc5e0483ef0b90fa24e3d936ef97d3f5c260",
+      "action": "move"
+    },
+    {
+      "original": "checks/pa3/thuy-model.test.mjs",
+      "archived": "archive/pa3/checks/thuy-model.test.mjs",
+      "sha256": "ed0d77ea6efd5b7ca9cac8f2564401ffbeb9d39849d46f1520c156be1646d117",
+      "action": "move"
+    },
+    {
+      "original": "docs/handoffs/my/README.md",
+      "archived": "archive/pa3/docs/handoffs/my/README.md",
+      "sha256": "c5a35d8764df1a4de2805f710b25f5385c936f0090a43ac418f994d8d9a45efa",
+      "action": "move"
+    },
+    {
+      "original": "docs/handoffs/thuy/COMPONENT-INTEGRATION.md",
+      "archived": "archive/pa3/docs/handoffs/thuy/COMPONENT-INTEGRATION.md",
+      "sha256": "4de73d984f3bc1b890d12e495219f2bd4b96d5214001b1d2f92136fd1c7494d5",
+      "action": "move"
+    },
+    {
+      "original": "docs/handoffs/thuy/EXAMPLE-LEDGER.md",
+      "archived": "archive/pa3/docs/handoffs/thuy/EXAMPLE-LEDGER.md",
+      "sha256": "34915ba258b2f78aaa7e502d6ceda2ef3d8aef20d74e6e0b00e7dc04488c9cfc",
+      "action": "move"
+    },
+    {
+      "original": "docs/handoffs/thuy/README.md",
+      "archived": "archive/pa3/docs/handoffs/thuy/README.md",
+      "sha256": "3c71b96c37d6a768c7449a5949a0c3f09eae0b174f106087249cb377db21ac0d",
+      "action": "move"
+    },
+    {
+      "original": "docs/handoffs/tien/README.md",
+      "archived": "archive/pa3/docs/handoffs/tien/README.md",
+      "sha256": "8dea77b11a300e8f6eba05772f6cfb27f3deaefd0b53e1b31bab8395e6e2e360",
+      "action": "move"
+    },
+    {
+      "original": "docs/planning/TEAM-WORK.md",
+      "archived": "archive/pa3/docs/planning/TEAM-WORK.md",
+      "sha256": "40b63ee243f3fd5f6fd1f0caf9cb4717971ae9b151f3c27cc384ce1f2db79245",
+      "action": "move"
+    },
+    {
+      "original": "docs/planning/PA3-IMPLEMENTATION-PLAN.md",
+      "archived": "archive/pa3/docs/planning/PA3-IMPLEMENTATION-PLAN.md",
+      "sha256": "5de19ec3e5e3ac6b531b62b1cb12debaff3cde7f87dbef4ec2dce9da24f48b9e",
+      "action": "move"
+    },
+    {
+      "original": "docs/planning/CONTRACT-INTEGRATION.md",
+      "archived": "archive/pa3/docs/planning/CONTRACT-INTEGRATION.md",
+      "sha256": "14605d1b0772b4208e33daca78ac43ab24d0cfecbea38388d13cd6f3f046c5aa",
+      "action": "snapshot"
+    },
+    {
+      "original": "docs/assignment/PA3-rubric-react-front-end.pdf",
+      "archived": "archive/pa3/docs/assignment/PA3-rubric-react-front-end.pdf",
+      "sha256": "b63b57dcdacf8091203607f90391ebec842ed7b6bdcc9a99081e1fc666cc1c35",
+      "action": "move"
+    },
+    {
+      "original": "docs/assignment/ClubFlow-final-project-brief.pdf",
+      "archived": "archive/pa3/docs/assignment/ClubFlow-final-project-brief.pdf",
+      "sha256": "ee9c77b121161c2225d62ff1ea57e46a0ec8c398623f67b6363f244cd53b3f46",
+      "action": "snapshot"
+    }
+  ]
+}

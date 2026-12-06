@@ -1,0 +1,82 @@
+✖ S2 configuration accepts an explicit secret and refuses absent or blank JWT_SECRET (0.8054ms)
+✖ S1 foundation parses valid JSON and returns field errors for malformed JSON (0.0938ms)
+✖ S2 HTTP errors hide internal diagnostics and use the contract envelope (0.111ms)
+✖ S3 attacker Origin receives no wildcard or reflected CORS permission on a successful request (0.0605ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 146.2906
+
+✖ failing tests:
+
+test at server\test\foundation.test.mjs:57:1
+✖ S2 configuration accepts an explicit secret and refuses absent or blank JWT_SECRET (0.8054ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\src\config\env.mjs' imported from D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\test\foundation.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+      at moduleResolve (node:internal/modules/esm/resolve:865:10)
+      at defaultResolve (node:internal/modules/esm/resolve:992:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:691:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:708:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:740:52)
+      at #resolve (node:internal/modules/esm/loader:673:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:593:35)
+      at node:internal/modules/esm/loader:622:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:362:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/src/config/env.mjs'
+  }
+
+test at server\test\foundation.test.mjs:69:1
+✖ S1 foundation parses valid JSON and returns field errors for malformed JSON (0.0938ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\src\config\env.mjs' imported from D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\test\foundation.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+      at moduleResolve (node:internal/modules/esm/resolve:865:10)
+      at defaultResolve (node:internal/modules/esm/resolve:992:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:691:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:708:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:740:52)
+      at #resolve (node:internal/modules/esm/loader:673:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:593:35)
+      at node:internal/modules/esm/loader:622:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:362:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/src/config/env.mjs'
+  }
+
+test at server\test\foundation.test.mjs:87:1
+✖ S2 HTTP errors hide internal diagnostics and use the contract envelope (0.111ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\src\config\env.mjs' imported from D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\test\foundation.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+      at moduleResolve (node:internal/modules/esm/resolve:865:10)
+      at defaultResolve (node:internal/modules/esm/resolve:992:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:691:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:708:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:740:52)
+      at #resolve (node:internal/modules/esm/loader:673:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:593:35)
+      at node:internal/modules/esm/loader:622:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:362:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/src/config/env.mjs'
+  }
+
+test at server\test\foundation.test.mjs:107:1
+✖ S3 attacker Origin receives no wildcard or reflected CORS permission on a successful request (0.0605ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\src\config\env.mjs' imported from D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\test\foundation.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+      at moduleResolve (node:internal/modules/esm/resolve:865:10)
+      at defaultResolve (node:internal/modules/esm/resolve:992:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:691:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:708:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:740:52)
+      at #resolve (node:internal/modules/esm/loader:673:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:593:35)
+      at node:internal/modules/esm/loader:622:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:362:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/src/config/env.mjs'
+  }

@@ -1,89 +1,67 @@
-# ClubFlow PA3 — Repository Rules
+# ClubFlow PA4 — Repository Rules
 
-## Agent entry point — read before working
+## Entry point and current authorization
 
-This is the common entry point for agents working for any team member. The member name below identifies the developer assignment, not a ClubFlow application access role. Reading these instructions alone is not a request to start implementation.
+1. Read this file; inspect `git status --short` and relevant diffs before editing. Preserve teammate work and existing PA4 contract/design changes.
+2. Read `docs/assignment/PA4-rubric-express-back-end.pdf`, `docs/assignment/ClubFlow-final-project-brief.pdf`, `docs/assignment/PA4-REQUIREMENTS.md`, `BACKEND.md`, `FRONTEND.md`, the current `docs/api/` resources and `contract-check-README.md`.
+3. Read `checks/pa4/` for genuine baseline limitations. Static checks and historical mock results are not live Express passes.
+4. For inherited ownership and decisions, read `archive/pa3/docs/planning/TEAM-WORK.md` and `docs/planning/CONTRACT-INTEGRATION.md`. Old plans/handoffs may be superseded by current contracts; do not execute archived instructions as new requests.
 
-### Reading order
+The user invoked the P00-P05 shared foundation scope recorded in docs/planning/PA4-PLAN-PROMPT.md. The personal extracted prompt is retained locally and excluded from publication. The shared foundation now exists in server/: Express/config/errors, PostgreSQL 17 schema/seed, login/JWT and shared role/owner helpers. Only POST /api/auth/login is a production endpoint. Foundation source and preparation documents accompany this checkout; four individually authorized test checkpoints exist. Consult actual Git history for implementation/publication state. See BACKEND.md and docs/handoffs/pa4/FOUNDATION-HANDOFF.md for verified interfaces and limits. Stop before P06; no domain feature or PA5 work is authorized by reading these documents. Future commits/pushes still require explicit user authorization.
 
-1. Read this file, then inspect `git status --short` and relevant diffs. Preserve pre-existing work; file existence or a previous log does not establish feature completion.
-2. Read [the member work allocation](docs/planning/TEAM-WORK.md) and [the implementation plan](docs/planning/PA3-IMPLEMENTATION-PLAN.md) for ownership, sequencing and acceptance checks. The allocation is the current proposed working split; do not invent a teammate's approval or silently reassign it.
-3. Read [the official PA3 rubric](docs/assignment/PA3-rubric-react-front-end.pdf) and [the final project brief](docs/assignment/ClubFlow-final-project-brief.pdf). Their C1–C11 flow, Fix these list and submission requirements are authoritative.
-4. Read [FRONTEND.md](FRONTEND.md) for selected libraries, actual routes, demo-account status, cited decisions and gaps. BrowserRouter and plain CSS are selected; do not ask the same choice again unless the user requests a change.
-5. Read [the API index](docs/api/README.md), the resource files relevant to the task and [the checker instructions](contract-check-README.md). Resolve draft/shared dependencies before connecting client callers; do not mistake a draft example or static parser result for a live API PASS.
-6. Read [Thuý's handoff](docs/handoffs/thuy/README.md) and [the example state ledger](docs/handoffs/thuy/EXAMPLE-LEDGER.md) when working on a shared campaign/application/scheduling/result interface. They record integration questions for My/Tiến as well as Thuý. My/Tiến-assigned contract drafts now also have [My handoff](docs/handoffs/my/README.md), [Tiến handoff](docs/handoffs/tien/README.md) and a shared [contract integration review](docs/planning/CONTRACT-INTEGRATION.md). Read that review for current open decisions; named owners have not been claimed to approve the drafts.
+## PA4 team responsibilities — user-directed lead update
 
-### Find the requested member's work
+| Member | Student ID | Inherited domain for PA4 planning |
+|---|---|---|
+| Trần Hoàng Khánh My | 24127086 | Scheduling/confirmation; inherited shared frontend auth/API/router files; domain integration support |
+| Nguyễn Trần Phương Thuý | 24127248 | Primary shared backend lead: Express/config/errors/JWT/auth, DB/schema/seed/tests and integration/rehearsal; campaigns, submissions/own views and notifications/results |
+| Nguyễn Hoàng Tiến | 24127308 | Interview setup, screening/private notes/CV access, assessments and Executive results |
 
-Use the user's stated member identity and task. If the identity is already supplied in the conversation, keep using it. If an implementation task does not identify a member or ownership and the distinction affects what may be edited, ask a short clarification while continuing read-only inspection. Git identity may be checked for truthful authorship; it does not by itself authorize changing another member's files. A broad review request may inspect all packages without assigning implementation work.
+The user explicitly assigned primary shared-backend and integration responsibility to Thuý on December 6, 2026. This supersedes the earlier My-led foundation proposal without inventing teammate approval. My retains scheduling/confirmation and inherited shared frontend ownership; Tiến retains setup/review/interview/results. Coordinate application/CV fields between Thuý/Tiến, database/auth integration with Thuý, and schedule/client shared changes with My. See docs/planning/PA4-PLAN-PROMPT.md for the updated steps. Never silently reassign other work, impersonate another contributor or introduce duplicate auth/session systems.
 
-| Member | Assigned steps | Client folders | Contract / shared responsibilities |
-|---|---|---|---|
-| My — Trần Hoàng Khánh My, 24127086 | C2, C8, C9; integration | `client/src/app/`, `client/src/shared/`, `client/src/styles/`, `client/src/features/auth/`, `client/src/features/schedule/` | API index/auth/errors, schedule contract, mock integration and final build |
-| Thuý / Thuy — Nguyễn Trần Phương Thuý, 24127248 | C1, C3, C5, C6; Applicant side of C11 | `client/src/features/campaign/`, `client/src/features/applicant/` | Campaign, submission/own applications and notifications; collaborate on shared application fields |
-| Tiến / Tien — Nguyễn Hoàng Tiến, 24127308 | C4, C7, C10; Executive side of C11 | `client/src/features/interview-setup/`, `client/src/features/review/`, `client/src/features/interviewer/`, `client/src/features/results/` | Setup/slots, review/CV/private notes, assessments and Executive results/publication |
+## Layout and archive policy
 
-Use TEAM-WORK.md for detailed handoffs and required checks. Coordinate shared application-resource edits between Thuý/Tiến and auth/schedule/server integration with My. Do not overwrite another owner's work or introduce a second auth/session system to bypass missing shared infrastructure. Describe a concrete needed shared change for review when it exceeds the current task's authorization.
+- Active: `client/` and retained `client/dist/`; `docs/api/`; supplied sources in `docs/assignment/`; current evidence in `checks/pa4/`; future Express implementation in `server/`.
+- Keep the runnable PA3 `mock/` as a frontend reference; it is not graded as the PA4 server and does not satisfy the revised contract. Do not alter it to hide a backend defect.
+- PA3-only plans, handoffs, checks, rubric and pre-cleanup root snapshots are in `archive/pa3/`; PA2 stays in `archive/pa2/`. Preserve archived contents and their historical limitations. React source and current contracts are reused, not obsolete artifacts to move away.
+- Required root documents: `BACKEND.md`, `brief.md`, `AI-LOG.md`, `SELF_ASSESSMENT_REPORT.md`; retain `FRONTEND.md` for routes, accounts and client choices.
+- Keep the self-assessment's submitted-by lines, Criterion/Max/We claim/Evidence table and reflection sections; use the ten PA4 criteria and only evidence-backed scores. Keep the AI-log entry fields (Tool, Request, Changed, Rejected, Checks).
+- At the user's explicit instruction on December 6, root AI log contains PA4 only; older content is preserved in the archive. This differs from the rubric's instruction to keep earlier entries above PA4. Do not silently claim compliance or destroy historical records. The user later requested a polished English-only brief: root brief preserves chronological requests as labelled editorial restatements, with original wording in checks/pa4/brief-original-requests.txt. The current setup/foundation exchange is excluded from brief/AI-log edits at the user request; do not invent entries or describe the submission log as complete.
 
-### Work and handoff rules
+## Backend constraints for later implementation
 
-- Work in the order: resolve relevant choices/contract → review and explicitly authorized contract commit → matching mock → endpoint-calling client features → actual checks/evidence. Technical choices do not substitute for cited product-owner answers. Do not fabricate missing checkpoints or history.
-- Never commit, amend, push or create a PR without an explicit user request. Existing uncommitted setup remains a reviewable work group; do not silently bundle it with another member's changes.
-- PA3 source is in `client/`; current contracts in `docs/api/`; mock workspace in `mock/`; current evidence in `checks/pa3/`. `archive/pa2/` is historical source/evidence, not the place to implement PA3 or claim fresh passing checks.
-- Keep required root documents in place. Append actual requests in chronological order to `brief.md` and one truthful task entry under `## PA#3` in `AI-LOG.md`, including Changed, Rejected and checks actually run. Update FRONTEND's actual routes/decisions/not-done items when behavior changes.
-- Before handing off, inspect `git diff -- docs/api mock` and any new/untracked files there. Record every requested contract/mock change in its `## Changes` section. State which steps work, which checks passed and which dependencies/checks are still unresolved; do not mark a member's package finished because its folders or draft contracts exist.
+Express is required. PostgreSQL 17 is the existing design target; MongoDB is permitted by the rubric but is not selected here. Keep the existing Vite/React, BrowserRouter and plain CSS. Record/agree optional database, validation, JWT and upload libraries before adding dependencies. The user approved pg, crypto.scrypt, jsonwebtoken, node:test/assert/fetch, manual validation and local UPLOAD_DIR storage for this foundation; multipart remains deferred. Every dependency must work after `npm ci --ignore-scripts` and offline at runtime; no native/install-script or downloaded-engine requirement.
 
-## PA3 source of truth and scope
+- Database connection only through `DATABASE_URL`; schema/migrations in Git. No cloud database dependency or database file in the repo. Seed creates schema and reproducible fixture state on empty/seeded databases; ordinary startup never resets data.
+- One environment-reading module, `PORT` on all interfaces; start within 30 seconds on Node 22 slim, one CPU/1 GB/256 processes. Example variables include DATABASE_URL, JWT_SECRET, PORT, APP_TODAY and UPLOAD_DIR for local storage; CORS_ORIGIN or object-store variables only if used. `.env.example` lists every variable actually read. Do not finalize upload storage or library choices merely by reading this list.
+- JWT signature/algorithm/expiry verification; expiry at most 24 hours; reject absent, invalid, expired, unsigned and tampered tokens with 401. Role from the verified token, never request body. Hash passwords; identical unknown-account/wrong-password response. Missing JWT_SECRET must stop startup with a clear message.
+- Validate every body/path/query before use; reject malformed JSON with 400, missing IDs with 404, field-specific errors in the one documented shape; no stack traces or unexpected field storage. Enforce roles and ownership inside backend handlers/data access, including every list and protected CV.
+- CVs: `%PDF-` signature, at most 5 MB, server-generated safe storage keys, no stored file/row after rejection. Local storage uses UPLOAD_DIR outside server/src; alternative is private S3-compatible storage. Never derive a disk path/key from the original filename. Serve as application/pdf after authorization; notes never reach Applicant/Interviewer responses.
+- Enforce all R1–R8 and S1–S5 from the rubric through direct API requests. Use one club, one active campaign, one interview date, existing rooms, separate A01/A02 records, independent screening/results, genuine scheduling conflicts and all confirmation locks. Preserve contract clock/seed conventions; never confuse the demo clock with JWT time.
+- Client calls relative `/api`; use existing auth context/hook. Handle backend 401 with a sign-in message, show precise refusal/unassigned/conflict reasons, keep form values and role restrictions. Rebuild client/dist only after integration work and verify C1–C11, uploads and restart persistence.
 
-- PA3 is the React front-end milestone. The PA3 rubric and the ClubFlow final project brief define the required C1–C11 flow and the Fix these list. Where the rubric leaves a product decision open, obtain and cite the team's decision in `FRONTEND.md`; do not invent one.
-- Build the app in `client/` with Vite and React. Use a router for screens (React Router with `BrowserRouter` or `HashRouter`). The team must choose the router, CSS approach/framework, and any optional libraries; do not add a dependency beyond the required stack without approval.
-- The API contract in `docs/api/` is authoritative for client requests and responses. Write and commit each endpoint contract before committing front-end code that calls it. Do not silently alter `docs/api/` or `mock/` to make a client implementation pass. Inspect `git diff -- docs/api mock` after related work; any contract/mock change must be explicitly requested and documented in that resource file's `## Changes` section.
-- The client calls only relative `/api/...` paths. Configure Vite's dev and preview proxies to forward `/api` to the mock server.
-- All data displayed on main-flow screens comes from the API. Do not hard-code sample entities, counts, schedules, or role identity in React components. Derive counts from API data.
+## Never list
 
-## Required product behavior
+- Never commit `.env`, marking.env, real credentials, uploaded files or secrets; never add a fallback JWT key. Do not rewrite history to conceal a secret or fabricate checkpoints.
+- Never use unrestricted `cors()` or reflect arbitrary origins. Prefer the existing Vite proxy; any allowlist is configured explicitly through CORS_ORIGIN.
+- Never interpolate request data into SQL/query strings. Use parameters/query-builder bindings and allowlist dynamic identifiers, filters and sorting. Reject malicious operator objects where strings are expected.
+- Never weaken, skip, remove or alter a test, contract or seed just to make implementation pass. Stop dependent implementation, explain the mismatch and obtain explicit authorization for a real requirement correction; record it in the contract Changes and AI log.
+- Never invent product-owner links/answers, failing tests, passes, browser reviews, personal contributions or commits. Cite actual team choices separately from product-owner decisions.
+- Never commit, amend, push or create a PR without explicit user authorization.
 
-- Implement every rubric flow step C1–C11: visitor campaign view; sign-in/sign-out for Executive, Applicant, and Interviewer; Executive campaign creation and interview setup; applicant submission and own applications; application review; schedule generation/editing/confirmation; interviewer assessments; and Executive result publication with applicant-visible results/notifications.
-- Follow the final project brief's scope: one club, one active campaign, and one interview date per campaign; rooms are selected from the existing list. Do not add multi-club, simultaneous-campaign, room-creation, university verification, or other explicitly excluded scope.
-- Use the PA3 example data and one consistent campaign timeline. Student A's Content and Communications applications, A01 and A02, are distinct records; a decision on one must never change the other.
-- Campaign setup includes editable departments and positions, quotas, descriptions, requirements, dates, and instructions. Support draft saving, preview, and publication validation; invalid publication stays on screen with field-specific errors.
-- Application submission includes student information, a PDF CV up to 5 MB, a motivation statement up to 300 words, and selected club-provided availability. A repeated submission for the same position opens the existing application; another position remains a separate application. A closed campaign returns a specific error while preserving entered values.
-- CV screening updates only the selected application. Shortlisted applications alone proceed to scheduling. Reviewer notes are private to the Executive.
-- Schedule generation follows the brief: select the first available time-slot/interviewer/room combination in sequence, subject to position qualification, both parties' availability, and room availability. Flag only real overlaps involving an applicant, interviewer, or room, with affected assignments and reasons.
-- Confirmation requires a closed campaign, completed application reviews, a valid assignment for every shortlisted application, and no conflicts. Confirmation makes campaign configuration, applications, and schedule read-only. Interviewers and applicants can then see only their own confirmed schedules.
-- An assigned Interviewer can see only assigned interviews and their applicants' CVs, and submits one assessment per completed interview. The Executive records Pass or Fail for each application and publishes results; applicants see only their own result and in-app notification.
-- Enforce role-specific screens and actions. Protected routes redirect signed-out users to sign-in and return them to their requested route afterward. A user in the wrong role is denied access. Unknown routes show a not-found screen.
-- Fix every rubric-listed problem: inconsistent timelines or titles, an unreadable list/details view at any width, incorrect counts, false conflicts, a person used as both applicant and interviewer, claims containing “verified,” and template footer content.
-- Do not claim production security, real persistence, or notifications beyond the behavior the contract and mock actually provide.
+## Test-first work and history
 
-## API, mock, and state handling
+For each resource/rule: resolve genuine contract decisions first; request/obtain explicit commit authorization when a contract checkpoint is required; write real HTTP tests with English names beginning R1–R8/S1–S5; run and capture a meaningful red result; commit the red tests only when authorized; then implement the smallest change and run green. A failing check of a missing endpoint alone does not prove a security rule; pair it with an allowed request that must succeed.
 
-- `docs/api/README.md` documents the `/api` base path, `Authorization: Bearer <token>`, the team's chosen shared error shape and status codes, and every endpoint with its permitted roles and resource file. Each endpoint has field types/requirements/limits, success and applicable error answers, and at least one request/answer example.
-- Contract examples must be executable and ordered for one freshly started mock. Use `{{token:<demo-account-name>}}` from the `FRONTEND.md` demo-account table where authorization is required.
-- Keep a `## Changes` section at the end of every `docs/api/*.md` file, including `docs/api/README.md`. For each changed file, append a bullet at the bottom of that section in the format `- YYYY-MM-DD: <what changed and why>`. Use the date of the contract change, preserve existing entries in order, and never prepend a new entry or use a milestone label such as `PA4` in place of the date. Note any new fresh-seed prerequisite requests in the entry.
-- `node mock/server.mjs` uses Node built-in modules only, reads fixtures from `mock/data/`, resets in-memory changes on restart, supports `normal`, `slow`, `error`, and `empty` modes, accepts the demo accounts, and logs each request.
-- Every data screen presents a loading state, retryable error state, and meaningful empty state. Avoid duplicate requests; debounce or cancel API-backed search as appropriate. After mutations, render the API response without a full-page reload.
-- Keep signed-in user/token in the shared auth context and use its hook. Every authenticated request sends the bearer token. Sign-out clears the shared session.
+No `.skip`, `.only` or todo. Original test assertions must still pass against final code. Review `git diff -- server/test` after every assistant task, plus `git diff -- docs/api mock` and relevant untracked paths. Unexpected changes are the first thing to reject. If no required pre-task commit exists, state that fact; do not create a historical checkpoint afterwards. A future implementation checkpoint needs explicit authorization, not an automatic commit inferred from the rubric.
 
-## Forms, semantics, and responsive behavior
+Every edited docs/api/*.md including README keeps `## Changes` last. Append `- YYYY-MM-DD: <what changed and why>` with actual date and fresh-seed prerequisites if any; preserve prior order. Do not change endpoints/examples merely to repair an unrelated layout cleanup. Never call an uncommitted draft or static parser output a live PASS.
 
-- Every input has a visible associated `<label>`. Validate before submission; show field-specific errors beside the field and associate them accessibly. Map API 400 field errors to their fields, preserve entered values after errors, and prevent duplicate submissions while a request is pending.
-- The application form rejects non-PDF CVs, files larger than 5 MB, and motivation statements longer than 300 words before sending.
-- Use semantic landmarks, one `<h1>` per screen, a logical heading hierarchy, links for navigation, and buttons for actions. Keep keyboard focus visible and accessible names meaningful.
-- Test every documented route at 360, 768, and 1280 px. No page-level horizontal scrolling or clipped content; standalone buttons and links are at least 44 px high at 360 px. Wide tables may scroll within their own wrapper.
-- Validate the rendered HTML of the main screens with W3C Nu; target zero errors.
+## Checks and handoff
 
-## Verification and evidence
-
-- Build the final app with `npm run build` from `client/`; keep the resulting `client/dist/` in the submission. Verify the build through `npx vite preview` with the API proxy. Do not include `node_modules/` in the submission.
-- Test the complete C1–C11 flow with every demo role, every route opened directly and after reload, browser Back behavior, role restrictions, and all four mock modes. Run every example in `docs/api/` against a freshly started mock using `node contract-check.mjs --repo .` (plus `--base` if needed).
-- Capture only genuine results. Record failures, fixes, and checks actually run; label blocked or untested checks honestly. Do not invent prompts, decisions, users, test results, screenshots, scores, or commits.
-- `FRONTEND.md` contains every rubric section: team, run/preview instructions, demo accounts, routes with roles/steps/endpoints, cited product-owner decisions, libraries, and not-done items.
-- `brief.md` preserves the actual PA3 assistant prompts in chronological order. `AI-LOG.md` retains PA2 entries and has a `## PA3` section with one truthful entry per assistant task, including `Changed` and `Rejected` and the checks that informed them. `SELF_ASSESSMENT_REPORT.md` has one evidence-backed row for each of the nine PA3 criteria and an honest total.
-- The final archive contains the repository folder including `.git`, keeps `client/dist/`, and excludes `node_modules/`.
-
-## Git workflow
-
-- Preserve teammate work. Inspect status and relevant diffs before editing; keep API-contract commits before mock/client use and make meaningful commits for work groups under the actual contributor's Git identity.
-- Make a commit before each assistant implementation request so its resulting changes can be reviewed as a distinct diff. Never reconstruct or fabricate history after the work.
-- Do not commit, amend, push, or create a PR unless explicitly requested.
+- Tests run offline against an empty DATABASE_URL database, create what they need and finish within five minutes. Keep authentic red/green evidence; implementation and tests must survive `npm ci --ignore-scripts`.
+- Follow the PA4 marking rehearsal, not PA3's single fresh-mock sequence: stop, reseed, restart before EACH contract file and EACH BACKEND check; prerequisites must be API requests in that file/check. Run the supplied checker per file and read value notes. Keep the checker itself unmodified.
+- Complete BACKEND's nine required sections, including all 13 R/S enforcement-file/test/request rows, exact private note text, demo credentials, environment variables, token storage rationale and unresolved items.
+- Run the full C1–C11 built-client walk with local API/proxy and external network blocked, role/ownership/expired-session cases, private CVs, server reasons and restart without seed. Appropriate browser/layout checks remain relevant when screens change.
+- Log actual requests in English context while preserving their original wording; append one truthful task entry under `## PA#4` with Changed/Rejected and checks actually run. Do not invent mistakes to satisfy the AI-log scoring examples.
+- Submission includes repository folder with `.git` and rebuilt client/dist; excludes all node_modules, server/.env and uploads. Optional object-store marking.env is supplied separately, never in Git. Use evidence-backed score in the zip filename, not the preparation template's zero.

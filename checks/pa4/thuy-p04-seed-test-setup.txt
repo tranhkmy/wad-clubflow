@@ -1,0 +1,118 @@
+✖ R3 seed creates five hash-only accounts, independent A01-A03 and complete initial references (0.8168ms)
+✖ S5 seed creates real synthetic PDF structures with exact private metadata (0.1112ms)
+✖ R3 repeated seed removes A04 and stale app files, restores missing PDFs and preserves unrelated files (0.0553ms)
+✖ R7 ordinary listener restart preserves controlled persisted data, workflow clock and PDF bytes (0.0465ms)
+✖ R3 schema rejects duplicate and cross-campaign applications while allowing incomplete and conflicting drafts (0.09ms)
+✖ R1 seed derives the fixture calendar from APP_TODAY rather than fixed dates (0.1646ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 0
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 564.033
+
+✖ failing tests:
+
+test at test\seed.test.mjs:99:1
+✖ R3 seed creates five hash-only accounts, independent A01-A03 and complete initial references (0.8168ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\db\seed.mjs' imported from D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\test\seed.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+      at moduleResolve (node:internal/modules/esm/resolve:865:10)
+      at defaultResolve (node:internal/modules/esm/resolve:992:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:691:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:708:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:740:52)
+      at #resolve (node:internal/modules/esm/loader:673:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:593:35)
+      at node:internal/modules/esm/loader:622:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:362:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/db/seed.mjs'
+  }
+
+test at test\seed.test.mjs:151:1
+✖ S5 seed creates real synthetic PDF structures with exact private metadata (0.1112ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\db\seed.mjs' imported from D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\test\seed.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+      at moduleResolve (node:internal/modules/esm/resolve:865:10)
+      at defaultResolve (node:internal/modules/esm/resolve:992:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:691:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:708:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:740:52)
+      at #resolve (node:internal/modules/esm/loader:673:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:593:35)
+      at node:internal/modules/esm/loader:622:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:362:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/db/seed.mjs'
+  }
+
+test at test\seed.test.mjs:167:1
+✖ R3 repeated seed removes A04 and stale app files, restores missing PDFs and preserves unrelated files (0.0553ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\db\seed.mjs' imported from D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\test\seed.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+      at moduleResolve (node:internal/modules/esm/resolve:865:10)
+      at defaultResolve (node:internal/modules/esm/resolve:992:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:691:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:708:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:740:52)
+      at #resolve (node:internal/modules/esm/loader:673:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:593:35)
+      at node:internal/modules/esm/loader:622:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:362:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/db/seed.mjs'
+  }
+
+test at test\seed.test.mjs:190:1
+✖ R7 ordinary listener restart preserves controlled persisted data, workflow clock and PDF bytes (0.0465ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\db\seed.mjs' imported from D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\test\seed.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+      at moduleResolve (node:internal/modules/esm/resolve:865:10)
+      at defaultResolve (node:internal/modules/esm/resolve:992:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:691:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:708:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:740:52)
+      at #resolve (node:internal/modules/esm/loader:673:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:593:35)
+      at node:internal/modules/esm/loader:622:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:362:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/db/seed.mjs'
+  }
+
+test at test\seed.test.mjs:212:1
+✖ R3 schema rejects duplicate and cross-campaign applications while allowing incomplete and conflicting drafts (0.09ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\db\seed.mjs' imported from D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\test\seed.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+      at moduleResolve (node:internal/modules/esm/resolve:865:10)
+      at defaultResolve (node:internal/modules/esm/resolve:992:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:691:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:708:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:740:52)
+      at #resolve (node:internal/modules/esm/loader:673:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:593:35)
+      at node:internal/modules/esm/loader:622:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:362:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/db/seed.mjs'
+  }
+
+test at test\seed.test.mjs:237:1
+✖ R1 seed derives the fixture calendar from APP_TODAY rather than fixed dates (0.1646ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\db\seed.mjs' imported from D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\test\seed.test.mjs
+      at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+      at moduleResolve (node:internal/modules/esm/resolve:865:10)
+      at defaultResolve (node:internal/modules/esm/resolve:992:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:691:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:708:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:740:52)
+      at #resolve (node:internal/modules/esm/loader:673:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:593:35)
+      at node:internal/modules/esm/loader:622:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:362:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/db/seed.mjs'
+  }

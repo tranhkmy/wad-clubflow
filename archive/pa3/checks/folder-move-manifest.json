@@ -1,0 +1,452 @@
+[
+  {
+    "target": "archive/pa2/index.html",
+    "sha256": "75EEDEDA7FB10779071A2BEFAB1890FED2444EF9F1787FDFA4572045EE835CF3",
+    "source": "index.html"
+  },
+  {
+    "target": "archive/pa2/applications.html",
+    "sha256": "484F1093697384ABE46C724145190995E8E30050D63D44CAC38C78AA9DA1E20C",
+    "source": "applications.html"
+  },
+  {
+    "target": "archive/pa2/schedule.html",
+    "sha256": "B6CB6F199D00F6C120818EB5C5C30865B6E9C9E63275FF08DF443D2F0115598F",
+    "source": "schedule.html"
+  },
+  {
+    "target": "archive/pa2/styles.css",
+    "sha256": "492E0DBD44DD4778E6E25674A24D89D22FE83E30A9D33F978DDC389DBCC40EDB",
+    "source": "styles.css"
+  },
+  {
+    "target": "archive/pa2/css/applications.css",
+    "sha256": "BF188538855617E149A945A1EFE9344F99EAD4A38DA331A864F0D2EEE5C6D76D",
+    "source": "css/applications.css"
+  },
+  {
+    "target": "archive/pa2/css/campaign.css",
+    "sha256": "24A6AFF809170DF1614B440A6F139CA4B3F1C1CBEB3F75ADFAA5FB3B5C6A74C0",
+    "source": "css/campaign.css"
+  },
+  {
+    "target": "archive/pa2/css/schedule.css",
+    "sha256": "8B817951D5AD7282916FD63D9AC54CF38F1E17E33E52578F5C70D9FE941C4D53",
+    "source": "css/schedule.css"
+  },
+  {
+    "target": "archive/pa2/js/applications.js",
+    "sha256": "44172890342FF0915A7780E5C88025C9AD293F72A3739345A763B5F25A2B356F",
+    "source": "js/applications.js"
+  },
+  {
+    "target": "archive/pa2/js/campaign.js",
+    "sha256": "8A1926B1E1B86686C1D80082538635EEC14B3693612B1F335EBEBFFA03E1E010",
+    "source": "js/campaign.js"
+  },
+  {
+    "target": "archive/pa2/js/schedule.js",
+    "sha256": "8604048D222EC02DCF3831A756DDE41303CB533FB0DCB0EDB706D01B23370252",
+    "source": "js/schedule.js"
+  },
+  {
+    "target": "archive/pa2/assets/.gitkeep",
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "source": "assets/.gitkeep"
+  },
+  {
+    "target": "archive/pa2/screenshots/.gitkeep",
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "source": "screenshots/.gitkeep"
+  },
+  {
+    "target": "archive/pa2/screenshots/applications-1280.png",
+    "sha256": "5933FC78A76EFA36329736F3585C444BE344035BC6C4257408E1B0151F63E01D",
+    "source": "screenshots/applications-1280.png"
+  },
+  {
+    "target": "archive/pa2/screenshots/applications-360.png",
+    "sha256": "AE9138A256035C34B7B9F35403C118D95AE0D2320A9FC840101B758A9AFAA906",
+    "source": "screenshots/applications-360.png"
+  },
+  {
+    "target": "archive/pa2/screenshots/applications-768.png",
+    "sha256": "209406382296FD675C4D821518921F7EA03F6FFC690FD10042F3DD2239764C7D",
+    "source": "screenshots/applications-768.png"
+  },
+  {
+    "target": "archive/pa2/screenshots/campaign-1280.png",
+    "sha256": "88A416037D1550DEEA66FEC23EBABAF2247873CE4A0680B5A32618555EF8C88D",
+    "source": "screenshots/campaign-1280.png"
+  },
+  {
+    "target": "archive/pa2/screenshots/campaign-360.png",
+    "sha256": "67A50B1141F2ADFC61377B3564CB20A721D8926B9EB4CABCB35377D64F27CF7E",
+    "source": "screenshots/campaign-360.png"
+  },
+  {
+    "target": "archive/pa2/screenshots/campaign-768.png",
+    "sha256": "C22090BFA6DE55363E50E60DC535D46AA6F6DFA03B05464C89E55DFE0F067989",
+    "source": "screenshots/campaign-768.png"
+  },
+  {
+    "target": "archive/pa2/screenshots/campaign-initial-1280.png",
+    "sha256": "0475467E5939FB1A1E4133DD891A0F7961E41D9E5AAD8D8AEF6CF739E9224723",
+    "source": "screenshots/campaign-initial-1280.png"
+  },
+  {
+    "target": "archive/pa2/screenshots/campaign-redesign-1280.png",
+    "sha256": "1808DA26B7B28F8CE2B4BCA7399E12202BEE63524858A9334C2FD837E29A98FC",
+    "source": "screenshots/campaign-redesign-1280.png"
+  },
+  {
+    "target": "archive/pa2/screenshots/campaign-redesign-360.png",
+    "sha256": "6154C49229D6F903075BEEE032BB3EAD1DBA6681915351D41B518900B15A518A",
+    "source": "screenshots/campaign-redesign-360.png"
+  },
+  {
+    "target": "archive/pa2/screenshots/campaign-redesign-768.png",
+    "sha256": "FD1D452DF7D113BBB4F25E632937AFEF6EDAFF9AE4973BB538C48F4F782354E9",
+    "source": "screenshots/campaign-redesign-768.png"
+  },
+  {
+    "target": "archive/pa2/screenshots/campaign-redesign-before-1280.png",
+    "sha256": "88A416037D1550DEEA66FEC23EBABAF2247873CE4A0680B5A32618555EF8C88D",
+    "source": "screenshots/campaign-redesign-before-1280.png"
+  },
+  {
+    "target": "archive/pa2/screenshots/index-1280.png",
+    "sha256": "5B9AE38A4F72880F32F9F74E4FB4A769A9EEFE6F1A283BFCDEAB27189836BE4F",
+    "source": "screenshots/index-1280.png"
+  },
+  {
+    "target": "archive/pa2/screenshots/index-360.png",
+    "sha256": "CE523DECD2C10489719BFA2BCFDDB7B751B0AB7D5AD0982EC0A8D80F682633F4",
+    "source": "screenshots/index-360.png"
+  },
+  {
+    "target": "archive/pa2/screenshots/index-768.png",
+    "sha256": "7622C04D58745A3B570936A5B961C33967C9971FAB06CB95B7A6CA7634BD5CE3",
+    "source": "screenshots/index-768.png"
+  },
+  {
+    "target": "archive/pa2/screenshots/schedule-1280.png",
+    "sha256": "E81D8F0F92D4EB8C6B642F4F13C7CE399E90791F374C6BC1CB464690ABA7B572",
+    "source": "screenshots/schedule-1280.png"
+  },
+  {
+    "target": "archive/pa2/screenshots/schedule-360.png",
+    "sha256": "22396178081262EB8B0E6267D3DA1F494FBF2127F3C7E530F2A31129EB594C8F",
+    "source": "screenshots/schedule-360.png"
+  },
+  {
+    "target": "archive/pa2/screenshots/schedule-768.png",
+    "sha256": "21EA7358F7A21E974930FD4B2D8F3E1B20A8EFC1A6A01D2AAAB87AD185E90864",
+    "source": "screenshots/schedule-768.png"
+  },
+  {
+    "target": "archive/pa2/PROTOTYPE.md",
+    "sha256": "C8F91522FCF802C57791DCAC888B6A17394402FF1F32E39B39132777FD4113C8",
+    "source": "PROTOTYPE.md"
+  },
+  {
+    "target": "archive/pa2/SELF_ASSESSMENT_REPORT.md",
+    "sha256": "9DEC6ED88A2A32CBE3B5DE57DCC37A0DAEC860E287A6A130736B79CF1DDF8326",
+    "source": "docs/pa2/SELF_ASSESSMENT_REPORT.md"
+  },
+  {
+    "target": "archive/pa2/brief.md",
+    "sha256": "CE3ADCE9315280C97BDEB2366E1F30F6FCA6128E58998F1BEB32D34FA3A052BB",
+    "source": "docs/pa2/brief.md"
+  },
+  {
+    "target": "archive/pa2/checks/.gitkeep",
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "source": "checks/.gitkeep"
+  },
+  {
+    "target": "archive/pa2/checks/applications-accessibility.txt",
+    "sha256": "41E32A0ED289EF040D36A76BFACDAB6F813BE4E7E48046159140ABA77C232511",
+    "source": "checks/applications-accessibility.txt"
+  },
+  {
+    "target": "archive/pa2/checks/applications-functional-tests.md",
+    "sha256": "0F1FAAFB9C11C5985AC40AB9063954DB685ACF30013337EB8BFA7DFE1FAD9BBA",
+    "source": "checks/applications-functional-tests.md"
+  },
+  {
+    "target": "archive/pa2/checks/applications-initial-1280.png",
+    "sha256": "370D1C592D03AC8C0C0D257847FB4E684BC8C97EBA571C807F2AC3739A991B0A",
+    "source": "checks/applications-initial-1280.png"
+  },
+  {
+    "target": "archive/pa2/checks/applications-no-js-test.md",
+    "sha256": "E27183AC55B5446C359F9C12E21EC9819B73D809DC69953632867A5B517B99B0",
+    "source": "checks/applications-no-js-test.md"
+  },
+  {
+    "target": "archive/pa2/checks/applications-responsive-tests.md",
+    "sha256": "5F9E0FB1156B2BDC721D08CC920048BB11F7B2B66FAE3000028464FE46E4D417",
+    "source": "checks/applications-responsive-tests.md"
+  },
+  {
+    "target": "archive/pa2/checks/campaign-accessibility.txt",
+    "sha256": "F6E6C98AEA965C570E4B594A6E00EA274A64422ADC4138AEE4FB0BDFACF0F4F8",
+    "source": "checks/campaign-accessibility.txt"
+  },
+  {
+    "target": "archive/pa2/checks/campaign-ai-log.md",
+    "sha256": "B490586FE45326D2BCCA0DACDEACC73EE569F24547C22446B7AE9E7D9F578BDF",
+    "source": "checks/campaign-ai-log.md"
+  },
+  {
+    "target": "archive/pa2/checks/campaign-browser-check.txt",
+    "sha256": "228DB86D012BA9AE5857FEF150BB9F840377905A47FD3B2B8E8F777BE0CE3040",
+    "source": "checks/campaign-browser-check.txt"
+  },
+  {
+    "target": "archive/pa2/checks/campaign-browser-results.txt",
+    "sha256": "2607073CD60DE3E404567F932C0E54B8D32D64F8A610288B2E41F01040414EDA",
+    "source": "checks/campaign-browser-results.txt"
+  },
+  {
+    "target": "archive/pa2/checks/campaign-bug-001-after.png",
+    "sha256": "88A416037D1550DEEA66FEC23EBABAF2247873CE4A0680B5A32618555EF8C88D",
+    "source": "checks/campaign-bug-001-after.png"
+  },
+  {
+    "target": "archive/pa2/checks/campaign-bug-001-before.png",
+    "sha256": "0475467E5939FB1A1E4133DD891A0F7961E41D9E5AAD8D8AEF6CF739E9224723",
+    "source": "checks/campaign-bug-001-before.png"
+  },
+  {
+    "target": "archive/pa2/checks/campaign-bug-fixes.md",
+    "sha256": "ABB29FC6176E9D7939DB69DC5F77A086859D36AC78894ECCEB7BBFC379FB9F44",
+    "source": "checks/campaign-bug-fixes.md"
+  },
+  {
+    "target": "archive/pa2/checks/campaign-functional-tests.md",
+    "sha256": "933C26FE13C2CA5BD212D3781F81153ECCDBF1F0D48008F7EF9579BF393641BD",
+    "source": "checks/campaign-functional-tests.md"
+  },
+  {
+    "target": "archive/pa2/checks/campaign-handoff.md",
+    "sha256": "496ED2E2F4ADFD7912FCF18DE7A3EC6E33370F60892FD49AE14743FE11519BE7",
+    "source": "checks/campaign-handoff.md"
+  },
+  {
+    "target": "archive/pa2/checks/campaign-html-validation.md",
+    "sha256": "CDB28855020544C56CB9CFC0EF8490A8F5EB672F34B6C70D331E4EB5282EB7F1",
+    "source": "checks/campaign-html-validation.md"
+  },
+  {
+    "target": "archive/pa2/checks/campaign-implementation-plan.md",
+    "sha256": "F7AA57AD1EEC2DD2F63BCD07EF69CF17B8DAEC860196DA2B7FEDEC421AD5D860",
+    "source": "checks/campaign-implementation-plan.md"
+  },
+  {
+    "target": "archive/pa2/checks/campaign-latest-check.txt",
+    "sha256": "19AA067B5689B9275BEA25EC3CE4D95513BA1E076CE87A1CD25BA9EF681903AB",
+    "source": "checks/campaign-latest-check.txt"
+  },
+  {
+    "target": "archive/pa2/checks/campaign-latest-manifest.txt",
+    "sha256": "06A0F3B5EDE2E39E8007E29A36EE1FF9E5CABB9FB50404439E4536CCB53B4569",
+    "source": "checks/campaign-latest-manifest.txt"
+  },
+  {
+    "target": "archive/pa2/checks/campaign-latest-published.png",
+    "sha256": "391241B4ACCF05FACF1B2069D10BFE3C9FEF2F9FB03648B95AA65712260A5B2B",
+    "source": "checks/campaign-latest-published.png"
+  },
+  {
+    "target": "archive/pa2/checks/campaign-latest-report.md",
+    "sha256": "A862E1624B7937ACEBE9375DA104297544717D51C62DBE469BEBC31EEDF7D392",
+    "source": "checks/campaign-latest-report.md"
+  },
+  {
+    "target": "archive/pa2/checks/campaign-latest-required-error.png",
+    "sha256": "4660F29643B3F523862B7127E082AB777E9138433D81D782693E55E5759D0175",
+    "source": "checks/campaign-latest-required-error.png"
+  },
+  {
+    "target": "archive/pa2/checks/campaign-latest-results.txt",
+    "sha256": "2607073CD60DE3E404567F932C0E54B8D32D64F8A610288B2E41F01040414EDA",
+    "source": "checks/campaign-latest-results.txt"
+  },
+  {
+    "target": "archive/pa2/checks/campaign-no-js-test.md",
+    "sha256": "D6F3DC64E8042F42BB04B3F7DDB9B73AD3CD7FCD0B2809B89C97F99152FA297E",
+    "source": "checks/campaign-no-js-test.md"
+  },
+  {
+    "target": "archive/pa2/checks/campaign-published.png",
+    "sha256": "F69AB3E08867B3A8893E656D9FBEF79FC464B7B09F1772FDEA8C5B26EC253BA5",
+    "source": "checks/campaign-published.png"
+  },
+  {
+    "target": "archive/pa2/checks/campaign-redesign-before-status.txt",
+    "sha256": "A6D3C6DCDF4D10FEA5B12E8AC37FA9365951DAA7BC8F38885251A8552C2972B5",
+    "source": "checks/campaign-redesign-before-status.txt"
+  },
+  {
+    "target": "archive/pa2/checks/campaign-redesign-check.txt",
+    "sha256": "935B3F4536DFE4AE02882F319C251BF834A367E376F734F97358F8E8F5F0FEED",
+    "source": "checks/campaign-redesign-check.txt"
+  },
+  {
+    "target": "archive/pa2/checks/campaign-redesign-extra-check.txt",
+    "sha256": "62390642E73E267956BF7E33E75D116B506DA29446E8BF465B6E4E05EDC38F91",
+    "source": "checks/campaign-redesign-extra-check.txt"
+  },
+  {
+    "target": "archive/pa2/checks/campaign-redesign-extra-results.txt",
+    "sha256": "6687CE4A86BC8F5AF488DD9A356CDEEF814F0FF166FCFEFFEA251294303A1464",
+    "source": "checks/campaign-redesign-extra-results.txt"
+  },
+  {
+    "target": "archive/pa2/checks/campaign-redesign-prompt.txt",
+    "sha256": "FD811CE9A85865A4C99294BF3411FCCDF8DC5DE2896BF8E25414FACFEE858B77",
+    "source": "checks/campaign-redesign-prompt.txt"
+  },
+  {
+    "target": "archive/pa2/checks/campaign-redesign-published.png",
+    "sha256": "A245FBA04145CC38C782180BE9472194B4937BF469B9A147E303483856D3C715",
+    "source": "checks/campaign-redesign-published.png"
+  },
+  {
+    "target": "archive/pa2/checks/campaign-redesign-required-error.png",
+    "sha256": "28E767DBCDC1C497CA086FD496877CB3923FAC7FD0A337C0C3B69308D291FA07",
+    "source": "checks/campaign-redesign-required-error.png"
+  },
+  {
+    "target": "archive/pa2/checks/campaign-redesign-results.txt",
+    "sha256": "2607073CD60DE3E404567F932C0E54B8D32D64F8A610288B2E41F01040414EDA",
+    "source": "checks/campaign-redesign-results.txt"
+  },
+  {
+    "target": "archive/pa2/checks/campaign-redesign-review.md",
+    "sha256": "3B38AEAA4C080D236E6161B37160334316F9FA357BA02F84142445ECF54BE127",
+    "source": "checks/campaign-redesign-review.md"
+  },
+  {
+    "target": "archive/pa2/checks/campaign-redesign-validator.txt",
+    "sha256": "85EEAE8079D3BD1D5DFC6C13740906E0F8C2E640967F0980BA3A0CBD5B5FC9D6",
+    "source": "checks/campaign-redesign-validator.txt"
+  },
+  {
+    "target": "archive/pa2/checks/campaign-required-error.png",
+    "sha256": "40A8986BB164D471D86AED9AF4AF61EFF44B4CDB3E3351C50189510ABC574307",
+    "source": "checks/campaign-required-error.png"
+  },
+  {
+    "target": "archive/pa2/checks/campaign-responsive-tests.md",
+    "sha256": "1539882255F8C80129F9DBA8BD74AF47D14E76DFA32EF17935850C2DC949B289",
+    "source": "checks/campaign-responsive-tests.md"
+  },
+  {
+    "target": "archive/pa2/checks/campaign-validator-index.txt",
+    "sha256": "85EEAE8079D3BD1D5DFC6C13740906E0F8C2E640967F0980BA3A0CBD5B5FC9D6",
+    "source": "checks/campaign-validator-index.txt"
+  },
+  {
+    "target": "archive/pa2/checks/integration-results.txt",
+    "sha256": "BFF830D460E0BDC2EF95A41D7583C098A92265C0A6EFBB2F132E422084DD7F56",
+    "source": "checks/integration-results.txt"
+  },
+  {
+    "target": "archive/pa2/checks/integration-review.md",
+    "sha256": "78CCEDEAB8720362E4392ACCAD6EDF15E13C9AAD734EBCAAD02E64CB9C0BE874",
+    "source": "checks/integration-review.md"
+  },
+  {
+    "target": "archive/pa2/checks/integration-source-manifest.txt",
+    "sha256": "C3791BD0318B8217C5E85C353EE9892180F9A1CF95D2252D5573C2E15F1E3DD3",
+    "source": "checks/integration-source-manifest.txt"
+  },
+  {
+    "target": "archive/pa2/checks/schedule-local-tests.md",
+    "sha256": "304AC6FB8D9BEAD58CD3851CC1F5A387904C4631120BA010B74DCBF771F6A92B",
+    "source": "checks/schedule-local-tests.md"
+  },
+  {
+    "target": "archive/pa2/checks/schedule-sidebar-after.png",
+    "sha256": "4C6973C5EAF573545D806D3D58032B0BB58A5A52836CDE039D8B6B673EAC00D8",
+    "source": "checks/schedule-sidebar-after.png"
+  },
+  {
+    "target": "archive/pa2/checks/schedule-sidebar-before.png",
+    "sha256": "F8530C36C4A4121C634A461D5DCBAA19AF9DFE99971B74D03073BD4AC955DFCD",
+    "source": "checks/schedule-sidebar-before.png"
+  },
+  {
+    "target": "archive/pa2/checks/schedule-w3c-before.png",
+    "sha256": "828923F6F186B4D5574A355C000CCBA5CAF7D53854CF66DCF4A904F5EE1F2A4C",
+    "source": "checks/schedule-w3c-before.png"
+  },
+  {
+    "target": "archive/pa2/checks/validator-applications.txt",
+    "sha256": "85EEAE8079D3BD1D5DFC6C13740906E0F8C2E640967F0980BA3A0CBD5B5FC9D6",
+    "source": "checks/validator-applications.txt"
+  },
+  {
+    "target": "archive/pa2/checks/validator-index.txt",
+    "sha256": "85EEAE8079D3BD1D5DFC6C13740906E0F8C2E640967F0980BA3A0CBD5B5FC9D6",
+    "source": "checks/validator-index.txt"
+  },
+  {
+    "target": "archive/pa2/checks/validator-schedule.png",
+    "sha256": "AB2F37BF0D6A1FBA21CD8C51DCA4C9AD17B09E7B6DB1D71AC943DCC6B2DDDA33",
+    "source": "checks/validator-schedule.png"
+  },
+  {
+    "target": "archive/pa2/checks/validator-schedule.txt",
+    "sha256": "85EEAE8079D3BD1D5DFC6C13740906E0F8C2E640967F0980BA3A0CBD5B5FC9D6",
+    "source": "checks/validator-schedule.txt"
+  },
+  {
+    "target": "checks/pa3/pa3-scaffold-checks.json",
+    "sha256": "E90A9747AE678AD562ED111C626932B647366D4C0B0042863446109388A8AFF5",
+    "source": "checks/pa3-scaffold-checks.json"
+  },
+  {
+    "target": "checks/pa3/PA3-SCAFFOLD.md",
+    "sha256": "FFED9DAB90E1966EFE212B11501BD1E3F195F1BDF64BFC506FB6998A39621786",
+    "source": "checks/PA3-SCAFFOLD.md"
+  },
+  {
+    "target": "checks/pa3/PA3-SETUP-REVIEW.md",
+    "sha256": "C94CC7F4F7FF7861FD8164794C3E3AADAC0F0EC99091EF7E892CF30576561AB0",
+    "source": "checks/PA3-SETUP-REVIEW.md"
+  },
+  {
+    "target": "checks/pa3/pa3-thuy-contract-static.json",
+    "sha256": "E722E8D0DE892C8643636522AF389ED5BB82D5D1AC4D47423CEC8417506D63CA",
+    "source": "checks/pa3-thuy-contract-static.json"
+  },
+  {
+    "target": "checks/pa3/PA3-THUY-CONTRACT.md",
+    "sha256": "0DA5280E0FA5405C84DFE91738B13F2E93658E3143E637DD68732EED40154A87",
+    "source": "checks/PA3-THUY-CONTRACT.md"
+  },
+  {
+    "target": "docs/planning/PA3-IMPLEMENTATION-PLAN.md",
+    "sha256": "D6126D33902D93BFC7341371F5382AE992272F1397356813F241F065FE21BFF5",
+    "source": "PA3-IMPLEMENTATION-PLAN.md"
+  },
+  {
+    "target": "docs/planning/TEAM-WORK.md",
+    "sha256": "3279EFB34C3C17239C351598C8A7610FFDE5CDCDC92B0B6EA80B9D8E17690E76",
+    "source": "docs/TEAM-WORK.md"
+  },
+  {
+    "target": "docs/handoffs/thuy/README.md",
+    "sha256": "3C366E28963A4C86C56F8972ACA4C49EA11801A9FB5B9ED178EBB3981C8C657C",
+    "source": "docs/THUY-HANDOFF.md"
+  },
+  {
+    "target": "docs/handoffs/thuy/EXAMPLE-LEDGER.md",
+    "sha256": "54B017E9041A7D2343AE8EB30829C28B9C4D246D76F73A51CA139F95B7BDA3FC",
+    "source": "docs/THUY-EXAMPLE-LEDGER.md"
+  }
+]

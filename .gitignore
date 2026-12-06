@@ -12,5 +12,15 @@ node_modules/
 *.log
 .tmp/
 
-# Keep PA3 checks/ and the preserved archive/pa2/ source/evidence in the submission.
-# PA3 submission must retain client/dist/. Do not add a dist/ ignore rule.
+# Keep checks/pa4/ and archived PA2/PA3 evidence in the submission.
+# PA4 submission must retain client/dist/. Do not add a dist/ ignore rule.
+
+# Track placeholder-only configuration examples; never track marking credentials.
+!.env.example
+marking.env
+
+# Default local upload folder, if selected later; external UPLOAD_DIR remains external.
+server/uploads/
+
+# Personal foundation execution prompt; retain locally, exclude from publication.
+/docs/planning/PA4-THUY-FOUNDATION-PROMPT.md

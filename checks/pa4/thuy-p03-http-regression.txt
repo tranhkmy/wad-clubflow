@@ -1,0 +1,12 @@
+✔ S2 configuration accepts an explicit secret and refuses absent or blank JWT_SECRET (148.9149ms)
+✔ S1 foundation parses valid JSON and returns field errors for malformed JSON (123.5645ms)
+✔ S2 HTTP errors hide internal diagnostics and use the contract envelope (25.2955ms)
+✔ S3 attacker Origin receives no wildcard or reflected CORS permission on a successful request (9.3739ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 418.238

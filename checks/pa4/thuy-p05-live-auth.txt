@@ -1,0 +1,14 @@
+Node 22.23.5 Windows; fresh seed before file; normal listener; original checker unmodified.
+COMMAND: node contract-check.mjs --repo . --base http://localhost:<isolated-port> --only 01-auth.md --json <ignored-raw-output>
+contract-check — 118 example(s) in 9 file(s) of docs\api, sent to http://localhost:59600
+sign-in example: POST /api/auth/login (01-auth.md:17)
+
+PASS  01-auth.md:17  POST /api/auth/login → 200 (797 ms)
+        note : $.token: [redacted JWT value; illustrative contract token differs]
+PASS  01-auth.md:44  POST /api/auth/login → 200 (123 ms)
+        note : $.token: [redacted JWT value; illustrative contract token differs]
+PASS  01-auth.md:71  POST /api/auth/login → 401 (87 ms)
+
+
+3/3 examples answered as written; 0 FAIL line(s)
+EXIT: 0
