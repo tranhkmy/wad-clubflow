@@ -1,0 +1,322 @@
+TAP version 13
+# Subtest: S4 own application reads match the contract and hide foreign records and private fields
+not ok 1 - S4 own application reads match the contract and hide foreign records and private fields
+  ---
+  duration_ms: 1542.4986
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\applications.test.mjs:52:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    own-list positive control must succeed
+
+    404 !== 200
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    Object.allowed (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/applications.test.mjs:34:69)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/applications.test.mjs:53:28)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: R2 a valid PDF submission creates independent A04 and preserves every seeded application
+not ok 2 - R2 a valid PDF submission creates independent A04 and preserves every seeded application
+  ---
+  duration_ms: 1589.4992
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\applications.test.mjs:61:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    own-list positive control must succeed
+
+    404 !== 200
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    Object.allowed (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/applications.test.mjs:34:69)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/applications.test.mjs:62:28)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R3 duplicate Content returns A01 without overwriting records files or ID counters
+not ok 3 - R3 duplicate Content returns A01 without overwriting records files or ID counters
+  ---
+  duration_ms: 1388.4351
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\applications.test.mjs:76:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    own-list positive control must succeed
+
+    404 !== 200
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    Object.allowed (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/applications.test.mjs:34:69)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/applications.test.mjs:77:28)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R2 missing malformed and unknown fields are refused before an open duplicate with no mutation
+not ok 4 - R2 missing malformed and unknown fields are refused before an open duplicate with no mutation
+  ---
+  duration_ms: 1554.267
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\applications.test.mjs:84:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    own-list positive control must succeed
+
+    404 !== 200
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    Object.allowed (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/applications.test.mjs:34:69)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/applications.test.mjs:85:28)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: S5 PDF signature type filename and size limits are enforced with complete rejection cleanup
+not ok 5 - S5 PDF signature type filename and size limits are enforced with complete rejection cleanup
+  ---
+  duration_ms: 1461.9616
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\applications.test.mjs:101:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    own-list positive control must succeed
+
+    404 !== 200
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    Object.allowed (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/applications.test.mjs:34:69)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/applications.test.mjs:102:28)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: S5 duplicate multipart fields and files and malformed boundaries leave no stored data
+not ok 6 - S5 duplicate multipart fields and files and malformed boundaries leave no stored data
+  ---
+  duration_ms: 1457.8492
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\applications.test.mjs:114:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    own-list positive control must succeed
+
+    404 !== 200
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    Object.allowed (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/applications.test.mjs:34:69)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/applications.test.mjs:115:28)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R3 concurrent submissions create one record and private file and both refer to the same A04
+not ok 7 - R3 concurrent submissions create one record and private file and both refer to the same A04
+  ---
+  duration_ms: 1456.8214
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\applications.test.mjs:124:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    own-list positive control must succeed
+
+    404 !== 200
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    Object.allowed (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/applications.test.mjs:34:69)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/applications.test.mjs:125:28)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: S4 application actions require a valid Applicant principal after successful read and write controls
+not ok 8 - S4 application actions require a valid Applicant principal after successful read and write controls
+  ---
+  duration_ms: 1382.3384
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\applications.test.mjs:132:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    own-list positive control must succeed
+
+    404 !== 200
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    Object.allowed (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/applications.test.mjs:34:69)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/applications.test.mjs:133:28)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: S1 application queries operator objects and unknown references cannot expose or modify data
+not ok 9 - S1 application queries operator objects and unknown references cannot expose or modify data
+  ---
+  duration_ms: 2139.8731
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\applications.test.mjs:141:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    own-list positive control must succeed
+
+    404 !== 200
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    Object.allowed (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/applications.test.mjs:34:69)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/applications.test.mjs:142:28)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R2 prepared closure takes precedence over invalid forms and existing applications after authorization
+not ok 10 - R2 prepared closure takes precedence over invalid forms and existing applications after authorization
+  ---
+  duration_ms: 1240.0558
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\applications.test.mjs:150:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    own-list positive control must succeed
+
+    404 !== 200
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    Object.allowed (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/applications.test.mjs:34:69)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/applications.test.mjs:151:28)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: S5 database refusal rolls back new application metadata counters availability and uploaded bytes
+not ok 11 - S5 database refusal rolls back new application metadata counters availability and uploaded bytes
+  ---
+  duration_ms: 1369.8839
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\applications.test.mjs:159:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    own-list positive control must succeed
+
+    404 !== 200
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    Object.allowed (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/applications.test.mjs:34:69)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/applications.test.mjs:160:28)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R7 prepared confirmation locks submission before duplicate and form validation while own reads stay available
+not ok 12 - R7 prepared confirmation locks submission before duplicate and form validation while own reads stay available
+  ---
+  duration_ms: 1482.8106
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\applications.test.mjs:169:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    own-list positive control must succeed
+
+    404 !== 200
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    Object.allowed (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/applications.test.mjs:34:69)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/applications.test.mjs:170:28)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: S5 an aborted partial multipart upload leaves no rows or files and the next valid submission succeeds
+not ok 13 - S5 an aborted partial multipart upload leaves no rows or files and the next valid submission succeeds
+  ---
+  duration_ms: 2647.1247
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\applications.test.mjs:195:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    own-list positive control must succeed
+
+    404 !== 200
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    Object.allowed (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/applications.test.mjs:34:69)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/applications.test.mjs:196:28)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 0
+# fail 13
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 21614.7708

@@ -1,0 +1,205 @@
+TAP version 13
+# Subtest: S4 own application reads match the contract and hide foreign records and private fields
+ok 1 - S4 own application reads match the contract and hide foreign records and private fields
+  ---
+  duration_ms: 1471.9564
+  type: 'test'
+  ...
+# Subtest: R2 a valid PDF submission creates independent A04 and preserves every seeded application
+ok 2 - R2 a valid PDF submission creates independent A04 and preserves every seeded application
+  ---
+  duration_ms: 1144.1131
+  type: 'test'
+  ...
+# Subtest: R3 duplicate Content returns A01 without overwriting records files or ID counters
+ok 3 - R3 duplicate Content returns A01 without overwriting records files or ID counters
+  ---
+  duration_ms: 1056.4638
+  type: 'test'
+  ...
+# Subtest: R2 missing malformed and unknown fields are refused before an open duplicate with no mutation
+ok 4 - R2 missing malformed and unknown fields are refused before an open duplicate with no mutation
+  ---
+  duration_ms: 1209.9917
+  type: 'test'
+  ...
+# Subtest: S5 PDF signature and size limits are enforced with complete rejection cleanup
+ok 5 - S5 PDF signature and size limits are enforced with complete rejection cleanup
+  ---
+  duration_ms: 1270.9266
+  type: 'test'
+  ...
+# Subtest: S5 duplicate multipart fields and files and malformed boundaries leave no stored data
+ok 6 - S5 duplicate multipart fields and files and malformed boundaries leave no stored data
+  ---
+  duration_ms: 1172.7029
+  type: 'test'
+  ...
+# Subtest: R3 concurrent submissions create one record and private file and both refer to the same A04
+ok 7 - R3 concurrent submissions create one record and private file and both refer to the same A04
+  ---
+  duration_ms: 1247.3399
+  type: 'test'
+  ...
+# Subtest: S4 application actions require a valid Applicant principal after successful read and write controls
+ok 8 - S4 application actions require a valid Applicant principal after successful read and write controls
+  ---
+  duration_ms: 1192.7622
+  type: 'test'
+  ...
+# Subtest: S1 application queries operator objects and unknown references cannot expose or modify data
+ok 9 - S1 application queries operator objects and unknown references cannot expose or modify data
+  ---
+  duration_ms: 1036.3602
+  type: 'test'
+  ...
+# Subtest: R2 prepared closure takes precedence over invalid forms and existing applications after authorization
+ok 10 - R2 prepared closure takes precedence over invalid forms and existing applications after authorization
+  ---
+  duration_ms: 1087.9568
+  type: 'test'
+  ...
+# Subtest: S5 database refusal rolls back new application metadata counters availability and uploaded bytes
+ok 11 - S5 database refusal rolls back new application metadata counters availability and uploaded bytes
+  ---
+  duration_ms: 1037.4414
+  type: 'test'
+  ...
+# Subtest: R7 prepared confirmation locks submission before duplicate and form validation while own reads stay available
+ok 12 - R7 prepared confirmation locks submission before duplicate and form validation while own reads stay available
+  ---
+  duration_ms: 997.7352
+  type: 'test'
+  ...
+# Subtest: S5 an aborted partial multipart upload leaves no rows or files and the next valid submission succeeds
+ok 13 - S5 an aborted partial multipart upload leaves no rows or files and the next valid submission succeeds
+  ---
+  duration_ms: 1174.2695
+  type: 'test'
+  ...
+# Subtest: S5 byte-valid PDF is accepted independently of filename and MIME: ../../index.js / application/pdf
+not ok 14 - S5 byte-valid PDF is accepted independently of filename and MIME: ../../index.js / application/pdf
+  ---
+  duration_ms: 1074.6562
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\applications.test.mjs:214:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    official S5 requires accepted PDF bytes under a generated key
+
+    400 !== 201
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 201
+  actual: 400
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/applications.test.mjs:218:9)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: S5 byte-valid PDF is accepted independently of filename and MIME: cv.txt / text/html
+not ok 15 - S5 byte-valid PDF is accepted independently of filename and MIME: cv.txt / text/html
+  ---
+  duration_ms: 1062.7687
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\applications.test.mjs:214:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    official S5 requires accepted PDF bytes under a generated key
+
+    400 !== 201
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 201
+  actual: 400
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/applications.test.mjs:218:9)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: S5 byte-valid PDF is accepted independently of filename and MIME: cv.pdf / application/octet-stream
+not ok 16 - S5 byte-valid PDF is accepted independently of filename and MIME: cv.pdf / application/octet-stream
+  ---
+  duration_ms: 984.8575
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\applications.test.mjs:214:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    official S5 requires accepted PDF bytes under a generated key
+
+    400 !== 201
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 201
+  actual: 400
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/applications.test.mjs:218:9)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: S1 NUL login input is rejected with a field error after a valid login control
+not ok 17 - S1 NUL login input is rejected with a field error after a valid login control
+  ---
+  duration_ms: 1093.3061
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\nul-validation.test.mjs:6:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    500 !== 400
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 500
+  operator: 'strictEqual'
+  stack: |-
+    field (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/nul-validation.test.mjs:5:35)
+    TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/nul-validation.test.mjs:8:87)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: R1 NUL campaign and nested text fields return validation errors without changing a published campaign
+not ok 18 - R1 NUL campaign and nested text fields return validation errors without changing a published campaign
+  ---
+  duration_ms: 1004.2612
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\nul-validation.test.mjs:11:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    500 !== 400
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 500
+  operator: 'strictEqual'
+  stack: |-
+    field (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/nul-validation.test.mjs:5:35)
+    TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/nul-validation.test.mjs:16:147)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 13
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 21174.1931

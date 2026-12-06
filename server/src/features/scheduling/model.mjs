@@ -117,7 +117,8 @@ export function createScheduleModel({ campaign, setup, applications, now, draft,
       const issues = conflicts.filter((conflict) => conflict.applicationIds.includes(row.applicationId))
       if (issues.length) {
         row.status = 'conflict'
-        row.reason = issues.map((conflict) => conflict.message).join(' ')
+        // Conflict details live in conflicts; reason is reserved for unassigned rows.
+        row.reason = null
       }
     }
 

@@ -10,7 +10,6 @@ export function validateApplication(values, file, slots, positionId) {
   if (!values.studentId.trim()) errors.studentId = 'Enter your student ID.';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(values.email)) errors.email = 'Enter a valid email address.';
   if (!file) errors.cv = 'Choose a PDF CV.';
-  else if (!/\.pdf$/iu.test(file.name) || file.type !== 'application/pdf') errors.cv = 'Choose a PDF file with a .pdf filename.';
   else if (!file.size || file.size > MAX_CV_BYTES) errors.cv = 'Upload a nonempty PDF no larger than 5 MB.';
   if (!values.motivation.trim()) errors.motivation = 'Enter a motivation statement.';
   else if (wordCount(values.motivation) > 300) errors.motivation = 'Use at most 300 words.';
@@ -26,4 +25,10 @@ export function applicationFormData(values, file, positionId) {
   data.append('availabilitySlotIds', JSON.stringify(values.availabilitySlotIds));
   data.append('cv', file);
   return data;
+}
+
+export async function isPdfContent(file) {
+  if (!file || !file.size || file.size > MAX_CV_BYTES) return false;
+  const bytes = new Uint8Array(await file.slice(0, 5).arrayBuffer());
+  return bytes.length === 5 && String.fromCharCode(...bytes) === '%PDF-';
 }

@@ -1,0 +1,70 @@
+{
+  "repo": "D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow",
+  "files": 9,
+  "endpoints": 27,
+  "executablePairs": 118,
+  "requestBlocks": 118,
+  "answerBlocks": 118,
+  "missingExamples": 0,
+  "unknownEndpoints": 0,
+  "unknownTokens": 0,
+  "malformedAnswers": 0,
+  "ellipsisBodies": 0,
+  "unknownCodes": 0,
+  "demoAccounts": [
+    "exec",
+    "int-comms",
+    "int-content",
+    "studentA",
+    "studentB"
+  ],
+  "failures": [],
+  "warnings": [],
+  "perFile": {
+    "README.md": {
+      "pairs": 0,
+      "requests": 0
+    },
+    "01-auth.md": {
+      "pairs": 3,
+      "requests": 3
+    },
+    "02-campaigns.md": {
+      "pairs": 9,
+      "requests": 9
+    },
+    "03-interview-setup.md": {
+      "pairs": 14,
+      "requests": 14
+    },
+    "04-applications.md": {
+      "pairs": 26,
+      "requests": 26
+    },
+    "05-schedule.md": {
+      "pairs": 10,
+      "requests": 10
+    },
+    "06-interviews.md": {
+      "pairs": 19,
+      "requests": 19
+    },
+    "07-results.md": {
+      "pairs": 24,
+      "requests": 24
+    },
+    "08-notifications.md": {
+      "pairs": 13,
+      "requests": 13
+    }
+  },
+  "nonExecutableHeadings": [
+    "03-interview-setup.md:387: SETUP-SAVE-409-SLOT-CHANGE — non-executable shape (executable example moved to 05-schedule.md)",
+    "03-interview-setup.md:395: SETUP-SAVE-409-LOCKED — non-executable shape (requires C9)",
+    "04-applications.md:326: After C9/C11 (non-executable shape example)",
+    "04-applications.md:847: PATCH review 409 CAMPAIGN_LOCKED — non-executable shape (requires C9)",
+    "06-interviews.md:359: ASSESSMENT-409-NOT-COMPLETED — non-executable shape",
+    "07-results.md:420: RESULT-PATCH-409-NON-EXECUTABLE — schedule/completion shapes",
+    "08-notifications.md:277: Before publication / no notifications (non-executable shape)"
+  ]
+}

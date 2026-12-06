@@ -124,7 +124,7 @@ export function SchedulePage() {
                   <td>{row.startsAt ? `${time(row.startsAt)}–${time(row.endsAt)}` : '—'}</td>
                   <td>{row.interviewer?.name ?? '—'}</td>
                   <td>{row.room?.name ?? '—'}</td>
-                  <td>{readOnly ? 'Confirmed' : row.status}{row.reason && <><br />{row.reason}</>}</td>
+                  <td>{readOnly ? 'Confirmed' : row.status}{(row.reason || schedule.conflicts.filter((item) => item.applicationIds.includes(row.applicationId)).map((item) => item.message).join(' ')) && <><br />{row.reason || schedule.conflicts.filter((item) => item.applicationIds.includes(row.applicationId)).map((item) => item.message).join(' ')}</>}</td>
                   {!readOnly && <td><button disabled={busy} onClick={() => {
                     setActionError(null)
                     setEdit({ ...empty(), ...Object.fromEntries(Object.entries(input(row)).map(([key, value]) => [key, value ?? ''])) })

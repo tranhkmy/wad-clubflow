@@ -9,6 +9,7 @@ import { ResultsScreen } from '../features/results/index.js'
 import '../features/tiene.css'
 import { useAuth } from '../features/auth/auth.jsx'
 import { api } from '../shared/api.js'
+import { fetchCvUrl } from '../features/review/cvUrl.js'
 
 function useResource(path, token, allowMissing = false) {
   const [result, setResult] = useState(null)
@@ -42,7 +43,7 @@ export function CampaignRoute() {
 export function CampaignEditorRoute() {
   const { session } = useAuth()
   const { data, ...resource } = useResource(currentCampaign, session.token, true)
-  return <CampaignEditor {...resource} campaign={data?.campaign ?? null} club={data?.campaign?.hostClub}
+  return <CampaignEditor {...resource} canEditPublished campaign={data?.campaign ?? null} club={data?.campaign?.hostClub}
     onSave={(body) => api(currentCampaign, { token: session.token, method: 'PUT', body })}
     onPublish={(id) => api(campaignPath(id) + '/publish', { token: session.token, method: 'POST' })} />
 }
@@ -76,7 +77,16 @@ export function OwnApplicationRoute() {
   const { session } = useAuth()
   const { applicationId } = useParams()
   const { data, ...resource } = useResource(ownPath + '/' + encodeURIComponent(applicationId), session.token, true)
-  return <ApplicationDetail {...resource} application={data?.application} />
+  return <ApplicationDetail {...resource} application={data?.application} onOpenCv={async (id) => {
+    const tab = window.open('about:blank', '_blank')
+    if (!tab) throw new Error('Allow pop-ups to open your CV, then try again.')
+    tab.opener = null
+    try {
+      const url = await fetchCvUrl(id, session.token)
+      tab.location.replace(url)
+      window.setTimeout(() => URL.revokeObjectURL(url), 60000)
+    } catch (error) { tab.close(); throw error }
+  }} />
 }
 
 export function NotificationsRoute() {

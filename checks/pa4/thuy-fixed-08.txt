@@ -1,0 +1,22 @@
+Fresh seed and new production listener for 08-notifications.md
+contract-check — 118 example(s) in 9 file(s) of docs\api, sent to http://127.0.0.1:49693
+sign-in example: POST /api/auth/login (01-auth.md:17)
+
+PASS  08-notifications.md:11  PATCH /api/applications/A01/review → 200 (49 ms)
+PASS  08-notifications.md:26  PATCH /api/applications/A02/review → 200 (11 ms)
+PASS  08-notifications.md:41  POST /api/campaigns/CF-2026-01/schedule/generate → 200 (37 ms)
+PASS  08-notifications.md:56  POST /api/campaigns/CF-2026-01/schedule/confirm → 200 (27 ms)
+PASS  08-notifications.md:71  PUT /api/interviews/I01/assessment → 201 (8 ms)
+PASS  08-notifications.md:86  PUT /api/interviews/I02/assessment → 201 (6 ms)
+PASS  08-notifications.md:101  PATCH /api/applications/A01/result → 200 (7 ms)
+PASS  08-notifications.md:116  PATCH /api/applications/A02/result → 200 (6 ms)
+PASS  08-notifications.md:131  PATCH /api/applications/A03/result → 200 (5 ms)
+PASS  08-notifications.md:146  POST /api/campaigns/CF-2026-01/results/publish → 200 (8 ms)
+PASS  08-notifications.md:178  GET /api/notifications/mine → 200 (3 ms)
+PASS  08-notifications.md:209  GET /api/notifications/mine → 200 (3 ms)
+PASS  08-notifications.md:223  GET /api/applications/mine/A01 → 200 (5 ms)
+
+
+13/13 examples answered as written; 0 FAIL line(s)
+
+Checker exit: 0

@@ -1,0 +1,23 @@
+Fresh seed and new production listener for 03-interview-setup.md
+contract-check — 118 example(s) in 9 file(s) of docs\api, sent to http://127.0.0.1:54659
+sign-in example: POST /api/auth/login (01-auth.md:17)
+
+PASS  03-interview-setup.md:31  GET /api/campaigns/CF-2026-01/interview-setup → 200 (26 ms)
+PASS  03-interview-setup.md:122  GET /api/campaigns/CF-2026-01/interview-setup → 401 (2 ms)
+PASS  03-interview-setup.md:141  GET /api/campaigns/CF-2026-01/interview-setup → 403 (2 ms)
+PASS  03-interview-setup.md:161  GET /api/campaigns/CF-9999/interview-setup → 404 (4 ms)
+PASS  03-interview-setup.md:189  PUT /api/campaigns/CF-2026-01/interview-setup → 200 (24 ms)
+PASS  03-interview-setup.md:317  PUT /api/campaigns/CF-2026-01/interview-setup → 400 (5 ms)
+PASS  03-interview-setup.md:352  PUT /api/campaigns/CF-2026-01/interview-setup → 400 (8 ms)
+PASS  03-interview-setup.md:405  PUT /api/campaigns/CF-2026-01/interview-setup → 401 (3 ms)
+PASS  03-interview-setup.md:437  PUT /api/campaigns/CF-2026-01/interview-setup → 403 (6 ms)
+PASS  03-interview-setup.md:470  PUT /api/campaigns/CF-9999/interview-setup → 404 (13 ms)
+PASS  03-interview-setup.md:507  GET /api/campaigns/CF-2026-01/interview-slots → 200 (12 ms)
+PASS  03-interview-setup.md:539  GET /api/campaigns/CF-2026-01/interview-slots → 401 (10 ms)
+PASS  03-interview-setup.md:558  GET /api/campaigns/CF-2026-01/interview-slots → 403 (5 ms)
+PASS  03-interview-setup.md:578  GET /api/campaigns/CF-9999/interview-slots → 404 (12 ms)
+
+
+14/14 examples answered as written; 0 FAIL line(s)
+
+Checker exit: 0

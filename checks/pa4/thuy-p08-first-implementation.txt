@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: S4 own application reads match the contract and hide foreign records and private fields
+ok 1 - S4 own application reads match the contract and hide foreign records and private fields
+  ---
+  duration_ms: 2399.2765
+  type: 'test'
+  ...
+# Subtest: R2 a valid PDF submission creates independent A04 and preserves every seeded application
+ok 2 - R2 a valid PDF submission creates independent A04 and preserves every seeded application
+  ---
+  duration_ms: 2609.8428
+  type: 'test'
+  ...
+# Subtest: R3 duplicate Content returns A01 without overwriting records files or ID counters
+ok 3 - R3 duplicate Content returns A01 without overwriting records files or ID counters
+  ---
+  duration_ms: 2083.1284
+  type: 'test'
+  ...
+# Subtest: R2 missing malformed and unknown fields are refused before an open duplicate with no mutation
+ok 4 - R2 missing malformed and unknown fields are refused before an open duplicate with no mutation
+  ---
+  duration_ms: 2068.6126
+  type: 'test'
+  ...
+# Subtest: S5 PDF signature type filename and size limits are enforced with complete rejection cleanup
+ok 5 - S5 PDF signature type filename and size limits are enforced with complete rejection cleanup
+  ---
+  duration_ms: 1658.406
+  type: 'test'
+  ...
+# Subtest: S5 duplicate multipart fields and files and malformed boundaries leave no stored data
+ok 6 - S5 duplicate multipart fields and files and malformed boundaries leave no stored data
+  ---
+  duration_ms: 1747.3055
+  type: 'test'
+  ...
+# Subtest: R3 concurrent submissions create one record and private file and both refer to the same A04
+ok 7 - R3 concurrent submissions create one record and private file and both refer to the same A04
+  ---
+  duration_ms: 1397.9918
+  type: 'test'
+  ...
+# Subtest: S4 application actions require a valid Applicant principal after successful read and write controls
+ok 8 - S4 application actions require a valid Applicant principal after successful read and write controls
+  ---
+  duration_ms: 1678.454
+  type: 'test'
+  ...
+# Subtest: S1 application queries operator objects and unknown references cannot expose or modify data
+ok 9 - S1 application queries operator objects and unknown references cannot expose or modify data
+  ---
+  duration_ms: 1279.2684
+  type: 'test'
+  ...
+# Subtest: R2 prepared closure takes precedence over invalid forms and existing applications after authorization
+ok 10 - R2 prepared closure takes precedence over invalid forms and existing applications after authorization
+  ---
+  duration_ms: 1466.2102
+  type: 'test'
+  ...
+# Subtest: S5 database refusal rolls back new application metadata counters availability and uploaded bytes
+ok 11 - S5 database refusal rolls back new application metadata counters availability and uploaded bytes
+  ---
+  duration_ms: 3610.9963
+  type: 'test'
+  ...
+# Subtest: R7 prepared confirmation locks submission before duplicate and form validation while own reads stay available
+ok 12 - R7 prepared confirmation locks submission before duplicate and form validation while own reads stay available
+  ---
+  duration_ms: 2827.9291
+  type: 'test'
+  ...
+# Subtest: S5 an aborted partial multipart upload leaves no rows or files and the next valid submission succeeds
+ok 13 - S5 an aborted partial multipart upload leaves no rows or files and the next valid submission succeeds
+  ---
+  duration_ms: 2125.3531
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 27787.6875

@@ -1,7 +1,7 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DataState, ErrorSummary, Failure, Field, fieldId, formatDateTime } from '../campaign/FeatureUi.jsx';
-import { applicationFormData, existingApplication, validateApplication, wordCount } from './applicationModel.js';
+import { applicationFormData, existingApplication, validateApplication, wordCount, isPdfContent } from './applicationModel.js';
 import '../campaign/features.css';
 
 function ApplicationFields({ campaign, position, slots, slotsState, slotsError, onRetrySlots, existingApplications, initialStudent, onSubmit, onOpenApplication, applicationHref }) {
@@ -12,6 +12,7 @@ function ApplicationFields({ campaign, position, slots, slotsState, slotsError, 
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState(null);
+  const [duplicateId, setDuplicateId] = useState(null);
   const [focusVersion, setFocusVersion] = useState(0);
   const attempted = useRef(false);
   const pending = useRef(false);
@@ -42,10 +43,14 @@ function ApplicationFields({ campaign, position, slots, slotsState, slotsError, 
     if (!onSubmit) { setMessage('This action is unavailable. Please try again later.'); setFocusVersion(v => v + 1); return; }
     pending.current = true; setBusy(true);
     try {
+      if (!await isPdfContent(file)) {
+        setErrors({ cv: 'Choose a valid PDF no larger than 5 MB.' }); setFocusVersion(v => v + 1); return;
+      }
       const response = await onSubmit(applicationFormData(values, file, position.id));
       if (!response?.application?.id || typeof response.created !== 'boolean') throw new Error('Your application could not be confirmed. Check My applications before submitting again.');
       setResult(response); onOpenApplication?.(response.application.id);
     } catch (error) {
+      if (error.code === 'APPLICATION_EXISTS' && typeof error.applicationId === 'string') setDuplicateId(error.applicationId);
       const failure = Failure(error); setErrors(failure.fields); setMessage(failure.message); setFocusVersion(v => v + 1);
     } finally { pending.current = false; setBusy(false); }
   }
@@ -60,6 +65,7 @@ function ApplicationFields({ campaign, position, slots, slotsState, slotsError, 
       {!campaign.acceptingApplications && <p className="tf-alert">This campaign is not accepting applications. Any information already entered remains below.</p>}
       {campaign.scheduleConfirmed && <p className="tf-alert">The confirmed campaign is read-only.</p>}
       <ErrorSummary errors={errors} message={message} elementRef={summary} />
+      {duplicateId && <p><Link to={applicationHref(duplicateId)}>Open existing application {duplicateId}</Link></p>}
       <form className="tf-stack" noValidate onSubmit={submit} aria-busy={busy}>
         <fieldset disabled={busy} className="tf-stack">
           <legend>Your application</legend>
@@ -70,7 +76,7 @@ function ApplicationFields({ campaign, position, slots, slotsState, slotsError, 
             <Field prefix={prefix} name="studentId" label="Student ID" errors={errors}>{props => <input {...props} required value={values.studentId} onChange={e => change('studentId', e.target.value)} />}</Field>
           </div>
           <Field prefix={prefix} name="email" label="Email" errors={errors}>{props => <input {...props} type="email" required autoComplete="email" value={values.email} onChange={e => change('email', e.target.value)} />}</Field>
-          <Field prefix={prefix} name="cv" label="CV (PDF)" errors={errors} hint="One nonempty PDF, up to 5 MB.">{props => <input {...props} type="file" required accept=".pdf,application/pdf" onChange={e => changeFile(e.target.files?.[0] ?? null)} />}</Field>
+          <Field prefix={prefix} name="cv" label="CV (PDF)" errors={errors} hint="One nonempty PDF, up to 5 MB.">{props => <input {...props} type="file" required onChange={e => changeFile(e.target.files?.[0] ?? null)} />}</Field>
           {file && <p className="tf-hint">Selected: {file.name} ({Math.ceil(file.size / 1024)} KB)</p>}
           <Field prefix={prefix} name="motivation" label="Motivation statement" errors={errors} hint={`${wordCount(values.motivation)} / 300 words`}>{props => <textarea {...props} required value={values.motivation} onChange={e => change('motivation', e.target.value)} />}</Field>
         </fieldset>

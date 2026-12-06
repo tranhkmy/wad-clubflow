@@ -23,5 +23,6 @@ export async function api(path, { token, body, ...options } = {}) {
   error.status = response.status
   error.code = result?.error?.code
   error.fields = result?.error?.fields ?? {}
+  if (error.code === 'APPLICATION_EXISTS' && typeof result?.error?.applicationId === 'string') error.applicationId = result.error.applicationId
   throw error
 }

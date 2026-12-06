@@ -1,6 +1,6 @@
 # ClubFlow — PA4 Development Brief
 
-This brief presents the user's PA4 requests in chronological order, edited into consistent English for clarity, precision and review. The wording is a faithful translation or editorial restatement, rather than a verbatim transcript. The [original request record](checks/pa4/brief-original-requests.txt) preserves the source wording, including the Vietnamese requests and clarification answers. Earlier milestone requests remain in [the PA3 archive](archive/pa3/brief.md).
+This brief records the user's PA4 requests in English and chronological order, preserving their intent, technical scope and authorization limits. Separate original-request copies were removed at the user's direction. Earlier milestone requests remain in [the PA3 archive](archive/pa3/brief.md).
 
 Each entry records the scope authorized at that point. Assignment requirements establish the standard for the final submission; they do not automatically authorize every implementation task. Approved decisions, proposed work and verified outcomes are identified separately.
 
@@ -86,15 +86,15 @@ The execution request authorizes foundation work under those checkpoints. It doe
 
 **Recorded checkpoint:** P00 preservation checks are complete; P01 choices are recorded, with database access unresolved; foundation-facing P02 contract and seed review includes static verification. No server scaffold, tests, schema, seed or authentication endpoint has been implemented. Establish isolated database access before preparing and running the first P03 test unit, then present its actual diff and results for the separately requested test commit before implementation. See [the foundation review](checks/pa4/THUY-FOUNDATION-REVIEW.md) for evidence and remaining prerequisites.
 
-## December 6, 2026 — Refine the brief's language and editorial consistency
+## December 6, 2026 — Refine the brief's language and consistency
 
-Revise the entire brief into polished, consistent English. Replace conversational phrasing and mixed-language quotations in the main document with faithful, well-structured restatements that communicate the purpose, scope and reasoning behind each request.
+Revise the entire brief into polished, consistent English. Replace conversational phrasing and mixed-language quotations in the main document with precise language that communicates the purpose, scope and reasoning behind each request.
 
-Maintain the original chronology, technical requirements, approvals and limits of authorization. Strengthen clarity and flow without embellishing the user's intent or inventing decisions, contributions or completed work. Preserve the source wording separately and identify the main brief as an edited English account.
+Maintain the original chronology, technical requirements, approvals and limits of authorization. Strengthen clarity and flow without embellishing the user's intent or inventing decisions, contributions or completed work. Keep request dates, scope and approvals intact. Separate original-request copies were subsequently removed at the user's direction.
 
 ## 2026-12-06 — Start Tiến’s P07 test-first work
 
-Tool: OpenCode, openai/gpt-6.2-sol. Actual user request:
+Tool: OpenCode, openai/gpt-6.2-sol. Request:
 
 ```text
 1. Write real HTTP RED tests for Executive setup GET/PUT and Applicant slots GET. Cover authorized success, malformed fields, invalid references, typed unconfigured setup, protected slot changes (`409 CONFLICT`), and a confirmed-state fixture for `readOnly` plus `409 CAMPAIGN_LOCKED`. The Applicant response contains only slots for a published campaign, with no interviewer or room availability.
@@ -106,7 +106,7 @@ Scope: Capture the baseline and start P07 on `feat/tien-pa4` under the reviewed 
 
 ## 2026-12-06 — Verify P07 and start P09 test-first work
 
-Tool: OpenCode, openai/gpt-6.2-sol. Actual user request:
+Tool: OpenCode, openai/gpt-6.2-sol. Request:
 
 ```text
 1. Write RED tests for R4 (shortlisting or editing A01 leaves A02 unchanged), current S4 coverage and protected CV reads. Include positive controls: Executive and owning Applicant can read the correct PDF; another Applicant cannot; an Interviewer can read it only after confirmation and only for their assigned application. Use an isolated confirmed-state fixture as needed.
@@ -116,7 +116,7 @@ Scope: Verify Tiến’s P07 implementation commit and proceed with P09 under th
 
 ## 2026-12-06 — Commit the P09 checkpoint and implement screening and CV reads
 
-Tool: OpenCode, openai/gpt-6.2-sol. Actual user request:
+Tool: OpenCode, openai/gpt-6.2-sol. Request:
 
 ```text
 2. Implement the campaign list (including A03), Executive detail and review PATCH with role-specific projections. Support clearing a note with `""`; reject unknown fields and post-confirmation edits. Apply T1/T3 to atomically reconcile only the affected application’s placement and recompute draft diagnostics. Test that A02’s placement is untouched and verify the shared confirmation lock in integration.
@@ -124,17 +124,16 @@ Tool: OpenCode, openai/gpt-6.2-sol. Actual user request:
 4. Verify the screening list, drawer, bearer-authenticated CV view and safe CSV. Run Tiến’s available review/CV checks; the full `04-applications.md` fresh-seed run also needs Thuý’s submission and own-view endpoints. Record later-state privacy checks still pending rather than counting them as passed.
 ```
 
-Scope: Implement and verify the P09 routes
+Scope: Implement the reviewed Executive screening and protected-CV routes, preserve the original HTTP assertions, and disclose upload/confirmation dependencies in the verification record.
 
 ## 2026-12-06 — Test and implement P12 interviews and results
 
-Tool: OpenCode, openai/gpt-6.2-sol. Actual user request:
+Tool: OpenCode, openai/gpt-6.2-sol. Request:
 
 ```text
-proceed:
-Write the P12 tests first. Use fixtures that match the current schema and contracts in 06-interviews.md (docs/api/06-interviews.md) and 07-results.md (docs/api/07-results.md). Cover assigned interview reads, assessment timing and retries, independent decisions, and atomic publication.
+Establish the P12 test checkpoint before implementation. Use fixtures that match the current schema and contracts in 06-interviews.md (docs/api/06-interviews.md) and 07-results.md (docs/api/07-results.md). Cover assigned interview reads, assessment timing and retries, independent decisions, and atomic publication.
 Implement and verify P12. Consume stored interview IDs and the persisted workflow clock. Create notification rows during publication; Thuý’s Applicant-facing routes will read them. Record fixture-backed results as such.
-do not write the handoff yet.
+Defer the handoff until separately requested.
 ```
 
 Scope: Test and implement P12 using isolated confirmation fixtures; defer the handoff.
@@ -143,6 +142,62 @@ Outcome: Committed the four RED tests as `9dc8147` before implementing the six E
 
 ## 2026-12-07 — Implement My's assigned PA4 work
 
-Tool: ChatGPT (Codex). Actual request, translated into English: complete all tasks assigned to My. The user clarified that deliverables must be files and patches with instructions for manual commits and push.
+Tool: ChatGPT (Codex). Request: Deliver My's scheduling and confirmation work, together with the required shared-client session handling and verification. Supply reviewable files, separate checkpoint patches and instructions for the user's manual commits and push.
 
 Scope: R5/R6/R7 scheduling, five Express routes using the existing PostgreSQL foundation, real HTTP tests first, client JWT 401 handling and verification. Preserve the existing contracts, seeds and tests. Use separate test and implementation checkpoints; run npm test and the fresh-seed resource checker, and verify the production preview.
+
+
+## December 7, 2026 — Continue Thuý's domain work after the published foundation
+
+Tool: Codex. Request: Continue the authorized PA4 domain work described below.
+
+Continue Thuý's remaining PA4 responsibilities using the published shared foundation. This new request authorizes domain work beyond P00–P05: P06 campaign reads, drafts and publication; P08 submissions, protected upload writes and own applications; Thuý's mutation locks, own interview/result projections and notification reads in P11/P12; and coordinated integration, rehearsal and documentation in P13–P15 when their prerequisites are ready.
+
+Preserve My's scheduling/confirmation and shared frontend ownership, and Tiến's setup, review/private notes, CV read, assessment and Executive results ownership. Coordinate shared interfaces rather than introducing duplicate handlers, auth or session systems. Any multipart dependency remains subject to a genuine decision before installation.
+
+Begin with P06 REVIEW, then progress through the prescribed test-first and commit checkpoints. Include successful HTTP controls in refusal tests, preserve the contract/seed and original assertions, and distinguish feature/setup failures from meaningful rule/security evidence. A contract correction requires explicit authorization; missing endpoints alone cannot establish a security RED.
+
+Record only actual new domain requests and checks in polished English. The earlier setup/foundation conversation remains excluded; no future step may be represented as completed history. Preserve PostgreSQL 17, Node 22, offline runtime, npm ci --ignore-scripts, relative /api and the existing client session.
+
+This request does not authorize commits, amendments, pushes, PRs, P16/PA5 work, packaging or submission. The first execution slice prepares the P06 HTTP test checkpoint before implementation; [the checkpoint report](checks/pa4/THUY-P06-CAMPAIGNS-CHECKPOINT.md) records its actual results and remaining dependencies.
+
+### December 7 — Approve the P06 test checkpoint and P08 upload parser
+
+Request: Authorize a focused commit containing only the reviewed campaign HTTP tests and frozen contract oracle, then continue P06 implementation under the existing domain mandate. Approve busboy as the multipart parser for the forthcoming P08 upload work, subject to version review and installation without lifecycle scripts. This approval does not extend to implementation commits, publication, or another member's domain. The recorded approvals cover the focused P06 test commit and the busboy parser choice; they do not themselves authorize broader publication.
+
+Outcome: Test checkpoint e40ab40 precedes the locally verified campaign implementation; [P06 evidence and limits](checks/pa4/THUY-P06-CAMPAIGNS-GREEN.md). Multipart installation and the P08 implementation remain pending their test checkpoint.
+
+P08 preparation: The approved parser choice has been reviewed against its published metadata. Thirteen submission/ownership/cleanup tests and a frozen contract oracle are ready for the next explicit test-commit checkpoint; [review and limitations](checks/pa4/THUY-P08-SUBMISSION-CHECKPOINT.md). The CV interface remains a coordination proposal for Tien, and no P08 implementation or teammate approval is claimed.
+
+
+## December 7, 2026 - Restore the foundation record and strengthen clarity
+
+Tool: Codex. Request: Complete the foundation documentation described below.
+
+Bring the previously excluded shared-backend foundation into the AI log by recording the complete P00-P05 scope and applicable cross-cutting requirements from the planning documents. Explain how that foundation enabled My and Tien to implement their domains against shared configuration, transactions, authentication, fixtures and test infrastructure. Separate planned obligations, approved choices, verified delivery and remaining limitations. Identify this addition as a retrospective record based on planning, commits and evidence rather than a newly recovered conversation or a contemporaneous implementation log.
+
+Revise conversational or excessively terse requests in the brief and AI log into precise, consistent English. State each request's objective, technical constraints, review criteria and limits of authorization without embellishing its scope. Preserve meaning, chronology and contributor attribution; retain genuine failure evidence and distinguish historic plans from later completion.
+
+This request supersedes the earlier exclusion for the foundation requirements and evidence-based delivery record. It does not require inventing missing setup dialogue, publishing the local personal prompt, assigning teammates new work, changing test results or altering assessment scores. [Planning-to-evidence coverage](checks/pa4/FOUNDATION-PLANNING-COVERAGE.md) records the source boundaries. Existing local removal of the earlier integration-request section is preserved.
+
+Foundation outcome recorded retrospectively: the shared source was published in f0672ff after its four actual test checkpoints. Historical acceptance records 25/25 foundation tests, a clean Node22 installation/test run, and 3/3 live auth examples; those results establish the shared base, not later domain privacy or upload coverage. Later My/Tien/Thuy implementation and integration have their own dated records. This documentation task cites that evidence and does not rerun or newly claim those checks.
+
+## December 7, 2026 - Retain the request records
+
+Remove the separately stored original-request copies and source snapshots. Keep the English requests in this brief and the AI log as the retained request record, preserving their intent, technical scope, authorization boundaries and member attribution. Remove obsolete source links while retaining the foundation retrospective and genuine implementation/test evidence.
+
+## December 7, 2026 - Assess the current PA4 deliverable
+
+Evaluate the integrated local deliverable against the official rubric, assigning a justified score to every criterion rather than carrying forward the zero-valued template. Link claims to actual code, tests, checker/browser evidence and commits. Use focused success-controlled probes where necessary to distinguish real defects from coverage gaps, and disclose documentation/history deviations and unverified marking conditions. Preserve the report's team identification, criterion table and reflections; do not change code, contracts or assertions solely to improve the assessment.
+
+Outcome: the current self-assessment claims 84/100, with explicit deductions for validation/upload-policy defects and incomplete evidence/provenance requirements. This is a team claim, not a lecturer grade; later fixes require new evidence before the score changes.
+
+## December 7, 2026 - Reassess the current working tree
+
+Recalculate the report using the latest UI evidence and the actual pending test state. Distinguish historical passing results from corrected tests that remain RED without implementation, and keep scores tied to evidence rather than document headings. Current result: 81/100, including 10/10 for the expanded UI walkthrough and 4/10 for the present failing test checkpoint. The earlier 84-point assessment remains a dated prior result; no production fix or current full-suite pass is inferred.
+
+## December 7, 2026 - Correct the assessment deficiencies and maximize supported marks
+
+Resolve the demonstrated validation and upload-policy defects, complete the missing UI checks and align the backend evidence with the official rubric. Use real RED/checkpoint/GREEN verification and preserve source, seed, contract and assertion integrity. The user explicitly approves the prepared contract/test checkpoint and verified repair commits. Increase the self-assessment only when the new behavior and original suite pass; retain deductions for genuine historical or documentation gaps.
+
+Outcome: 7539e47 and bb9e09b establish the actual failing checkpoints; 77d9988 implements the verified correction. Final clean suite 84/84, live contract examples 118/118 and built-client browser checks 41/41. Current self-assessment is 93/100; missing original-request/pre-task history is not reconstructed to claim the remaining points. [Acceptance](checks/pa4/THUY-REMEDIATION-ACCEPTANCE.md) records source scope, commands, results and environmental limits.

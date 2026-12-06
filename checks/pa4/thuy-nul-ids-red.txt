@@ -1,0 +1,33 @@
+TAP version 13
+# Subtest: S1 NUL resource IDs return generic not-found after successful authorized resource controls
+not ok 1 - S1 NUL resource IDs return generic not-found after successful authorized resource controls
+  ---
+  duration_ms: 1847.9486
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\nul-resource-ids.test.mjs:4:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    /api/campaigns/CF-2026-01%00
+
+    500 !== 404
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 404
+  actual: 500
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/nul-resource-ids.test.mjs:16:207)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2604.2198

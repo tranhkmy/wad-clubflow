@@ -1,0 +1,28 @@
+Fresh seed and new production listener for 06-interviews.md
+contract-check — 118 example(s) in 9 file(s) of docs\api, sent to http://127.0.0.1:57635
+sign-in example: POST /api/auth/login (01-auth.md:17)
+
+PASS  06-interviews.md:19  PATCH /api/applications/A01/review → 200 (53 ms)
+PASS  06-interviews.md:34  PATCH /api/applications/A02/review → 200 (13 ms)
+PASS  06-interviews.md:49  POST /api/campaigns/CF-2026-01/schedule/generate → 200 (44 ms)
+PASS  06-interviews.md:64  POST /api/campaigns/CF-2026-01/schedule/confirm → 200 (26 ms)
+PASS  06-interviews.md:85  GET /api/interviews/mine → 200 (7 ms)
+PASS  06-interviews.md:128  GET /api/interviews/mine → 401 (3 ms)
+PASS  06-interviews.md:147  GET /api/interviews/mine → 403 (4 ms)
+PASS  06-interviews.md:171  GET /api/interviews/I01 → 200 (6 ms)
+PASS  06-interviews.md:212  GET /api/interviews/I02 → 404 (6 ms)
+PASS  06-interviews.md:232  GET /api/interviews/I01 → 401 (2 ms)
+PASS  06-interviews.md:251  GET /api/interviews/I01 → 403 (2 ms)
+PASS  06-interviews.md:279  PUT /api/interviews/I01/assessment → 201 (14 ms)
+PASS  06-interviews.md:307  PUT /api/interviews/I01/assessment → 200 (6 ms)
+PASS  06-interviews.md:335  PUT /api/interviews/I01/assessment → 409 (5 ms)
+PASS  06-interviews.md:369  PUT /api/interviews/I02/assessment → 201 (9 ms)
+PASS  06-interviews.md:397  PUT /api/interviews/I01/assessment → 400 (7 ms)
+PASS  06-interviews.md:426  PUT /api/interviews/I01/assessment → 401 (3 ms)
+PASS  06-interviews.md:451  PUT /api/interviews/I01/assessment → 403 (2 ms)
+PASS  06-interviews.md:477  PUT /api/interviews/I02/assessment → 404 (6 ms)
+
+
+19/19 examples answered as written; 0 FAIL line(s)
+
+Checker exit: 0

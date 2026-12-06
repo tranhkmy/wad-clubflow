@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-07",
+  "purpose": "Read-only assessment of current behavior using an isolated disposable fixture; no source or assertions changed.",
+  "results": [
+    {
+      "name": "Published campaign positive control",
+      "status": 200
+    },
+    {
+      "name": "Campaign name with NUL should have field-specific validation",
+      "expected": 400,
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "Correct the highlighted fields.",
+          "fields": {
+            "name": "Remove the invalid null character."
+          }
+        }
+      }
+    },
+    {
+      "name": "Valid login positive control",
+      "status": 200
+    },
+    {
+      "name": "Malformed NUL email should not cause a server error",
+      "expected": 400,
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "Correct the highlighted fields.",
+          "fields": {
+            "email": "Remove the invalid null character."
+          }
+        }
+      }
+    },
+    {
+      "name": "Official S5 real PDF traversal filename must be accepted under a generated key",
+      "expected": 201,
+      "status": 201,
+      "body": {
+        "application": {
+          "id": "A04",
+          "campaignId": "CF-2026-01",
+          "campaignName": "ClubFlow Recruitment 2026",
+          "position": {
+            "id": "design-member",
+            "title": "Design Member"
+          },
+          "applicant": {
+            "id": "studentA",
+            "fullName": "Student A",
+            "studentId": "24120001",
+            "email": "studenta@clubflow.test"
+          },
+          "cv": {
+            "id": "cv-A04",
+            "fileName": "index.js",
+            "mimeType": "application/pdf",
+            "sizeBytes": 1024
+          },
+          "motivation": "Relevant experience.",
+          "availabilitySlotIds": [
+            "slot-0900"
+          ],
+          "submittedAt": "2026-11-29T09:00:00+07:00",
+          "status": "submitted",
+          "interview": null,
+          "result": null
+        },
+        "created": true
+      }
+    },
+    {
+      "name": "Accepted traversal-name PDF is served privately as application/pdf",
+      "expected": 200,
+      "status": 200,
+      "contentType": "application/pdf",
+      "bytesMatch": true
+    },
+    {
+      "name": "Ordinary-name retry identifies the same accepted application",
+      "expected": 409,
+      "status": 409,
+      "applicationId": "A04"
+    }
+  ]
+}

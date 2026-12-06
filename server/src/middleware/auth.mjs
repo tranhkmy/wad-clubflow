@@ -21,10 +21,17 @@ export function authenticate(config) {
         throw unauthorized();
       }
       req.auth = Object.freeze({ userId: claims.sub, role: claims.role });
-      next();
     } catch {
-      next(unauthorized());
+      return next(unauthorized());
     }
+    // Route parameters are available here; authenticate before refusing an invalid
+    // ID so missing/invalid bearer tokens still receive the standard 401.
+    const invalid = Object.entries(req.params ?? {}).find(([, value]) => typeof value === 'string' && value.includes('\0'));
+    if (invalid) {
+      const resource = { campaignId: 'Campaign', applicationId: 'Application', interviewId: 'Interview' }[invalid[0]] ?? 'Resource';
+      return next(new HttpError(404, 'NOT_FOUND', resource + ' not found.'));
+    }
+    next();
   };
 }
 

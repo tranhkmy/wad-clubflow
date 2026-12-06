@@ -1,0 +1,19 @@
+Fresh seed and new production listener for 05-schedule.md
+contract-check — 118 example(s) in 9 file(s) of docs\api, sent to http://127.0.0.1:49677
+sign-in example: POST /api/auth/login (01-auth.md:17)
+
+PASS  05-schedule.md:21  POST /api/campaigns/CF-2026-01/schedule/confirm → 409 (40 ms)
+PASS  05-schedule.md:46  PATCH /api/applications/A01/review → 200 (16 ms)
+PASS  05-schedule.md:61  PATCH /api/applications/A02/review → 200 (10 ms)
+PASS  05-schedule.md:86  POST /api/campaigns/CF-2026-01/schedule/generate → 200 (45 ms)
+PASS  05-schedule.md:167  POST /api/campaigns/CF-2026-01/applications → 409 (6 ms)
+PASS  05-schedule.md:198  GET /api/campaigns/CF-2026-01/schedule → 200 (9 ms)
+PASS  05-schedule.md:275  PUT /api/campaigns/CF-2026-01/interview-setup → 409 (8 ms)
+PASS  05-schedule.md:339  POST /api/campaigns/CF-2026-01/schedule/validate → 200 (7 ms)
+PASS  05-schedule.md:457  PUT /api/campaigns/CF-2026-01/schedule → 200 (11 ms)
+PASS  05-schedule.md:564  POST /api/campaigns/CF-2026-01/schedule/confirm → 200 (19 ms)
+
+
+10/10 examples answered as written; 0 FAIL line(s)
+
+Checker exit: 0

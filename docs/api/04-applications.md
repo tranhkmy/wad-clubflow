@@ -204,11 +204,11 @@ Applicant only; required campaignId string; no query. Multipart/form-data; auth 
 | positionId | string | Existing published campaign position |
 | fullName, studentId | string | Nonblank |
 | email | string | Syntactically valid, not a verification claim |
-| cv | one file | Nonempty PDF (.pdf and application/pdf); <=5,242,880 bytes |
+| cv | one file | Nonempty byte-validated PDF; <=5,242,880 bytes. Filename and declared MIME are metadata, not acceptance gates. |
 | motivation | string | Nonblank, <=300 whitespace-separated words |
 | availabilitySlotIds | JSON-encoded string[] | Nonempty unique IDs from campaign's club slots |
 
-All fields required. Client rejects non-PDF/oversize/overlong statements before sending. The PA4 API checks the upload's bytes for the `%PDF-` signature and enforces the size limit, independently of the supplied name and MIME type. Validation maps to fields (`cv`, `motivation`, etc.). Do not manually set multipart boundaries. Invalid submission stores no file or partial record and does not clear the client form.
+All fields required. Client checks actual PDF bytes and size, and rejects overlong statements before sending. A valid PDF is accepted regardless of filename extension or declared MIME; in particular, the rubric's `../../index.js` filename must not cause rejection. The server generates the private storage key and always serves accepted content as application/pdf; the original name is display metadata only. The PA4 API checks the upload's bytes for the `%PDF-` signature and enforces the size limit, independently of the supplied name and MIME type. Validation maps to fields (`cv`, `motivation`, etc.). Do not manually set multipart boundaries. Invalid submission stores no file or partial record and does not clear the client form.
 
 Success 201 `{application:Application,created:true}`. R3: a duplicate for the authenticated user, campaign and position returns `409 APPLICATION_EXISTS` with `error.applicationId` and `error.fields.positionId`; nothing is overwritten. The client can open the existing own application by ID and retain entered values. A different position is independent.
 
@@ -920,3 +920,5 @@ Content-Type: application/json
 - 2026-11-30: Moved the closed-campaign POST example (APP-CLOSED) out of this file into 05-schedule.md, after schedule generation (D2), so the one-run order sees a closed campaign. Applied D3 to the submission precedence sentence (closed/locked 409 before duplicate lookup). Aligned the non-executable own-result shape publishedAt from 14:00 to 10:05 (1 occurrence(s)) to match 07-results.md. Why: the sentence and timeline must match the decided policy and clock. No status or field changed in Thuy's submission sections.
 
 - 2026-12-04: Documented the fresh seed with studentA's A01/A02, studentB's rejected A03 and the Executive-only note on A01. The new Design submission creates A04 with `cv-A04`, and the file screens A04 before it ends. The R3 duplicate example now returns `409 APPLICATION_EXISTS` with `error.applicationId` and `fields.positionId`; closed and locked checks still take precedence. Clarified PDF signature and size validation.
+
+- 2026-12-07: Corrected the CV acceptance rule to match the supplied PA4 S5 table: actual PDF bytes and size determine acceptance; filename extension and declared MIME do not. A genuine PDF named ../../index.js must be stored under a generated private key. The user requested correction of the self-assessment defects. This supersedes the former .pdf/application-pdf input gate; existing normal-file executable examples and their per-file fresh-seed sequence are unchanged. The independent traversal-name case runs on a fresh isolated fixture in the HTTP tests.

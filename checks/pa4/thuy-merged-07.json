@@ -1,0 +1,260 @@
+{
+ "base": "http://127.0.0.1:57640",
+ "examples": [
+  {
+   "where": "07-results.md:11",
+   "request": "PATCH /api/applications/A01/review",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "07-results.md:26",
+   "request": "PATCH /api/applications/A02/review",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "07-results.md:41",
+   "request": "POST /api/campaigns/CF-2026-01/schedule/generate",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "07-results.md:56",
+   "request": "POST /api/campaigns/CF-2026-01/schedule/confirm",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "07-results.md:71",
+   "request": "PUT /api/interviews/I01/assessment",
+   "expected": 201,
+   "status": 201,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "07-results.md:86",
+   "request": "PUT /api/interviews/I02/assessment",
+   "expected": 201,
+   "status": 201,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "07-results.md:107",
+   "request": "GET /api/campaigns/CF-2026-01/results",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "07-results.md:165",
+   "request": "GET /api/campaigns/CF-2026-01/results",
+   "expected": 401,
+   "status": 401,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "07-results.md:184",
+   "request": "GET /api/campaigns/CF-2026-01/results",
+   "expected": 403,
+   "status": 403,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "07-results.md:204",
+   "request": "GET /api/campaigns/CF-9999/results",
+   "expected": 404,
+   "status": 404,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "07-results.md:226",
+   "request": "POST /api/campaigns/CF-2026-01/results/publish",
+   "expected": 409,
+   "status": 409,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "07-results.md:256",
+   "request": "PATCH /api/applications/A01/result",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "07-results.md:277",
+   "request": "PATCH /api/applications/A02/result",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "07-results.md:298",
+   "request": "PATCH /api/applications/A03/result",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "07-results.md:321",
+   "request": "PATCH /api/applications/A01/result",
+   "expected": 400,
+   "status": 400,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "07-results.md:348",
+   "request": "PATCH /api/applications/A01/result",
+   "expected": 401,
+   "status": 401,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "07-results.md:372",
+   "request": "PATCH /api/applications/A01/result",
+   "expected": 403,
+   "status": 403,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "07-results.md:397",
+   "request": "PATCH /api/applications/A99/result",
+   "expected": 404,
+   "status": 404,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "07-results.md:442",
+   "request": "POST /api/campaigns/CF-2026-01/results/publish",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "07-results.md:464",
+   "request": "POST /api/campaigns/CF-2026-01/results/publish",
+   "expected": 401,
+   "status": 401,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "07-results.md:483",
+   "request": "POST /api/campaigns/CF-2026-01/results/publish",
+   "expected": 403,
+   "status": 403,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "07-results.md:503",
+   "request": "POST /api/campaigns/CF-9999/results/publish",
+   "expected": 404,
+   "status": 404,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "07-results.md:523",
+   "request": "POST /api/campaigns/CF-2026-01/results/publish",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "07-results.md:545",
+   "request": "PATCH /api/applications/A01/result",
+   "expected": 409,
+   "status": 409,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  }
+ ],
+ "endpoints": [
+  "POST /api/auth/login",
+  "GET /api/campaigns/current",
+  "GET /api/campaigns/:campaignId",
+  "PUT /api/campaigns/current",
+  "POST /api/campaigns/:campaignId/publish",
+  "GET /api/campaigns/:campaignId/interview-setup",
+  "PUT /api/campaigns/:campaignId/interview-setup",
+  "GET /api/campaigns/:campaignId/interview-slots",
+  "GET /api/applications/mine",
+  "GET /api/applications/mine/:applicationId",
+  "POST /api/campaigns/:campaignId/applications",
+  "GET /api/campaigns/:campaignId/applications",
+  "GET /api/applications/:applicationId",
+  "PATCH /api/applications/:applicationId/review",
+  "GET /api/applications/:applicationId/cv",
+  "GET /api/campaigns/:campaignId/schedule",
+  "POST /api/campaigns/:campaignId/schedule/generate",
+  "POST /api/campaigns/:campaignId/schedule/validate",
+  "PUT /api/campaigns/:campaignId/schedule",
+  "POST /api/campaigns/:campaignId/schedule/confirm",
+  "GET /api/interviews/mine",
+  "GET /api/interviews/:interviewId",
+  "PUT /api/interviews/:interviewId/assessment",
+  "GET /api/campaigns/:campaignId/results",
+  "PATCH /api/applications/:applicationId/result",
+  "POST /api/campaigns/:campaignId/results/publish",
+  "GET /api/notifications/mine"
+ ],
+ "covered": [
+  "PATCH /api/applications/:applicationId/review",
+  "POST /api/campaigns/:campaignId/schedule/generate",
+  "POST /api/campaigns/:campaignId/schedule/confirm",
+  "PUT /api/interviews/:interviewId/assessment",
+  "GET /api/campaigns/:campaignId/results",
+  "POST /api/campaigns/:campaignId/results/publish",
+  "PATCH /api/applications/:applicationId/result"
+ ],
+ "fails": 0
+}

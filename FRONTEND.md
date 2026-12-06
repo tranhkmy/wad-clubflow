@@ -108,3 +108,9 @@ No product-owner post is cited for the open wording and behavior questions. Reje
 ## PA4 — scheduling and expired sessions (2026-12-07)
 
 The Express scheduling endpoints persist drafts and confirmed interviews. Shared authenticated requests, including protected CV reads, invalidate a rejected session and navigate to sign-in with a message; re-sign-in safely restores the requested allowed route. The rebuilt preview was tested with a real Express restart and a different JWT signing secret. The current-campaign endpoint from P06 is still required for the full schedule screen walkthrough. See [verification](checks/pa4/MY-P10-P11-GREEN.md).
+
+## December 7 PA4 integration verification
+
+The retained routes now run against the integrated Express backend: campaign draft/publication, real multipart submission and own applications/CVs, setup/review, scheduling/confirmation, assessments, results and notifications. Existing auth/session/API/router work from My is preserved. Rebuilt client/dist is included; the built-preview C1-C11 and restart/session walkthrough passed 30/30 harness checks with external browser traffic blocked. [Acceptance and exact limits](checks/pa4/THUY-MERGED-ACCEPTANCE.md), [handoff](docs/handoffs/pa4/INTEGRATION-HANDOFF.md). This supersedes older backend-integration-pending statements for these verified flows; it does not claim every visual/error permutation or OS-level isolation.
+
+December 7 remediation: application validation now checks actual PDF header bytes before POST and permits real PDF content independently of filename/MIME. Rebuilt dist and the final real-browser regression passed 41/41, including HTML refusal, a real PDF named index.js, all explicit schedule refusal displays and restart/session checks. See checks/pa4/THUY-REMEDIATION-ACCEPTANCE.md.

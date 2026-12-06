@@ -1,0 +1,14 @@
+Fresh seed and new production listener for 01-auth.md
+contract-check — 118 example(s) in 9 file(s) of docs\api, sent to http://127.0.0.1:57606
+sign-in example: POST /api/auth/login (01-auth.md:17)
+
+PASS  01-auth.md:17  POST /api/auth/login → 200 (382 ms)
+        note : $.token: example "token-studentA", answer "[REDACTED_JWT]
+PASS  01-auth.md:44  POST /api/auth/login → 200 (101 ms)
+        note : $.token: example "token-studentB", answer "[REDACTED_JWT]
+PASS  01-auth.md:71  POST /api/auth/login → 401 (97 ms)
+
+
+3/3 examples answered as written; 0 FAIL line(s)
+
+Checker exit: 0

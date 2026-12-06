@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: R1 public and Executive reads match the contract without private data
+ok 1 - R1 public and Executive reads match the contract without private data
+  ---
+  duration_ms: 1877.4846
+  type: 'test'
+  ...
+# Subtest: R1 incomplete publication returns exact field errors and preserves the saved draft
+ok 2 - R1 incomplete publication returns exact field errors and preserves the saved draft
+  ---
+  duration_ms: 1053.3402
+  type: 'test'
+  ...
+# Subtest: R1 saving and publishing changes public visibility while preserving existing references
+ok 3 - R1 saving and publishing changes public visibility while preserving existing references
+  ---
+  duration_ms: 1239.9998
+  type: 'test'
+  ...
+# Subtest: R1 all missing publication fields are reported while an incomplete draft remains editable
+ok 4 - R1 all missing publication fields are reported while an incomplete draft remains editable
+  ---
+  duration_ms: 1292.2496
+  type: 'test'
+  ...
+# Subtest: R1 invalid dates and quota types are refused at save without modifying the last draft
+ok 5 - R1 invalid dates and quota types are refused at save without modifying the last draft
+  ---
+  duration_ms: 1296.007
+  type: 'test'
+  ...
+# Subtest: R1 draft saves validate required keys identity and unknown or duplicate fields atomically
+ok 6 - R1 draft saves validate required keys identity and unknown or duplicate fields atomically
+  ---
+  duration_ms: 1213.762
+  type: 'test'
+  ...
+# Subtest: R1 new department and position IDs are server generated stable and preserve seeded applications
+ok 7 - R1 new department and position IDs are server generated stable and preserve seeded applications
+  ---
+  duration_ms: 1159.8236
+  type: 'test'
+  ...
+# Subtest: R1 a no-campaign initial fixture supports 201 creation then stable 200 draft updates
+ok 8 - R1 a no-campaign initial fixture supports 201 creation then stable 200 draft updates
+  ---
+  duration_ms: 1182.8364
+  type: 'test'
+  ...
+# Subtest: S4 campaign administration refuses absent invalid and wrong-role tokens after allowed controls
+ok 9 - S4 campaign administration refuses absent invalid and wrong-role tokens after allowed controls
+  ---
+  duration_ms: 1661.8029
+  type: 'test'
+  ...
+# Subtest: S1 unsupported campaign query input and injection IDs cannot leak or mutate data
+ok 10 - S1 unsupported campaign query input and injection IDs cannot leak or mutate data
+  ---
+  duration_ms: 1238.613
+  type: 'test'
+  ...
+# Subtest: R1 malformed JSON and unexpected publication body cannot replace the saved draft
+ok 11 - R1 malformed JSON and unexpected publication body cannot replace the saved draft
+  ---
+  duration_ms: 1064.9889
+  type: 'test'
+  ...
+# Subtest: R1 unknown campaign reads and publication use the same generic 404 after success
+ok 12 - R1 unknown campaign reads and publication use the same generic 404 after success
+  ---
+  duration_ms: 1314.8528
+  type: 'test'
+  ...
+# Subtest: R1 persisted closure and clock remain authoritative when an unconfirmed campaign is edited
+ok 13 - R1 persisted closure and clock remain authoritative when an unconfirmed campaign is edited
+  ---
+  duration_ms: 1132.0088
+  type: 'test'
+  ...
+# Subtest: R7 prepared confirmed-state fixture keeps campaign reads available and refuses both mutations
+ok 14 - R7 prepared confirmed-state fixture keeps campaign reads available and refuses both mutations
+  ---
+  duration_ms: 1335.3058
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18913.8802

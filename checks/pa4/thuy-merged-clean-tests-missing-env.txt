@@ -1,0 +1,845 @@
+
+> clubflow-server@0.1.0 test
+> node --env-file-if-exists=.env --env-file-if-exists=.env.test --test --test-concurrency=1
+
+node.exe : .env not found. Continuing without it.
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (.env not found. Continuing without it.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+.env.test not found. Continuing without it.
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✖ S4 own application reads match the contract and hide foreign records and private fields (8.7134ms)
+✖ R2 a valid PDF submission creates independent A04 and preserves every seeded application (5.1931ms)
+✖ R3 duplicate Content returns A01 without overwriting records files or ID counters (1.4178ms)
+✖ R2 missing malformed and unknown fields are refused before an open duplicate with no mutation (3.2557ms)
+✖ S5 PDF signature type filename and size limits are enforced with complete rejection cleanup (2.3251ms)
+✖ S5 duplicate multipart fields and files and malformed boundaries leave no stored data (1.7942ms)
+✖ R3 concurrent submissions create one record and private file and both refer to the same A04 (2.9904ms)
+✖ S4 application actions require a valid Applicant principal after successful read and write controls (2.9506ms)
+✖ S1 application queries operator objects and unknown references cannot expose or modify data (3.6472ms)
+✖ R2 prepared closure takes precedence over invalid forms and existing applications after authorization (1.8415ms)
+✖ S5 database refusal rolls back new application metadata counters availability and uploaded bytes (1.655ms)
+✖ R7 prepared confirmation locks submission before duplicate and form validation while own reads stay available (1.5084ms)
+✖ S5 an aborted partial multipart upload leaves no rows or files and the next valid submission succeeds (1.2461ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✖ S2 all five demo accounts receive correctly signed short-lived JWTs using actual time (4.4499ms)
+✖ S1 unknown-account and wrong-password refusals are identical after a successful login (1.4803ms)
+✖ S1 injection strings and operator objects cannot sign in or alter the account table (0.2801ms)
+✖ S1 login validates body fields and rejects caller-selected roles, identity and query input (0.0743ms)
+✖ S1 login returns contract field errors for malformed JSON without losing the allowed control (0.106ms)
+✖ S3 real login succeeds without granting an attacker Origin wildcard or reflected access (0.0632ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✖ R1 public and Executive reads match the contract without private data (5.5463ms)
+✖ R1 incomplete publication returns exact field errors and preserves the saved draft (2.45ms)
+✖ R1 saving and publishing changes public visibility while preserving existing references (2.0096ms)
+✖ R1 all missing publication fields are reported while an incomplete draft remains editable (1.6068ms)
+✖ R1 invalid dates and quota types are refused at save without modifying the last draft (1.1819ms)
+✖ R1 draft saves validate required keys identity and unknown or duplicate fields atomically (2.759ms)
+✖ R1 new department and position IDs are server generated stable and preserve seeded applications (2.1587ms)
+✖ R1 a no-campaign initial fixture supports 201 creation then stable 200 draft updates (1.9872ms)
+✖ S4 campaign administration refuses absent invalid and wrong-role tokens after allowed controls (2.0077ms)
+✖ S1 unsupported campaign query input and injection IDs cannot leak or mutate data (5.14ms)
+✖ R1 malformed JSON and unexpected publication body cannot replace the saved draft (2.4986ms)
+✖ R1 unknown campaign reads and publication use the same generic 404 after success (9.8171ms)
+✖ R1 persisted closure and clock remain authoritative when an unconfirmed campaign is edited (1.8537ms)
+✖ R7 prepared confirmed-state fixture keeps campaign reads available and refuses both mutations (1.1037ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17
+    throw new ConfigurationError(name + ' is required.');
+          ^
+
+ConfigurationError: Configuration error: JWT_SECRET is required.
+    at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+    at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+    at file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/database.test.mjs:9:16
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:633:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.17.0
+✖ test\database.test.mjs (329.8944ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✔ S2 configuration accepts an explicit secret and refuses absent or blank JWT_SECRET (209.0192ms)
+✔ S1 foundation parses valid JSON and returns field errors for malformed JSON (124.4374ms)
+✔ S2 HTTP errors hide internal diagnostics and use the contract envelope (20.7923ms)
+✔ S3 attacker Origin receives no wildcard or reflected CORS permission on a successful request (14.4672ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✖ S4 interview setup GET and PUT require an Executive and hide unknown campaigns (6.2503ms)
+✖ S4 applicant slot listing contains only slots and hides missing or unpublished campaigns (2.3411ms)
+✖ R5 unconfigured campaign has typed setup and can save canonical shared slots (3.6666ms)
+✖ S1 setup PUT validates strict types and campaign references without storing refused data (2.5454ms)
+✖ R7 setup rejects changes to an applicant-referenced slot even when its ID survives (7.2934ms)
+✖ R7 setup cannot remove a slot used only by a draft schedule (2.8902ms)
+✖ R7 confirmed campaign setup stays readable but rejects even an identical write (2.5248ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✖ S4 assigned interview reads use persisted IDs and exclude other assignments and screening notes (4.285ms)
+✖ R8 assessment uses the persisted clock and one saved record across retries (3.3039ms)
+✖ R8 draft decisions belong to individual applications and do not publish or change screening (1.584ms)
+✖ R8 publication is atomic across readiness refusals, duplicate requests and recipient-scoped notifications (1.7313ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✖ S4 Executive review list is a safe summary and private detail is restricted (5.9392ms)
+✖ R4 switching A01 screening status or clearing its note preserves the A02 application (2.2095ms)
+✖ S1 malformed screening updates cannot change identity, position, status or notes (3.5905ms)
+✖ R4 re-screening removes only the affected draft placement and leaves siblings unchanged (1.963ms)
+✖ R7 confirmed screening stays readable but rejects changes without removing the interview (1.9267ms)
+✖ S4 CV reads return the exact PDF only to Executive, owner or confirmed assigned interviewer (3.5744ms)
+✖ S4 a missing private CV file returns the same generic refusal as a missing application (2.2358ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✖ R6 conflict assignments preserve the documented null reason while conflicts carry refusal details (7.1331ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✖ R5 generate only shortlisted applications using qualified non-overlapping first available placements (5.3699ms)
+✖ R5 unplaceable shortlisted application remains unassigned with reason (2.8516ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✖ R6 validation detects applicant, room and interviewer overlaps and permits adjacent slots (4.3709ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✖ R7 confirmation checks closure, review and assignments, persists interviews and locks mutations (3.4685ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✖ S4 auth middleware permits a verified principal and rejects absent or malformed bearer tokens (4.2636ms)
+✖ S4 JWT verification rejects tampered, unsigned, expired, wrong-key and wrong-algorithm tokens (0.7523ms)
+✖ S4 JWT middleware rejects missing expiry, excessive lifetime, future issuance and unknown roles (0.1026ms)
+✖ S4 role middleware refuses applicants and interviewers despite caller-selected role query (0.0501ms)
+✖ S4 owner helper permits the verified owner and hides another applicants record (0.0646ms)
+✖ S4 app without harness injection exposes no protected test routes (0.0475ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17
+    throw new ConfigurationError(name + ' is required.');
+          ^
+
+ConfigurationError: Configuration error: JWT_SECRET is required.
+    at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+    at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+    at file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/seed.test.mjs:19:21
+
+Node.js v24.17.0
+✖ test\seed.test.mjs (329.2237ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✖ S5 protected CV reader opens legacy seed and generated private keys after owner authorization (3.8606ms)
+✖ S4 own reads reveal only confirmed interviews and atomically published decisions using real workflow APIs (2.4495ms)
+✖ S4 notifications are empty before publication then caller owned ordered and stable on repeated publication (1.6318ms)
+ℹ tests 71
+ℹ suites 0
+ℹ pass 4
+ℹ fail 67
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6286.1184
+
+✖ failing tests:
+
+test at test\applications.test.mjs:52:1
+✖ S4 own application reads match the contract and hide foreign records and private fields (8.7134ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/applications.test.mjs:16:10)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/applications.test.mjs:53:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at test\applications.test.mjs:61:1
+✖ R2 a valid PDF submission creates independent A04 and preserves every seeded application (5.1931ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/applications.test.mjs:16:10)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/applications.test.mjs:62:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\applications.test.mjs:76:1
+✖ R3 duplicate Content returns A01 without overwriting records files or ID counters (1.4178ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/applications.test.mjs:16:10)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/applications.test.mjs:77:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\applications.test.mjs:84:1
+✖ R2 missing malformed and unknown fields are refused before an open duplicate with no mutation (3.2557ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/applications.test.mjs:16:10)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/applications.test.mjs:85:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\applications.test.mjs:101:1
+✖ S5 PDF signature type filename and size limits are enforced with complete rejection cleanup (2.3251ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/applications.test.mjs:16:10)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/applications.test.mjs:102:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\applications.test.mjs:114:1
+✖ S5 duplicate multipart fields and files and malformed boundaries leave no stored data (1.7942ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/applications.test.mjs:16:10)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/applications.test.mjs:115:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\applications.test.mjs:124:1
+✖ R3 concurrent submissions create one record and private file and both refer to the same A04 (2.9904ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/applications.test.mjs:16:10)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/applications.test.mjs:125:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\applications.test.mjs:132:1
+✖ S4 application actions require a valid Applicant principal after successful read and write controls (2.9506ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/applications.test.mjs:16:10)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/applications.test.mjs:133:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\applications.test.mjs:141:1
+✖ S1 application queries operator objects and unknown references cannot expose or modify data (3.6472ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/applications.test.mjs:16:10)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/applications.test.mjs:142:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\applications.test.mjs:150:1
+✖ R2 prepared closure takes precedence over invalid forms and existing applications after authorization (1.8415ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/applications.test.mjs:16:10)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/applications.test.mjs:151:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\applications.test.mjs:159:1
+✖ S5 database refusal rolls back new application metadata counters availability and uploaded bytes (1.655ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/applications.test.mjs:16:10)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/applications.test.mjs:160:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\applications.test.mjs:169:1
+✖ R7 prepared confirmation locks submission before duplicate and form validation while own reads stay available (1.5084ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/applications.test.mjs:16:10)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/applications.test.mjs:170:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\applications.test.mjs:195:1
+✖ S5 an aborted partial multipart upload leaves no rows or files and the next valid submission succeeds (1.2461ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/applications.test.mjs:16:10)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/applications.test.mjs:196:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\auth.test.mjs:25:1
+✖ S2 all five demo accounts receive correctly signed short-lived JWTs using actual time (4.4499ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/auth.test.mjs:7:32)
+      at async TestHook.run (node:internal/test_runner/test:1313:7)
+
+test at test\auth.test.mjs:43:1
+✖ S1 unknown-account and wrong-password refusals are identical after a successful login (1.4803ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/auth.test.mjs:7:32)
+      at async TestHook.run (node:internal/test_runner/test:1313:7)
+
+test at test\auth.test.mjs:56:1
+✖ S1 injection strings and operator objects cannot sign in or alter the account table (0.2801ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/auth.test.mjs:7:32)
+      at async TestHook.run (node:internal/test_runner/test:1313:7)
+
+test at test\auth.test.mjs:74:1
+✖ S1 login validates body fields and rejects caller-selected roles, identity and query input (0.0743ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/auth.test.mjs:7:32)
+      at async TestHook.run (node:internal/test_runner/test:1313:7)
+
+test at test\auth.test.mjs:86:1
+✖ S1 login returns contract field errors for malformed JSON without losing the allowed control (0.106ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/auth.test.mjs:7:32)
+      at async TestHook.run (node:internal/test_runner/test:1313:7)
+
+test at test\auth.test.mjs:95:1
+✖ S3 real login succeeds without granting an attacker Origin wildcard or reflected access (0.0632ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/auth.test.mjs:7:32)
+      at async TestHook.run (node:internal/test_runner/test:1313:7)
+
+test at test\campaigns.test.mjs:86:1
+✖ R1 public and Executive reads match the contract without private data (5.5463ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/campaigns.test.mjs:15:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/campaigns.test.mjs:87:13)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at test\campaigns.test.mjs:100:1
+✖ R1 incomplete publication returns exact field errors and preserves the saved draft (2.45ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/campaigns.test.mjs:15:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/campaigns.test.mjs:101:13)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\campaigns.test.mjs:114:1
+✖ R1 saving and publishing changes public visibility while preserving existing references (2.0096ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/campaigns.test.mjs:15:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/campaigns.test.mjs:115:13)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\campaigns.test.mjs:131:1
+✖ R1 all missing publication fields are reported while an incomplete draft remains editable (1.6068ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/campaigns.test.mjs:15:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/campaigns.test.mjs:132:13)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\campaigns.test.mjs:152:1
+✖ R1 invalid dates and quota types are refused at save without modifying the last draft (1.1819ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/campaigns.test.mjs:15:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/campaigns.test.mjs:153:13)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\campaigns.test.mjs:172:1
+✖ R1 draft saves validate required keys identity and unknown or duplicate fields atomically (2.759ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/campaigns.test.mjs:15:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/campaigns.test.mjs:173:13)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\campaigns.test.mjs:203:1
+✖ R1 new department and position IDs are server generated stable and preserve seeded applications (2.1587ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/campaigns.test.mjs:15:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/campaigns.test.mjs:204:13)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\campaigns.test.mjs:226:1
+✖ R1 a no-campaign initial fixture supports 201 creation then stable 200 draft updates (1.9872ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/campaigns.test.mjs:15:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/campaigns.test.mjs:227:13)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\campaigns.test.mjs:260:1
+✖ S4 campaign administration refuses absent invalid and wrong-role tokens after allowed controls (2.0077ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/campaigns.test.mjs:15:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/campaigns.test.mjs:261:13)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\campaigns.test.mjs:291:1
+✖ S1 unsupported campaign query input and injection IDs cannot leak or mutate data (5.14ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/campaigns.test.mjs:15:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/campaigns.test.mjs:292:13)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\campaigns.test.mjs:311:1
+✖ R1 malformed JSON and unexpected publication body cannot replace the saved draft (2.4986ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/campaigns.test.mjs:15:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/campaigns.test.mjs:312:13)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\campaigns.test.mjs:322:1
+✖ R1 unknown campaign reads and publication use the same generic 404 after success (9.8171ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/campaigns.test.mjs:15:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/campaigns.test.mjs:323:13)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\campaigns.test.mjs:332:1
+✖ R1 persisted closure and clock remain authoritative when an unconfirmed campaign is edited (1.8537ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/campaigns.test.mjs:15:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/campaigns.test.mjs:333:13)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\campaigns.test.mjs:353:1
+✖ R7 prepared confirmed-state fixture keeps campaign reads available and refuses both mutations (1.1037ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/campaigns.test.mjs:15:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/campaigns.test.mjs:354:13)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\database.test.mjs:1:1
+✖ test\database.test.mjs (329.8944ms)
+  'test failed'
+
+test at test\interview-setup.test.mjs:62:1
+✖ S4 interview setup GET and PUT require an Executive and hide unknown campaigns (6.2503ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/interview-setup.test.mjs:29:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/interview-setup.test.mjs:63:23)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at test\interview-setup.test.mjs:79:1
+✖ S4 applicant slot listing contains only slots and hides missing or unpublished campaigns (2.3411ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/interview-setup.test.mjs:29:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/interview-setup.test.mjs:80:34)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\interview-setup.test.mjs:93:1
+✖ R5 unconfigured campaign has typed setup and can save canonical shared slots (3.6666ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/interview-setup.test.mjs:29:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/interview-setup.test.mjs:94:34)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\interview-setup.test.mjs:120:1
+✖ S1 setup PUT validates strict types and campaign references without storing refused data (2.5454ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/interview-setup.test.mjs:29:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/interview-setup.test.mjs:121:23)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\interview-setup.test.mjs:137:1
+✖ R7 setup rejects changes to an applicant-referenced slot even when its ID survives (7.2934ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/interview-setup.test.mjs:29:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/interview-setup.test.mjs:138:34)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\interview-setup.test.mjs:147:1
+✖ R7 setup cannot remove a slot used only by a draft schedule (2.8902ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/interview-setup.test.mjs:29:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/interview-setup.test.mjs:148:34)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\interview-setup.test.mjs:163:1
+✖ R7 confirmed campaign setup stays readable but rejects even an identical write (2.5248ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/interview-setup.test.mjs:29:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/interview-setup.test.mjs:164:34)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\interviews-results.test.mjs:81:1
+✖ S4 assigned interview reads use persisted IDs and exclude other assignments and screening notes (4.285ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/interviews-results.test.mjs:18:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/interviews-results.test.mjs:82:32)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at test\interviews-results.test.mjs:106:1
+✖ R8 assessment uses the persisted clock and one saved record across retries (3.3039ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/interviews-results.test.mjs:18:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/interviews-results.test.mjs:107:58)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\interviews-results.test.mjs:126:1
+✖ R8 draft decisions belong to individual applications and do not publish or change screening (1.584ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/interviews-results.test.mjs:18:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/interviews-results.test.mjs:127:58)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\interviews-results.test.mjs:152:1
+✖ R8 publication is atomic across readiness refusals, duplicate requests and recipient-scoped notifications (1.7313ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/interviews-results.test.mjs:18:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/interviews-results.test.mjs:153:100)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\review-cv.test.mjs:86:1
+✖ S4 Executive review list is a safe summary and private detail is restricted (5.9392ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/review-cv.test.mjs:17:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/review-cv.test.mjs:87:23)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at test\review-cv.test.mjs:109:1
+✖ R4 switching A01 screening status or clearing its note preserves the A02 application (2.2095ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/review-cv.test.mjs:17:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/review-cv.test.mjs:110:23)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\review-cv.test.mjs:123:1
+✖ S1 malformed screening updates cannot change identity, position, status or notes (3.5905ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/review-cv.test.mjs:17:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/review-cv.test.mjs:124:23)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\review-cv.test.mjs:139:1
+✖ R4 re-screening removes only the affected draft placement and leaves siblings unchanged (1.963ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/review-cv.test.mjs:17:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/review-cv.test.mjs:140:41)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\review-cv.test.mjs:155:1
+✖ R7 confirmed screening stays readable but rejects changes without removing the interview (1.9267ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/review-cv.test.mjs:17:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/review-cv.test.mjs:156:50)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\review-cv.test.mjs:168:1
+✖ S4 CV reads return the exact PDF only to Executive, owner or confirmed assigned interviewer (3.5744ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/review-cv.test.mjs:17:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/review-cv.test.mjs:169:48)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\review-cv.test.mjs:188:1
+✖ S4 a missing private CV file returns the same generic refusal as a missing application (2.2358ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async scenario (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/review-cv.test.mjs:17:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/review-cv.test.mjs:189:32)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\schedule-contract-values.test.mjs:4:1
+✖ R6 conflict assignments preserve the documented null reason while conflicts carry refusal details (7.1331ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async withScheduling (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/scheduling.mjs:13:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/schedule-contract-values.test.mjs:5:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at test\schedule-r5.test.mjs:5:1
+✖ R5 generate only shortlisted applications using qualified non-overlapping first available placements (5.3699ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async withScheduling (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/scheduling.mjs:13:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/schedule-r5.test.mjs:6:58)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at test\schedule-r5.test.mjs:27:1
+✖ R5 unplaceable shortlisted application remains unassigned with reason (2.8516ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async withScheduling (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/scheduling.mjs:13:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/schedule-r5.test.mjs:28:34)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\schedule-r6.test.mjs:5:1
+✖ R6 validation detects applicant, room and interviewer overlaps and permits adjacent slots (4.3709ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async withScheduling (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/scheduling.mjs:13:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/schedule-r6.test.mjs:6:34)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at test\schedule-r7.test.mjs:5:1
+✖ R7 confirmation checks closure, review and assignments, persists interviews and locks mutations (3.4685ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async withScheduling (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/scheduling.mjs:13:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/schedule-r7.test.mjs:6:58)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at test\security.test.mjs:49:1
+✖ S4 auth middleware permits a verified principal and rejects absent or malformed bearer tokens (4.2636ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/security.test.mjs:13:13)
+      at async TestHook.run (node:internal/test_runner/test:1313:7)
+
+test at test\security.test.mjs:54:1
+✖ S4 JWT verification rejects tampered, unsigned, expired, wrong-key and wrong-algorithm tokens (0.7523ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/security.test.mjs:13:13)
+      at async TestHook.run (node:internal/test_runner/test:1313:7)
+
+test at test\security.test.mjs:68:1
+✖ S4 JWT middleware rejects missing expiry, excessive lifetime, future issuance and unknown roles (0.1026ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/security.test.mjs:13:13)
+      at async TestHook.run (node:internal/test_runner/test:1313:7)
+
+test at test\security.test.mjs:80:1
+✖ S4 role middleware refuses applicants and interviewers despite caller-selected role query (0.0501ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/security.test.mjs:13:13)
+      at async TestHook.run (node:internal/test_runner/test:1313:7)
+
+test at test\security.test.mjs:89:1
+✖ S4 owner helper permits the verified owner and hides another applicants record (0.0646ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/security.test.mjs:13:13)
+      at async TestHook.run (node:internal/test_runner/test:1313:7)
+
+test at test\security.test.mjs:100:1
+✖ S4 app without harness injection exposes no protected test routes (0.0475ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/security.test.mjs:13:13)
+      at async TestHook.run (node:internal/test_runner/test:1313:7)
+
+test at test\seed.test.mjs:1:1
+✖ test\seed.test.mjs (329.2237ms)
+  'test failed'
+
+test at test\thuy-integration.test.mjs:14:1
+✖ S5 protected CV reader opens legacy seed and generated private keys after owner authorization (3.8606ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async withScheduling (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/scheduling.mjs:13:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/thuy-integration.test.mjs:15:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at test\thuy-integration.test.mjs:25:1
+✖ S4 own reads reveal only confirmed interviews and atomically published decisions using real workflow APIs (2.4495ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async withScheduling (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/scheduling.mjs:13:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/thuy-integration.test.mjs:26:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at test\thuy-integration.test.mjs:42:1
+✖ S4 notifications are empty before publication then caller owned ordered and stable on repeated publication (1.6318ms)
+  Error [ConfigurationError]: Configuration error: JWT_SECRET is required.
+      at required (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:17:11)
+      at loadConfig (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/src/config/env.mjs:25:21)
+      at createFixture (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/fixture.mjs:24:23)
+      at async withScheduling (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test-support/scheduling.mjs:13:19)
+      at async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/merged-clean-server/test/thuy-integration.test.mjs:43:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
