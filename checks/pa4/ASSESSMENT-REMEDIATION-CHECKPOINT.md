@@ -29,3 +29,7 @@ WSL Ubuntu-22.04 is installed with systemd/cgroup controllers, but discovery fou
 Requests remain faithful English restatements with one concise provenance declaration; no written text is misrepresented as an original transcript and no contemporaneous history is invented. Prior raw-request deletions remain honored. Historical tests/results and scores are not rewritten to hide deductions.
 
 Obtain explicit permission to create the contract/test checkpoint and subsequent verified remediation implementation commits. The automatic rejection specifically concerned committing without fresh explicit authorization. After approval: commit the reviewed checkpoint, implement NUL validation and byte-based upload acceptance, align the client byte check, replay original assertions except the documented rule correction, run current-behavior probes and per-file checker/clean/browser verification, then revise marks only from verified outcomes. Existing missing pre-task history and original-wording provenance cannot be repaired by fabrication.
+
+## Completed after explicit approval
+
+The user subsequently approved the checkpoint and verified repair commits. This checkpoint was committed as 7539e47; bb9e09b adds the malformed-ID RED; verified implementation is 77d9988. Targeted tests now pass 18/18, final clean suite 84/84, contract examples 118/118 and browser 41/41. The earlier blocked/pending statements above describe their actual earlier point in the sequence. [Final acceptance](THUY-REMEDIATION-ACCEPTANCE.md) supplies evidence and remaining limits.

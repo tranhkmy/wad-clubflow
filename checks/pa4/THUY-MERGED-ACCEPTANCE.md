@@ -1,6 +1,6 @@
 # PA4 local merge and acceptance
 
-December 7, 2026. Scope: retrieve My/Tien work, preserve it, complete missing Thuy domains and integrate the real API/client through P15. No P16/PA5, packaging, submission, PR or new remote push is included. [Actual requests](THUY-INTEGRATION-REQUESTS-2026-12-07.txt) and the polished root brief record the authorization.
+December 7, 2026. Scope: retrieve My/Tien work, preserve it, complete missing Thuy domains and integrate the real API/client through P15. No P16/PA5, packaging, submission, PR or new remote push is included. The [polished root brief](../../brief.md) records the authorization; separately stored original-request copies were later removed at the user's instruction.
 
 ## Git state and scope
 
@@ -82,3 +82,11 @@ Original foundation, campaign, application and teammate test files/assertions re
 ## Remaining limits and next action
 
 All 27 route implementations and the integrated local C1-C11 path are present. No domain owner or backend endpoint remains missing in this checked scope. Linux node:22-slim, hard CPU/RAM/process caps and server-wide network isolation were not reproduced; Docker was not found in the available shell. A non-reset database upgrade CLI is not supplied; use explicit seed only for the disposable demo. Notification wording lacks product-owner confirmation and root log placement intentionally differs from the rubric. Self-assessment remains unscored. No packaging/submission/P16/PA5 or remote push was performed. Next publication action, if requested, is pushing this integrated branch after the local documentation checkpoint.
+
+## December 7 assessment follow-up
+
+The earlier integration counts are scoped results, not a complete rubric-conformance claim. Subsequent [assessment probes](thuy-self-assessment-probes.json) confirm NUL-bearing campaign/login strings produce 500 and a genuine PDF named ../../index.js is refused despite the S5 acceptance requirement. The same PDF with an ordinary filename succeeds. Source/contracts/tests were not changed during scoring. [Current self-assessment](../../SELF_ASSESSMENT_REPORT.md) claims 84/100 with deductions; it supersedes this report's earlier unscored-template status. Previously recorded 78/78, 118 default contract examples and 30 browser checks remain historical results for their actual inputs.
+
+Reassessment update: the additional browser run passes 40/40 including Unassigned/conflict/refused-confirmation paths. The pending corrected tests remain 13 PASS/5 FAIL with production source unchanged. SELF_ASSESSMENT_REPORT.md now claims 81/100 for the current working tree; the prior 84 was before the corrected RED checkpoint was counted. Historical 78/78/default-checker/browser evidence remains scoped to its actual source/assertions.
+
+Remediation completion: after explicit checkpoint/implementation approval, 77d9988 fixes the confirmed NUL and byte-valid PDF metadata-policy defects. [Final acceptance](THUY-REMEDIATION-ACCEPTANCE.md) records 84/84 clean tests, 118 live examples and 41 browser checks. The current assessment is 93/100; the earlier 84/81 figures above remain historical. No source/history evidence was invented to remove the remaining deductions.

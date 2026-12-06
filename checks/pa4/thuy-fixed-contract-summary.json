@@ -1,0 +1,50 @@
+[
+  {
+    "file": "01-auth.md",
+    "mode": "default",
+    "code": 0,
+    "summary": "3/3 examples answered as written; 0 FAIL line(s)"
+  },
+  {
+    "file": "02-campaigns.md",
+    "mode": "strict-values",
+    "code": 0,
+    "summary": "9/9 examples answered as written; 0 FAIL line(s)"
+  },
+  {
+    "file": "03-interview-setup.md",
+    "mode": "strict-values",
+    "code": 0,
+    "summary": "14/14 examples answered as written; 0 FAIL line(s)"
+  },
+  {
+    "file": "04-applications.md",
+    "mode": "default",
+    "code": 0,
+    "summary": "26/26 examples answered as written; 0 FAIL line(s)"
+  },
+  {
+    "file": "05-schedule.md",
+    "mode": "strict-values",
+    "code": 0,
+    "summary": "10/10 examples answered as written; 0 FAIL line(s)"
+  },
+  {
+    "file": "06-interviews.md",
+    "mode": "strict-values",
+    "code": 0,
+    "summary": "19/19 examples answered as written; 0 FAIL line(s)"
+  },
+  {
+    "file": "07-results.md",
+    "mode": "strict-values",
+    "code": 0,
+    "summary": "24/24 examples answered as written; 0 FAIL line(s)"
+  },
+  {
+    "file": "08-notifications.md",
+    "mode": "strict-values",
+    "code": 0,
+    "summary": "13/13 examples answered as written; 0 FAIL line(s)"
+  }
+]

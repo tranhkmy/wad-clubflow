@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: S4 own application reads match the contract and hide foreign records and private fields
+ok 1 - S4 own application reads match the contract and hide foreign records and private fields
+  ---
+  duration_ms: 1354.2568
+  type: 'test'
+  ...
+# Subtest: R2 a valid PDF submission creates independent A04 and preserves every seeded application
+ok 2 - R2 a valid PDF submission creates independent A04 and preserves every seeded application
+  ---
+  duration_ms: 1020.0348
+  type: 'test'
+  ...
+# Subtest: R3 duplicate Content returns A01 without overwriting records files or ID counters
+ok 3 - R3 duplicate Content returns A01 without overwriting records files or ID counters
+  ---
+  duration_ms: 994.7737
+  type: 'test'
+  ...
+# Subtest: R2 missing malformed and unknown fields are refused before an open duplicate with no mutation
+ok 4 - R2 missing malformed and unknown fields are refused before an open duplicate with no mutation
+  ---
+  duration_ms: 1139.2724
+  type: 'test'
+  ...
+# Subtest: S5 PDF signature and size limits are enforced with complete rejection cleanup
+ok 5 - S5 PDF signature and size limits are enforced with complete rejection cleanup
+  ---
+  duration_ms: 975.6077
+  type: 'test'
+  ...
+# Subtest: S5 duplicate multipart fields and files and malformed boundaries leave no stored data
+ok 6 - S5 duplicate multipart fields and files and malformed boundaries leave no stored data
+  ---
+  duration_ms: 823.9625
+  type: 'test'
+  ...
+# Subtest: R3 concurrent submissions create one record and private file and both refer to the same A04
+ok 7 - R3 concurrent submissions create one record and private file and both refer to the same A04
+  ---
+  duration_ms: 899.582
+  type: 'test'
+  ...
+# Subtest: S4 application actions require a valid Applicant principal after successful read and write controls
+ok 8 - S4 application actions require a valid Applicant principal after successful read and write controls
+  ---
+  duration_ms: 1233.9097
+  type: 'test'
+  ...
+# Subtest: S1 application queries operator objects and unknown references cannot expose or modify data
+ok 9 - S1 application queries operator objects and unknown references cannot expose or modify data
+  ---
+  duration_ms: 1141.3234
+  type: 'test'
+  ...
+# Subtest: R2 prepared closure takes precedence over invalid forms and existing applications after authorization
+ok 10 - R2 prepared closure takes precedence over invalid forms and existing applications after authorization
+  ---
+  duration_ms: 1218.4443
+  type: 'test'
+  ...
+# Subtest: S5 database refusal rolls back new application metadata counters availability and uploaded bytes
+ok 11 - S5 database refusal rolls back new application metadata counters availability and uploaded bytes
+  ---
+  duration_ms: 1229.4243
+  type: 'test'
+  ...
+# Subtest: R7 prepared confirmation locks submission before duplicate and form validation while own reads stay available
+ok 12 - R7 prepared confirmation locks submission before duplicate and form validation while own reads stay available
+  ---
+  duration_ms: 1110.6469
+  type: 'test'
+  ...
+# Subtest: S5 an aborted partial multipart upload leaves no rows or files and the next valid submission succeeds
+ok 13 - S5 an aborted partial multipart upload leaves no rows or files and the next valid submission succeeds
+  ---
+  duration_ms: 1262.9247
+  type: 'test'
+  ...
+# Subtest: S5 byte-valid PDF is accepted independently of filename and MIME: ../../index.js / application/pdf
+ok 14 - S5 byte-valid PDF is accepted independently of filename and MIME: ../../index.js / application/pdf
+  ---
+  duration_ms: 1077.8936
+  type: 'test'
+  ...
+# Subtest: S5 byte-valid PDF is accepted independently of filename and MIME: cv.txt / text/html
+ok 15 - S5 byte-valid PDF is accepted independently of filename and MIME: cv.txt / text/html
+  ---
+  duration_ms: 1238.5965
+  type: 'test'
+  ...
+# Subtest: S5 byte-valid PDF is accepted independently of filename and MIME: cv.pdf / application/octet-stream
+ok 16 - S5 byte-valid PDF is accepted independently of filename and MIME: cv.pdf / application/octet-stream
+  ---
+  duration_ms: 1042.7475
+  type: 'test'
+  ...
+# Subtest: S1 NUL login input is rejected with a field error after a valid login control
+ok 17 - S1 NUL login input is rejected with a field error after a valid login control
+  ---
+  duration_ms: 1014.8751
+  type: 'test'
+  ...
+# Subtest: R1 NUL campaign and nested text fields return validation errors without changing a published campaign
+ok 18 - R1 NUL campaign and nested text fields return validation errors without changing a published campaign
+  ---
+  duration_ms: 956.3439
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 20555.4178

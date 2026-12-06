@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-07",
+  "purpose": "Read-only assessment of current behavior using an isolated disposable fixture; no source or assertions changed.",
+  "results": [
+    {
+      "name": "Published campaign positive control",
+      "status": 200
+    },
+    {
+      "name": "Campaign name with NUL should have field-specific validation",
+      "expected": 400,
+      "status": 500,
+      "body": {
+        "error": {
+          "code": "INTERNAL_ERROR",
+          "message": "The request could not be completed. Try again.",
+          "fields": {}
+        }
+      }
+    },
+    {
+      "name": "Valid login positive control",
+      "status": 200
+    },
+    {
+      "name": "Malformed NUL email should not cause a server error",
+      "expected": 400,
+      "status": 500,
+      "body": {
+        "error": {
+          "code": "INTERNAL_ERROR",
+          "message": "The request could not be completed. Try again.",
+          "fields": {}
+        }
+      }
+    },
+    {
+      "name": "Official S5 real PDF traversal filename must be accepted under a generated key",
+      "expected": 201,
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "Correct the highlighted fields.",
+          "fields": {
+            "cv": "Upload a PDF no larger than 5 MB."
+          }
+        }
+      }
+    },
+    {
+      "name": "Same real PDF with ordinary filename positive control",
+      "expected": 201,
+      "status": 201,
+      "applicationId": "A04"
+    }
+  ]
+}

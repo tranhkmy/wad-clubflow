@@ -1,4 +1,0 @@
-Actual user requests, preserved without editorial expansion:
-
-1. ok thôi làm từ đầu đến cuối dùm t khỏi hỏi
-2. ok giờ pull code của 2 đứa kia về và thiếu cái nào thì làm từ đầu đến hết và merge code
