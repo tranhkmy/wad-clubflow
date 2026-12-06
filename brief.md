@@ -103,3 +103,13 @@ Tool: OpenCode, openai/gpt-6.2-sol. Actual user request:
 ```
 
 Scope: Capture the baseline and start P07 on `feat/tien-pa4` under the reviewed decisions and the existing test-first workflow.
+
+## 2026-12-06 — Verify P07 and start P09 test-first work
+
+Tool: OpenCode, openai/gpt-6.2-sol. Actual user request:
+
+```text
+1. Write RED tests for R4 (shortlisting or editing A01 leaves A02 unchanged), current S4 coverage and protected CV reads. Include positive controls: Executive and owning Applicant can read the correct PDF; another Applicant cannot; an Interviewer can read it only after confirmation and only for their assigned application. Use an isolated confirmed-state fixture as needed.
+```
+
+Scope: Verify Tiến’s P07 implementation commit and proceed with P09 under the contract and existing test-first workflow.

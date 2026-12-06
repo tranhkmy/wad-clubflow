@@ -75,3 +75,11 @@ Request: Start P07 on `feat/tien-pa4` using the reviewed decisions and lecture s
 Changed: Added real HTTP setup/slot tests in `server/test/interview-setup.test.mjs`, clarified room availability for new slots in `docs/api/03-interview-setup.md`, and recorded baseline and RED evidence in `checks/pa4/TIEN-P07-RED.md`.
 Rejected: Did not count a missing local configuration as a feature failure or treat confirmation fixtures as live P11 evidence. Implementation awaits the separately authorized RED checkpoint.
 Checks: Verified branch/status and baseline diff. Static contract check passed before and after the changes (27 endpoints, 118 pairs). On disposable PostgreSQL 17.12 with Node 24.21.0, the configured baseline passed 25/25; after adding tests, the same 25 passed and all seven P07 tests failed on the expected missing-route 404. No commit or push.
+
+### 2026-12-06 — Verify P07 and start P09 test-first work
+
+Tool: OpenCode, openai/gpt-6.2-sol.
+Request: Proceed with Executive screening and protected CV reads (P09).
+Changed: Prepared seven real HTTP tests in `server/test/review-cv.test.mjs`. Recorded the baseline and RED results in `checks/pa4/TIEN-P09-RED.md`.
+Rejected: Did not count missing-route failures as proof of privacy or marker-rule coverage. Schedule fixtures do not substitute for P11 confirmation, and seed PDFs do not substitute for P08 upload verification. P09 implementation awaits the authorized RED commit.
+Checks: The P07 tests are unchanged since `685bcdc`. On disposable PostgreSQL 17.12 with Node 24.21.0, the baseline passed 32/32; after adding P09 tests, 32 passed and seven failed on the expected missing-route 404, with no skips or todos.
