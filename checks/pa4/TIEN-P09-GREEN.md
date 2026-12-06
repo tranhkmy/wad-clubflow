@@ -1,0 +1,7 @@
+# Tiến P09 — Executive screening and protected CV reads
+
+RED checkpoint: `af5f9f5`. On Windows with Node 24.21.0 and disposable PostgreSQL 17.12, `npm.cmd test` from `server/` passed **39/39** in about 11 seconds, including the seven original P09 tests, with no skips or todos. The checkpoint tests, contract and mock were unchanged during implementation.
+
+Fresh-seed Express `contract-check.mjs --repo . --only 04-applications.md`: **19/26 passed** in default mode. Six failures are on pending P08 Applicant routes; the seventh is the Executive PATCH for A04, which does not exist until the P08 submission example succeeds. The list returned the three correct seed rows with an A04 value note. The checker also notes the real PDF body because its non-JSON example provides no body to compare. Strict mode counts those two notes and the pending own-applications 404 message as additional failures (**16/26 passed**). The HTTP test verifies PDF headers and exact bytes independently.
+
+Screening takes the shared campaign row lock and removes or creates only the affected application’s draft placement when shortlist eligibility changes. Tests exercise this and assignment-based CV access using isolated fixtures. Live P11 confirmation and schedule diagnostics, P08 upload-to-read, and the full S4 matrix await integration. The existing review client uses the Executive list/detail/PATCH routes, bearer CV reads with object-URL cleanup, and safe summary columns for CSV. Source inspected; browser rehearsal remains pending.
