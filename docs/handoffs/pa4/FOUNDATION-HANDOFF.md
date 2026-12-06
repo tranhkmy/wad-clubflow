@@ -4,6 +4,8 @@ Prepared December 6, 2026; refreshed after Tiến’s P12 implementation. **Snap
 
 December 7 continuation: P06 adds four campaign endpoints locally after test checkpoint e40ab40. This handoff retains the historical P00?P05 inventory below; use [BACKEND.md](../../../BACKEND.md) and [P06 verification](../../../checks/pa4/THUY-P06-CAMPAIGNS-GREEN.md) for current status. Migration 002 and an explicit disposable-demo reseed are required for the new source; implementation is not committed/pushed.
 
+Current integration: both teammate branches are included through origin/main (3026872), and remaining applicant endpoints are implemented locally. The original foundation inventory below is historical. Read [integration handoff](INTEGRATION-HANDOFF.md) for current run/check/publication state.
+
 ## 1. What is ready
 
 Express/ESM bootstrap; one configuration module; PostgreSQL pool/transactions; migration 001; repeatable seed and private synthetic CV files; POST /api/auth/login; signed JWT verification; role/owner helpers; common errors/login validation; isolated real HTTP/DB test harnesses.

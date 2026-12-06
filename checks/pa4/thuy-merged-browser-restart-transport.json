@@ -1,0 +1,422 @@
+{
+  "results": [
+    {
+      "name": "C1 public campaign",
+      "passed": true
+    },
+    {
+      "name": "merged-public-360 layout",
+      "passed": true,
+      "details": {
+        "width": 360,
+        "scroll": 345,
+        "h1": 1
+      }
+    },
+    {
+      "name": "merged-public-1280 layout",
+      "passed": true,
+      "details": {
+        "width": 1280,
+        "scroll": 1265,
+        "h1": 1
+      }
+    },
+    {
+      "name": "C2 real sign in and C6 seeded own list",
+      "passed": true
+    },
+    {
+      "name": "C5 invalid form remains editable",
+      "passed": true
+    },
+    {
+      "name": "C5 successful multipart creates A04",
+      "passed": true
+    },
+    {
+      "name": "merged-own-a04-360 layout",
+      "passed": true,
+      "details": {
+        "width": 360,
+        "scroll": 345,
+        "h1": 1
+      }
+    },
+    {
+      "name": "merged-own-a04-1280 layout",
+      "passed": true,
+      "details": {
+        "width": 1280,
+        "scroll": 1265,
+        "h1": 1
+      }
+    },
+    {
+      "name": "C6 protected uploaded CV opens",
+      "passed": true
+    },
+    {
+      "name": "C5 existing application opens A01",
+      "passed": true
+    },
+    {
+      "name": "Foreign application hidden",
+      "passed": true
+    },
+    {
+      "name": "C3 draft save and publication on Express",
+      "passed": true
+    },
+    {
+      "name": "merged-editor-1280 layout",
+      "passed": true,
+      "details": {
+        "width": 1280,
+        "scroll": 1265,
+        "h1": 1
+      }
+    },
+    {
+      "name": "C4 seeded setup loads and saves",
+      "passed": true
+    },
+    {
+      "name": "C7 independent screening through UI",
+      "passed": true
+    },
+    {
+      "name": "C8/C9 generate and confirm in UI",
+      "passed": true
+    },
+    {
+      "name": "merged-confirmed-schedule-360 layout",
+      "passed": true,
+      "details": {
+        "width": 360,
+        "scroll": 360,
+        "h1": 1
+      }
+    },
+    {
+      "name": "merged-confirmed-schedule-1280 layout",
+      "passed": true,
+      "details": {
+        "width": 1280,
+        "scroll": 1280,
+        "h1": 1
+      }
+    },
+    {
+      "name": "Confirmed campaign editor locks",
+      "passed": true
+    },
+    {
+      "name": "C10 assigned CV and assessment through UI",
+      "passed": true
+    },
+    {
+      "name": "C11 decisions and publication through UI",
+      "passed": true
+    },
+    {
+      "name": "C11 own notifications",
+      "passed": true
+    },
+    {
+      "name": "merged-notifications-360 layout",
+      "passed": true,
+      "details": {
+        "width": 360,
+        "scroll": 345,
+        "h1": 1
+      }
+    },
+    {
+      "name": "merged-notifications-1280 layout",
+      "passed": true,
+      "details": {
+        "width": 1280,
+        "scroll": 1265,
+        "h1": 1
+      }
+    },
+    {
+      "name": "C11 own confirmed interview and published result",
+      "passed": true
+    },
+    {
+      "name": "Walkthrough error",
+      "passed": false,
+      "message": "fetch failed"
+    }
+  ],
+  "exceptions": [],
+  "external": [],
+  "responses": [
+    {
+      "path": "/api/campaigns/current",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/api/applications/mine",
+      "status": 200
+    },
+    {
+      "path": "/api/campaigns/current",
+      "status": 200
+    },
+    {
+      "path": "/api/campaigns/CF-2026-01/interview-slots",
+      "status": 200
+    },
+    {
+      "path": "/api/applications/mine",
+      "status": 200
+    },
+    {
+      "path": "/api/campaigns/CF-2026-01/applications",
+      "status": 201
+    },
+    {
+      "path": "/api/applications/mine/A04",
+      "status": 200
+    },
+    {
+      "path": "/api/applications/A04/cv",
+      "status": 200
+    },
+    {
+      "path": "/api/campaigns/current",
+      "status": 200
+    },
+    {
+      "path": "/api/campaigns/CF-2026-01/interview-slots",
+      "status": 200
+    },
+    {
+      "path": "/api/applications/mine",
+      "status": 200
+    },
+    {
+      "path": "/api/applications/mine/A01",
+      "status": 200
+    },
+    {
+      "path": "/api/campaigns/current",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/api/applications/mine",
+      "status": 200
+    },
+    {
+      "path": "/api/applications/mine/A01",
+      "status": 404
+    },
+    {
+      "path": "/api/campaigns/current",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/api/campaigns/current",
+      "status": 200
+    },
+    {
+      "path": "/api/campaigns/current",
+      "status": 200
+    },
+    {
+      "path": "/api/campaigns/current",
+      "status": 200
+    },
+    {
+      "path": "/api/campaigns/CF-2026-01/publish",
+      "status": 200
+    },
+    {
+      "path": "/api/campaigns/current",
+      "status": 200
+    },
+    {
+      "path": "/api/campaigns/CF-2026-01/interview-setup",
+      "status": 200
+    },
+    {
+      "path": "/api/campaigns/CF-2026-01/interview-setup",
+      "status": 200
+    },
+    {
+      "path": "/api/campaigns/current",
+      "status": 200
+    },
+    {
+      "path": "/api/campaigns/CF-2026-01/applications",
+      "status": 200
+    },
+    {
+      "path": "/api/applications/A01",
+      "status": 200
+    },
+    {
+      "path": "/api/applications/A01/cv",
+      "status": 200
+    },
+    {
+      "path": "/api/applications/A01/review",
+      "status": 200
+    },
+    {
+      "path": "/api/applications/A02",
+      "status": 200
+    },
+    {
+      "path": "/api/applications/A02/cv",
+      "status": 200
+    },
+    {
+      "path": "/api/applications/A02/review",
+      "status": 200
+    },
+    {
+      "path": "/api/applications/A04",
+      "status": 200
+    },
+    {
+      "path": "/api/applications/A04/cv",
+      "status": 200
+    },
+    {
+      "path": "/api/applications/A04/review",
+      "status": 200
+    },
+    {
+      "path": "/api/campaigns/current",
+      "status": 200
+    },
+    {
+      "path": "/api/campaigns/CF-2026-01/interview-setup",
+      "status": 200
+    },
+    {
+      "path": "/api/campaigns/CF-2026-01/schedule",
+      "status": 200
+    },
+    {
+      "path": "/api/campaigns/CF-2026-01/schedule/generate",
+      "status": 200
+    },
+    {
+      "path": "/api/campaigns/CF-2026-01/schedule/confirm",
+      "status": 200
+    },
+    {
+      "path": "/api/campaigns/current",
+      "status": 200
+    },
+    {
+      "path": "/api/campaigns/current",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/api/interviews/I01",
+      "status": 200
+    },
+    {
+      "path": "/api/applications/A01/cv",
+      "status": 200
+    },
+    {
+      "path": "/api/interviews/I01/assessment",
+      "status": 201
+    },
+    {
+      "path": "/api/campaigns/current",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/api/interviews/I02",
+      "status": 200
+    },
+    {
+      "path": "/api/interviews/I02/assessment",
+      "status": 201
+    },
+    {
+      "path": "/api/campaigns/current",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/api/campaigns/current",
+      "status": 200
+    },
+    {
+      "path": "/api/campaigns/CF-2026-01/results",
+      "status": 200
+    },
+    {
+      "path": "/api/applications/A01/result",
+      "status": 200
+    },
+    {
+      "path": "/api/applications/A02/result",
+      "status": 200
+    },
+    {
+      "path": "/api/applications/A03/result",
+      "status": 200
+    },
+    {
+      "path": "/api/applications/A04/result",
+      "status": 200
+    },
+    {
+      "path": "/api/campaigns/CF-2026-01/results/publish",
+      "status": 200
+    },
+    {
+      "path": "/api/campaigns/current",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/api/applications/mine",
+      "status": 200
+    },
+    {
+      "path": "/api/notifications/mine",
+      "status": 200
+    },
+    {
+      "path": "/api/applications/mine/A01",
+      "status": 200
+    }
+  ]
+}

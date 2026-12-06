@@ -29,4 +29,4 @@ All committed test assertions and frozen oracle are unchanged from e40ab40. git 
 
 ## Remaining dependencies and exact next action
 
-P06 is locally green, with implementation uncommitted. P08 can use the stable seeded setup while Ti?n's P07 endpoint is pending. Busboy is approved; next review current 04 submission/own-read contracts, define the private write/read/delete interface for Ti?n and prepare real HTTP tests. Obtain explicit authorization for the P08 test commit before implementing it or installing its dependency. Full P09/confirmation/results/client integration remain with their named owners. Stop before P16/PA5.
+P06 is locally green, with implementation uncommitted. P08 can use the stable seeded setup while Tien's P07 endpoint is pending. Busboy is approved; next review current 04 submission/own-read contracts, define the private write/read/delete interface for Tien and prepare real HTTP tests. Obtain explicit authorization for the P08 test commit before implementing it or installing its dependency. Full P09/confirmation/results/client integration remain with their named owners. Stop before P16/PA5.

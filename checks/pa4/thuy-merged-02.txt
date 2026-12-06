@@ -1,0 +1,18 @@
+Fresh seed and new production listener for 02-campaigns.md
+contract-check — 118 example(s) in 9 file(s) of docs\api, sent to http://127.0.0.1:57615
+sign-in example: POST /api/auth/login (01-auth.md:17)
+
+PASS  02-campaigns.md:41  GET /api/campaigns/current → 200 (320 ms)
+PASS  02-campaigns.md:118  GET /api/campaigns/CF-2026-01 → 200 (16 ms)
+PASS  02-campaigns.md:205  PUT /api/campaigns/current → 200 (36 ms)
+PASS  02-campaigns.md:328  POST /api/campaigns/CF-2026-01/publish → 400 (18 ms)
+PASS  02-campaigns.md:351  GET /api/campaigns/CF-2026-01 → 200 (16 ms)
+PASS  02-campaigns.md:379  PUT /api/campaigns/current → 200 (26 ms)
+PASS  02-campaigns.md:502  PUT /api/campaigns/current → 400 (7 ms)
+PASS  02-campaigns.md:581  POST /api/campaigns/CF-2026-01/publish → 200 (25 ms)
+PASS  02-campaigns.md:653  POST /api/campaigns/CF-9999/publish → 404 (13 ms)
+
+
+9/9 examples answered as written; 0 FAIL line(s)
+
+Checker exit: 0

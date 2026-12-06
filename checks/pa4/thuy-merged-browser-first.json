@@ -1,0 +1,43 @@
+{
+  "results": [
+    {
+      "name": "C1 public campaign",
+      "passed": true
+    },
+    {
+      "name": "merged-public-360 layout",
+      "passed": true,
+      "details": {
+        "width": 360,
+        "scroll": 345,
+        "h1": 1
+      }
+    },
+    {
+      "name": "merged-public-1280 layout",
+      "passed": true,
+      "details": {
+        "width": 1280,
+        "scroll": 1265,
+        "h1": 1
+      }
+    },
+    {
+      "name": "Walkthrough error",
+      "passed": false,
+      "message": "Sign in did not complete"
+    }
+  ],
+  "exceptions": [],
+  "external": [],
+  "responses": [
+    {
+      "path": "/api/campaigns/current",
+      "status": 200
+    },
+    {
+      "path": "/api/campaigns/current",
+      "status": 200
+    }
+  ]
+}

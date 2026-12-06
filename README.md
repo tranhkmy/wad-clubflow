@@ -1,18 +1,18 @@
 # ClubFlow — PA4 backend foundation
 
-The shared P00-P05 Express/PostgreSQL foundation is implemented with repeatable seed, login/JWT and shared role/owner helpers. **Only POST /api/auth/login is implemented; 26 domain endpoints remain.** Tests pass 25/25 and the auth checker passes 3/3 on Node 22. Foundation source accompanies this checkout; see Git history for its commits. The React client and production build are retained from PA3.
+The Express/PostgreSQL PA4 domains are integrated locally: all 27 contracted endpoints are present, including private CV submission, scheduling/confirmation and published results/notifications. The first independently seeded checker rehearsal passed 118/118 examples. See [current backend guide](BACKEND.md), [integration evidence](checks/pa4/THUY-MERGED-ACCEPTANCE.md) and [handoff](docs/handoffs/pa4/INTEGRATION-HANDOFF.md) for actual verification and limits. This does not claim a remote push, submission or final score.
 
 ## Start here
 
 Read [the supplied PA4 assignment materials](docs/assignment/README.md), [requirements guide](docs/assignment/PA4-REQUIREMENTS.md), [repository rules](AGENTS.md), [current API contract](docs/api/README.md) and [backend design](BACKEND.md). The [step-by-step PA4 planning prompt](docs/planning/PA4-PLAN-PROMPT.md) proposes the three-member workflow; it does not implement the server or claim teammate approval. My, Thuý and Tiến's original allocation is preserved in [the PA3 archive](archive/pa3/docs/planning/TEAM-WORK.md) as historical context. PA5 requirements have not been supplied.
 
-## Run the backend foundation
+## Run the backend
 
 Use Node 22+ and PostgreSQL 17. From server/, run npm ci --ignore-scripts, configure a new .env from .env.example, then npm run seed and npm start. Keep a separate disposable test database in ignored .env.test for npm test; preserve existing local files. See [BACKEND.md](BACKEND.md) for variables, commands and limits and [the teammate handoff](docs/handoffs/pa4/FOUNDATION-HANDOFF.md) for integration interfaces. [Acceptance](checks/pa4/FOUNDATION-ACCEPTANCE.md) separates verified foundation behavior from deferred PA4 features.
 
-## Run the retained frontend reference
+## Run the frontend
 
-The mock remains available for frontend development; it is not graded as the PA4 backend and does not implement the revised PA4 contract. From root:
+For PA4 run Express with the client dev/preview proxy. The mock remains available as a historical frontend reference; it is not graded as the PA4 backend and does not implement the revised PA4 contract. From root:
 
 ```sh
 node mock/server.mjs

@@ -1,0 +1,122 @@
+{
+ "base": "http://127.0.0.1:57615",
+ "examples": [
+  {
+   "where": "02-campaigns.md:41",
+   "request": "GET /api/campaigns/current",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "02-campaigns.md:118",
+   "request": "GET /api/campaigns/CF-2026-01",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "02-campaigns.md:205",
+   "request": "PUT /api/campaigns/current",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "02-campaigns.md:328",
+   "request": "POST /api/campaigns/CF-2026-01/publish",
+   "expected": 400,
+   "status": 400,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "02-campaigns.md:351",
+   "request": "GET /api/campaigns/CF-2026-01",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "02-campaigns.md:379",
+   "request": "PUT /api/campaigns/current",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "02-campaigns.md:502",
+   "request": "PUT /api/campaigns/current",
+   "expected": 400,
+   "status": 400,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "02-campaigns.md:581",
+   "request": "POST /api/campaigns/CF-2026-01/publish",
+   "expected": 200,
+   "status": 200,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "where": "02-campaigns.md:653",
+   "request": "POST /api/campaigns/CF-9999/publish",
+   "expected": 404,
+   "status": 404,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  }
+ ],
+ "endpoints": [
+  "POST /api/auth/login",
+  "GET /api/campaigns/current",
+  "GET /api/campaigns/:campaignId",
+  "PUT /api/campaigns/current",
+  "POST /api/campaigns/:campaignId/publish",
+  "GET /api/campaigns/:campaignId/interview-setup",
+  "PUT /api/campaigns/:campaignId/interview-setup",
+  "GET /api/campaigns/:campaignId/interview-slots",
+  "GET /api/applications/mine",
+  "GET /api/applications/mine/:applicationId",
+  "POST /api/campaigns/:campaignId/applications",
+  "GET /api/campaigns/:campaignId/applications",
+  "GET /api/applications/:applicationId",
+  "PATCH /api/applications/:applicationId/review",
+  "GET /api/applications/:applicationId/cv",
+  "GET /api/campaigns/:campaignId/schedule",
+  "POST /api/campaigns/:campaignId/schedule/generate",
+  "POST /api/campaigns/:campaignId/schedule/validate",
+  "PUT /api/campaigns/:campaignId/schedule",
+  "POST /api/campaigns/:campaignId/schedule/confirm",
+  "GET /api/interviews/mine",
+  "GET /api/interviews/:interviewId",
+  "PUT /api/interviews/:interviewId/assessment",
+  "GET /api/campaigns/:campaignId/results",
+  "PATCH /api/applications/:applicationId/result",
+  "POST /api/campaigns/:campaignId/results/publish",
+  "GET /api/notifications/mine"
+ ],
+ "covered": [
+  "GET /api/campaigns/current",
+  "GET /api/campaigns/:campaignId",
+  "PUT /api/campaigns/current",
+  "POST /api/campaigns/:campaignId/publish"
+ ],
+ "fails": 0
+}

@@ -1,84 +1,49 @@
-# ClubFlow — PA4 Backend Foundation
+# ClubFlow PA4 backend
 
-Status, December 7, 2026: integrated My/Tien PA4 work from origin/main with Thuy P06. Submission/own reads and notifications are the remaining four endpoints; integration verification is in progress. Historical member evidence is preserved below.
+Status, December 7, 2026: all 27 contracted endpoints are present after integrating My and Tien from origin/main (3026872) with Thuy's campaign, submission and own-view work. The original default checker answered 118/118 examples on independently seeded files. Final verification and remaining environmental limits are recorded in [integration evidence](checks/pa4/THUY-MERGED-ACCEPTANCE.md). This is local integration, not a claim of publication or submission.
 
 ## 1. Team
 
 | Member | Student ID | Responsibility |
 |---|---|---|
-| Trần Hoàng Khánh My | 24127086 | Scheduling/confirmation; inherited shared frontend/auth/API/router ownership |
-| Nguyễn Trần Phương Thuý | 24127248 | Shared backend, schema/seed/auth/tests and integration lead; campaigns; applicant domains next |
-| Nguyễn Hoàng Tiến | 24127308 | Interview setup, review/private notes/CV read, assessments and Executive results |
+| Trần Hoàng Khánh My | 24127086 | Scheduling/confirmation and shared frontend auth/API/router |
+| Nguyễn Trần Phương Thuý | 24127248 | Shared backend/schema/auth/test and integration lead; campaigns, submission, own views and notifications |
+| Nguyễn Hoàng Tiến | 24127308 | Setup, screening/private notes/CV reads, assessments and Executive results/publication |
 
-This is the user's allocation, not a claim of separate teammate approval or personal contributions. See [the plan](docs/planning/PA4-PLAN-PROMPT.md) and [foundation handoff](docs/handoffs/pa4/FOUNDATION-HANDOFF.md).
+The merge preserves teammate commits and tests. Thuy's integration fixes do not imply authorship of their implementations. See [plan](docs/planning/PA4-PLAN-PROMPT.md), [foundation handoff](docs/handoffs/pa4/FOUNDATION-HANDOFF.md) and [integration handoff](docs/handoffs/pa4/INTEGRATION-HANDOFF.md).
 
 ## 2. How to run
 
-Use PostgreSQL **17** and Node **22 or later**. Verification passed on PostgreSQL 17.12, Node 22.23.5 for Windows, and Node 24.17.0/npm 11.13.0. The Linux Node 22 slim container and marking CPU/RAM/process caps have not been reproduced.
+Use Node 22+ and PostgreSQL 17. Actual local verification uses Node 22.23.5 Windows and PostgreSQL 17.12; Linux slim and marking resource caps have not been reproduced.
 
 From server/:
 
 ```sh
 npm ci --ignore-scripts
-# For a new checkout only: copy .env.example to .env.
-# Fill in DATABASE_URL and a long random JWT_SECRET locally.
+# New checkout: copy .env.example to .env, then configure local values.
 npm run seed
 npm start
-# In a separate terminal, with the test database configured:
+# Separate disposable test DB configured through .env.test:
 npm test
 ```
 
-On Windows use npm.cmd if PowerShell execution policy blocks npm.ps1. Copying is `Copy-Item .env.example .env` in PowerShell or `cp .env.example .env` in a POSIX shell. Preserve existing local configuration files. Create separate disposable demo/test databases and upload locations; never seed a teammate's working database. Credentials stay in ignored local files, not chat or Git.
+On Windows use npm.cmd if execution policy blocks npm.ps1. Preserve existing environment files. DATABASE_URL must point to your own disposable database for seed/test; do not reset teammate data. Seed explicitly resets demo data and private files. Startup only starts the app; it never reseeds or migrates. Migration 002 requires explicit seed on this disposable checkout; a non-reset upgrade CLI has not been supplied.
 
-Start loads optional .env. Test loads .env followed by optional .env.test overrides; externally supplied environment values take precedence over both. Locally .env.test selects the disposable test database. Marking may supply its own empty DATABASE_URL database. Tests create random schemas and OS-temp fixture directories and clean up only their own targets; they do not reset the normal clubflow namespace.
-
-| Variable | Use |
+| Environment variable | Use |
 |---|---|
-| DATABASE_URL | Required PostgreSQL connection URL; sole database locator; no cloud/file database or alternate setting |
-| JWT_SECRET | Required nonblank signing/verifying secret; empty in .env.example; no fallback |
-| PORT | Integer 1–65535, default 3001; normal listener binds all interfaces |
-| APP_TODAY | Required ISO timestamp with explicit offset; example 2026-11-29T09:00:00+07:00; initial seed/workflow clock, independent of JWT time |
-| UPLOAD_DIR | Required local storage root, resolved relative to server/; must be outside server/src; seed owns only its clubflow child |
+| DATABASE_URL | Required, only database locator; PostgreSQL connection URL |
+| JWT_SECRET | Required nonblank secret; absence stops startup; no fallback |
+| PORT | Integer 1..65535, default 3001; binds all interfaces |
+| APP_TODAY | Required offset timestamp; initializes persisted workflow time; example 2026-11-29T09:00:00+07:00 |
+| UPLOAD_DIR | Required private local storage root outside server/src; resolved relative to server/ |
 
-Only src/config/env.mjs reads these variables. Node's CLI loads the environment files. No CORS_ORIGIN or object-store variables are read. The existing Vite /api proxy needs no CORS grants.
+Only src/config/env.mjs reads environment variables. Node CLI loads optional .env and .env.test (test overrides). Externally supplied values take precedence. No cloud DB, CORS_ORIGIN, object store or other runtime variables are used. The Vite dev/preview proxy forwards relative /api to localhost:3001; no unrestricted CORS middleware.
 
-Pinned dependencies: Express 5.3.0, pg 8.23.1, jsonwebtoken 9.0.3. Password hashing uses Node crypto.scrypt; tests use node:test/assert/fetch. No multipart parser, native package, install-script dependency or downloaded runtime engine is required. Clean-copy npm ci --offline --ignore-scripts and all tests passed using cached packages.
-
-### Implemented interfaces and lifecycle
-
-| File | Actual exports/use |
-|---|---|
-| src/config/env.mjs | loadConfig(env=process.env), ConfigurationError; frozen port/databaseUrl/jwtSecret/appToday/uploadDir |
-| src/app.mjs | createApp({config,database?,schemaName?,configureRoutes?}); no listening side effect; normal namespace clubflow; harness injection only |
-| src/start.mjs | startServer(config=loadConfig()); PORT/all interfaces; returns listener and closes an owned DB pool on listener close |
-| src/db/database.mjs | createDatabase(config,{max=4}); query(text,values), transaction(callback), close(); callback uses one client and commits/rolls back/releases |
-| src/db/namespace.mjs | schemaIdentifier(name); allowlists clubflow or generated cf_seed_/cf_auth_ test namespaces |
-| src/shared/errors.mjs | HttpError, validationError, notFound, errorHandler; common contract envelope |
-| src/shared/validation.mjs | validateLogin(body,query); typed body, supported keys and no query parameters |
-| src/shared/passwords.mjs | hashPassword, verifyPassword; salted scrypt format and constant-time hash comparison |
-| src/features/auth/repository.mjs | createAuthRepository(database,{schemaName}); findUserByEmail with bound SQL |
-| src/features/auth/router.mjs | createAuthRouter({config,database,schemaName}); POST /login mounted at /api/auth |
-| src/features/campaigns/{router,repository,validation}.mjs | Four campaign endpoints; typed nested validation, public/draft visibility, atomic publication, stable IDs/order and confirmation guard |
-| src/middleware/auth.mjs | authenticate(config), requireRole(...roles), assertOwner(principal,ownerId,notFoundMessage) |
-| db/seed.mjs | seedDatabase(config,{schemaName='clubflow'}); npm run seed entry point |
-| db/synthetic-pdf.mjs | syntheticPdf(applicationId); valid 1,024-byte synthetic fixture |
-
-Verified principal: req.auth = {userId,role}, set only after JWT signature/algorithm/claims verification. It contains no password, private note or client-selected identity. The owner helper compares a verified principal with an owner ID loaded by the handler; it does not replace role checks, assigned-interviewer checks or safe database filtering.
-
-### Verification and history
-
-- [25/25 workspace tests](checks/pa4/thuy-p05-green.txt).
-- [Node 22 clean-copy install/tests](checks/pa4/thuy-foundation-node22-clean.txt), including offline install with scripts disabled.
-- [Fresh-seed live 01-auth](checks/pa4/thuy-p05-live-auth.txt): 3/3, exit 0, original checker unchanged. Token value notes are expected because examples contain illustrative mock tokens; retained notes redact bearer values.
-- [Node 22 startup/restart checks](checks/pa4/thuy-foundation-node22-startup.txt).
-- [Seed repeat/PDF independent opening](checks/pa4/thuy-p04-demo-seed-pdf.txt).
-- [Secret audit](checks/pa4/thuy-foundation-secret-audit.json) and [manual review](checks/pa4/FOUNDATION-ACCEPTANCE.md).
-
-Authorized test-only commits: ee2709e (HTTP/config), 597d2cd (DB), be3f170 (seed), fffaf7a (auth/security/helper). These precede their corresponding code. Initial import/absent-route failures were setup/feature failures, not meaningful security RED. An actual overly strict absent-note constraint failure was fixed in implementation while preserving original assertions; [first run](checks/pa4/thuy-p04-first-run.txt) and [GREEN](checks/pa4/thuy-p04-green.txt) remain available. No pre-task cleanup commit was created retrospectively.
+Dependencies are pinned Express 5.3.0, pg 8.23.1, jsonwebtoken 9.0.3 and user-approved busboy 1.6.0. Node provides scrypt, tests and fetch. Installation uses no lifecycle scripts; runtime needs no external network or downloaded engine. npm test uses one file worker for the one-CPU target; explicit concurrent-submission requests still run concurrently within their test. Clean offline install and actual final results are linked in the acceptance report.
 
 ## 3. Demo accounts
 
-These are public course/demo credentials; the database stores salted hashes only.
+Public course fixtures only; all stored passwords are salted scrypt hashes.
 
 | Name in examples | Role | E-mail | Password |
 |---|---|---|---|
@@ -90,150 +55,60 @@ These are public course/demo credentials; the database stores salted hashes only
 
 ## 4. Data model and seed
 
-The app owns the clubflow PostgreSQL schema. Migrations db/migrations/001-foundation.sql and 002-campaign-order.sql are applied once by the explicit seed command and recorded in schema_migrations(version,applied_at). Migration 002 adds persisted department/position ordering without editing released 001. Upgrading this local disposable checkout requires npm run seed before startup; that command resets demo data. Startup never migrates or resets data. A separate non-reset upgrade command is not supplied yet. Thuý owns migration ordering; later owners coordinate new migrations rather than editing a released migration or introducing separate schemas/auth systems.
+The app owns PostgreSQL schema clubflow. Released migration 001 defines clubs/users; campaigns/departments/positions; setups/slots/rooms/availability; applications/availability/CVs; schedules/assignments/interviews; assessments/decisions/publications/notifications; workflow clock and ID counters. Migration 002 adds persisted editable department/position ordering. Both are recorded in schema_migrations and applied by explicit seed; 001 is unchanged.
 
-| Tables | Main fields and relationships |
-|---|---|
-| clubs, users | Stable IDs; club membership; unique normalized email; one executive/applicant/interviewer role; password_hash only |
-| campaigns, departments, positions | Campaign/club, editable text/dates/status; one current campaign per club; composite campaign/department/position references; nullable draft dates/quotas |
-| interview_setups, slots | One date/window/duration per campaign; durations 15/20/30; campaign-scoped slot IDs and timestamptz boundaries |
-| rooms, selected_rooms, room_availability | Existing club rooms; campaign selection and slot availability constrained to that club/campaign |
-| interviewer_positions, interviewer_availability | Existing interviewer-role accounts, qualified campaign positions and campaign slots |
-| applications, application_availability | Separate IDs, owner, position, submitted contact/motivation/time, screening status and private reviewer_notes; UNIQUE(campaign_id,applicant_id,position_id); same-campaign slots |
-| cvs | One CV per application; public ID, display file_name, PDF mime_type, byte size and private storage_key |
-| schedules, schedule_assignments, interviews | One schedule per campaign; one assignment/interview per application; nullable unassigned placements; no draft overlap exclusion; confirmed interviews reference assignments |
-| assessments | One assessment per interview by its assigned interviewer; nonblank notes, pass/fail recommendation, submitted time |
-| result_decisions, result_publications, notifications | Independent per-application final decisions; one publication per campaign; one notification per application with recipient constrained to its owner |
-| workflow_state, id_counters | Persisted current_at/phase; transactionally usable counters; next application 4, interview/assessment/notification 1 |
+Fresh seed: CF-2026-01 published/open, Tech & Media Club, Content quota 3, Communications quota 3, Design quota 2. A01/A02 belong to studentA, submitted for Content/Communications; A03 belongs to studentB, rejected for Design. Next independent Design submission is A04/cv-A04. A01's exact Executive-only note is `Relevant writing experience.` A02/A03 notes are empty. No initial schedule/interview/assessment/decision/publication/notification exists.
 
-The fresh seed is published/open CF-2026-01, ClubFlow Recruitment 2026, hosted by club-tech-media (Tech & Media Club). Content/content-member quota 3, Communications/communications-member quota 3, Design/design-member quota 2. It contains the exact campaign text from the current contract.
+Setup: December 1, 2026, 09:00-10:00, 20-minute slots slot-0900/0920/0940; R01/R02 and both interviewers available. int-content qualifies for Content/Design; int-comms for Communications. Applicant slots are 09:00/09:20. Seed creates valid 1,024-byte synthetic PDFs. Repeated explicit seed restores the same logical fixture and private seed-owned files.
 
-Setup: December 1, 2026, 09:00–10:00 Asia/Saigon, 20 minutes; slot-0900/0920/0940; rooms R01/R02 and both interviewers available for every slot. int-content qualifies for Content/Design; int-comms for Communications. Applications initially select 09:00 and 09:20 and use the contract motivation.
+APP_TODAY anchors the fixture calendar; the normal example opens November 20 and advertises November 30 closure. D2 closure is persisted on schedule generation, not inferred from closesAt. Generation advances workflow to November 30 18:00; confirmation records that instant then advances to December 1 10:00; publication records 10:05. Read projections use persisted time. JWTs always use actual time. Current draft creation works on the documented no-campaign initial fixture; it does not create club/setup resources.
 
-| ID | Owner | Position | Screening | Submitted local time | CV ID / display filename |
-|---|---|---|---|---|---|
-| A01 | studentA | Content | submitted | 2026-11-28 10:00 | cv-A01 / CV_StudentA_A01.pdf |
-| A02 | studentA | Communications | submitted | 2026-11-28 10:00 | cv-A02 / CV_StudentA_A02.pdf |
-| A03 | studentB | Design | rejected | 2026-11-29 09:00 | cv-A03 / CV_StudentB_A03.pdf |
+Mutations hold the shared campaign row lock through their transaction, including submission's lifecycle recheck, so generation/confirmation and writes coordinate. Campaign draft/publication also serialize creation. Values are SQL-bound; dynamic identifiers are internal allowlisted schema/table names. Composite FKs enforce club/campaign relations; a unique constraint enforces one application per owner/position/campaign. Draft scheduling deliberately permits stored conflicts for API diagnosis.
 
-A01's Executive-only note is exactly **Relevant writing experience.** A02/A03 have no note. Missing notes can be NULL or empty internally; future Executive projections normalize that to the contract's string shape, while Applicant/Interviewer projections omit notes. Contact IDs are Student A 24120001 and Student B 24120002 with their demo emails. Next creation is A04/cv-A04; neither is seeded.
+## 5. Rules, tests and direct requests
 
-No initial schedule, assignment, interview, assessment, decision, publication or notification exists. Schema constraints permit incomplete campaign drafts and conflicting draft assignments for later API diagnosis; they do not implement publication/confirmation policy.
+Each marking check/file must independently stop, seed and restart. Run the original checker from root separately for 01 through 08, using --only <file>; prerequisites are requests inside that file. Never run all files consecutively on one seed. All 118 examples passed the original default checker in the first merged rehearsal; value notes were inspected and are documented, not silently treated as strict equality.
 
-### Clock, reset and persistence
-
-APP_TODAY initializes persisted workflow time. Opening is nine local calendar days before its date at 00:00; closure is the next day at 18:00; interviews are two days later 09:00–10:00. A01/A02 are submitted the previous day at 10:00; A03 at the initial instant. Default opening/closure are November 20/30, 2026.
-
-Future successful generation closes at 2026-11-30T18:00:00+07:00; confirmation records that instant and advances workflow time to 2026-12-01T10:00:00+07:00; publication records 10:05. These transitions belong to later handlers and are not implemented here. JWT issuance/expiry always uses actual time.
-
-npm run seed deliberately resets explicitly listed app tables and restores counters/data/files on empty or seeded databases. It takes a transaction advisory lock by schema, applies migration 001, stages synthetic CV files, swaps only UPLOAD_DIR/clubflow and restores the prior directory if transaction work fails. Cleanup verifies exact app-owned child paths and rejects an existing symlink/non-directory. Unrelated UPLOAD_DIR content is preserved. Cross-resource crash-atomicity between PostgreSQL and disk is not claimed.
-
-Ordinary start/restart does not seed, migrate or reset data/clock/files. Tests demonstrate double-seed equivalence, A04 removal, restoration of missing fixtures, preservation of unrelated files, changed-calendar fixtures and restart persistence. Full C1–C11 API persistence remains deferred.
-
-## 5. Rules and checks
-
-All rows distinguish foundation support from complete rule enforcement. Run npm test on the disposable test database to reproduce the named tests. Each test file provisions its own prerequisites; run the whole file rather than filtering a stateful seed test out of its sequence. The original checker requires stop/reseed/start before each contract file/check.
-
-| ID | Enforcement/status | Exact test evidence | Current reproducible check |
+| Rule | Enforcement files under server/src | Tests under server/test | Direct request/control |
 |---|---|---|---|
-| R1 | src/features/campaigns/{router,repository,validation}.mjs | R1 incomplete publication returns exact field errors and preserves the saved draft; valid publication control | npm test; fresh-seed 02 checker 9/9 strict values |
-| R2 | Submission validation/storage API not done | None for R2 | Deferred; do not treat JSON parsing as upload validation |
-| R3 | UNIQUE application constraint in migration 001; duplicate HTTP behavior not done | R3 schema rejects duplicate and cross-campaign applications while allowing incomplete and conflicting drafts | npm test; future duplicate POST must prove 409/A01 |
-| R4 | `server/src/features/application-review/repository.mjs` updates only the selected application and reconciles its own draft placement transactionally | R4 switching A01 screening status or clearing its note preserves the A02 application; R4 re-screening removes only the affected draft placement and leaves siblings unchanged | From a fresh seed, sign in as Executive, read A02, PATCH A01 review with `{"status":"shortlisted"}`, and confirm A02 is unchanged; draft-placement behavior is also checked with fixtures |
-| R5 | `server/src/features/scheduling/model.mjs` and `repository.mjs` generate persisted qualified placements | R5 generate only shortlisted applications using qualified non-overlapping first available placements; R5 unplaceable shortlisted application remains unassigned with reason | Schedule checks below; fresh-seed 05 checker |
-| R6 | `server/src/features/scheduling/model.mjs` validates eligibility and identifies genuine applicant, interviewer and room overlaps | R6 validation detects applicant, room and interviewer overlaps and permits adjacent slots | Schedule checks below; validate is read-only, save persists the draft |
-| R7 | `server/src/features/scheduling/repository.mjs` confirms atomically under shared campaign lock; setup and review handlers enforce existing locks | R7 confirmation checks closure, review and assignments, persists interviews and locks mutations | Schedule checks below; campaign/submission locks await P06/P08 |
-| R8 | `server/src/features/interview-results/repository.mjs` uses the persisted clock, assigns one assessment per interview, edits decisions per application, and publishes notifications atomically | R8 assessment uses the persisted clock and one saved record across retries; R8 draft decisions belong to individual applications and do not publish or change screening; R8 publication is atomic across readiness refusals, duplicate requests and recipient-scoped notifications | `npm test` with isolated confirmed-state fixtures; live confirmation and Applicant-facing reads remain pending |
-| S1 | Login repository binds email; validation refuses operator objects/unknown inputs; future lists pending | S1 injection strings and operator objects cannot sign in or alter the account table | npm test; successful POST login followed by attack probes below |
-| S2 | env.mjs requires secret; HS256/signature/expiry controls; history audit completed within stated scope | S2 all five demo accounts receive correctly signed short-lived JWTs using actual time; S2 configuration accepts an explicit secret and refuses absent or blank JWT_SECRET | npm test; missing-secret command and audit below |
-| S3 | No CORS grant; relative Vite proxy retained | S3 real login succeeds without granting an attacker Origin wildcard or reflected access | Successful POST login with Origin: http://attacker.example |
-| S4 | Verified principal, role and owner helpers proven through harness HTTP; per-resource privacy not done | S4 JWT verification rejects tampered, unsigned, expired, wrong-key and wrong-algorithm tokens; S4 owner helper permits the verified owner and hides another applicants record | npm test; test-only protected routers, never production debug routes |
-| S5 | Protected CV read implemented; production upload validation/cleanup pending | S5 seed creates real synthetic PDF structures with exact private metadata; S4 CV reads return the exact PDF only to Executive, owner or confirmed assigned interviewer | From a fresh seed, Executive can GET `/api/applications/A01/cv`; non-owner Applicant receives 404. No S5 upload pass claimed |
+| R1 | features/campaigns/validation.mjs, repository.mjs | campaigns.test.mjs | PUT /api/campaigns/current incomplete draft; POST /api/campaigns/CF-2026-01/publish -> field 400/readback; repair/publish -> 200; contract 02 |
+| R2 | features/applications/multipart.mjs, repository.mjs | applications.test.mjs | Valid Design multipart -> 201/A04; malformed contacts/301 words/slots -> 400; contract 04 |
+| R3 | applications/repository.mjs, migration 001 | applications.test.mjs | Open duplicate Content -> 409/A01 unchanged; Design -> separate A04; concurrent Design -> one 201/one 409 |
+| R4 | features/application-review/repository.mjs | review-cv.test.mjs | PATCH /api/applications/A01/review, then read A01/A02; no cross-record mutation; contract 04 |
+| R5 | features/scheduling/model.mjs, repository.mjs | schedule-r5.test.mjs | API shortlist A01/A02 then POST /api/campaigns/CF-2026-01/schedule/generate; contract 05 |
+| R6 | features/scheduling/model.mjs | schedule-r6.test.mjs, schedule-contract-values.test.mjs | Validate overlapping A01/A02 -> conflicts on both; adjacent slots pass; contract 05 |
+| R7 | scheduling/repository.mjs; db/campaign-lock.mjs; all mutation repositories | schedule-r7.test.mjs, thuy-integration.test.mjs, applications.test.mjs | API confirmation after screening/generation; mutations then 409; prepared guard fixtures labelled separately |
+| R8 | features/interview-results/repository.mjs | interviews-results.test.mjs, thuy-integration.test.mjs | Confirm, assess I01/I02, decide each application, publish; repeat stable; contracts 06/07/08 |
+| S1 | all validation/repositories; parameterized queries | security.test.mjs, campaigns.test.mjs, applications.test.mjs | Valid reads/write controls, then injection IDs/operator objects/unsupported query fields -> refusal |
+| S2 | features/auth/router.mjs, shared/passwords.mjs | auth.test.mjs | All five logins -> signed tokens; wrong/unknown credentials identical 401 |
+| S3 | config/env.mjs, middleware/auth.mjs, shared/errors.mjs | foundation.test.mjs, auth.test.mjs, security.test.mjs | Missing secret stops startup; malformed JSON -> 400; unexpected error -> safe 500; no fallback/stack |
+| S4 | middleware/auth.mjs; owner/assigned/publication-filtered repositories | review-cv.test.mjs, interviews-results.test.mjs, thuy-integration.test.mjs | Owner/assigned CV succeeds; foreign/no-token fails; own decisions hidden before publication |
+| S5 | applications/multipart.mjs, router.mjs; application-review/cv-file.mjs | applications.test.mjs, thuy-integration.test.mjs | Real PDF accepted; HTML/misnamed/limit+one rejected with unchanged DB/files; DB refusal/disconnect cleanup |
 
-### Scheduling checks (R5–R7)
+From server/, npm test runs all committed original and added assertions. Test fixtures create random schemas and OS-temp directories, then dispose only their own targets. Full API-based integration covers confirmation and publication without replacing either teammate writer. Separate old prepared-state tests remain unit guards, not fake workflow proof. Test checkpoint history: foundation ee2709e/597d2cd/be3f170/fffaf7a; campaigns e40ab40; submissions 6c15a20; own/CV/notifications 5d3caf0; schedule value correction e248eb5. Initial missing-route/import failures remain feature/scaffold failures, not meaningful security RED. Genuine generated-key/projection/value failures are retained.
 
-Run from a freshly seeded server. Sign in as Executive for the requests below. For exact full response fields and independent prerequisites, run `node contract-check.mjs --repo . --only 05-schedule.md`; the current branch still lacks the unrelated APP-CLOSED prerequisite from P08.
-
-First PATCH /api/applications/A01/review and A02/review with {"status":"shortlisted"}. Then:
-
-```http
-POST /api/campaigns/CF-2026-01/schedule/generate
-Authorization: Bearer {{token:exec}}
-
-HTTP/1.1 200 OK
-```
-
-This assigns A01 at slot-0900 and A02 at slot-0920, using the qualified interviewer for each, R01 and no conflicts.
-
-```http
-POST /api/campaigns/CF-2026-01/schedule/validate
-Authorization: Bearer {{token:exec}}
-Content-Type: application/json
-
-{"assignments":[{"applicationId":"A01","interviewerId":"int-content","roomId":"R01","slotId":"slot-0900"},{"applicationId":"A02","interviewerId":"int-comms","roomId":"R02","slotId":"slot-0900"}]}
-
-HTTP/1.1 200 OK
-```
-
-Both rows are Conflict with APPLICANT_OVERLAP naming A01 and A02. The persisted draft remains unchanged. PUT the same assignment body to save the conflict. POST confirm returns 409 SCHEDULE_NOT_READY and both application IDs in fields. Resolve by PUT with A02 at slot-0920 instead; then POST confirm returns 200 with state confirmed. Another generate, validate, save or confirm returns 409 CAMPAIGN_LOCKED. PATCH review and PUT interview setup also refuse edits. For the complete test requests, see server/test/schedule-r5.test.mjs, schedule-r6.test.mjs and schedule-r7.test.mjs.
-
-Independently runnable foundation login check: stop the API, run seed, start it, then from root run:
-
-```sh
-node contract-check.mjs --repo . --only 01-auth.md
-```
-
-Standalone direct probes, after that same fresh-seed preparation, POST /api/auth/login with application/json:
-- Allowed: {"email":"studenta@clubflow.test","password":"studenta-demo"} => 200 token/user.
-- Unknown account or wrong password => identical 401 INVALID_CREDENTIALS, "Email or password is incorrect.", fields:{}.
-- SQL string in password with the real email => 401; operator object as email/password => 400 field errors; no token or 500.
-- Add role/userId or a query parameter => 400 field errors.
-- Repeat allowed request with Origin: http://attacker.example => 200, neither wildcard nor reflected Access-Control-Allow-Origin.
-
-All refusals use {error:{code,message,fields}}. Malformed JSON returns field-specific 400. Unknown routes return 404. Unexpected errors return the generic 500 without stack traces. JSON is limited to 100 KiB; that is not the future CV size limit.
-
-From root, run the reproducible history/source pattern audit:
-
-```sh
-python checks/pa4/audit-secrets.py
-```
-
-The recorded scan covers every reachable commit and its objects plus the nonignored working tree, without printing matched values; exact counts are in the audit JSON. No private .env/marking.env path was found in any commit. Two regex candidates were reviewed as a variable assignment in the foundation test, not a literal credential. The public test-only key is intentionally not a real secret. Pattern coverage is documented; this is not an absolute guarantee against unknown secret formats.
-
-To check missing-secret startup independently from server/, without auto-loading .env:
-
-```sh
-node --input-type=module -e "import {spawnSync} from 'node:child_process'; const env={...process.env}; delete env.JWT_SECRET; const r=spawnSync(process.execPath,['src/start.mjs'],{env,stdio:'inherit'}); process.exit(r.status ?? 1)"
-```
-
-Expected exit 1: Configuration error: JWT_SECRET is required. No listener starts.
+For every independent BACKEND request check, reseed/restart and create its own API prerequisites as in server/test and its corresponding contract. The original checker itself is unchanged. [Acceptance](checks/pa4/THUY-MERGED-ACCEPTANCE.md) gives exact commands, counts, original-test diff reviews and failure limitations.
 
 ## 6. Uploads
 
-Local storage through UPLOAD_DIR is the approved choice; no object store or multipart library is selected/installed. The seed owns UPLOAD_DIR/clubflow, currently with generated keys seed/A01.pdf, seed/A02.pdf and seed/A03.pdf. Database metadata is 1,024 bytes, application/pdf and the table's display filenames. Each PDF was independently opened by pdftotext.
+User approved local UPLOAD_DIR and busboy. Multipart is bounded in memory to one <=5,242,880-byte file, typed/allowlisted scalar fields and bounded part counts. Validate nonempty .pdf/application/pdf, the actual %PDF- bytes, contacts, <=300 words and unique existing slots. Refusals are field-specific. Closed/locked state is checked before parsing/duplicates and again under the write lock. Only accepted writes allocate IDs. Duplicate is 409 APPLICATION_EXISTS with error.applicationId and fields.positionId; no overwrite or counter advance.
 
-Protected GET reads authorize the Executive, owning Applicant, or confirmed assigned Interviewer before opening the stored key under the private root. The route serves `application/pdf` with `nosniff` and no static upload URL. Future writes belong to Thuý and must enforce the `%PDF-` signature and <=5,242,880 bytes, generate safe keys, and leave no rejected row or file. Notes must never enter Applicant/Interviewer projections.
+New keys are generated clubflow/cv/<UUID>.pdf under UPLOAD_DIR, unrelated to original filename. The writer refuses symlink directories, opens exclusively with private permissions, writes before DB commit and deletes only its own new file on rollback/abort. DB row, CV metadata, slots and counter changes share one transaction. It does not delete a committed file on response disconnect. Seed keys seed/A01.pdf remain supported relative to UPLOAD_DIR/clubflow; the protected reader also accepts new root-relative clubflow/... keys. This integration is tested with successful legacy and generated-key reads.
+
+Tien's existing reader authorizes Executive / owning Applicant / confirmed assigned Interviewer before opening the file. It returns application/pdf, nosniff, private/no-store and a sanitized display filename. There is no public static upload URL. Applicant/Interviewer DTOs never include reviewer notes, storage paths, assessments from another caller or unpublished decisions. Notifications join publication and ownership; repeating Tien's publication writer creates no duplicates.
 
 ## 7. Sign-in and token storage
 
-POST /api/auth/login validates email/password, normalizes the email, queries with $1 binding and verifies the salted scrypt hash. Unknown accounts still perform password verification against a random non-account hash and receive the same refusal. Caller-selected role/identity is rejected.
+Login normalizes email, binds SQL and verifies salted crypto.scrypt hashes; unknown-account and wrong-password replies are identical. HS256 tokens expire in one hour. Middleware verifies signature, algorithm, expiry and valid role/subject/iat/exp with lifetime <=24h; demo time cannot extend JWT validity. Missing JWT_SECRET is a clear startup error. Roles/ownership come from verified identity and DB relations, never body fields.
 
-Issued JWTs use HS256 and expire in **one hour**, using actual system time. Middleware verifies signature/algorithm/expiry and requires a known role, nonblank subject, integer issuance/expiry, no future issuance and lifetime <=24 hours. It rejects missing, malformed, unsigned, tampered, expired, wrong-key and wrong-algorithm tokens. There is no decode-only authentication or fallback key.
-
-The retained frontend uses its existing shared auth context backed by sessionStorage. This limits persistence to the tab/session and survives reload; it remains JavaScript-accessible and needs XSS discipline. No second session system was introduced. Sign-out clears the client state; it does not revoke an already issued token. Real-backend 401 messaging was verified in Chromium after JWT key rotation; the old session is cleared, a message is shown and successful sign-in returns to the requested route.
+The existing shared React auth context uses sessionStorage: survives reload in the tab/session, remains JavaScript-accessible and requires XSS discipline. No duplicate auth system. A backend 401 clears only the matching old session and requests sign-in; re-login uses safe role-specific return routes. Client uses relative /api and the existing helper. Sign-out clears client storage but does not revoke issued JWTs.
 
 ## 8. Product-owner decisions
 
-No product-owner post/link has been supplied; none is invented. The current [API policies](docs/api/README.md) and [historical integration record](docs/planning/CONTRACT-INTEGRATION.md) document team technical choices D2/D4–D7, not owner approvals. Current PA4 fresh-seed conventions supersede archived single-mock rehearsal instructions. D8 wording/clarification remains unresolved.
+No product-owner post/link has been supplied and none is invented. D2/D3 and related policies are recorded team technical choices. Notification wording remains pending owner review (D8); implementation matches the agreed current contract. See docs/api/README.md and docs/planning/CONTRACT-INTEGRATION.md. Current fresh-seed conventions supersede archived PA3 mock rehearsal instructions.
 
-## 9. Not done
+## 9. Remaining limits
 
-Eight P06/P08/Applicant-facing endpoints, production upload, all-resource security and full C1–C11 integration remain incomplete. Scheduling now serves all five endpoints and creates real confirmed interviews. Fresh-seed 05 passed 9/10 (APP-CLOSED depends on missing P08); 06 and 07 passed 19/19 and 24/24. File 08 still requires Applicant-facing reads. The client build and expired-session browser check passed. See checks/pa4/MY-P10-P11-GREEN.md. No all-contract live pass or final score is claimed.
+No P16/PA5, packaging, submission, deployment or new remote push is included. Linux node:22-slim, enforced 1 CPU/1 GB/256-process limits and server-level external-network blocking have not been reproduced. Local runtime/tests use only PostgreSQL, files and loopback. Browser interception is separately documented; it is not OS-level network isolation.
 
-Linux Node 22 slim and CPU/RAM/process caps, enforced external network blocking, full marking/submission packaging and deployment remain unverified. The temporary officially checksummed Windows Node 22 test tool is ignored and is not a server dependency or runtime download requirement.
-
-BACKEND's foundation evidence is current. Earlier preparation/static/mock reports remain historical. Root brief/AI log were left unchanged for this exchange at the user's request; a complete submission log must be reviewed separately. Old AI-log content remains archived by explicit user choice, differing from the rubric's earlier-entries-above wording. Self-assessment remains unscored.
-
-See [handoff](docs/handoffs/pa4/FOUNDATION-HANDOFF.md) and [acceptance/commit review](checks/pa4/FOUNDATION-ACCEPTANCE.md). The user authorized separate preparation/implementation commits and publication of the current branch, excluding the personal foundation prompt. Actual publication is confirmed against the remote after push; no placeholder hash or fabricated success is claimed.
-
-P06 evidence: [39/39 full suite](checks/pa4/thuy-p06-green.txt), [clean offline install](checks/pa4/thuy-p06-clean-install.txt), [39/39 clean-copy tests](checks/pa4/thuy-p06-clean-tests.txt), [strict fresh-seed campaigns checker](checks/pa4/thuy-p06-live-campaigns.txt). Campaign S1/S4 and prepared confirmation guards pass with allowed controls; full confirmation through My's API is deferred. Initial route-absence failures remain feature failures, not semantic security RED evidence. Busboy was approved for P08 on December 7; it is not installed.
+A separate non-reset upgrade command is pending; explicit seed is suitable only for the disposable demo. Automated secret/history scan is pattern-based, not an absolute guarantee. Self-assessment remains an evidence-updated unscored template; no final score is fabricated. Root AI log intentionally preserves PA4 only with earlier logs archived, differing from the rubric's historical-log placement. Previously excluded setup/foundation chat remains excluded; new domain/integration requests are logged. See the acceptance report for final browser/clean-install results and all retained failed attempts.

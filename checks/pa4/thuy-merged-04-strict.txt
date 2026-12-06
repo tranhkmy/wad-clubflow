@@ -1,0 +1,36 @@
+Fresh seed and new production listener for 04-applications.md
+contract-check — 118 example(s) in 9 file(s) of docs\api, sent to http://127.0.0.1:57625
+sign-in example: POST /api/auth/login (01-auth.md:17)
+
+PASS  04-applications.md:34  GET /api/applications/mine → 200 (45 ms)
+PASS  04-applications.md:115  GET /api/applications/mine/A01 → 200 (10 ms)
+PASS  04-applications.md:160  GET /api/applications/mine/A01 → 403 (5 ms)
+PASS  04-applications.md:180  GET /api/applications/mine/NOT-OWNED → 404 (10 ms)
+PASS  04-applications.md:219  POST /api/campaigns/CF-2026-01/applications → 409 (45 ms)
+PASS  04-applications.md:240  POST /api/campaigns/CF-2026-01/applications → 400 (78 ms)
+PASS  04-applications.md:271  POST /api/campaigns/CF-2026-01/applications → 201 (43 ms)
+PASS  04-applications.md:360  GET /api/campaigns/CF-2026-01/applications → 200 (16 ms)
+PASS  04-applications.md:421  GET /api/campaigns/CF-2026-01/applications → 401 (2 ms)
+PASS  04-applications.md:438  GET /api/campaigns/CF-2026-01/applications → 403 (3 ms)
+PASS  04-applications.md:456  GET /api/campaigns/CF-9999/applications → 404 (6 ms)
+PASS  04-applications.md:478  GET /api/applications/A01 → 200 (12 ms)
+PASS  04-applications.md:524  GET /api/applications/A01 → 401 (2 ms)
+PASS  04-applications.md:541  GET /api/applications/A01 → 403 (3 ms)
+PASS  04-applications.md:559  GET /api/applications/A99 → 404 (9 ms)
+PASS  04-applications.md:583  PATCH /api/applications/A01/review → 200 (16 ms)
+PASS  04-applications.md:635  PATCH /api/applications/A02/review → 200 (14 ms)
+PASS  04-applications.md:687  PATCH /api/applications/A03/review → 200 (16 ms)
+PASS  04-applications.md:739  PATCH /api/applications/A04/review → 200 (15 ms)
+PASS  04-applications.md:754  PATCH /api/applications/A01/review → 400 (4 ms)
+PASS  04-applications.md:779  PATCH /api/applications/A01/review → 401 (4 ms)
+PASS  04-applications.md:801  PATCH /api/applications/A01/review → 403 (3 ms)
+PASS  04-applications.md:824  PATCH /api/applications/A99/review → 404 (7 ms)
+FAIL  04-applications.md:861  GET /api/applications/A01/cv → 200 (14 ms)
+        value: the example shows no body, the answer has %PDF-1.4 %ClubFlow synthetic fixture % 1 0 obj << /Type /Cat
+PASS  04-applications.md:871  GET /api/applications/A02/cv → 404 (6 ms)
+PASS  04-applications.md:889  GET /api/applications/A01/cv → 401 (5 ms)
+
+
+25/26 examples answered as written; 1 FAIL line(s)
+
+Checker exit: 1

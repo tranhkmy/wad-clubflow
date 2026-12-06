@@ -168,5 +168,11 @@ Editorial restatement: Authorize a focused commit containing only the reviewed c
 
 Outcome: Test checkpoint e40ab40 precedes the locally verified campaign implementation; [P06 evidence and limits](checks/pa4/THUY-P06-CAMPAIGNS-GREEN.md). Multipart installation and the P08 implementation remain pending their test checkpoint.
 
-P08 preparation: The approved parser choice has been reviewed against its published metadata. Thirteen submission/ownership/cleanup tests and a frozen contract oracle are ready for the next explicit test-commit checkpoint; [review and limitations](checks/pa4/THUY-P08-SUBMISSION-CHECKPOINT.md). The CV interface remains a coordination proposal for Ti?n, and no P08 implementation or teammate approval is claimed.
+P08 preparation: The approved parser choice has been reviewed against its published metadata. Thirteen submission/ownership/cleanup tests and a frozen contract oracle are ready for the next explicit test-commit checkpoint; [review and limitations](checks/pa4/THUY-P08-SUBMISSION-CHECKPOINT.md). The CV interface remains a coordination proposal for Tien, and no P08 implementation or teammate approval is claimed.
 
+
+## December 7, 2026 ? Complete and integrate the team's PA4 work
+
+Editorial restatement: Continue the authorized work autonomously through the necessary test and implementation checkpoints. Retrieve the latest work from both teammates, preserve their contributions, complete missing functionality and merge the application into a coherent, verified local branch. Retain the existing contract and original tests; resolve integration defects in implementation and document actual results. Do not infer authorization for a remote push, submission packaging or PA5.
+
+[Original wording](checks/pa4/THUY-INTEGRATION-REQUESTS-2026-12-07.txt). The latest shared main already contained My's and Tien's merged work, so integration uses its real history. [Acceptance](checks/pa4/THUY-MERGED-ACCEPTANCE.md) distinguishes completed functionality, retained failures and environmental limits.
