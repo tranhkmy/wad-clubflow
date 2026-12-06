@@ -67,3 +67,11 @@ Request: Rewrite brief.md with more polished language and a consistent English v
 Changed: Reworked the full brief into chronological English restatements with consistent purpose, scope and decision language. Preserved the pre-edit request record in checks/pa4/brief-original-requests.txt and linked it from the brief. Added the current editorial request and labelled the rewritten brief as a translation/editorial restatement. Original wording referenced by earlier log entries is now available in that source record.
 Rejected: Did not present rewritten prose as verbatim historical prompts, add approvals, revise technical requirements, or claim implementation progress. The explicit all-English revision supersedes the earlier verbatim-at-root convention for this brief; source wording remains preserved separately.
 Checks: Reviewed current Git status and relevant diffs; checked the brief's chronology, request coverage, local links, Markdown structure and whitespace. Reviewed server/test, docs/api and mock diffs; no changes to their content were made by this task. Documentation-only edit; no runtime tests, commits or pushes.
+
+### 2026-12-06 — Start P07 test-first work
+
+Tool: OpenCode, openai/gpt-6.2-sol.
+Request: Start P07 on `feat/tien-pa4` using the reviewed decisions and lecture specifications without waiting for separate team approval.
+Changed: Added real HTTP setup/slot tests in `server/test/interview-setup.test.mjs`, clarified room availability for new slots in `docs/api/03-interview-setup.md`, and recorded baseline and RED evidence in `checks/pa4/TIEN-P07-RED.md`.
+Rejected: Did not count a missing local configuration as a feature failure or treat confirmation fixtures as live P11 evidence. Implementation awaits the separately authorized RED checkpoint.
+Checks: Verified branch/status and baseline diff. Static contract check passed before and after the changes (27 endpoints, 118 pairs). On disposable PostgreSQL 17.12 with Node 24.21.0, the configured baseline passed 25/25; after adding tests, the same 25 passed and all seven P07 tests failed on the expected missing-route 404. No commit or push.

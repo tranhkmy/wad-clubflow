@@ -182,6 +182,8 @@ Executive only. Required campaignId; JSON request keys: interviewDate, windowSta
 
 200 returns the canonical saved setup, not the caller's unchecked body. Errors: 400 VALIDATION_ERROR with paths such as interviewerAssignments.0.positionIds or selectedRoomIds; 401; 403; 404; 409 CAMPAIGN_LOCKED after confirmation, or 409 CONFLICT when a date/window/duration change would remove slots referenced by existing applications or the schedule (no silent migration); 500. Changing a slot duration updates the one shared setting; clients must reload returned slots and cannot keep stale IDs.
 
+Setup does not edit room calendars directly. Existing room availability is preserved for slots whose bounds are unchanged; newly generated slot intervals are initially available to existing club rooms. For example, on an unconfigured campaign, saving a 09:00–09:35 window with 15-minute slots makes `slot-0900` and `slot-0915` available to each existing club room. Only selected rooms are eligible for placement. Interviewer availability is still supplied explicitly in `interviewerAssignments`.
+
 ### SETUP-SAVE — before C9, no incompatible existing references
 
 ```http
@@ -604,3 +606,5 @@ Content-Type: application/json
 - 2026-11-30: Build step 2 (Tien): moved the executable SETUP-SAVE-409-SLOT-CHANGE example to 05-schedule.md, after schedule generation, when the referenced slots exist (D4); kept a labelled non-executable 409 shape here. Why: the conflict cannot occur before a schedule references the slots. No setup schema, endpoint, field or other example changed. Token names checked: studentA, exec, int-content and int-comms only.
 
 - 2026-12-04: Clarified that this file starts from a complete, unconfirmed setup on a fresh seed. Its post-confirmation lock example remains a non-executable response shape because this file does not confirm the schedule. No request or answer changed.
+
+- 2026-12-06: Specified room availability for newly generated slots so a setup can produce usable rooms without adding a room-calendar endpoint. Unchanged slots keep their room availability; only selected rooms are eligible for scheduling. No existing executable example or fresh-seed prerequisite changed.

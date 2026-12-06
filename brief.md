@@ -91,3 +91,15 @@ The execution request authorizes foundation work under those checkpoints. It doe
 Revise the entire brief into polished, consistent English. Replace conversational phrasing and mixed-language quotations in the main document with faithful, well-structured restatements that communicate the purpose, scope and reasoning behind each request.
 
 Maintain the original chronology, technical requirements, approvals and limits of authorization. Strengthen clarity and flow without embellishing the user's intent or inventing decisions, contributions or completed work. Preserve the source wording separately and identify the main brief as an edited English account.
+
+## 2026-12-06 — Start Tiến’s P07 test-first work
+
+Tool: OpenCode, openai/gpt-6.2-sol. Actual user request:
+
+```text
+1. Write real HTTP RED tests for Executive setup GET/PUT and Applicant slots GET. Cover authorized success, malformed fields, invalid references, typed unconfigured setup, protected slot changes (`409 CONFLICT`), and a confirmed-state fixture for `readOnly` plus `409 CAMPAIGN_LOCKED`. The Applicant response contains only slots for a published campaign, with no interviewer or room availability.
+2. Implement reads from `interview_setups`, **`slots`**, and the room/selection and interviewer qualification/availability tables. Implement transactional saves with canonical responses and 15/20/30-minute slots, using T1–T3 when approved. Preserve unchanged referenced rows; reject changes that invalidate application availability or schedule references. Don’t silently migrate existing references.
+3. Run the live `03-interview-setup.md` checker from a fresh seed once the routers are registered. Hand the slot IDs and lookup behavior to Thuý and My. Verify the post-confirmation lock again through My’s actual confirmation API during integration.
+```
+
+Scope: Capture the baseline and start P07 on `feat/tien-pa4` under the reviewed decisions and the existing test-first workflow.
