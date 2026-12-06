@@ -1,0 +1,172 @@
+{
+  "source": "docs/api/02-campaigns.md",
+  "source_sha256": "c0be2b852eed792a8b1623977e58ebb1a1307f15eae263e62f88c77c86c79af1",
+  "published": {
+    "campaign": {
+      "id": "CF-2026-01",
+      "name": "ClubFlow Recruitment 2026",
+      "hostClub": {
+        "id": "club-tech-media",
+        "name": "Tech & Media Club"
+      },
+      "description": "Recruiting members for Content, Communications and Design.",
+      "opensAt": "2026-11-20T00:00:00+07:00",
+      "closesAt": "2026-11-30T18:00:00+07:00",
+      "instructions": "Submit a PDF CV, a motivation statement and your available interview slots.",
+      "status": "published",
+      "acceptingApplications": true,
+      "scheduleConfirmed": false,
+      "departments": [
+        {
+          "id": "dept-content",
+          "name": "Content",
+          "positions": [
+            {
+              "id": "content-member",
+              "title": "Content Member",
+              "quota": 3,
+              "description": "Contribute to club content activities.",
+              "requirements": "Describe your relevant experience."
+            }
+          ]
+        },
+        {
+          "id": "dept-communications",
+          "name": "Communications",
+          "positions": [
+            {
+              "id": "communications-member",
+              "title": "Communications Member",
+              "quota": 3,
+              "description": "Contribute to club communications activities.",
+              "requirements": "Describe your relevant experience."
+            }
+          ]
+        },
+        {
+          "id": "dept-design",
+          "name": "Design",
+          "positions": [
+            {
+              "id": "design-member",
+              "title": "Design Member",
+              "quota": 2,
+              "description": "Contribute to club design activities.",
+              "requirements": "Describe your relevant experience."
+            }
+          ]
+        }
+      ]
+    },
+    "serverTime": "2026-11-29T09:00:00+07:00"
+  },
+  "completeDraft": {
+    "name": "ClubFlow Recruitment 2026",
+    "description": "Recruiting members for Content, Communications and Design.",
+    "opensAt": "2026-11-20T00:00:00+07:00",
+    "closesAt": "2026-11-30T18:00:00+07:00",
+    "instructions": "Submit a PDF CV, a motivation statement and your available interview slots.",
+    "departments": [
+      {
+        "id": "dept-content",
+        "name": "Content",
+        "positions": [
+          {
+            "id": "content-member",
+            "title": "Content Member",
+            "quota": 3,
+            "description": "Contribute to club content activities.",
+            "requirements": "Describe your relevant experience."
+          }
+        ]
+      },
+      {
+        "id": "dept-communications",
+        "name": "Communications",
+        "positions": [
+          {
+            "id": "communications-member",
+            "title": "Communications Member",
+            "quota": 3,
+            "description": "Contribute to club communications activities.",
+            "requirements": "Describe your relevant experience."
+          }
+        ]
+      },
+      {
+        "id": "dept-design",
+        "name": "Design",
+        "positions": [
+          {
+            "id": "design-member",
+            "title": "Design Member",
+            "quota": 2,
+            "description": "Contribute to club design activities.",
+            "requirements": "Describe your relevant experience."
+          }
+        ]
+      }
+    ],
+    "hostClubId": "club-tech-media"
+  },
+  "incompleteDraft": {
+    "name": "",
+    "description": "Recruiting members for Content, Communications and Design.",
+    "opensAt": "2026-11-20T00:00:00+07:00",
+    "closesAt": "2026-11-30T18:00:00+07:00",
+    "instructions": "Submit a PDF CV, a motivation statement and your available interview slots.",
+    "departments": [
+      {
+        "id": "dept-content",
+        "name": "Content",
+        "positions": [
+          {
+            "id": "content-member",
+            "title": "Content Member",
+            "quota": null,
+            "description": "Contribute to club content activities.",
+            "requirements": "Describe your relevant experience."
+          }
+        ]
+      },
+      {
+        "id": "dept-communications",
+        "name": "Communications",
+        "positions": [
+          {
+            "id": "communications-member",
+            "title": "Communications Member",
+            "quota": 3,
+            "description": "Contribute to club communications activities.",
+            "requirements": "Describe your relevant experience."
+          }
+        ]
+      },
+      {
+        "id": "dept-design",
+        "name": "Design",
+        "positions": [
+          {
+            "id": "design-member",
+            "title": "Design Member",
+            "quota": 2,
+            "description": "Contribute to club design activities.",
+            "requirements": "Describe your relevant experience."
+          }
+        ]
+      }
+    ],
+    "hostClubId": "club-tech-media"
+  },
+  "publicationError": {
+    "error": {
+      "code": "VALIDATION_ERROR",
+      "message": "Correct the highlighted fields.",
+      "fields": {
+        "name": "Enter a campaign name.",
+        "departments.0.positions.0.quota": "Enter a positive quota."
+      }
+    }
+  },
+  "source_hash_normalization": "UTF-8 with LF line endings"
+}
