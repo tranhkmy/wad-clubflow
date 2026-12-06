@@ -1,0 +1,36 @@
+{
+  "baseline": "5b47257",
+  "date": "2026-12-06",
+  "archived_files": 45,
+  "archive_hash_mismatches": [],
+  "supplied_files": [
+    {
+      "file": "docs/assignment/PA4-rubric-express-back-end.pdf",
+      "sha256": "52fdb776e7f7465b7efd4834943e9603d869f93859a002a0dab37ce17f45a224",
+      "matches_supplied": true
+    },
+    {
+      "file": "docs/assignment/ClubFlow-final-project-brief.pdf",
+      "sha256": "5dce453b7fdb9fe6d4aee35eb3a71922c1589ee19fd908b9967ac600fe76000e",
+      "matches_supplied": true
+    },
+    {
+      "file": "contract-check.mjs",
+      "sha256": "d232d042c293bb1c006d005d2bdac6ff32d30c48895128c4ddf6b3e65bb37658",
+      "matches_supplied": true
+    },
+    {
+      "file": "contract-check-README.md",
+      "sha256": "643099ce22c3750b59318dc2b0afb8b80003182d8486465b407aef985142e375",
+      "matches_supplied": true
+    }
+  ],
+  "active_markdown_files_checked": 21,
+  "broken_file_links": [],
+  "preserved_source_diff_exit": 0,
+  "whitespace_check_exit": 0,
+  "whitespace_output": "",
+  "assessment_criteria": 10,
+  "server_implemented": false,
+  "live_backend_checks_run": false
+}

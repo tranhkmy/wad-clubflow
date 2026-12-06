@@ -91,7 +91,7 @@ The PA3 mock supports `normal`, `slow`, `error`, and `empty`, resets fixture sta
 
 ## Execution order and current limits
 
-The [88/88 live PA3 baseline](../../checks/pa3/FULL-CHECK.md) used the PA3 contract revision. The [current static check](../../checks/pa4/STEP-2-CONTRACTS.md) covers 118 pairs across 27 endpoints and sends no live requests. Do not use the revised examples as a live acceptance check for the preserved PA3 mock.
+The [88/88 live PA3 baseline](../../archive/pa3/checks/FULL-CHECK.md) used the PA3 contract revision. The [current static check](../../checks/pa4/STEP-2-CONTRACTS.md) covers 118 pairs across 27 endpoints and sends no live requests. Do not use the revised examples as a live acceptance check for the preserved PA3 mock.
 
 For PA4, stop the API, reseed and restart before **each** resource file. Run `node contract-check.mjs --repo . --only <file.md>` against that fresh instance. Each file executes its examples top to bottom and supplies its own prerequisite requests where needed. Do not run the stateful files as one sequence: for example, A04 from 04 must not carry into 05–08. Labelled non-executable shapes are illustrative and are not HTTP pairs.
 
@@ -111,3 +111,5 @@ For PA4, stop the API, reseed and restart before **each** resource file. Run `no
 - 2026-12-04: Documented per-file execution from a fresh seed, the campaign lifecycle and clock progression, studentB's seeded A03 and studentA's new A04. Added the R3 `409 APPLICATION_EXISTS` response and its precedence rules, and distinguished the PA3 mock from the PA4 API target and JWT handling.
 
 - 2026-12-06: Described the implemented PA3 client/mock and clarified which behaviors and checks belong to that baseline. No endpoints, schemas, examples, or fresh-seed prerequisites changed.
+
+- 2026-12-06: Updated the historical PA3 evidence link after the user-requested archive move. Endpoint definitions, examples and fresh-seed prerequisites are unchanged.
