@@ -1,0 +1,153 @@
+{
+  "source": "docs/api/04-applications.md",
+  "source_sha256": "94a0376311e94aec6f91615e3c91613acb33793adfd6a754f3e0fd507be18294",
+  "source_hash_normalization": "UTF-8 with LF line endings",
+  "mine": {
+    "applications": [
+      {
+        "id": "A01",
+        "campaignId": "CF-2026-01",
+        "campaignName": "ClubFlow Recruitment 2026",
+        "position": {
+          "id": "content-member",
+          "title": "Content Member"
+        },
+        "applicant": {
+          "id": "studentA",
+          "fullName": "Student A",
+          "studentId": "24120001",
+          "email": "studenta@clubflow.test"
+        },
+        "cv": {
+          "id": "cv-A01",
+          "fileName": "CV_StudentA_A01.pdf",
+          "mimeType": "application/pdf",
+          "sizeBytes": 1024
+        },
+        "motivation": "I would like to contribute to the club through this position.",
+        "availabilitySlotIds": [
+          "slot-0900",
+          "slot-0920"
+        ],
+        "submittedAt": "2026-11-28T10:00:00+07:00",
+        "status": "submitted",
+        "interview": null,
+        "result": null
+      },
+      {
+        "id": "A02",
+        "campaignId": "CF-2026-01",
+        "campaignName": "ClubFlow Recruitment 2026",
+        "position": {
+          "id": "communications-member",
+          "title": "Communications Member"
+        },
+        "applicant": {
+          "id": "studentA",
+          "fullName": "Student A",
+          "studentId": "24120001",
+          "email": "studenta@clubflow.test"
+        },
+        "cv": {
+          "id": "cv-A02",
+          "fileName": "CV_StudentA_A02.pdf",
+          "mimeType": "application/pdf",
+          "sizeBytes": 1024
+        },
+        "motivation": "I would like to contribute to the club through this position.",
+        "availabilitySlotIds": [
+          "slot-0900",
+          "slot-0920"
+        ],
+        "submittedAt": "2026-11-28T10:00:00+07:00",
+        "status": "submitted",
+        "interview": null,
+        "result": null
+      }
+    ]
+  },
+  "detail": {
+    "application": {
+      "id": "A01",
+      "campaignId": "CF-2026-01",
+      "campaignName": "ClubFlow Recruitment 2026",
+      "position": {
+        "id": "content-member",
+        "title": "Content Member"
+      },
+      "applicant": {
+        "id": "studentA",
+        "fullName": "Student A",
+        "studentId": "24120001",
+        "email": "studenta@clubflow.test"
+      },
+      "cv": {
+        "id": "cv-A01",
+        "fileName": "CV_StudentA_A01.pdf",
+        "mimeType": "application/pdf",
+        "sizeBytes": 1024
+      },
+      "motivation": "I would like to contribute to the club through this position.",
+      "availabilitySlotIds": [
+        "slot-0900",
+        "slot-0920"
+      ],
+      "submittedAt": "2026-11-28T10:00:00+07:00",
+      "status": "submitted",
+      "interview": null,
+      "result": null
+    }
+  },
+  "duplicate": {
+    "error": {
+      "code": "APPLICATION_EXISTS",
+      "message": "You already have an application for this position.",
+      "applicationId": "A01",
+      "fields": {
+        "positionId": "Open your existing application for this position."
+      }
+    }
+  },
+  "oversize": {
+    "error": {
+      "code": "VALIDATION_ERROR",
+      "message": "Correct the highlighted fields.",
+      "fields": {
+        "cv": "Upload a PDF no larger than 5 MB."
+      }
+    }
+  },
+  "created": {
+    "application": {
+      "id": "A04",
+      "campaignId": "CF-2026-01",
+      "campaignName": "ClubFlow Recruitment 2026",
+      "position": {
+        "id": "design-member",
+        "title": "Design Member"
+      },
+      "applicant": {
+        "id": "studentA",
+        "fullName": "Student A",
+        "studentId": "24120001",
+        "email": "studenta@clubflow.test"
+      },
+      "cv": {
+        "id": "cv-A04",
+        "fileName": "cv.pdf",
+        "mimeType": "application/pdf",
+        "sizeBytes": 1024
+      },
+      "motivation": "I would like to contribute to the club through this position.",
+      "availabilitySlotIds": [
+        "slot-0900",
+        "slot-0920"
+      ],
+      "submittedAt": "2026-11-29T09:00:00+07:00",
+      "status": "submitted",
+      "interview": null,
+      "result": null
+    },
+    "created": true
+  }
+}
