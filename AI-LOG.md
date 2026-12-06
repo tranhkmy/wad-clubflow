@@ -99,3 +99,13 @@ Request: Implement P12 test-first using the interview and results contracts and 
 Changed: Added four real HTTP tests in `server/test/interviews-results.test.mjs` and committed RED as `9dc8147`. Implemented six Express routes for assigned interviews, assessments and Executive results, using stored interview IDs and the persisted workflow clock. Publication writes notifications atomically. Recorded the scope and results in `checks/pa4/TIEN-P12-RED.md` and `checks/pa4/TIEN-P12-GREEN.md`.
 Rejected: Fixture-backed checks do not establish live P11 confirmation or Applicant-facing verification. The handoff was deferred.
 Checks: On disposable PostgreSQL 17.12, `npm.cmd test` went from 39 passes and four expected missing-route failures to 43/43 passing with the checkpoint tests unchanged, no skips or todos. The static checker passed at 27 endpoints and 118 executable pairs.
+
+### 2026-12-07 — Prepare scheduling tests and implementation
+
+Tool: ChatGPT (Codex). Request: complete My's assigned PA4 tasks; provide separate patch checkpoints for manual commits.
+
+Changed: wrote real HTTP R5/R6/R7 tests against independent PostgreSQL schemas, ran them before writing the schedule implementation, then implemented the five scheduling routes, database-backed draft/confirmation and atomic interview creation under the existing campaign lock. Reused the existing API response shape and updated the shared client to clear an invalid JWT session, including protected CV fetches.
+
+Rejected: counting the initial 404 RED run as proof of specific overlap defects; modifying seed, contract or old tests to make the scheduling checker pass; claiming the unrelated APP-CLOSED example works before P08 is implemented.
+
+Checks: 4 new RED tests failed on absent routes, 47/47 tests passed after implementation. Fresh-seed contract files 05, 06 and 07 passed 9/10, 19/19 and 24/24 respectively. Production build and JWT rotation/restart Chromium check passed. Verified no edits to existing tests, contract, schema or mock; evidence under checks/pa4/MY-P10-P11-GREEN.md. The user will create the actual Git commits.

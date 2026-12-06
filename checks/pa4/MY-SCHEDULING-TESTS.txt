@@ -1,0 +1,84 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> clubflow-server@0.1.0 test
+> node --env-file-if-exists=.env --env-file-if-exists=.env.test --test
+
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✔ S2 all five demo accounts receive correctly signed short-lived JWTs using actual time (1308.857098ms)
+✔ S1 unknown-account and wrong-password refusals are identical after a successful login (185.183496ms)
+✔ S1 injection strings and operator objects cannot sign in or alter the account table (280.610536ms)
+✔ S1 login validates body fields and rejects caller-selected roles, identity and query input (74.387876ms)
+✔ S1 login returns contract field errors for malformed JSON without losing the allowed control (109.723172ms)
+✔ S3 real login succeeds without granting an attacker Origin wildcard or reflected access (123.221282ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✔ S1 DB helper preserves bound HTTP input including injection strings without changing tables (185.880539ms)
+✔ S1 transaction helper commits successful writes and rolls back failed writes (24.352067ms)
+✔ S1 SQL refusal rolls back and releases the sole connection for a subsequent permitted HTTP request (11.776173ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✔ S2 configuration accepts an explicit secret and refuses absent or blank JWT_SECRET (210.40868ms)
+✔ S1 foundation parses valid JSON and returns field errors for malformed JSON (132.390631ms)
+✔ S2 HTTP errors hide internal diagnostics and use the contract envelope (52.799993ms)
+✔ S3 attacker Origin receives no wildcard or reflected CORS permission on a successful request (8.219623ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✔ S4 interview setup GET and PUT require an Executive and hide unknown campaigns (1222.42849ms)
+✔ S4 applicant slot listing contains only slots and hides missing or unpublished campaigns (754.562608ms)
+✔ R5 unconfigured campaign has typed setup and can save canonical shared slots (659.346332ms)
+✔ S1 setup PUT validates strict types and campaign references without storing refused data (525.314887ms)
+✔ R7 setup rejects changes to an applicant-referenced slot even when its ID survives (478.384236ms)
+✔ R7 setup cannot remove a slot used only by a draft schedule (473.360282ms)
+✔ R7 confirmed campaign setup stays readable but rejects even an identical write (565.179882ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✔ S4 assigned interview reads use persisted IDs and exclude other assignments and screening notes (1392.766635ms)
+✔ R8 assessment uses the persisted clock and one saved record across retries (831.724511ms)
+✔ R8 draft decisions belong to individual applications and do not publish or change screening (644.495379ms)
+✔ R8 publication is atomic across readiness refusals, duplicate requests and recipient-scoped notifications (704.166434ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✔ S4 Executive review list is a safe summary and private detail is restricted (1358.605671ms)
+✔ R4 switching A01 screening status or clearing its note preserves the A02 application (677.384024ms)
+✔ S1 malformed screening updates cannot change identity, position, status or notes (683.009197ms)
+✔ R4 re-screening removes only the affected draft placement and leaves siblings unchanged (498.315666ms)
+✔ R7 confirmed screening stays readable but rejects changes without removing the interview (481.750687ms)
+✔ S4 CV reads return the exact PDF only to Executive, owner or confirmed assigned interviewer (786.066878ms)
+✔ S4 a missing private CV file returns the same generic refusal as a missing application (467.334809ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✔ R5 generate only shortlisted applications using qualified non-overlapping first available placements (1449.057892ms)
+✔ R5 unplaceable shortlisted application remains unassigned with reason (787.882351ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✔ R6 validation detects applicant, room and interviewer overlaps and permits adjacent slots (1303.976475ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✔ R7 confirmation checks closure, review and assignments, persists interviews and locks mutations (1303.041993ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✔ S4 auth middleware permits a verified principal and rejects absent or malformed bearer tokens (747.928955ms)
+✔ S4 JWT verification rejects tampered, unsigned, expired, wrong-key and wrong-algorithm tokens (176.365739ms)
+✔ S4 JWT middleware rejects missing expiry, excessive lifetime, future issuance and unknown roles (101.4456ms)
+✔ S4 role middleware refuses applicants and interviewers despite caller-selected role query (162.545383ms)
+✔ S4 owner helper permits the verified owner and hides another applicants record (130.3321ms)
+✔ S4 app without harness injection exposes no protected test routes (60.855932ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✔ R3 seed creates five hash-only accounts, independent A01-A03 and complete initial references (826.229726ms)
+✔ S5 seed creates real synthetic PDF structures with exact private metadata (4.215119ms)
+✔ R3 repeated seed removes A04 and stale app files, restores missing PDFs and preserves unrelated files (579.3078ms)
+✔ R7 ordinary listener restart preserves controlled persisted data, workflow clock and PDF bytes (64.076962ms)
+✔ R3 schema rejects duplicate and cross-campaign applications while allowing incomplete and conflicting drafts (22.426782ms)
+✔ R1 seed derives the fixture calendar from APP_TODAY rather than fixed dates (287.018367ms)
+ℹ tests 47
+ℹ suites 0
+ℹ pass 47
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5393.716949

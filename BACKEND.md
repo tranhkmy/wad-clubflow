@@ -1,6 +1,6 @@
 # ClubFlow — PA4 Backend Foundation
 
-Status, December 6, 2026: The Express app serves 14 of 27 contracted endpoints: login, P07 setup/slots, P09 screening/CV reads, and P12 assigned interviews, assessments and Executive results/publication. See [P07](checks/pa4/TIEN-P07-GREEN.md), [P09](checks/pa4/TIEN-P09-GREEN.md), and [P12](checks/pa4/TIEN-P12-GREEN.md) for verification scope.
+Status, December 6, 2026: The Express app serves 19 of 27 contracted endpoints: scheduling/confirmation, login, P07 setup/slots, P09 screening/CV reads, and P12 assigned interviews, assessments and Executive results/publication. See [P07](checks/pa4/TIEN-P07-GREEN.md), [P09](checks/pa4/TIEN-P09-GREEN.md), and [P12](checks/pa4/TIEN-P12-GREEN.md) for verification scope.
 
 ## 1. Team
 
@@ -139,15 +139,42 @@ All rows distinguish foundation support from complete rule enforcement. Run npm 
 | R2 | Submission validation/storage API not done | None for R2 | Deferred; do not treat JSON parsing as upload validation |
 | R3 | UNIQUE application constraint in migration 001; duplicate HTTP behavior not done | R3 schema rejects duplicate and cross-campaign applications while allowing incomplete and conflicting drafts | npm test; future duplicate POST must prove 409/A01 |
 | R4 | `server/src/features/application-review/repository.mjs` updates only the selected application and reconciles its own draft placement transactionally | R4 switching A01 screening status or clearing its note preserves the A02 application; R4 re-screening removes only the affected draft placement and leaves siblings unchanged | From a fresh seed, sign in as Executive, read A02, PATCH A01 review with `{"status":"shortlisted"}`, and confirm A02 is unchanged; draft-placement behavior is also checked with fixtures |
-| R5 | `server/src/features/interview-setup/repository.mjs` provides persisted campaign slots and availability; scheduling algorithm pending | R5 unconfigured campaign has typed setup and can save canonical shared slots | npm test and live `03-interview-setup.md`; no scheduling pass claimed |
-| R6 | Conflict detection API not done; conflicting drafts representable | R3 schema rejects duplicate and cross-campaign applications while allowing incomplete and conflicting drafts | npm test supports representability only |
-| R7 | Setup PUT refuses changes after persisted confirmation and protects referenced slots; confirmation API pending | R7 confirmed campaign setup stays readable but rejects even an identical write; R7 setup cannot remove a slot used only by a draft schedule | npm test with isolated draft/confirmed fixtures; real P11 confirmation and cross-owner locking remain pending |
+| R5 | `server/src/features/scheduling/model.mjs` and `repository.mjs` generate persisted qualified placements | R5 generate only shortlisted applications using qualified non-overlapping first available placements; R5 unplaceable shortlisted application remains unassigned with reason | Schedule checks below; fresh-seed 05 checker |
+| R6 | `server/src/features/scheduling/model.mjs` validates eligibility and identifies genuine applicant, interviewer and room overlaps | R6 validation detects applicant, room and interviewer overlaps and permits adjacent slots | Schedule checks below; validate is read-only, save persists the draft |
+| R7 | `server/src/features/scheduling/repository.mjs` confirms atomically under shared campaign lock; setup and review handlers enforce existing locks | R7 confirmation checks closure, review and assignments, persists interviews and locks mutations | Schedule checks below; campaign/submission locks await P06/P08 |
 | R8 | `server/src/features/interview-results/repository.mjs` uses the persisted clock, assigns one assessment per interview, edits decisions per application, and publishes notifications atomically | R8 assessment uses the persisted clock and one saved record across retries; R8 draft decisions belong to individual applications and do not publish or change screening; R8 publication is atomic across readiness refusals, duplicate requests and recipient-scoped notifications | `npm test` with isolated confirmed-state fixtures; live confirmation and Applicant-facing reads remain pending |
 | S1 | Login repository binds email; validation refuses operator objects/unknown inputs; future lists pending | S1 injection strings and operator objects cannot sign in or alter the account table | npm test; successful POST login followed by attack probes below |
 | S2 | env.mjs requires secret; HS256/signature/expiry controls; history audit completed within stated scope | S2 all five demo accounts receive correctly signed short-lived JWTs using actual time; S2 configuration accepts an explicit secret and refuses absent or blank JWT_SECRET | npm test; missing-secret command and audit below |
 | S3 | No CORS grant; relative Vite proxy retained | S3 real login succeeds without granting an attacker Origin wildcard or reflected access | Successful POST login with Origin: http://attacker.example |
 | S4 | Verified principal, role and owner helpers proven through harness HTTP; per-resource privacy not done | S4 JWT verification rejects tampered, unsigned, expired, wrong-key and wrong-algorithm tokens; S4 owner helper permits the verified owner and hides another applicants record | npm test; test-only protected routers, never production debug routes |
 | S5 | Protected CV read implemented; production upload validation/cleanup pending | S5 seed creates real synthetic PDF structures with exact private metadata; S4 CV reads return the exact PDF only to Executive, owner or confirmed assigned interviewer | From a fresh seed, Executive can GET `/api/applications/A01/cv`; non-owner Applicant receives 404. No S5 upload pass claimed |
+
+### Scheduling checks (R5–R7)
+
+Run from a freshly seeded server. Sign in as Executive for the requests below. For exact full response fields and independent prerequisites, run `node contract-check.mjs --repo . --only 05-schedule.md`; the current branch still lacks the unrelated APP-CLOSED prerequisite from P08.
+
+First PATCH /api/applications/A01/review and A02/review with {"status":"shortlisted"}. Then:
+
+```http
+POST /api/campaigns/CF-2026-01/schedule/generate
+Authorization: Bearer {{token:exec}}
+
+HTTP/1.1 200 OK
+```
+
+This assigns A01 at slot-0900 and A02 at slot-0920, using the qualified interviewer for each, R01 and no conflicts.
+
+```http
+POST /api/campaigns/CF-2026-01/schedule/validate
+Authorization: Bearer {{token:exec}}
+Content-Type: application/json
+
+{"assignments":[{"applicationId":"A01","interviewerId":"int-content","roomId":"R01","slotId":"slot-0900"},{"applicationId":"A02","interviewerId":"int-comms","roomId":"R02","slotId":"slot-0900"}]}
+
+HTTP/1.1 200 OK
+```
+
+Both rows are Conflict with APPLICANT_OVERLAP naming A01 and A02. The persisted draft remains unchanged. PUT the same assignment body to save the conflict. POST confirm returns 409 SCHEDULE_NOT_READY and both application IDs in fields. Resolve by PUT with A02 at slot-0920 instead; then POST confirm returns 200 with state confirmed. Another generate, validate, save or confirm returns 409 CAMPAIGN_LOCKED. PATCH review and PUT interview setup also refuse edits. For the complete test requests, see server/test/schedule-r5.test.mjs, schedule-r6.test.mjs and schedule-r7.test.mjs.
 
 Independently runnable foundation login check: stop the API, run seed, start it, then from root run:
 
@@ -192,7 +219,7 @@ POST /api/auth/login validates email/password, normalizes the email, queries wit
 
 Issued JWTs use HS256 and expire in **one hour**, using actual system time. Middleware verifies signature/algorithm/expiry and requires a known role, nonblank subject, integer issuance/expiry, no future issuance and lifetime <=24 hours. It rejects missing, malformed, unsigned, tampered, expired, wrong-key and wrong-algorithm tokens. There is no decode-only authentication or fallback key.
 
-The retained frontend uses its existing shared auth context backed by sessionStorage. This limits persistence to the tab/session and survives reload; it remains JavaScript-accessible and needs XSS discipline. No second session system was introduced. Sign-out clears the client state; it does not revoke an already issued token. Real-backend 401 messaging and all role/record frontend flows still require integration checks.
+The retained frontend uses its existing shared auth context backed by sessionStorage. This limits persistence to the tab/session and survives reload; it remains JavaScript-accessible and needs XSS discipline. No second session system was introduced. Sign-out clears the client state; it does not revoke an already issued token. Real-backend 401 messaging was verified in Chromium after JWT key rotation; the old session is cleared, a message is shown and successful sign-in returns to the requested route.
 
 ## 8. Product-owner decisions
 
@@ -200,7 +227,7 @@ No product-owner post/link has been supplied; none is invented. The current [API
 
 ## 9. Not done
 
-The 13 endpoints outside login, P07, P09 and P12, full R1–R8 and per-resource S1/S4/S5, production CV upload, frontend C1–C11 integration, expired-session UX and rebuilt client/dist are not completed. P12 has fixture-backed verification; final live `06`–`08` contract runs require P11 confirmation, and `08` requires Applicant-facing notification and result reads. No all-contract live pass or final score is claimed.
+Eight P06/P08/Applicant-facing endpoints, production upload, all-resource security and full C1–C11 integration remain incomplete. Scheduling now serves all five endpoints and creates real confirmed interviews. Fresh-seed 05 passed 9/10 (APP-CLOSED depends on missing P08); 06 and 07 passed 19/19 and 24/24. File 08 still requires Applicant-facing reads. The client build and expired-session browser check passed. See checks/pa4/MY-P10-P11-GREEN.md. No all-contract live pass or final score is claimed.
 
 Linux Node 22 slim and CPU/RAM/process caps, enforced external network blocking, full marking/submission packaging and deployment remain unverified. The temporary officially checksummed Windows Node 22 test tool is ignored and is not a server dependency or runtime download requirement.
 
