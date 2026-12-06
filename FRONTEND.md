@@ -104,3 +104,7 @@ No product-owner post is cited for the open wording and behavior questions. Reje
 - 2026-11-30: Step 5. Added route components InterviewSetupRoute, ApplicationReviewRoute, ResultsRoute, InterviewListRoute and InterviewDetailRoute in client/src/app/FeatureRoutes.jsx, and screen shells for C4, C7, C10 and C11 under client/src/features/. The routes are NOT registered in App.jsx yet (needs My's agreement), so /exec/campaigns/current/interview-setup, /applications, /exec/campaigns/current/results, /interviews and /interviews/:interviewId still show the placeholder panel. Why: step 5 plumbing; screen content is steps 6 to 9.
 
 - 2026-12-06: Replaced outdated setup and integration status with the actual PA3 run instructions, routes, verification evidence, and known limits. Kept the current contract target separate from the PA3 mock baseline.
+
+## PA4 — scheduling and expired sessions (2026-12-07)
+
+The Express scheduling endpoints persist drafts and confirmed interviews. Shared authenticated requests, including protected CV reads, invalidate a rejected session and navigate to sign-in with a message; re-sign-in safely restores the requested allowed route. The rebuilt preview was tested with a real Express restart and a different JWT signing secret. The current-campaign endpoint from P06 is still required for the full schedule screen walkthrough. See [verification](checks/pa4/MY-P10-P11-GREEN.md).

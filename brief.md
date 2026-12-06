@@ -140,3 +140,9 @@ do not write the handoff yet.
 Scope: Test and implement P12 using isolated confirmation fixtures; defer the handoff.
 
 Outcome: Committed the four RED tests as `9dc8147` before implementing the six Express routes. The implementation reads stored interviews, uses the persisted workflow clock, and publishes results and notifications in one transaction. All 43 server tests passed, including the unchanged checkpoint tests. This verifies the fixture-backed flow; live confirmation and Applicant-facing reads still require integration.
+
+## 2026-12-07 — Implement My's assigned PA4 work
+
+Tool: ChatGPT (Codex). Actual request, translated into English: complete all tasks assigned to My. The user clarified that deliverables must be files and patches with instructions for manual commits and push.
+
+Scope: R5/R6/R7 scheduling, five Express routes using the existing PostgreSQL foundation, real HTTP tests first, client JWT 401 handling and verification. Preserve the existing contracts, seeds and tests. Use separate test and implementation checkpoints; run npm test and the fresh-seed resource checker, and verify the production preview.

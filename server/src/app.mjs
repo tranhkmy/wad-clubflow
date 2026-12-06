@@ -4,6 +4,7 @@ import { createDatabase } from './db/database.mjs';
 import { createAuthRouter } from './features/auth/router.mjs';
 import { createInterviewSetupRouter } from './features/interview-setup/router.mjs';
 import { createApplicationReviewRouter } from './features/application-review/router.mjs';
+import { createSchedulingRouter } from './features/scheduling/router.mjs';
 import { createInterviewResultsRouter } from './features/interview-results/router.mjs';
 
 // The listener uses the production namespace and never supplies configureRoutes.
@@ -18,6 +19,7 @@ export function createApp({ config, database, schemaName = 'clubflow', configure
   app.use(express.json({ limit: '100kb', strict: true }));
   app.use('/api/auth', createAuthRouter({ config, database: app.locals.database, schemaName }));
   app.use('/api/campaigns', createInterviewSetupRouter({ config, database: app.locals.database, schemaName }));
+  app.use('/api/campaigns', createSchedulingRouter({ config, database: app.locals.database, schemaName }));
   app.use('/api', createApplicationReviewRouter({ config, database: app.locals.database, schemaName }));
   app.use('/api', createInterviewResultsRouter({ config, database: app.locals.database, schemaName }));
 
