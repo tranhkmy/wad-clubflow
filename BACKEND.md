@@ -1,6 +1,6 @@
 # ClubFlow — PA4 Backend Foundation
 
-Status, December 6, 2026: P00–P05 foundation implemented and verified locally. The only production endpoint is POST /api/auth/login. The remaining 26 contracted endpoints and full PA4 integration are not implemented. Foundation source accompanies this checkout; the four authorized test checkpoints are recorded below. Consult actual Git history and the remote branch for publication state.
+Status, December 6, 2026: P00–P05 foundation and P07 interview setup/slots are implemented and verified locally. The Express app serves login, Executive interview setup GET/PUT, and Applicant interview slots GET. The remaining 23 contracted endpoints and full PA4 integration are pending. See [P07 evidence](checks/pa4/TIEN-P07-GREEN.md) for the scope of verification; consult Git history for publication state.
 
 ## 1. Team
 
@@ -139,9 +139,9 @@ All rows distinguish foundation support from complete rule enforcement. Run npm 
 | R2 | Submission validation/storage API not done | None for R2 | Deferred; do not treat JSON parsing as upload validation |
 | R3 | UNIQUE application constraint in migration 001; duplicate HTTP behavior not done | R3 schema rejects duplicate and cross-campaign applications while allowing incomplete and conflicting drafts | npm test; future duplicate POST must prove 409/A01 |
 | R4 | Review API/private projection not done | None for R4 | Deferred |
-| R5 | Scheduling algorithm not done | None for R5 | Deferred; seeded setup is supporting data |
+| R5 | `server/src/features/interview-setup/repository.mjs` provides persisted campaign slots and availability; scheduling algorithm pending | R5 unconfigured campaign has typed setup and can save canonical shared slots | npm test and live `03-interview-setup.md`; no scheduling pass claimed |
 | R6 | Conflict detection API not done; conflicting drafts representable | R3 schema rejects duplicate and cross-campaign applications while allowing incomplete and conflicting drafts | npm test supports representability only |
-| R7 | Confirmation/lock API not done; ordinary startup persistence verified | R7 ordinary listener restart preserves controlled persisted data, workflow clock and PDF bytes | npm test supports persistence only |
+| R7 | Setup PUT refuses changes after persisted confirmation and protects referenced slots; confirmation API pending | R7 confirmed campaign setup stays readable but rejects even an identical write; R7 setup cannot remove a slot used only by a draft schedule | npm test with isolated draft/confirmed fixtures; real P11 confirmation and cross-owner locking remain pending |
 | R8 | Assessment/results APIs not done; relational/uniqueness schema present | None for HTTP R8 | Deferred |
 | S1 | Login repository binds email; validation refuses operator objects/unknown inputs; future lists pending | S1 injection strings and operator objects cannot sign in or alter the account table | npm test; successful POST login followed by attack probes below |
 | S2 | env.mjs requires secret; HS256/signature/expiry controls; history audit completed within stated scope | S2 all five demo accounts receive correctly signed short-lived JWTs using actual time; S2 configuration accepts an explicit secret and refuses absent or blank JWT_SECRET | npm test; missing-secret command and audit below |
@@ -200,7 +200,7 @@ No product-owner post/link has been supplied; none is invented. The current [API
 
 ## 9. Not done
 
-The 26 non-login endpoints, full R1–R8 and per-resource S1/S4/S5, production CV write/read, frontend C1–C11 integration, expired-session UX and rebuilt client/dist are not completed. No all-contract live PASS, private-note/CV privacy PASS or final score is claimed.
+The 23 endpoints outside login and P07, full R1–R8 and per-resource S1/S4/S5, production CV write/read, frontend C1–C11 integration, expired-session UX and rebuilt client/dist are not completed. No all-contract live PASS, private-note/CV privacy PASS or final score is claimed.
 
 Linux Node 22 slim and CPU/RAM/process caps, enforced external network blocking, full marking/submission packaging and deployment remain unverified. The temporary officially checksummed Windows Node 22 test tool is ignored and is not a server dependency or runtime download requirement.
 
