@@ -91,3 +91,25 @@ The execution request authorizes foundation work under those checkpoints. It doe
 Revise the entire brief into polished, consistent English. Replace conversational phrasing and mixed-language quotations in the main document with faithful, well-structured restatements that communicate the purpose, scope and reasoning behind each request.
 
 Maintain the original chronology, technical requirements, approvals and limits of authorization. Strengthen clarity and flow without embellishing the user's intent or inventing decisions, contributions or completed work. Preserve the source wording separately and identify the main brief as an edited English account.
+
+## December 7, 2026 — Continue Thuý's domain work after the published foundation
+
+Tool: Codex. [Original request wording](checks/pa4/THUY-DOMAIN-REQUEST-2026-12-07.txt), with chat escaping and indentation normalized.
+
+Continue Thuý's remaining PA4 responsibilities using the published shared foundation. This new request authorizes domain work beyond P00–P05: P06 campaign reads, drafts and publication; P08 submissions, protected upload writes and own applications; Thuý's mutation locks, own interview/result projections and notification reads in P11/P12; and coordinated integration, rehearsal and documentation in P13–P15 when their prerequisites are ready.
+
+Preserve My's scheduling/confirmation and shared frontend ownership, and Tiến's setup, review/private notes, CV read, assessment and Executive results ownership. Coordinate shared interfaces rather than introducing duplicate handlers, auth or session systems. Any multipart dependency remains subject to a genuine decision before installation.
+
+Begin with P06 REVIEW, then progress through the prescribed test-first and commit checkpoints. Include successful HTTP controls in refusal tests, preserve the contract/seed and original assertions, and distinguish feature/setup failures from meaningful rule/security evidence. A contract correction requires explicit authorization; missing endpoints alone cannot establish a security RED.
+
+Record only actual new domain requests and checks in polished English. The earlier setup/foundation conversation remains excluded; no future step may be represented as completed history. Preserve PostgreSQL 17, Node 22, offline runtime, npm ci --ignore-scripts, relative /api and the existing client session.
+
+This request does not authorize commits, amendments, pushes, PRs, P16/PA5 work, packaging or submission. The first execution slice prepares the P06 HTTP test checkpoint before implementation; [the checkpoint report](checks/pa4/THUY-P06-CAMPAIGNS-CHECKPOINT.md) records its actual results and remaining dependencies.
+
+### December 7 ? Approve the P06 test checkpoint and P08 upload parser
+
+Editorial restatement: Authorize a focused commit containing only the reviewed campaign HTTP tests and frozen contract oracle, then continue P06 implementation under the existing domain mandate. Approve busboy as the multipart parser for the forthcoming P08 upload work, subject to version review and installation without lifecycle scripts. This approval does not extend to implementation commits, publication, or another member's domain. Original replies: ?ok? and ???ng ? d?ng busboy?.
+
+Outcome: Test checkpoint e40ab40 precedes the locally verified campaign implementation; [P06 evidence and limits](checks/pa4/THUY-P06-CAMPAIGNS-GREEN.md). Multipart installation and the P08 implementation remain pending their test checkpoint.
+
+P08 preparation: The approved parser choice has been reviewed against its published metadata. Thirteen submission/ownership/cleanup tests and a frozen contract oracle are ready for the next explicit test-commit checkpoint; [review and limitations](checks/pa4/THUY-P08-SUBMISSION-CHECKPOINT.md). The CV interface remains a coordination proposal for Ti?n, and no P08 implementation or teammate approval is claimed.

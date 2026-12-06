@@ -1,0 +1,351 @@
+Date: 2026-12-07 Asia/Saigon
+COMMAND: node --env-file-if-exists=.env --env-file-if-exists=.env.test --test test/campaigns.test.mjs
+TAP version 13
+# Subtest: R1 public and Executive reads match the contract without private data
+not ok 1 - R1 public and Executive reads match the contract without private data
+  ---
+  duration_ms: 3347.2507
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\campaigns.test.mjs:86:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/campaigns.test.mjs:89:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: R1 incomplete publication returns exact field errors and preserves the saved draft
+not ok 2 - R1 incomplete publication returns exact field errors and preserves the saved draft
+  ---
+  duration_ms: 3147.8024
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\campaigns.test.mjs:100:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    a permitted campaign read must succeed before negative probes
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    allowedRead (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/campaigns.test.mjs:60:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/campaigns.test.mjs:102:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R1 saving and publishing changes public visibility while preserving existing references
+not ok 3 - R1 saving and publishing changes public visibility while preserving existing references
+  ---
+  duration_ms: 4179.4349
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\campaigns.test.mjs:114:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    a permitted campaign read must succeed before negative probes
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    allowedRead (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/campaigns.test.mjs:60:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/campaigns.test.mjs:116:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R1 all missing publication fields are reported while an incomplete draft remains editable
+not ok 4 - R1 all missing publication fields are reported while an incomplete draft remains editable
+  ---
+  duration_ms: 2646.8247
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\campaigns.test.mjs:131:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    a permitted campaign read must succeed before negative probes
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    allowedRead (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/campaigns.test.mjs:60:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/campaigns.test.mjs:133:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R1 invalid dates and quota types are refused at save without modifying the last draft
+not ok 5 - R1 invalid dates and quota types are refused at save without modifying the last draft
+  ---
+  duration_ms: 1984.1252
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\campaigns.test.mjs:152:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    a permitted campaign read must succeed before negative probes
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    allowedRead (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/campaigns.test.mjs:60:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/campaigns.test.mjs:154:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R1 draft saves validate required keys identity and unknown or duplicate fields atomically
+not ok 6 - R1 draft saves validate required keys identity and unknown or duplicate fields atomically
+  ---
+  duration_ms: 1312.8884
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\campaigns.test.mjs:172:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    a permitted campaign read must succeed before negative probes
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    allowedRead (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/campaigns.test.mjs:60:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/campaigns.test.mjs:174:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R1 new department and position IDs are server generated stable and preserve seeded applications
+not ok 7 - R1 new department and position IDs are server generated stable and preserve seeded applications
+  ---
+  duration_ms: 1390.316
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\campaigns.test.mjs:203:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    a permitted campaign read must succeed before negative probes
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    allowedRead (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/campaigns.test.mjs:60:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/campaigns.test.mjs:205:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R1 a no-campaign initial fixture supports 201 creation then stable 200 draft updates
+not ok 8 - R1 a no-campaign initial fixture supports 201 creation then stable 200 draft updates
+  ---
+  duration_ms: 1447.3296
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\campaigns.test.mjs:226:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'Resource not found.'
+    - 'Campaign not found.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Campaign not found.'
+  actual: 'Resource not found.'
+  operator: 'strictEqual'
+  stack: |-
+    error (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/campaigns.test.mjs:44:10)
+    missing (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/campaigns.test.mjs:55:3)
+    TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/campaigns.test.mjs:231:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: S4 campaign administration refuses absent invalid and wrong-role tokens after allowed controls
+not ok 9 - S4 campaign administration refuses absent invalid and wrong-role tokens after allowed controls
+  ---
+  duration_ms: 1477.2995
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\campaigns.test.mjs:260:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    a permitted campaign read must succeed before negative probes
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    allowedRead (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/campaigns.test.mjs:60:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/campaigns.test.mjs:262:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: S1 unsupported campaign query input and injection IDs cannot leak or mutate data
+not ok 10 - S1 unsupported campaign query input and injection IDs cannot leak or mutate data
+  ---
+  duration_ms: 1267.4679
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\campaigns.test.mjs:291:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/campaigns.test.mjs:293:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R1 malformed JSON and unexpected publication body cannot replace the saved draft
+not ok 11 - R1 malformed JSON and unexpected publication body cannot replace the saved draft
+  ---
+  duration_ms: 1478.3608
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\campaigns.test.mjs:311:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    a permitted campaign read must succeed before negative probes
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    allowedRead (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/campaigns.test.mjs:60:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/campaigns.test.mjs:313:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R1 unknown campaign reads and publication use the same generic 404 after success
+not ok 12 - R1 unknown campaign reads and publication use the same generic 404 after success
+  ---
+  duration_ms: 2251.1563
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\campaigns.test.mjs:322:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    a permitted campaign read must succeed before negative probes
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    allowedRead (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/campaigns.test.mjs:60:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/campaigns.test.mjs:324:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R1 persisted closure and clock remain authoritative when an unconfirmed campaign is edited
+not ok 13 - R1 persisted closure and clock remain authoritative when an unconfirmed campaign is edited
+  ---
+  duration_ms: 1834.8957
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\campaigns.test.mjs:332:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    a permitted campaign read must succeed before negative probes
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    allowedRead (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/campaigns.test.mjs:60:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/campaigns.test.mjs:334:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R7 prepared confirmed-state fixture keeps campaign reads available and refuses both mutations
+not ok 14 - R7 prepared confirmed-state fixture keeps campaign reads available and refuses both mutations
+  ---
+  duration_ms: 1772.4346
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\server\\test\\campaigns.test.mjs:353:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    a permitted campaign read must succeed before negative probes
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    allowedRead (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/campaigns.test.mjs:60:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/server/test/campaigns.test.mjs:355:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 0
+# fail 14
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 30530.7661
+
+EXIT: 1

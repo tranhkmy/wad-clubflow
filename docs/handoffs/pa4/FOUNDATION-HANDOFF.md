@@ -2,6 +2,8 @@
 
 Prepared December 6, 2026 for My and Tiến. P00–P05 foundation is implemented and locally verified. **Foundation source accompanies this checkout.** The user authorized publication of the required preparation and implementation groups, excluding the local personal execution prompt. Consult actual Git history for source commits and the remote branch for publication state; no placeholder implementation hash is claimed.
 
+December 7 continuation: P06 adds four campaign endpoints locally after test checkpoint e40ab40. This handoff retains the historical P00?P05 inventory below; use [BACKEND.md](../../../BACKEND.md) and [P06 verification](../../../checks/pa4/THUY-P06-CAMPAIGNS-GREEN.md) for current status. Migration 002 and an explicit disposable-demo reseed are required for the new source; implementation is not committed/pushed.
+
 ## 1. What is ready
 
 Express/ESM bootstrap; one configuration module; PostgreSQL pool/transactions; migration 001; repeatable seed and private synthetic CV files; POST /api/auth/login; signed JWT verification; role/owner helpers; common errors/login validation; isolated real HTTP/DB test harnesses.

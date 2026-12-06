@@ -1,0 +1,88 @@
+Original user request — domain continuation, recorded December 7, 2026.
+Chat line-continuation slashes, escaped list markers and HTML indentation were normalized for readability; the wording below is preserved.
+
+I am Thuy
+
+Continue my remaining PA4 work using the published shared backend foundation.
+This is a new implementation request authorizing my domain work after P00–P05.
+The previous stop-before-P06 boundary applied to the completed foundation task.
+
+Read:
+- AGENTS.md
+- docs/planning/PA4-PLAN-PROMPT.md
+- docs/handoffs/pa4/FOUNDATION-HANDOFF.md
+- BACKEND.md and FRONTEND.md
+- The supplied PA4 rubric and final project brief
+- Current docs/api/ resources and contract-check-README.md
+- Current checks/pa4/ evidence and its limitations
+
+Inspect Git status, history and relevant diffs first. Preserve existing work.
+Reuse the implemented app factory, config, database/transaction helpers,
+schema/seed, JWT authentication, principal, errors and test infrastructure.
+
+My authorized scope:
+
+1. P06 — Campaigns:
+   Implement current/public and Executive campaign reads, draft save and
+   publication. Prove R1 with valid publication and invalid publication that
+   returns field errors while preserving the draft.
+
+2. P08 — Submission, upload and own applications:
+   Implement application submission and owner-only list/detail reads.
+   Prove R2/R3/S5, including validation, PDF signature/size, generated private
+   storage keys, rejection cleanup, duplicate 409 with A01, independent A04,
+   concurrency and the documented closed/locked precedence.
+   Agree any new multipart dependency before installation.
+   Coordinate the CV write/read interface with Tiến.
+
+3. My portions of P11/P12:
+   Enforce confirmation locks in my mutations.
+   Return only the caller's confirmed interview and published result.
+   Implement GET /api/notifications/mine.
+   Coordinate publication/notification data with Tiến; do not duplicate
+   Tiến's publication writer or expose unpublished decisions/private notes.
+
+4. P13–P15 when dependencies are ready:
+   Integrate my campaign/applicant screens with Express.
+   Coordinate shared frontend auth/API/router changes with My.
+   Lead integration, marking rehearsal and evidence/documentation review.
+   Rebuild client/dist after integration and verify the applicable flows.
+
+Ownership boundaries:
+- My owns scheduling/confirmation and inherited shared frontend files.
+- Tiến owns setup, screening/private notes, protected CV reads, assessments
+  and Executive results.
+- Do not silently implement or reassign their domains.
+- Continue independent work while reporting genuine dependency blockers.
+- Stop before P16/PA5. Packaging/submission requires a separate request.
+
+Execution:
+Start with P06 in REVIEW mode, then follow the required RED/checkpoint/GREEN
+cycle for each coherent unit. Write and run tests before implementation,
+include successful controls, and obtain explicit authorization for the
+required test commit before writing that unit's implementation.
+
+Do not weaken tests, contracts or seed to obtain a pass. Missing endpoints
+or imports alone are not meaningful security RED. Any genuine contract
+correction requires explicit authorization and its documented checkpoint.
+
+Preserve PostgreSQL 17, Node 22 compatibility, offline runtime and
+npm ci --ignore-scripts. Reuse relative /api and the existing client session.
+Do not alter the mock to conceal backend failures.
+
+Run the supplied checker only for implemented scope, using fresh seed per
+contract file/check. Create prerequisites through the API and distinguish
+partial coverage from a complete resource or milestone PASS.
+
+Record actual new domain requests and checks in polished English using
+the existing brief/AI-log formats. Do not backfill the previously excluded
+setup/foundation conversation or record future plans as completed work.
+
+At each checkpoint report:
+- Scope and changed files
+- Actual commands/results
+- Original-test diff review
+- Remaining dependencies
+- Exact next action
+
+Do not commit, amend, push or create a PR without explicit authorization.

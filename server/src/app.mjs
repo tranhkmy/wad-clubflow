@@ -1,4 +1,5 @@
 import express from 'express';
+import { createCampaignRouter } from './features/campaigns/router.mjs';
 import { errorHandler, notFound } from './shared/errors.mjs';
 import { createDatabase } from './db/database.mjs';
 import { createAuthRouter } from './features/auth/router.mjs';
@@ -14,6 +15,8 @@ export function createApp({ config, database, schemaName = 'clubflow', configure
   app.locals.ownsDatabase = !database;
   app.use(express.json({ limit: '100kb', strict: true }));
   app.use('/api/auth', createAuthRouter({ config, database: app.locals.database, schemaName }));
+
+  app.use('/api/campaigns', createCampaignRouter({ config, database: app.locals.database, schemaName }));
 
   if (configureRoutes) configureRoutes(app);
 

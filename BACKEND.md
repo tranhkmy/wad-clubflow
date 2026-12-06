@@ -1,13 +1,13 @@
 # ClubFlow — PA4 Backend Foundation
 
-Status, December 6, 2026: P00–P05 foundation implemented and verified locally. The only production endpoint is POST /api/auth/login. The remaining 26 contracted endpoints and full PA4 integration are not implemented. Foundation source accompanies this checkout; the four authorized test checkpoints are recorded below. Consult actual Git history and the remote branch for publication state.
+Status, December 7, 2026: the published P00?P05 foundation is extended locally with P06 campaigns. Five production endpoints now exist: login, current/public campaign read, Executive campaign read, draft save and publication. The remaining 22 endpoints and full PA4 integration are pending. P06 tests are committed at e40ab40; its implementation is uncommitted and has not been pushed. See [P06 verification](checks/pa4/THUY-P06-CAMPAIGNS-GREEN.md).
 
 ## 1. Team
 
 | Member | Student ID | Responsibility |
 |---|---|---|
 | Trần Hoàng Khánh My | 24127086 | Scheduling/confirmation; inherited shared frontend/auth/API/router ownership |
-| Nguyễn Trần Phương Thuý | 24127248 | Shared backend, schema/seed/auth/tests and integration lead; campaign/applicant domains later |
+| Nguyễn Trần Phương Thuý | 24127248 | Shared backend, schema/seed/auth/tests and integration lead; campaigns; applicant domains next |
 | Nguyễn Hoàng Tiến | 24127308 | Interview setup, review/private notes/CV read, assessments and Executive results |
 
 This is the user's allocation, not a claim of separate teammate approval or personal contributions. See [the plan](docs/planning/PA4-PLAN-PROMPT.md) and [foundation handoff](docs/handoffs/pa4/FOUNDATION-HANDOFF.md).
@@ -58,6 +58,7 @@ Pinned dependencies: Express 5.3.0, pg 8.23.1, jsonwebtoken 9.0.3. Password hash
 | src/shared/passwords.mjs | hashPassword, verifyPassword; salted scrypt format and constant-time hash comparison |
 | src/features/auth/repository.mjs | createAuthRepository(database,{schemaName}); findUserByEmail with bound SQL |
 | src/features/auth/router.mjs | createAuthRouter({config,database,schemaName}); POST /login mounted at /api/auth |
+| src/features/campaigns/{router,repository,validation}.mjs | Four campaign endpoints; typed nested validation, public/draft visibility, atomic publication, stable IDs/order and confirmation guard |
 | src/middleware/auth.mjs | authenticate(config), requireRole(...roles), assertOwner(principal,ownerId,notFoundMessage) |
 | db/seed.mjs | seedDatabase(config,{schemaName='clubflow'}); npm run seed entry point |
 | db/synthetic-pdf.mjs | syntheticPdf(applicationId); valid 1,024-byte synthetic fixture |
@@ -89,7 +90,7 @@ These are public course/demo credentials; the database stores salted hashes only
 
 ## 4. Data model and seed
 
-The app owns the clubflow PostgreSQL schema. Migration db/migrations/001-foundation.sql is applied once and recorded in schema_migrations(version,applied_at). Thuý owns migration ordering; later owners coordinate new migrations rather than editing a released migration or introducing separate schemas/auth systems.
+The app owns the clubflow PostgreSQL schema. Migrations db/migrations/001-foundation.sql and 002-campaign-order.sql are applied once by the explicit seed command and recorded in schema_migrations(version,applied_at). Migration 002 adds persisted department/position ordering without editing released 001. Upgrading this local disposable checkout requires npm run seed before startup; that command resets demo data. Startup never migrates or resets data. A separate non-reset upgrade command is not supplied yet. Thuý owns migration ordering; later owners coordinate new migrations rather than editing a released migration or introducing separate schemas/auth systems.
 
 | Tables | Main fields and relationships |
 |---|---|
@@ -135,7 +136,7 @@ All rows distinguish foundation support from complete rule enforcement. Run npm 
 
 | ID | Enforcement/status | Exact test evidence | Current reproducible check |
 |---|---|---|---|
-| R1 | Publication API not done; draft schema/seed support only | R1 seed derives the fixture calendar from APP_TODAY rather than fixed dates | npm test; no production publication check yet |
+| R1 | src/features/campaigns/{router,repository,validation}.mjs | R1 incomplete publication returns exact field errors and preserves the saved draft; valid publication control | npm test; fresh-seed 02 checker 9/9 strict values |
 | R2 | Submission validation/storage API not done | None for R2 | Deferred; do not treat JSON parsing as upload validation |
 | R3 | UNIQUE application constraint in migration 001; duplicate HTTP behavior not done | R3 schema rejects duplicate and cross-campaign applications while allowing incomplete and conflicting drafts | npm test; future duplicate POST must prove 409/A01 |
 | R4 | Review API/private projection not done | None for R4 | Deferred |
@@ -207,3 +208,5 @@ Linux Node 22 slim and CPU/RAM/process caps, enforced external network blocking,
 BACKEND's foundation evidence is current. Earlier preparation/static/mock reports remain historical. Root brief/AI log were left unchanged for this exchange at the user's request; a complete submission log must be reviewed separately. Old AI-log content remains archived by explicit user choice, differing from the rubric's earlier-entries-above wording. Self-assessment remains unscored.
 
 See [handoff](docs/handoffs/pa4/FOUNDATION-HANDOFF.md) and [acceptance/commit review](checks/pa4/FOUNDATION-ACCEPTANCE.md). The user authorized separate preparation/implementation commits and publication of the current branch, excluding the personal foundation prompt. Actual publication is confirmed against the remote after push; no placeholder hash or fabricated success is claimed.
+
+P06 evidence: [39/39 full suite](checks/pa4/thuy-p06-green.txt), [clean offline install](checks/pa4/thuy-p06-clean-install.txt), [39/39 clean-copy tests](checks/pa4/thuy-p06-clean-tests.txt), [strict fresh-seed campaigns checker](checks/pa4/thuy-p06-live-campaigns.txt). Campaign S1/S4 and prepared confirmation guards pass with allowed controls; full confirmation through My's API is deferred. Initial route-absence failures remain feature failures, not semantic security RED evidence. Busboy was approved for P08 on December 7; it is not installed.

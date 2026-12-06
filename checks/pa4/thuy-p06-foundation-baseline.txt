@@ -1,0 +1,164 @@
+Date: 2026-12-07 Asia/Saigon
+Original 25 foundation tests only; Node22.23.5; no campaign implementation.
+TAP version 13
+# Subtest: S2 all five demo accounts receive correctly signed short-lived JWTs using actual time
+ok 1 - S2 all five demo accounts receive correctly signed short-lived JWTs using actual time
+  ---
+  duration_ms: 7018.3276
+  type: 'test'
+  ...
+# Subtest: S1 unknown-account and wrong-password refusals are identical after a successful login
+ok 2 - S1 unknown-account and wrong-password refusals are identical after a successful login
+  ---
+  duration_ms: 800.0008
+  type: 'test'
+  ...
+# Subtest: S1 injection strings and operator objects cannot sign in or alter the account table
+ok 3 - S1 injection strings and operator objects cannot sign in or alter the account table
+  ---
+  duration_ms: 1054.1107
+  type: 'test'
+  ...
+# Subtest: S1 login validates body fields and rejects caller-selected roles, identity and query input
+ok 4 - S1 login validates body fields and rejects caller-selected roles, identity and query input
+  ---
+  duration_ms: 348.6299
+  type: 'test'
+  ...
+# Subtest: S1 login returns contract field errors for malformed JSON without losing the allowed control
+ok 5 - S1 login returns contract field errors for malformed JSON without losing the allowed control
+  ---
+  duration_ms: 322.2315
+  type: 'test'
+  ...
+# Subtest: S3 real login succeeds without granting an attacker Origin wildcard or reflected access
+ok 6 - S3 real login succeeds without granting an attacker Origin wildcard or reflected access
+  ---
+  duration_ms: 406.477
+  type: 'test'
+  ...
+# Subtest: S1 DB helper preserves bound HTTP input including injection strings without changing tables
+ok 7 - S1 DB helper preserves bound HTTP input including injection strings without changing tables
+  ---
+  duration_ms: 4231.805
+  type: 'test'
+  ...
+# Subtest: S1 transaction helper commits successful writes and rolls back failed writes
+ok 8 - S1 transaction helper commits successful writes and rolls back failed writes
+  ---
+  duration_ms: 47.0199
+  type: 'test'
+  ...
+# Subtest: S1 SQL refusal rolls back and releases the sole connection for a subsequent permitted HTTP request
+ok 9 - S1 SQL refusal rolls back and releases the sole connection for a subsequent permitted HTTP request
+  ---
+  duration_ms: 43.4977
+  type: 'test'
+  ...
+# Subtest: S2 configuration accepts an explicit secret and refuses absent or blank JWT_SECRET
+ok 10 - S2 configuration accepts an explicit secret and refuses absent or blank JWT_SECRET
+  ---
+  duration_ms: 3095.701
+  type: 'test'
+  ...
+# Subtest: S1 foundation parses valid JSON and returns field errors for malformed JSON
+ok 11 - S1 foundation parses valid JSON and returns field errors for malformed JSON
+  ---
+  duration_ms: 1216.9679
+  type: 'test'
+  ...
+# Subtest: S2 HTTP errors hide internal diagnostics and use the contract envelope
+ok 12 - S2 HTTP errors hide internal diagnostics and use the contract envelope
+  ---
+  duration_ms: 518.7343
+  type: 'test'
+  ...
+# Subtest: S3 attacker Origin receives no wildcard or reflected CORS permission on a successful request
+ok 13 - S3 attacker Origin receives no wildcard or reflected CORS permission on a successful request
+  ---
+  duration_ms: 490.0646
+  type: 'test'
+  ...
+# Subtest: S4 auth middleware permits a verified principal and rejects absent or malformed bearer tokens
+ok 14 - S4 auth middleware permits a verified principal and rejects absent or malformed bearer tokens
+  ---
+  duration_ms: 6590.9722
+  type: 'test'
+  ...
+# Subtest: S4 JWT verification rejects tampered, unsigned, expired, wrong-key and wrong-algorithm tokens
+ok 15 - S4 JWT verification rejects tampered, unsigned, expired, wrong-key and wrong-algorithm tokens
+  ---
+  duration_ms: 581.235
+  type: 'test'
+  ...
+# Subtest: S4 JWT middleware rejects missing expiry, excessive lifetime, future issuance and unknown roles
+ok 16 - S4 JWT middleware rejects missing expiry, excessive lifetime, future issuance and unknown roles
+  ---
+  duration_ms: 275.3619
+  type: 'test'
+  ...
+# Subtest: S4 role middleware refuses applicants and interviewers despite caller-selected role query
+ok 17 - S4 role middleware refuses applicants and interviewers despite caller-selected role query
+  ---
+  duration_ms: 825.2941
+  type: 'test'
+  ...
+# Subtest: S4 owner helper permits the verified owner and hides another applicants record
+ok 18 - S4 owner helper permits the verified owner and hides another applicants record
+  ---
+  duration_ms: 583.614
+  type: 'test'
+  ...
+# Subtest: S4 app without harness injection exposes no protected test routes
+ok 19 - S4 app without harness injection exposes no protected test routes
+  ---
+  duration_ms: 243.4083
+  type: 'test'
+  ...
+# Subtest: R3 seed creates five hash-only accounts, independent A01-A03 and complete initial references
+ok 20 - R3 seed creates five hash-only accounts, independent A01-A03 and complete initial references
+  ---
+  duration_ms: 6808.304
+  type: 'test'
+  ...
+# Subtest: S5 seed creates real synthetic PDF structures with exact private metadata
+ok 21 - S5 seed creates real synthetic PDF structures with exact private metadata
+  ---
+  duration_ms: 13.1362
+  type: 'test'
+  ...
+# Subtest: R3 repeated seed removes A04 and stale app files, restores missing PDFs and preserves unrelated files
+ok 22 - R3 repeated seed removes A04 and stale app files, restores missing PDFs and preserves unrelated files
+  ---
+  duration_ms: 7898.8874
+  type: 'test'
+  ...
+# Subtest: R7 ordinary listener restart preserves controlled persisted data, workflow clock and PDF bytes
+ok 23 - R7 ordinary listener restart preserves controlled persisted data, workflow clock and PDF bytes
+  ---
+  duration_ms: 453.3268
+  type: 'test'
+  ...
+# Subtest: R3 schema rejects duplicate and cross-campaign applications while allowing incomplete and conflicting drafts
+ok 24 - R3 schema rejects duplicate and cross-campaign applications while allowing incomplete and conflicting drafts
+  ---
+  duration_ms: 368.1697
+  type: 'test'
+  ...
+# Subtest: R1 seed derives the fixture calendar from APP_TODAY rather than fixed dates
+ok 25 - R1 seed derives the fixture calendar from APP_TODAY rather than fixed dates
+  ---
+  duration_ms: 1637.9183
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 20988.6146
+
+EXIT: 0
