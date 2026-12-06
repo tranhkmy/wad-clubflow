@@ -25,7 +25,7 @@ export async function parseSubmission(req) {
    stream.on('error',fail);
    stream.on('end',()=>{
     if(length>MAX_CV_BYTES || stream.truncated)errors.cv='Upload a PDF no larger than 5 MB.';
-    if(key==='cv')file={name:info.filename??'',mime:info.mimeType,bytes:Buffer.concat(chunks)};
+    if(key==='cv')file={name:(info.filename || 'CV.pdf').replace(/[\x00-\x1f\x7f]/g,'_'),mime:'application/pdf',bytes:Buffer.concat(chunks)};
    });
   });
   parser.on('filesLimit',()=>{errors.cv='Upload exactly one PDF.';});
@@ -38,7 +38,7 @@ export async function parseSubmission(req) {
  if(fields.motivation?.trim().split(/\s+/).length>300)errors.motivation='Use at most 300 words.';
  let slots;try{slots=JSON.parse(fields.availabilitySlotIds);}catch{errors.availabilitySlotIds='Select available campaign slots.';}
  if(!Array.isArray(slots)||!slots.length||slots.some(s=>typeof s!=='string'||!s.trim()||s.includes('\0'))||new Set(slots).size!==slots.length)errors.availabilitySlotIds='Select unique campaign slots.';
- if(!errors.cv && (!file || !file.name.toLowerCase().endsWith('.pdf') || file.mime!=='application/pdf' || file.bytes.length<5 || file.bytes.subarray(0,5).toString()!=='%PDF-'))errors.cv='Upload a PDF no larger than 5 MB.';
+ if(!errors.cv && (!file || file.bytes.length<5 || file.bytes.subarray(0,5).toString()!=='%PDF-'))errors.cv='Upload a PDF no larger than 5 MB.';
  if(Object.keys(errors).length)throw validationError(errors);
  return {...fields,slots,file};
 }

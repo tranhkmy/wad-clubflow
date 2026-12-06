@@ -1,4 +1,5 @@
 import express from 'express';
+import { rejectNulJson } from './shared/validation.mjs';
 import { createApplicationRouter } from './features/applications/router.mjs';
 import { createCampaignRouter } from './features/campaigns/router.mjs';
 import { errorHandler, notFound } from './shared/errors.mjs';
@@ -19,6 +20,7 @@ export function createApp({ config, database, schemaName = 'clubflow', configure
   app.locals.database = database ?? createDatabase(config);
   app.locals.ownsDatabase = !database;
   app.use(express.json({ limit: '100kb', strict: true }));
+  app.use(rejectNulJson);
   app.use('/api/auth', createAuthRouter({ config, database: app.locals.database, schemaName }));
   app.use('/api/campaigns', createInterviewSetupRouter({ config, database: app.locals.database, schemaName }));
   app.use('/api/campaigns', createSchedulingRouter({ config, database: app.locals.database, schemaName }));
