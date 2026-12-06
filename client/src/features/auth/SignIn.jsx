@@ -5,7 +5,7 @@ import { homes, useAuth } from './auth.jsx'
 import { allowedDestination } from '../../app/routes.js'
 
 export function SignIn() {
-  const { session, signIn } = useAuth()
+  const { session, sessionMessage, signIn } = useAuth()
   const [query] = useSearchParams()
   const next = query.get('next')
   const [values, setValues] = useState({ email: '', password: '' })
@@ -58,6 +58,7 @@ export function SignIn() {
   return (
     <section className="panel">
       <h1>Sign in</h1>
+      {sessionMessage && <p role="alert">{sessionMessage}</p>}
       <form onSubmit={submit} noValidate aria-busy={pending}>
         {['email', 'password'].map((name) => (
           <div className="field" key={name}>

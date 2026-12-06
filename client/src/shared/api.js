@@ -1,3 +1,11 @@
+export async function authenticatedFetch(path, options, token) {
+  const response = await fetch(path, options)
+  if (response.status === 401 && token) {
+    window.dispatchEvent(new CustomEvent('clubflow:unauthorized', { detail: token }))
+  }
+  return response
+}
+
 export async function api(path, { token, body, ...options } = {}) {
   if (!path.startsWith('/api/')) throw new Error('Expected a relative API path.')
   const headers = new Headers(options.headers)
@@ -6,7 +14,7 @@ export async function api(path, { token, body, ...options } = {}) {
     headers.set('Content-Type', 'application/json')
     body = JSON.stringify(body)
   }
-  const response = await fetch(path, { ...options, headers, body })
+  const response = await authenticatedFetch(path, { ...options, headers, body }, token)
   if (response.status === 204) return null
   if (response.ok) return response.json()
 

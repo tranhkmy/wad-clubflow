@@ -112,7 +112,7 @@ export function SchedulePage() {
           <p role="status">{readOnly ? 'Confirmed · read-only' : dirty ? 'Draft · unsaved changes' : 'Draft'}{busy ? ' · Working…' : ''}</p>
           {!readOnly && !dirty && !edit && setup.slots.length > 0 &&
             <button disabled={busy} onClick={() => mutate('generate')}>Generate Draft</button>}
-          <p>{rows.filter((row) => row.status === 'proposed').length} assigned · {rows.filter((row) => row.status === 'unassigned').length} unassigned · {rows.filter((row) => row.status === 'conflict').length} in conflict</p>
+          <p>{rows.filter((row) => ['proposed', 'confirmed'].includes(row.status)).length} assigned · {rows.filter((row) => row.status === 'unassigned').length} unassigned · {rows.filter((row) => row.status === 'conflict').length} in conflict</p>
           {rows.length === 0 ? <p>No schedule rows are available. Generate a draft when interview setup and shortlisted applications are ready.</p> :
             <div className="schedule-scroll" tabIndex={0} role="region" aria-label="Schedule table">
               <table>
