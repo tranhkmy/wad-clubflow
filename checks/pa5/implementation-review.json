@@ -1,0 +1,53 @@
+{
+  "base_commit": "4b3b83b21b0de6d4b530bdcd37109381e898384c",
+  "date": "2026-12-07",
+  "kind": "local PA5 preparation review; no independent peer or final-tag claim",
+  "checks": {
+    "AI-LOG.md": {
+      "previous_content_preserved": true,
+      "complete_seven_item_package_and_deliverable_present": true
+    },
+    "brief.md": {
+      "previous_content_preserved": true,
+      "complete_seven_item_package_and_deliverable_present": true
+    },
+    "protected_scopes": [
+      {
+        "scope": "server/test",
+        "files": 19,
+        "changed": []
+      },
+      {
+        "scope": "docs/api",
+        "files": 9,
+        "changed": []
+      },
+      {
+        "scope": "mock",
+        "files": 10,
+        "changed": []
+      },
+      {
+        "scope": "archive/pa4",
+        "files": 14,
+        "changed": []
+      }
+    ],
+    "snapshot_hashes": 7,
+    "detailed_previous_rules_preserved": true,
+    "harness_sections": 7,
+    "assessment_six_rows_and_total": 75,
+    "browser": 41,
+    "isolated_red_green_exits": {
+      "red": 1,
+      "green": 0
+    },
+    "authored_links": "all resolve",
+    "final_root_formatter": true,
+    "final_evidence_pending": {
+      "gates_final_absent": true,
+      "ci_screenshot_absent": true
+    },
+    "whitespace_exit": 0
+  }
+}

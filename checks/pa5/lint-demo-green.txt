@@ -1,0 +1,3 @@
+PA5 isolated deliberate demonstration
+Command: node node_modules\eslint\bin\eslint.js --no-ignore --max-warnings=0 .tmp\pa5-gate-demo-yrl254\lint.mjs
+Exit: 0

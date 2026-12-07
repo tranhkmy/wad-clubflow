@@ -552,3 +552,50 @@ Editorial restatement: Reallocate My's PA5 work so she is the final person in th
 ### PA5 branch publication - December 7, 2026
 
 The user explicitly requested pushing the PA5 planning branch. Publish the reviewed planning and archival preparation on the existing plan-for-PA5 branch; this request does not authorize a main push, PR, final tag, product implementation, packaging or submission.
+
+
+# PA5 - Thuy preparation and integration request
+
+Recorded December 7, 2026. Direct request (English editorial restatement): based on plan.md, execute Thuy's part and document all her plan instructions in this brief and AI-LOG.md. Prior PA4 inputs above remain historical.
+
+Instructions supplied by reference: `4b3b83b21b0de6d4b530bdcd37109381e898384c:plan.md`, section 3, "Thuy: preparation and integration work package". The following is the complete versioned package, not a reconstructed conversation:
+
+````text
+1. Own client and server formatter/linter proposals, commands, configuration and necessary gate-related fixes. Record dependency choices before installation; preserve React/BrowserRouter/plain CSS, existing tests and npm ci --ignore-scripts/offline compatibility. Coordinate unavoidable product changes through existing ownership; do not duplicate or silently rewrite My's shared handlers.
+2. Once implementation is authorized, implement the gates and CI with the same commands on every push and explicit disposable PostgreSQL17 setup. Preserve node:test/assert/fetch, all original assertions and meaningful failing exit codes. No continue-on-error, swallowed failure, skip or misleading setup failure.
+3. Capture honest per-gate RED/GREEN. If demonstrating deliberate failure in an isolated copy, label it as a PA5 demonstration and keep it distinct from historical assistant incidents and earlier Actions runs.
+4. Build the complete rules timeline and setup guide from actual Git/config. Document Node, database, environment variables, seed/test isolation and exact client/server commands without real credentials.
+5. Draft all seven HARNESS sections using verified existing records and integrate Tien's evidence packet when available. Assemble the whole-project AI-log and preliminary six-criterion assessment; mark unconfirmed actor/history claims as unresolved instead of waiting for My or inventing them.
+6. Build the candidate client/dist and run preliminary gates, backend startup and basic browser smoke checks before handing over. Preserve exact source/output/version references, archive integrity and limitations.
+7. Resolve technical/dossier inconsistencies with Tien and send the complete handoff in section 5 to My. Keep preparation moving without requiring My's early approval. Fix issues returned by My, with relevant verification.
+
+Deliverable: one runnable candidate, gate/CI configuration and evidence, build, complete dossier draft, timeline, preliminary assessment, source/environment details and explicit remaining gaps. Final review belongs to My.
+````
+
+Shared instructions applied to Thuy: sections 1/2 retain attribution, starting-state limitations, stack and historical evidence; section 4 assigns her shared gate/CI/rules/plan/HARNESS/log/assessment integration and requires actual personal identity without impersonation or automatic teammate messages. Section 5 B1/C/E requires gate/setup/timeline preparation, combination with Tien's packet, pre-handoff verification and fixes after My's findings. Section 6 requires exact gate tool/command/location/introduction/RED references, incident detector/control/fix/rule/log/verifier/limits, real history and explicitly labelled deliberate demonstrations; no required type migration, optional hook only. Sections 7/8 preserve active source/dist/contracts/tests/run guides, whole-project log, archive hashes and the excluded private prompt; retain the PA4 snapshot before replacing the active report with PA5's six criteria. Release/final evidence needs corresponding authorization; no final score from PA4 and no invented final source hash, CI screenshot, tag or submitter.
+
+The complete handoff required by section 5 is also supplied by reference:
+
+````text
+- Exact candidate commit when authorized, plus a list of any uncommitted changes; never call a dirty tree a frozen commit.
+- Working client/server gate commands/configuration, lockfiles, real failure/success records, CI workflow/Actions URL and honest history limitations.
+- Disposable database and environment setup, current run guides and a matching client/dist build.
+- Complete seven-section HARNESS draft, cross-milestone incident packet, rules timeline and whole-project AI-log.
+- Preliminary PA5 self-assessment with evidence for every claim, audit findings and an explicit unresolved-items list.
+- Results of Thuy/Tien's pre-handoff checks so My performs final independent verification rather than initial setup or evidence collection.
+````
+
+My's independent final review and Tien's research/audit remain their work. Preparation continues without requiring My's early approval. Missing peer output is marked pending; final review findings will be fixed when actually provided. This request authorizes Thuy's implementation package and the necessary recorded development-only gate tools, but no new commit/amend/push/PR, final tag, packaging or submission.
+
+## Delivery record for this request
+
+Added root locked development-only formatter/linter tools, exact root format:check/lint/test/build scripts, Prettier/ESLint configuration and every-push/PR PostgreSQL17 workflow using the same three gate commands. Applied formatter output to active source and rewrote only the two C0/DEL regex expressions equivalently; original test files, contracts, seed semantics, checker and mock remain intact. Added reproducible isolated semantic per-gate RED/GREEN demonstrations, clean-candidate offline/gate/test/build/browser evidence and source-integrity checks. Replaced the long active rules with a concise entry point while retaining the exact full prior rules as binding docs/planning/PA4-AGENT-RULES.md; extracted all 13 historical revisions and exact diffs. Drafted the seven-section HARNESS, integrated existing verified PA4 incident references without claiming Tien's audit, prepared the preliminary six-criterion 75/100 assessment, rebuilt client/dist and created checks/pa5/THUY-HANDOFF.md with gaps. Updated plan status and recorded this full instruction package in both requested root documents.
+
+Verification: Clean-file candidate (not a committed final checkout), Node22.23.5, dedicated disposable PostgreSQL17 database: all three npm ci --offline --ignore-scripts installs exit 0; formatter/lint exit 0; original suite 84/84 in 88.25 seconds, zero skipped/todo; retained production build exit 0; real built-client browser 41/41 with no runtime exceptions, refusal displays, PDF byte checks/private reads, restart persistence and rejected-session handling. External browser requests were intercepted; no OS-wide isolation claim. Every isolated gate demonstrates exit 1 and restored exit 0; test RED is 5 pass/1 semantic fail with all-account login control, GREEN 6/6. Git comparison preserves all 19 server/test paths, nine API documents, ten mock paths and 14 PA4 archive paths. Source review confirms formatting-only changes apart from two equivalent character expressions (all 65,536 UTF-16 code units checked). Verified actual fix references and unchanged checkpoint tests. Public Actions inventory returned zero runs; CI execution/screenshot and final exact-commit replay remain pending. Final documentation/integrity review is recorded in checks/pa5/implementation-review.json. No independent Tien/My review is claimed.
+
+Boundaries and rejected actions: No test assertion edits, skip/only/todo, lint suppression, swallowed CI failure, production dependency/framework change, invented checkpoint/CI/history/person/approval/score or completed teammate work. No old log-entry rewrite, altered archive bytes, private personal prompt, environment/credential/upload publication, secret-history clean claim or fabricated browser result. No new commit/amend/push/PR/tag/ZIP/submission. Deliberate PA5 demonstrations remain separate from historical incidents. The initial ignored-path formatter demonstration did not fail; corrected its explicit ignore-file override and required exit 1 before claiming RED. Initial empty-scripts formatter setup and local module-path/encoding review errors are retained as limitations/corrected tooling issues, not security evidence.
+
+
+## PA5 publication request - December 7, 2026
+
+Request: Push Thuy's completed PA5 work to a new pa5-thuy branch with the exact commit message feat: add thuy part for pa5. This is an English editorial restatement. The new authorization covers the reviewed package and its publication; it does not authorize main/PR/final-tag/package/submission actions. Existing local evidence describes pre-publication source, not an independently replayed final build. Publication is established by the real Git commit/push result and remote hash, not this preparatory note.

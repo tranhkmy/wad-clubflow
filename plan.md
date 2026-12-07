@@ -1,6 +1,6 @@
 # PA5 task allocation and repository transition
 
-Prepared December 7, 2026 (Asia/Saigon). Status: planning and archive preparation only; tasks below are not completed merely because they are assigned.
+Prepared December 7, 2026 (Asia/Saigon). Status: Thuy preparation implemented and verified as an uncommitted PA5 candidate; Tien audit and My final review remain pending. Assignments are not completed merely because they are listed.
 
 ## 1. Request, sources and boundaries
 
@@ -178,3 +178,14 @@ ZIP name: 24127086-24127248-24127308_<PA5-assessed-total>.zip. ZIP the folder it
 ## 9. Review of this preparation
 
 Completed here: allocation, preservation policy, PA4 root snapshots with hashes, PA5 source PDF copy and navigation/log updates. The user-requested main pull and documentation-conflict preservation were also completed. No dependencies installed, gate configuration implemented, tests rerun, Actions inspected, CI screenshot created, dossier incidents newly verified, PA5 score claimed, commit/tag made, ZIP created or submission performed.
+
+## 10. Thuy execution update - December 7, 2026
+
+The user subsequently requested executing Thuy's work package and recording all her plan instructions in AI-LOG.md and brief.md. This authorizes her gate tooling/configuration, CI, candidate verification and dossier work beyond the earlier planning-only boundary. It does not authorize new commits/amends/pushes/PRs, final tagging, packaging or submission.
+
+Thuy preparation delivered: locked formatter/linter tools, root commands and PostgreSQL17 push workflow; isolated per-gate RED/GREEN; full Git-backed rules timeline and concise current rules with detailed PA4 constraints retained; seven-section HARNESS draft; complete instruction records in both requested files; preliminary six-row PA5 assessment; retained candidate build and verification. All 84 original tests and 41 real-browser checks pass on the candidate. Exact evidence and remaining work: [Thuy handoff](checks/pa5/THUY-HANDOFF.md).
+
+Step B1 is complete locally; Thuy's part of C is prepared for Tien integration, not independently audited/frozen. Step B2 (Tien's packet, cross-milestone incident research, original-test/secret-history audit and actor evidence) remains pending. Three existing PA4 incidents are draft integrations, not a substitute for his work. Steps D/E await actual peer review/findings; Thuy will fix returned issues when provided. Steps F and exact-final evidence remain unauthorised/pending. Public Actions inventory has zero runs; configured workflow is not an executed CI result. No final screenshot/output file is fabricated.
+
+
+Publication authorization update - December 7, 2026: the user explicitly requested committing Thuy's PA5 package with message `feat: add thuy part for pa5` and pushing it to the new `pa5-thuy` branch on origin. This supersedes the earlier no-new-commit/push boundary for this package only. Prior uncommitted-candidate descriptions and source manifests record the pre-publication verification state; they are not final-tag replay evidence. This authorizes no main push, PR, final tag, packaging or submission, and does not supply Tien's audit, My's final review or an Actions result.

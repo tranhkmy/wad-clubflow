@@ -23,9 +23,11 @@ export function createDatabase(config, { max = 4 } = {}) {
     let discard;
     try {
       await client.query('BEGIN');
-      const result = await work(Object.freeze({
-        query: (text, values) => client.query(text, values),
-      }));
+      const result = await work(
+        Object.freeze({
+          query: (text, values) => client.query(text, values),
+        }),
+      );
       await client.query('COMMIT');
       return result;
     } catch (error) {

@@ -14,7 +14,7 @@ export function syntheticPdf(applicationId) {
     const offsets = [0];
     for (let i = 0; i < objects.length; i++) {
       offsets.push(Buffer.byteLength(text));
-      text += (i + 1) + ' 0 obj\n' + objects[i] + '\nendobj\n';
+      text += i + 1 + ' 0 obj\n' + objects[i] + '\nendobj\n';
     }
     const xref = Buffer.byteLength(text);
     text += 'xref\n0 6\n0000000000 65535 f \n';

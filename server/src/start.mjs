@@ -9,9 +9,10 @@ export async function startServer(config = loadConfig()) {
   // Omitting host binds on all available interfaces, as required for marking.
   const server = app.listen(config.port);
   let closingDatabase;
-  const closeDatabase = () => closingDatabase ??= app.locals.database.close();
+  const closeDatabase = () => (closingDatabase ??= app.locals.database.close());
   server.once('close', () => {
-    if (app.locals.ownsDatabase) void closeDatabase().catch(() => console.error('Database pool cleanup failed.'));
+    if (app.locals.ownsDatabase)
+      void closeDatabase().catch(() => console.error('Database pool cleanup failed.'));
   });
   try {
     await once(server, 'listening');

@@ -14,9 +14,15 @@ function formFrom(setup) {
     windowEnd: setup.windowEnd ?? '',
     slotDurationMinutes: setup.slotDurationMinutes ? String(setup.slotDurationMinutes) : '',
     selectedRoomIds: setup.selectedRoomIds ?? [],
-    assignments: Object.fromEntries((setup.interviewers ?? []).map((person) => [
-      person.id, { positionIds: person.positionIds ?? [], availabilitySlotIds: person.availabilitySlotIds ?? [] },
-    ])),
+    assignments: Object.fromEntries(
+      (setup.interviewers ?? []).map((person) => [
+        person.id,
+        {
+          positionIds: person.positionIds ?? [],
+          availabilitySlotIds: person.availabilitySlotIds ?? [],
+        },
+      ]),
+    ),
   };
 }
 
@@ -28,14 +34,23 @@ function validate(form) {
   if (!errors.windowStart && !errors.windowEnd && form.windowStart >= form.windowEnd) {
     errors.windowEnd = 'The end time must be after the start time.';
   }
-  if (!durations.includes(form.slotDurationMinutes)) errors.slotDurationMinutes = 'Choose 15, 20 or 30 minutes.';
+  if (!durations.includes(form.slotDurationMinutes))
+    errors.slotDurationMinutes = 'Choose 15, 20 or 30 minutes.';
   if (form.selectedRoomIds.length === 0) errors.selectedRoomIds = 'Select at least one room.';
   return errors;
 }
 
-const toggle = (list, value) => (list.includes(value) ? list.filter((item) => item !== value) : [...list, value]);
+const toggle = (list, value) =>
+  list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
 
-export function InterviewSetupScreen({ state, error, onRetry, noCampaign, setup: initial, positions = [] }) {
+export function InterviewSetupScreen({
+  state,
+  error,
+  onRetry,
+  noCampaign,
+  setup: initial,
+  positions = [],
+}) {
   const { session } = useAuth();
   const [setup, setSetup] = useState(initial ?? null);
   const [form, setForm] = useState(() => formFrom(initial));
@@ -67,7 +82,10 @@ export function InterviewSetupScreen({ state, error, onRetry, noCampaign, setup:
       const person = current.assignments[interviewerId];
       return {
         ...current,
-        assignments: { ...current.assignments, [interviewerId]: { ...person, [key]: toggle(person[key], value) } },
+        assignments: {
+          ...current.assignments,
+          [interviewerId]: { ...person, [key]: toggle(person[key], value) },
+        },
       };
     });
   }
@@ -92,15 +110,22 @@ export function InterviewSetupScreen({ state, error, onRetry, noCampaign, setup:
       interviewerAssignments: Object.entries(form.assignments)
         .filter(([, person]) => person.positionIds.length > 0)
         .map(([interviewerId, person]) => ({
-          interviewerId, positionIds: person.positionIds, availabilitySlotIds: person.availabilitySlotIds,
+          interviewerId,
+          positionIds: person.positionIds,
+          availabilitySlotIds: person.availabilitySlotIds,
         })),
     };
     pendingRef.current = true;
     setPending(true);
     try {
-      const data = await api(`/api/campaigns/${encodeURIComponent(setup.campaignId)}/interview-setup`, {
-        token: session.token, method: 'PUT', body,
-      });
+      const data = await api(
+        `/api/campaigns/${encodeURIComponent(setup.campaignId)}/interview-setup`,
+        {
+          token: session.token,
+          method: 'PUT',
+          body,
+        },
+      );
       setSetup(data.setup);
       setForm(formFrom(data.setup));
       setErrors({});
@@ -123,31 +148,88 @@ export function InterviewSetupScreen({ state, error, onRetry, noCampaign, setup:
   return (
     <section className="panel tiene-screen">
       <h1>Interview setup</h1>
-      <DataState state={state} error={error} onRetry={onRetry}
-        empty={noCampaign || !setup} emptyMessage="No campaign is set up yet. Create and publish the campaign first.">
-        {readOnly && <p className="tf-alert" role="status">The schedule is confirmed. Interview setup is read-only.</p>}
+      <DataState
+        state={state}
+        error={error}
+        onRetry={onRetry}
+        empty={noCampaign || !setup}
+        emptyMessage="No campaign is set up yet. Create and publish the campaign first."
+      >
+        {readOnly && (
+          <p className="tf-alert" role="status">
+            The schedule is confirmed. Interview setup is read-only.
+          </p>
+        )}
         <div ref={summaryRef} tabIndex={-1}>
           <ErrorSummary errors={errors} message={message} />
         </div>
-        {saved && <p className="tf-alert" role="status">Interview setup saved.</p>}
+        {saved && (
+          <p className="tf-alert" role="status">
+            Interview setup saved.
+          </p>
+        )}
 
         <form onSubmit={save} noValidate>
           <fieldset disabled={readOnly || pending}>
             <legend>Interview date, time window and duration</legend>
             <Field prefix="setup" name="interviewDate" label="Interview date" errors={errors}>
-              {(props) => <input type="date" value={form.interviewDate} onChange={(e) => update('interviewDate', e.target.value)} {...props} />}
-            </Field>
-            <Field prefix="setup" name="windowStart" label="Window start (24-hour, HH:mm)" errors={errors}>
-              {(props) => <input type="time" value={form.windowStart} onChange={(e) => update('windowStart', e.target.value)} {...props} />}
-            </Field>
-            <Field prefix="setup" name="windowEnd" label="Window end (24-hour, HH:mm)" errors={errors}>
-              {(props) => <input type="time" value={form.windowEnd} onChange={(e) => update('windowEnd', e.target.value)} {...props} />}
-            </Field>
-            <Field prefix="setup" name="slotDurationMinutes" label="Slot duration for the whole campaign" errors={errors}>
               {(props) => (
-                <select value={form.slotDurationMinutes} onChange={(e) => update('slotDurationMinutes', e.target.value)} {...props}>
+                <input
+                  type="date"
+                  value={form.interviewDate}
+                  onChange={(e) => update('interviewDate', e.target.value)}
+                  {...props}
+                />
+              )}
+            </Field>
+            <Field
+              prefix="setup"
+              name="windowStart"
+              label="Window start (24-hour, HH:mm)"
+              errors={errors}
+            >
+              {(props) => (
+                <input
+                  type="time"
+                  value={form.windowStart}
+                  onChange={(e) => update('windowStart', e.target.value)}
+                  {...props}
+                />
+              )}
+            </Field>
+            <Field
+              prefix="setup"
+              name="windowEnd"
+              label="Window end (24-hour, HH:mm)"
+              errors={errors}
+            >
+              {(props) => (
+                <input
+                  type="time"
+                  value={form.windowEnd}
+                  onChange={(e) => update('windowEnd', e.target.value)}
+                  {...props}
+                />
+              )}
+            </Field>
+            <Field
+              prefix="setup"
+              name="slotDurationMinutes"
+              label="Slot duration for the whole campaign"
+              errors={errors}
+            >
+              {(props) => (
+                <select
+                  value={form.slotDurationMinutes}
+                  onChange={(e) => update('slotDurationMinutes', e.target.value)}
+                  {...props}
+                >
                   <option value="">Choose a duration</option>
-                  {durations.map((value) => <option key={value} value={value}>{value} minutes</option>)}
+                  {durations.map((value) => (
+                    <option key={value} value={value}>
+                      {value} minutes
+                    </option>
+                  ))}
                 </select>
               )}
             </Field>
@@ -159,20 +241,34 @@ export function InterviewSetupScreen({ state, error, onRetry, noCampaign, setup:
             <div className="tiene-checks">
               {rooms.map((room) => (
                 <label key={room.id}>
-                  <input type="checkbox" checked={form.selectedRoomIds.includes(room.id)}
-                    onChange={() => update('selectedRoomIds', toggle(form.selectedRoomIds, room.id))} />
+                  <input
+                    type="checkbox"
+                    checked={form.selectedRoomIds.includes(room.id)}
+                    onChange={() =>
+                      update('selectedRoomIds', toggle(form.selectedRoomIds, room.id))
+                    }
+                  />
                   {room.name}
                 </label>
               ))}
             </div>
-            {errors.selectedRoomIds && <p className="tf-field-error" role="alert">{errors.selectedRoomIds}</p>}
+            {errors.selectedRoomIds && (
+              <p className="tf-field-error" role="alert">
+                {errors.selectedRoomIds}
+              </p>
+            )}
           </fieldset>
 
           <fieldset disabled={readOnly || pending}>
             <legend>Interviewers, positions and available slots</legend>
-            {interviewers.length === 0 && <p className="tf-alert">No interviewers are available.</p>}
+            {interviewers.length === 0 && (
+              <p className="tf-alert">No interviewers are available.</p>
+            )}
             {interviewers.map((person) => {
-              const assignment = form.assignments[person.id] ?? { positionIds: [], availabilitySlotIds: [] };
+              const assignment = form.assignments[person.id] ?? {
+                positionIds: [],
+                availabilitySlotIds: [],
+              };
               return (
                 <fieldset key={person.id}>
                   <legend>{person.name}</legend>
@@ -180,8 +276,11 @@ export function InterviewSetupScreen({ state, error, onRetry, noCampaign, setup:
                   <div className="tiene-checks">
                     {positions.map((position) => (
                       <label key={position.id}>
-                        <input type="checkbox" checked={assignment.positionIds.includes(position.id)}
-                          onChange={() => setAssignment(person.id, 'positionIds', position.id)} />
+                        <input
+                          type="checkbox"
+                          checked={assignment.positionIds.includes(position.id)}
+                          onChange={() => setAssignment(person.id, 'positionIds', position.id)}
+                        />
                         {position.title}
                       </label>
                     ))}
@@ -190,8 +289,11 @@ export function InterviewSetupScreen({ state, error, onRetry, noCampaign, setup:
                   <div className="tiene-checks">
                     {slots.map((slot) => (
                       <label key={slot.id}>
-                        <input type="checkbox" checked={assignment.availabilitySlotIds.includes(slot.id)}
-                          onChange={() => setAssignment(person.id, 'availabilitySlotIds', slot.id)} />
+                        <input
+                          type="checkbox"
+                          checked={assignment.availabilitySlotIds.includes(slot.id)}
+                          onChange={() => setAssignment(person.id, 'availabilitySlotIds', slot.id)}
+                        />
                         {formatDateTime(slot.startsAt)} to {formatDateTime(slot.endsAt)}
                       </label>
                     ))}

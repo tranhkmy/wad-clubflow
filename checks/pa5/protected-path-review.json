@@ -1,0 +1,22 @@
+[
+  {
+    "scope": "server/test",
+    "files": 19,
+    "changed": []
+  },
+  {
+    "scope": "docs/api",
+    "files": 9,
+    "changed": []
+  },
+  {
+    "scope": "mock",
+    "files": 10,
+    "changed": []
+  },
+  {
+    "scope": "archive/pa4",
+    "files": 14,
+    "changed": []
+  }
+]

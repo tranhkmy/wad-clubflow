@@ -2,7 +2,13 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../auth/auth.jsx';
 import { api } from '../../shared/api.js';
-import { DataState, ErrorSummary, Failure, ScreeningStatus, formatDateTime } from '../campaign/FeatureUi.jsx';
+import {
+  DataState,
+  ErrorSummary,
+  Failure,
+  ScreeningStatus,
+  formatDateTime,
+} from '../campaign/FeatureUi.jsx';
 import { fetchCvUrl } from './cvUrl.js';
 
 const PAGE_SIZE = 10;
@@ -29,12 +35,23 @@ function csvCell(value) {
 function exportCsv(rows, campaignId) {
   const lines = [
     ['Application', 'Applicant', 'Position', 'Submitted', 'Status'],
-    ...rows.map((row) => [row.id, row.applicant.fullName, row.position.title, row.submittedAt, row.status]),
+    ...rows.map((row) => [
+      row.id,
+      row.applicant.fullName,
+      row.position.title,
+      row.submittedAt,
+      row.status,
+    ]),
   ];
-  const url = URL.createObjectURL(new Blob([lines.map((line) => line.map(csvCell).join(',')).join('\r\n')], {
-    type: 'text/csv;charset=utf-8',
-  }));
-  const link = Object.assign(document.createElement('a'), { href: url, download: `${campaignId ?? 'campaign'}-applications.csv` });
+  const url = URL.createObjectURL(
+    new Blob([lines.map((line) => line.map(csvCell).join(',')).join('\r\n')], {
+      type: 'text/csv;charset=utf-8',
+    }),
+  );
+  const link = Object.assign(document.createElement('a'), {
+    href: url,
+    download: `${campaignId ?? 'campaign'}-applications.csv`,
+  });
   document.body.append(link);
   link.click();
   link.remove();
@@ -52,13 +69,18 @@ function ApplicationDrawer({ application, onUpdated, onClose }) {
   const [actionError, setActionError] = useState(null);
   const headingRef = useRef(null);
 
-  useEffect(() => { headingRef.current?.focus(); }, [id]);
+  useEffect(() => {
+    headingRef.current?.focus();
+  }, [id]);
 
   useEffect(() => {
     const controller = new AbortController();
     setDetail({ state: 'loading' });
     setActionError(null);
-    api(`/api/applications/${encodeURIComponent(id)}`, { token: session.token, signal: controller.signal })
+    api(`/api/applications/${encodeURIComponent(id)}`, {
+      token: session.token,
+      signal: controller.signal,
+    })
       .then((data) => {
         setDetail({ state: 'ready', app: data.application });
         setNote(data.application.reviewerNotes ?? '');
@@ -75,7 +97,10 @@ function ApplicationDrawer({ application, onUpdated, onClose }) {
     setCv({ state: 'loading' });
     fetchCvUrl(id, session.token, controller.signal)
       .then((objectUrl) => {
-        if (controller.signal.aborted) { URL.revokeObjectURL(objectUrl); return; }
+        if (controller.signal.aborted) {
+          URL.revokeObjectURL(objectUrl);
+          return;
+        }
         url = objectUrl;
         setCv({ state: 'ready', url: objectUrl });
       })
@@ -94,10 +119,16 @@ function ApplicationDrawer({ application, onUpdated, onClose }) {
     setActionError(null);
     try {
       const data = await api(`/api/applications/${encodeURIComponent(id)}/review`, {
-        token: session.token, method: 'PATCH', body,
+        token: session.token,
+        method: 'PATCH',
+        body,
       });
       onUpdated(data.application);
-      setDetail((current) => (current.state === 'ready' ? { state: 'ready', app: { ...current.app, ...data.application } } : current));
+      setDetail((current) =>
+        current.state === 'ready'
+          ? { state: 'ready', app: { ...current.app, ...data.application } }
+          : current,
+      );
       if (body.reviewerNotes !== undefined) setNote(data.application.reviewerNotes ?? '');
     } catch (error) {
       setActionError(Failure(error));
@@ -112,15 +143,31 @@ function ApplicationDrawer({ application, onUpdated, onClose }) {
       <h2 id={`drawer-${id}`} tabIndex={-1} ref={headingRef}>
         Application {id}: {application.applicant.fullName}
       </h2>
-      <p>{application.position.title}, submitted {formatDateTime(application.submittedAt)}</p>
-      <p><ScreeningStatus status={current} /></p>
+      <p>
+        {application.position.title}, submitted {formatDateTime(application.submittedAt)}
+      </p>
+      <p>
+        <ScreeningStatus status={current} />
+      </p>
 
       {cv.state === 'loading' && <p role="status">Loading CV...</p>}
-      {cv.state === 'error' && <p className="tf-alert tf-alert-error" role="alert">{cv.message}</p>}
+      {cv.state === 'error' && (
+        <p className="tf-alert tf-alert-error" role="alert">
+          {cv.message}
+        </p>
+      )}
       {cv.state === 'ready' && (
         <>
-          <iframe className="tiene-cv" src={cv.url} title={`CV of ${application.applicant.fullName} for application ${id}`} />
-          <p><a className="tiene-button" href={cv.url} target="_blank" rel="noopener">Open CV in a new tab</a></p>
+          <iframe
+            className="tiene-cv"
+            src={cv.url}
+            title={`CV of ${application.applicant.fullName} for application ${id}`}
+          />
+          <p>
+            <a className="tiene-button" href={cv.url} target="_blank" rel="noopener">
+              Open CV in a new tab
+            </a>
+          </p>
         </>
       )}
 
@@ -138,27 +185,53 @@ function ApplicationDrawer({ application, onUpdated, onClose }) {
       <div className="tiene-toolbar">
         <div>
           <label htmlFor={`note-${id}`}>Internal note (Executive only)</label>
-          <textarea id={`note-${id}`} value={note} onChange={(event) => setNote(event.target.value)} disabled={detail.state !== 'ready' || pending} />
-          <button type="button" onClick={() => act({ reviewerNotes: note })} disabled={detail.state !== 'ready' || pending}>
+          <textarea
+            id={`note-${id}`}
+            value={note}
+            onChange={(event) => setNote(event.target.value)}
+            disabled={detail.state !== 'ready' || pending}
+          />
+          <button
+            type="button"
+            onClick={() => act({ reviewerNotes: note })}
+            disabled={detail.state !== 'ready' || pending}
+          >
             Save note
           </button>
         </div>
       </div>
 
       <div className="tiene-toolbar">
-        <button type="button" onClick={() => act({ status: 'shortlisted' })} disabled={pending || current === 'shortlisted'}>
+        <button
+          type="button"
+          onClick={() => act({ status: 'shortlisted' })}
+          disabled={pending || current === 'shortlisted'}
+        >
           Shortlist Candidate
         </button>
-        <button type="button" onClick={() => act({ status: 'rejected' })} disabled={pending || current === 'rejected'}>
+        <button
+          type="button"
+          onClick={() => act({ status: 'rejected' })}
+          disabled={pending || current === 'rejected'}
+        >
           Reject
         </button>
-        <button type="button" onClick={onClose}>Close details</button>
+        <button type="button" onClick={onClose}>
+          Close details
+        </button>
       </div>
     </section>
   );
 }
 
-export function ApplicationReviewScreen({ state, error, onRetry, noCampaign, applications, campaignId }) {
+export function ApplicationReviewScreen({
+  state,
+  error,
+  onRetry,
+  noCampaign,
+  applications,
+  campaignId,
+}) {
   const [rows, setRows] = useState(applications ?? []);
   useEffect(() => setRows(applications ?? []), [applications]);
   const [query, setQuery] = useState('');
@@ -175,20 +248,35 @@ export function ApplicationReviewScreen({ state, error, onRetry, noCampaign, app
   }, [query]);
   useEffect(() => setPage(1), [search, status, sort]);
 
-  const counts = useMemo(() => ({
-    total: rows.length,
-    submitted: rows.filter((row) => row.status === 'submitted').length,
-    shortlisted: rows.filter((row) => row.status === 'shortlisted').length,
-    rejected: rows.filter((row) => row.status === 'rejected').length,
-  }), [rows]);
+  const counts = useMemo(
+    () => ({
+      total: rows.length,
+      submitted: rows.filter((row) => row.status === 'submitted').length,
+      shortlisted: rows.filter((row) => row.status === 'shortlisted').length,
+      rejected: rows.filter((row) => row.status === 'rejected').length,
+    }),
+    [rows],
+  );
 
   const visible = useMemo(() => {
     const [key, direction] = sort.split('-');
     const sign = direction === 'desc' ? -1 : 1;
-    const valueOf = (row) => (key === 'name' ? row.applicant.fullName : key === 'position' ? row.position.title : row.submittedAt);
+    const valueOf = (row) =>
+      key === 'name'
+        ? row.applicant.fullName
+        : key === 'position'
+          ? row.position.title
+          : row.submittedAt;
     return rows
-      .filter((row) => (status === 'all' || row.status === status))
-      .filter((row) => !search || [row.id, row.applicant.fullName, row.position.title].join(' ').toLowerCase().includes(search))
+      .filter((row) => status === 'all' || row.status === status)
+      .filter(
+        (row) =>
+          !search ||
+          [row.id, row.applicant.fullName, row.position.title]
+            .join(' ')
+            .toLowerCase()
+            .includes(search),
+      )
       .sort((a, b) => String(valueOf(a)).localeCompare(String(valueOf(b))) * sign);
   }, [rows, search, status, sort]);
 
@@ -198,14 +286,21 @@ export function ApplicationReviewScreen({ state, error, onRetry, noCampaign, app
   const selected = rows.find((row) => row.id === selectedId) ?? null;
 
   function onUpdated(updated) {
-    setRows((current) => current.map((row) => (row.id === updated.id ? { ...row, status: updated.status } : row)));
+    setRows((current) =>
+      current.map((row) => (row.id === updated.id ? { ...row, status: updated.status } : row)),
+    );
   }
 
   return (
     <section className="panel tiene-screen">
       <h1>Application review</h1>
-      <DataState state={state} error={error} onRetry={onRetry}
-        empty={noCampaign || rows.length === 0} emptyMessage="No applications have been submitted yet.">
+      <DataState
+        state={state}
+        error={error}
+        onRetry={onRetry}
+        empty={noCampaign || rows.length === 0}
+        emptyMessage="No applications have been submitted yet."
+      >
         <ul className="tiene-stats" aria-label="Application counts">
           <li>Total: {counts.total}</li>
           <li>Submitted: {counts.submitted}</li>
@@ -216,21 +311,42 @@ export function ApplicationReviewScreen({ state, error, onRetry, noCampaign, app
         <div className="tiene-toolbar" role="search">
           <div>
             <label htmlFor="review-search">Search applicant, position or ID</label>
-            <input id="review-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} />
+            <input
+              id="review-search"
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+            />
           </div>
           <div>
             <label htmlFor="review-status">Status</label>
-            <select id="review-status" value={status} onChange={(event) => setStatus(event.target.value)}>
-              {statusOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+            <select
+              id="review-status"
+              value={status}
+              onChange={(event) => setStatus(event.target.value)}
+            >
+              {statusOptions.map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
             </select>
           </div>
           <div>
             <label htmlFor="review-sort">Sort by</label>
             <select id="review-sort" value={sort} onChange={(event) => setSort(event.target.value)}>
-              {sortOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+              {sortOptions.map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
             </select>
           </div>
-          <button type="button" onClick={() => exportCsv(visible, campaignId)} disabled={visible.length === 0}>
+          <button
+            type="button"
+            onClick={() => exportCsv(visible, campaignId)}
+            disabled={visible.length === 0}
+          >
             Export CSV
           </button>
         </div>
@@ -261,10 +377,16 @@ export function ApplicationReviewScreen({ state, error, onRetry, noCampaign, app
                           <td>{row.applicant.fullName}</td>
                           <td>{row.position.title}</td>
                           <td>{formatDateTime(row.submittedAt)}</td>
-                          <td><ScreeningStatus status={row.status} /></td>
                           <td>
-                            <button type="button" onClick={() => setSelectedId(row.id)} aria-label={`Open application ${row.id}`}
-                              aria-pressed={selectedId === row.id}>
+                            <ScreeningStatus status={row.status} />
+                          </td>
+                          <td>
+                            <button
+                              type="button"
+                              onClick={() => setSelectedId(row.id)}
+                              aria-label={`Open application ${row.id}`}
+                              aria-pressed={selectedId === row.id}
+                            >
                               Open
                             </button>
                           </td>
@@ -274,22 +396,45 @@ export function ApplicationReviewScreen({ state, error, onRetry, noCampaign, app
                   </table>
                 </div>
                 <nav aria-label="Pagination" className="tiene-toolbar">
-                  <button type="button" onClick={() => setPage(currentPage - 1)} disabled={currentPage <= 1}>Previous</button>
-                  <span>Page {currentPage} of {pages}</span>
-                  <button type="button" onClick={() => setPage(currentPage + 1)} disabled={currentPage >= pages}>Next</button>
+                  <button
+                    type="button"
+                    onClick={() => setPage(currentPage - 1)}
+                    disabled={currentPage <= 1}
+                  >
+                    Previous
+                  </button>
+                  <span>
+                    Page {currentPage} of {pages}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setPage(currentPage + 1)}
+                    disabled={currentPage >= pages}
+                  >
+                    Next
+                  </button>
                 </nav>
               </>
             )}
             <p>
-              {counts.shortlisted >= 1
-                ? <Link className="tiene-button" to="/exec/campaigns/current/schedule">Continue to Interview Scheduling</Link>
-                : 'Shortlist at least one application to continue to Interview Scheduling.'}
+              {counts.shortlisted >= 1 ? (
+                <Link className="tiene-button" to="/exec/campaigns/current/schedule">
+                  Continue to Interview Scheduling
+                </Link>
+              ) : (
+                'Shortlist at least one application to continue to Interview Scheduling.'
+              )}
             </p>
           </div>
 
           {selected && (
             <aside aria-label="Application details">
-              <ApplicationDrawer key={selected.id} application={selected} onUpdated={onUpdated} onClose={() => setSelectedId(null)} />
+              <ApplicationDrawer
+                key={selected.id}
+                application={selected}
+                onUpdated={onUpdated}
+                onClose={() => setSelectedId(null)}
+              />
             </aside>
           )}
         </div>

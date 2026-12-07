@@ -1,0 +1,5 @@
+PA5 isolated deliberate demonstration
+Command: node node_modules\prettier\bin\prettier.cjs --check .tmp\pa5-gate-demo-yrl254\format.js --config .prettierrc.json --ignore-path .tmp\pa5-gate-demo-yrl254\empty-ignore
+Exit: 0
+Checking formatting...
+All matched files use Prettier code style!

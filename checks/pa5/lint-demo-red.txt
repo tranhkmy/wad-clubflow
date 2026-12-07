@@ -1,0 +1,9 @@
+PA5 isolated deliberate demonstration
+Command: node node_modules\eslint\bin\eslint.js --no-ignore --max-warnings=0 .tmp\pa5-gate-demo-yrl254\lint.mjs
+Exit: 1
+
+D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\.tmp\pa5-gate-demo-yrl254\lint.mjs
+  1:1  error  'pa5UndefinedIdentifier' is not defined  no-undef
+
+✖ 1 problem (1 error, 0 warnings)
+

@@ -1,0 +1,5 @@
+# PA5 gate decisions ? December 7, 2026
+
+Prepared for Thu? under the current request to implement her plan.md package. Root development-only tools: Prettier 3.10.2, ESLint 9.39.5, @eslint/js 9.39.5, globals 17.15.0 and eslint-plugin-react 7.37.5. Choices recorded before installation. No runtime dependency, framework, database, upload or test-runner change. Node 22.12+; PostgreSQL 17. Retain npm ci --ignore-scripts and offline runtime. Root scripts cover active client/server JS, JSX, CSS, HTML and JSON; original server tests remain in the lint/test gates and are not reformatted to preserve checkpoint bytes. Historical mock, archives, dist, evidence and supplied checker are outside formatting/lint scope. Do not introduce suppressions to obtain green.
+
+CI: every push and pull request, disposable PostgreSQL 17 service, fresh random JWT key and runner-local uploads. Local/CI commands: npm run format:check; npm run lint; npm test. Client production build is a separate candidate verification. No deliberate defect is committed; isolated mutations prove gate failure locally. No historical CI or final-source replay is implied.

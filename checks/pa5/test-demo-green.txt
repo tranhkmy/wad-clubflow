@@ -1,0 +1,49 @@
+PA5 isolated deliberate demonstration
+Command: node --test --test-concurrency=1 test/auth.test.mjs
+Exit: 0
+TAP version 13
+# Subtest: S2 all five demo accounts receive correctly signed short-lived JWTs using actual time
+ok 1 - S2 all five demo accounts receive correctly signed short-lived JWTs using actual time
+  ---
+  duration_ms: 2157.7187
+  type: 'test'
+  ...
+# Subtest: S1 unknown-account and wrong-password refusals are identical after a successful login
+ok 2 - S1 unknown-account and wrong-password refusals are identical after a successful login
+  ---
+  duration_ms: 294.7652
+  type: 'test'
+  ...
+# Subtest: S1 injection strings and operator objects cannot sign in or alter the account table
+ok 3 - S1 injection strings and operator objects cannot sign in or alter the account table
+  ---
+  duration_ms: 435.4244
+  type: 'test'
+  ...
+# Subtest: S1 login validates body fields and rejects caller-selected roles, identity and query input
+ok 4 - S1 login validates body fields and rejects caller-selected roles, identity and query input
+  ---
+  duration_ms: 161.8646
+  type: 'test'
+  ...
+# Subtest: S1 login returns contract field errors for malformed JSON without losing the allowed control
+ok 5 - S1 login returns contract field errors for malformed JSON without losing the allowed control
+  ---
+  duration_ms: 162.6601
+  type: 'test'
+  ...
+# Subtest: S3 real login succeeds without granting an attacker Origin wildcard or reflected access
+ok 6 - S3 real login succeeds without granting an attacker Origin wildcard or reflected access
+  ---
+  duration_ms: 173.8417
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4507.5545

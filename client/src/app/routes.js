@@ -1,4 +1,4 @@
-import { matchPath } from 'react-router-dom'
+import { matchPath } from 'react-router-dom';
 
 export const roleRoutes = {
   executive: [
@@ -19,12 +19,20 @@ export const roleRoutes = {
     ['/interviews', 'My interviews'],
     ['/interviews/:interviewId', 'Interview details'],
   ],
-}
+};
 
 export function allowedDestination(next, role) {
-  if (!next?.startsWith('/') || next.startsWith('//') || /[\\\u0000-\u001f\u007f]/.test(next)) return null
-  const url = new URL(next, window.location.origin)
-  if (url.origin !== window.location.origin) return null
-  const allowed = roleRoutes[role].some(([path]) => matchPath(path, url.pathname))
-  return allowed ? url.pathname + url.search + url.hash : null
+  if (
+    !next?.startsWith('/') ||
+    next.startsWith('//') ||
+    [...next].some(
+      (character) =>
+        character === '\\' || character.charCodeAt(0) < 32 || character.charCodeAt(0) === 127,
+    )
+  )
+    return null;
+  const url = new URL(next, window.location.origin);
+  if (url.origin !== window.location.origin) return null;
+  const allowed = roleRoutes[role].some(([path]) => matchPath(path, url.pathname));
+  return allowed ? url.pathname + url.search + url.hash : null;
 }

@@ -15,7 +15,8 @@ export function validateLogin(body, query) {
       fields.password = 'Enter your password.';
     }
   }
-  for (const key of Object.keys(query ?? {})) fields['query.' + key] = 'Query parameters are not supported.';
+  for (const key of Object.keys(query ?? {}))
+    fields['query.' + key] = 'Query parameters are not supported.';
   if (Object.keys(fields).length) throw validationError(fields);
   return { email: body.email.trim().toLowerCase(), password: body.password };
 }

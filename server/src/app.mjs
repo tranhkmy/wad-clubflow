@@ -22,13 +22,28 @@ export function createApp({ config, database, schemaName = 'clubflow', configure
   app.use(express.json({ limit: '100kb', strict: true }));
   app.use(rejectNulJson);
   app.use('/api/auth', createAuthRouter({ config, database: app.locals.database, schemaName }));
-  app.use('/api/campaigns', createInterviewSetupRouter({ config, database: app.locals.database, schemaName }));
-  app.use('/api/campaigns', createSchedulingRouter({ config, database: app.locals.database, schemaName }));
+  app.use(
+    '/api/campaigns',
+    createInterviewSetupRouter({ config, database: app.locals.database, schemaName }),
+  );
+  app.use(
+    '/api/campaigns',
+    createSchedulingRouter({ config, database: app.locals.database, schemaName }),
+  );
   app.use('/api', createApplicationRouter({ config, database: app.locals.database, schemaName }));
-  app.use('/api', createApplicationReviewRouter({ config, database: app.locals.database, schemaName }));
-  app.use('/api', createInterviewResultsRouter({ config, database: app.locals.database, schemaName }));
+  app.use(
+    '/api',
+    createApplicationReviewRouter({ config, database: app.locals.database, schemaName }),
+  );
+  app.use(
+    '/api',
+    createInterviewResultsRouter({ config, database: app.locals.database, schemaName }),
+  );
 
-  app.use('/api/campaigns', createCampaignRouter({ config, database: app.locals.database, schemaName }));
+  app.use(
+    '/api/campaigns',
+    createCampaignRouter({ config, database: app.locals.database, schemaName }),
+  );
 
   if (configureRoutes) configureRoutes(app);
 
