@@ -1,0 +1,210 @@
+PA5 independent fresh-copy replay — 2026-12-07 Asia/Saigon
+Source commit: 80f226e9abb922dea72b8aeb0853c942c2491ca4
+Source status before gates:
+v24.22.3
+11.19.1
+PostgreSQL 17.12; Linux; disposable database and generated ephemeral JWT secret (not recorded).
+
+$ npm run format:check
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> clubflow-harness@0.1.0 format:check
+> prettier --check client/src client/index.html client/vite.config.js client/package.json server/src server/db server/test-support server/package.json package.json package-lock.json eslint.config.mjs .prettierrc.json .github/workflows scripts
+
+Checking formatting...
+All matched files use Prettier code style!
+Exit status: 0
+
+$ npm run lint
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> clubflow-harness@0.1.0 lint
+> eslint . --max-warnings=0
+
+Exit status: 0
+
+$ npm test
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> clubflow-harness@0.1.0 test
+> npm --prefix server test
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> clubflow-server@0.1.0 test
+> node --env-file-if-exists=.env --env-file-if-exists=.env.test --test --test-concurrency=1
+
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✔ S4 own application reads match the contract and hide foreign records and private fields (1111.729176ms)
+✔ R2 a valid PDF submission creates independent A04 and preserves every seeded application (576.92384ms)
+✔ R3 duplicate Content returns A01 without overwriting records files or ID counters (607.503076ms)
+✔ R2 missing malformed and unknown fields are refused before an open duplicate with no mutation (910.054847ms)
+✔ S5 PDF signature and size limits are enforced with complete rejection cleanup (792.953495ms)
+✔ S5 duplicate multipart fields and files and malformed boundaries leave no stored data (523.937375ms)
+✔ R3 concurrent submissions create one record and private file and both refer to the same A04 (472.806873ms)
+✔ S4 application actions require a valid Applicant principal after successful read and write controls (684.75592ms)
+✔ S1 application queries operator objects and unknown references cannot expose or modify data (606.323194ms)
+✔ R2 prepared closure takes precedence over invalid forms and existing applications after authorization (508.356882ms)
+✔ S5 database refusal rolls back new application metadata counters availability and uploaded bytes (573.485565ms)
+✔ R7 prepared confirmation locks submission before duplicate and form validation while own reads stay available (492.243887ms)
+✔ S5 an aborted partial multipart upload leaves no rows or files and the next valid submission succeeds (742.918672ms)
+✔ S5 byte-valid PDF is accepted independently of filename and MIME: ../../index.js / application/pdf (519.28526ms)
+✔ S5 byte-valid PDF is accepted independently of filename and MIME: cv.txt / text/html (539.767214ms)
+✔ S5 byte-valid PDF is accepted independently of filename and MIME: cv.pdf / application/octet-stream (475.912205ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✔ S2 all five demo accounts receive correctly signed short-lived JWTs using actual time (741.628122ms)
+✔ S1 unknown-account and wrong-password refusals are identical after a successful login (144.898157ms)
+✔ S1 injection strings and operator objects cannot sign in or alter the account table (199.537748ms)
+✔ S1 login validates body fields and rejects caller-selected roles, identity and query input (58.265826ms)
+✔ S1 login returns contract field errors for malformed JSON without losing the allowed control (95.535026ms)
+✔ S3 real login succeeds without granting an attacker Origin wildcard or reflected access (93.519436ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✔ R1 public and Executive reads match the contract without private data (957.917873ms)
+✔ R1 incomplete publication returns exact field errors and preserves the saved draft (641.707301ms)
+✔ R1 saving and publishing changes public visibility while preserving existing references (689.025047ms)
+✔ R1 all missing publication fields are reported while an incomplete draft remains editable (565.317746ms)
+✔ R1 invalid dates and quota types are refused at save without modifying the last draft (618.063567ms)
+✔ R1 draft saves validate required keys identity and unknown or duplicate fields atomically (559.081313ms)
+✔ R1 new department and position IDs are server generated stable and preserve seeded applications (517.197147ms)
+✔ R1 a no-campaign initial fixture supports 201 creation then stable 200 draft updates (488.474562ms)
+✔ S4 campaign administration refuses absent invalid and wrong-role tokens after allowed controls (702.018613ms)
+✔ S1 unsupported campaign query input and injection IDs cannot leak or mutate data (490.005197ms)
+✔ R1 malformed JSON and unexpected publication body cannot replace the saved draft (521.283682ms)
+✔ R1 unknown campaign reads and publication use the same generic 404 after success (465.419862ms)
+✔ R1 persisted closure and clock remain authoritative when an unconfirmed campaign is edited (474.877836ms)
+✔ R7 prepared confirmed-state fixture keeps campaign reads available and refuses both mutations (490.156511ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✔ S1 DB helper preserves bound HTTP input including injection strings without changing tables (117.406471ms)
+✔ S1 transaction helper commits successful writes and rolls back failed writes (8.769605ms)
+✔ S1 SQL refusal rolls back and releases the sole connection for a subsequent permitted HTTP request (8.026997ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✔ S2 configuration accepts an explicit secret and refuses absent or blank JWT_SECRET (132.525102ms)
+✔ S1 foundation parses valid JSON and returns field errors for malformed JSON (64.612668ms)
+✔ S2 HTTP errors hide internal diagnostics and use the contract envelope (19.702708ms)
+✔ S3 attacker Origin receives no wildcard or reflected CORS permission on a successful request (7.977935ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✔ S4 interview setup GET and PUT require an Executive and hide unknown campaigns (753.493395ms)
+✔ S4 applicant slot listing contains only slots and hides missing or unpublished campaigns (648.87332ms)
+✔ R5 unconfigured campaign has typed setup and can save canonical shared slots (634.894918ms)
+✔ S1 setup PUT validates strict types and campaign references without storing refused data (556.349022ms)
+✔ R7 setup rejects changes to an applicant-referenced slot even when its ID survives (502.08156ms)
+✔ R7 setup cannot remove a slot used only by a draft schedule (508.95497ms)
+✔ R7 confirmed campaign setup stays readable but rejects even an identical write (549.101584ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✔ S4 assigned interview reads use persisted IDs and exclude other assignments and screening notes (784.000514ms)
+✔ R8 assessment uses the persisted clock and one saved record across retries (624.945473ms)
+✔ R8 draft decisions belong to individual applications and do not publish or change screening (630.936538ms)
+✔ R8 publication is atomic across readiness refusals, duplicate requests and recipient-scoped notifications (732.565523ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✔ S1 NUL resource IDs return generic not-found after successful authorized resource controls (1225.182825ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✔ S1 NUL login input is rejected with a field error after a valid login control (761.213082ms)
+✔ R1 NUL campaign and nested text fields return validation errors without changing a published campaign (522.55698ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✔ S4 Executive review list is a safe summary and private detail is restricted (873.947469ms)
+✔ R4 switching A01 screening status or clearing its note preserves the A02 application (545.938355ms)
+✔ S1 malformed screening updates cannot change identity, position, status or notes (629.441423ms)
+✔ R4 re-screening removes only the affected draft placement and leaves siblings unchanged (506.147057ms)
+✔ R7 confirmed screening stays readable but rejects changes without removing the interview (491.497895ms)
+✔ S4 CV reads return the exact PDF only to Executive, owner or confirmed assigned interviewer (765.601833ms)
+✔ S4 a missing private CV file returns the same generic refusal as a missing application (520.429945ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✔ R6 conflict assignments preserve the documented null reason while conflicts carry refusal details (943.238897ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✔ R5 generate only shortlisted applications using qualified non-overlapping first available placements (897.742108ms)
+✔ R5 unplaceable shortlisted application remains unassigned with reason (641.001548ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✔ R6 validation detects applicant, room and interviewer overlaps and permits adjacent slots (875.251462ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✔ R7 confirmation checks closure, review and assignments, persists interviews and locks mutations (870.376067ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✔ S4 auth middleware permits a verified principal and rejects absent or malformed bearer tokens (559.040605ms)
+✔ S4 JWT verification rejects tampered, unsigned, expired, wrong-key and wrong-algorithm tokens (119.117957ms)
+✔ S4 JWT middleware rejects missing expiry, excessive lifetime, future issuance and unknown roles (56.967763ms)
+✔ S4 role middleware refuses applicants and interviewers despite caller-selected role query (145.329444ms)
+✔ S4 owner helper permits the verified owner and hides another applicants record (99.906655ms)
+✔ S4 app without harness injection exposes no protected test routes (57.260141ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✔ R3 seed creates five hash-only accounts, independent A01-A03 and complete initial references (681.164968ms)
+✔ S5 seed creates real synthetic PDF structures with exact private metadata (5.884495ms)
+✔ R3 repeated seed removes A04 and stale app files, restores missing PDFs and preserves unrelated files (616.587176ms)
+✔ R7 ordinary listener restart preserves controlled persisted data, workflow clock and PDF bytes (51.796602ms)
+✔ R3 schema rejects duplicate and cross-campaign applications while allowing incomplete and conflicting drafts (24.3294ms)
+✔ R1 seed derives the fixture calendar from APP_TODAY rather than fixed dates (320.105918ms)
+.env not found. Continuing without it.
+.env.test not found. Continuing without it.
+✔ S5 protected CV reader opens legacy seed and generated private keys after owner authorization (793.386986ms)
+✔ S4 own reads reveal only confirmed interviews and atomically published decisions using real workflow APIs (1002.246137ms)
+✔ S4 notifications are empty before publication then caller owned ordered and stable on repeated publication (1081.380014ms)
+ℹ tests 84
+ℹ suites 0
+ℹ pass 84
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 48708.484462
+Exit status: 0
+
+$ npm run build
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> clubflow-harness@0.1.0 build
+> npm --prefix client run build
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> clubflow-client@0.0.0 build
+> vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 48 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.48 kB │ gzip:   0.30 kB
+dist/assets/index-B95yXmlJ.css    6.84 kB │ gzip:   1.90 kB
+dist/assets/index-BFczDXGU.js   330.48 kB │ gzip: 100.07 kB
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/react-router/dist/development/index.mjs" may not be preserved when bundling.
+    ╭─[ node_modules/react-router/dist/development/index.mjs:11:1 ]
+    │
+ 11 │ "use client";
+    │ ──────┬──────
+    │       ╰──────── module level directive may not be preserved
+    │
+    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+────╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/react-router/dist/development/dom-export.mjs" may not be preserved when bundling.
+    ╭─[ node_modules/react-router/dist/development/dom-export.mjs:11:1 ]
+    │
+ 11 │ "use client";
+    │ ──────┬──────
+    │       ╰──────── module level directive may not be preserved
+    │
+    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+────╯
+
+✓ built in 233ms
+Exit status: 0
+Tracked changes after replay:
+?? checks/pa5/my-temporary-replay.mjs
