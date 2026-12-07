@@ -2,6 +2,10 @@
 
 Course: CSC13008. Repository: https://github.com/tranhkmy/wad-clubflow.
 
+PA2 and PA3 entries below were restored on December 7, 2026 from the preserved archive/pa3/AI-LOG.md snapshot, which already includes the PA2 contributions. Their recorded text and historical limits remain unchanged. Archive files are preserved; their original dates do not become new test or implementation claims. PA4 tasks follow under ## PA#4. The current foundation completion record identifies its actual recording date and source evidence.
+
+## PA#2
+
 ## Campaign implementation and revisions
 
 Tool: Codex. Actual requests and executed implementation checks are preserved in [checks/campaign-ai-log.md](archive/pa2/checks/campaign-ai-log.md) and brief.md. Files: index.html, styles.css, css/campaign.css, js/campaign.js, assigned brief/rules and campaign evidence. Changed: static campaign form, browser-local draft/publication, preview, responsive dashboard; later user-requested compaction and removal of redundant progress cards. Found/corrected: Unicode corruption caught visually; error-summary focus outline; exact evidence and limitations are in the linked campaign record. User's separate personal revision log is not included in this repository upload.
@@ -693,3 +697,53 @@ Two real correction trails, indexed here from existing evidence:
 
 - **R6 schedule conflict response:** `e248eb5` adds [a real HTTP regression check](server/test/schedule-contract-values.test.mjs) requiring the assignment's `reason` to be `null` while the conflict record carries the explanation. `9921838` fixes the model response. `git diff e248eb5 9921838 -- server/test/schedule-contract-values.test.mjs` is empty.
 - **S5 valid PDF refused because of metadata:** the genuine PDF with the rubric's traversal filename was rejected while the ordinary-name control succeeded. The user approved checking the actual bytes instead. `7539e47` updates [contract 04](docs/api/04-applications.md) and adds accepted-byte, generated-key and authorized-read assertions; the size/signature/refusal cleanup assertions were retained. `77d9988` fixes the parser without changing [the checkpointed upload tests](server/test/applications.test.mjs), as shown by `git diff 7539e47 77d9988 -- server/test/applications.test.mjs`.
+
+### 2026-12-07 - Restore available versioned task inputs in the PA4 brief
+
+Tool: Codex.
+Request: Recover the available actual brief content from Git and confirm whether PA4 requires brief.md.
+Changed: Restored English request blocks directly into brief.md from immutable Git records, including contract/schema requests, Tien's P07/P09/P12 tasks and Thuy's domain continuation. Included the shared master/decision/P00-P05 instructions supplied by reference, explicitly distinguishing proposed choices from approvals. Kept existing scope/delivery notes after the recovered inputs without discarding their meaning or the prior local deletion. Added a source/hash review record without recreating separate original-request files.
+Rejected: No invented missing prompt, translation presented as verbatim English, private personal-prompt publication, new runtime task or history rewrite. Recovery is dated now and does not claim a complete conversation archive. No commit or push performed by this brief task.
+Checks: Official rubric requires brief.md and awards five points to criterion 8 with the rules file; it asks for the actual instructions supplied to the assistant. Every recovered block matches its identified Git source after newline normalization and remains inspectable with git show. An initial nested-code-fence validation failed; four-backtick outer blocks corrected it before final verification. Eleven exact source/hash comparisons pass. Criterion 8 can now claim 5/5 from the actual supplied inputs and server rules, raising the assessment from 93 to 95; AI-log/history deductions remain. Runtime/tests/contracts unchanged.
+
+### 2026-12-07 - Restore prior milestone logs and cross-reference actual corrections
+
+Tool: Codex.
+Request: Restore the existing PA2/PA3 logs above PA4 and cross-check the PA4 record against Git and evidence to improve its auditability without inventing missing dialogue, instructions or history.
+Changed: Restored the complete prior-milestone entry bodies from archive/pa3/AI-LOG.md, which already contains the matching PA2 contribution bodies; added explicit PA2/PA3 boundaries without duplication. Preserved all existing PA4 entries and archive files. Added the concrete correction index below, distinguishing recorded user task/approval from the test failures and implementation response. Updated the current log-placement policy and coverage review. The self-assessment now claims 8/10 for the AI log and 96/100 overall; incomplete contemporaneous foundation records still prevent a full claim.
+
+| Existing PA4 task | What went wrong | Actual request/test that caught it | Instruction and correction trace |
+|---|---|---|---|
+| Merge teammate work and complete local PA4 integration | The private CV reader resolved a newly generated key from the wrong storage base: legacy CV read succeeded, new key returned 404. | S5 protected CV reader opens legacy seed and generated private keys after owner authorization; [RED](checks/pa4/thuy-integration-red.txt); checkpoint 5d3caf0. | The user's real merge/completion task authorized fixing integration. 9921838 added compatibility for the generated private keys; final byte/authorization controls pass. No separate human correction quote is invented. |
+| Merge teammate work and complete local PA4 integration | Conflict assignments returned a reason string while the contract example required null; detailed reasons already belonged in conflicts. | [Checker value note](checks/pa4/thuy-merged-05-initial.txt), R6 conflict assignments preserve the documented null reason while conflicts carry refusal details; [RED](checks/pa4/thuy-schedule-value-red.txt), checkpoint e248eb5. | The existing integration task required preserving the contract. Implementation 9921838 matched the documented shape and kept detail on the UI; no test or contract was weakened. |
+| Implement approved assessment corrections and verify the resulting score | NUL-bearing campaign/login inputs caused 500; valid PDF bytes were refused because of filename/MIME. | [Independent probes](checks/pa4/thuy-self-assessment-probes.json) and [semantic RED](checks/pa4/thuy-remediation-red.txt): successful controls, then two NUL failures and three valid-PDF refusals. | The user requested fixing deducted behavior and explicitly approved the checkpoint/repair commits. 7539e47 records the official S5 correction and tests; 77d9988 fixes behavior. [Current probes](checks/pa4/thuy-self-assessment-probes-fixed.json) and 84/84 clean tests verify it. |
+
+Rejected: No invented contemporaneous foundation transcript, separate human intervention, original prompt, pre-task commit or new runtime pass. Do not duplicate PA2 entries by copying both archives, erase historical limitations or imply that source restoration supplies every missing conversation message. Existing separate raw-request deletions remain honored.
+Checks: Compared PA2 entry bodies between both archives after normalizing link destinations; verified each restored body against the PA3 archive and every pre-existing PA4 entry against its pre-task working copy. Verified archive byte hashes unchanged, one PA2/PA3/PA4 heading in order and no duplicate PA4 archive section. Cross-checked the actual test/correction commits and unchanged test files after their genuine checkpoints. Documentation-only review; no runtime tests, commit or push performed. Detailed source/hash review: checks/pa4/AI-LOG-COVERAGE-REVIEW.json.
+
+
+## PA#5
+
+### 2026-12-07 ? Pull main and allocate PA5 harness work
+
+Tool: Codex.
+Request: Create plan.md allocating PA5 work to My, Thu? and Ti?n from their inherited responsibilities; archive necessary records while retaining required evidence and runnable files. The user then required pulling current main before preparation. Request wording is an English editorial restatement.
+Changed: Pulled origin/main from 3abe167 to 92e698a on the existing feature branch. Autostash restoration conflicted in AI-LOG and self-assessment; retained both log additions and main's 94-point PA4 assessment, preserving exact local/main versions and the local 96-point draft under archive/pa4/pull-preservation with hashes. Retained the autostash. Added plan.md with member ownership, reviewers, dependencies, six-criterion targets, seven-section HARNESS allocation, historical evidence limitations and pending final release checks. Copied PA4 root working-tree snapshots with hashes without moving active sources/contracts/evidence/log. Copied the official PA5 PDF unchanged and updated entry-point, assignment and checks navigation plus the current task scope.
+Rejected: No overwritten teammate contribution, fabricated approval or author, retrospective CI history, new incident claim, test/gate weakening, private prompt publication or PA5 score. No dependencies installed, runtime/gate implementation, commit/amend/push/PR, final tag, ZIP or submission. PA4 assessment variants remain distinct from a PA5 claim; archived snapshots are not submitted-build evidence.
+Checks: Read the supplied PA5 rubric and ClubFlow brief, current team ownership, scripts, Git state/history and relevant PA4 records. Verified origin/main synchronization and resolved autostash conflicts with both exact original variants retained. Preparation verification checks snapshot/PDF hashes, old log-entry retention, links in new active documents, required active-file preservation, no unresolved conflicts and unchanged source/tests/contracts/mock. Results are recorded in checks/pa5/preparation-review.json after those checks run. No runtime, browser, formatter, lint or CI pass is claimed.
+
+### 2026-12-07 - Make My the final PA5 reviewer
+
+Tool: Codex.
+Request: Reallocate My's PA5 work so she works last or has minimal task dependencies on teammates.
+Changed: Revised plan.md so Thuy prepares client/server gates, CI, build and dossier integration; Tien independently researches historical incidents and audits evidence. Neither preparation package waits for My. Added a complete handoff checklist and assigned My final fresh-copy replay, browser/dossier/score review and release-readiness recommendation. Updated section ownership, shared-file boundaries and execution order. Product ownership remains unchanged. Corrected character loss in member names in the newly created plan using the existing BACKEND team table.
+Rejected: No fabricated availability, agreement, personal contribution or completed review; no reassignment of product handlers, gate/runtime changes, historical-log rewrite, new commit/push/tag, ZIP or submission. Final remote/release steps retain their existing authorization boundaries.
+Checks: Reviewed the current allocation and Git state; checked the revised plan for early My prerequisites, stale work-package assignments, handoff completeness and links. Verified prior archive hashes, unchanged product/tests/contracts/mock and git diff --check. No runtime/browser/CI checks were run for this documentation change.
+
+### 2026-12-07 - Publish the PA5 planning branch
+
+Tool: Codex.
+Request: Push the PA5 plan branch.
+Changed: Prepared the existing plan-for-PA5 branch for publication with the reviewed allocation, archive manifests, supplied rubric, preserved request/log evidence and repository navigation. Clarified BACKEND's active PA4 assessment after the main pull: 94/100 on main, with the former local 96/100 draft preserved separately. Recorded the user's explicit commit/push authorization without expanding implementation or release scope.
+Rejected: No force push, main push, PR, history rewrite, altered contributor identity, private foundation prompt, environment file, real credential, upload, runtime/gate implementation, final tag, ZIP or submission.
+Checks: Reviewed Git status/diffs, configured identity and remote branch availability. Verified archive/source hashes, plan links, original product/test/contract/mock integrity, selected paths and whitespace before committing. Staged snapshot checks report six original Markdown hard-break spaces in historical submitted-by lines; these are preserved intentionally rather than editing archived bytes. Added archive/pa4/** -text so Git line-ending conversion cannot invalidate the snapshot hashes. Active documentation whitespace checks pass. Publication success is established by the actual push result and remote branch hash, not by this pre-publication entry. No runtime tests were needed for the documentation-only publication.

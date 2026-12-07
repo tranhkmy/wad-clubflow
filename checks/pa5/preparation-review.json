@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-07",
+  "scope": "Documentation and archive preparation verification only",
+  "checks": {
+    "pa4_snapshot_hashes": 7,
+    "pull_preservation_hashes": 4,
+    "official_pdf_byte_identical": true,
+    "head_matches_origin_main": "92e698a",
+    "unresolved_conflicts": 0,
+    "staged_files": 0,
+    "product_tests_contract_checker_and_prior_archives_unchanged": true,
+    "preserved_prior_log_entries": {
+      "local-before-pull": 51,
+      "main-92e698a": 50
+    },
+    "one_heading_each_pa2_pa3_pa4_pa5": true,
+    "active_assessment_exactly_main_pa4": true,
+    "new_navigation_links_resolve": 46,
+    "required_existing_active_paths_preserved": 13,
+    "archive_contains_only_selected_documents_and_manifests": true,
+    "runtime_tests": "Not run: documentation/archive changes only; no gate or runtime PASS claimed.",
+    "pending_pa5_deliverables": [
+      "HARNESS.md",
+      "formatter and linter configuration",
+      "CI workflow and genuine run history",
+      "checks/gates-final.txt",
+      "checks/ci-runs.png",
+      "six-criterion PA5 assessment",
+      "authorized final tag and ZIP"
+    ],
+    "git_diff_check": "Passed after removing two blank-line whitespace additions in this task; no historical snapshot changed."
+  }
+}

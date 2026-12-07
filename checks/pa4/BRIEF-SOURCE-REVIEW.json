@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-07",
+  "purpose": "Verify request blocks recovered inline in brief.md against immutable Git sources; contains source identifiers/hashes, not separate original-request copies.",
+  "blocks": [
+    {
+      "section": 1,
+      "heading": "2026-12-04 — Revise the PA4 API contracts",
+      "commit": "7ba52be",
+      "path": "checks/pa4/brief-original-requests.txt",
+      "sha256_utf8_lf": "6e1023b63d4fe2117c1fb401daa684517a10cac33d6296a448ed56a1c1bebf40"
+    },
+    {
+      "section": 2,
+      "heading": "2026-12-04 — Revise the PA4 API contracts - continuation",
+      "commit": "7ba52be",
+      "path": "checks/pa4/brief-original-requests.txt",
+      "sha256_utf8_lf": "93e8f7277968b6cd35df89d0b54fc58b7c5258936cc3b204d45ccce41bd8a4e4"
+    },
+    {
+      "section": 3,
+      "heading": "2026-12-06 — Specify the PA4 schema and seed",
+      "commit": "7ba52be",
+      "path": "checks/pa4/brief-original-requests.txt",
+      "sha256_utf8_lf": "15dc814f6c27033701ab095d2ad9f1d74cbb4eff1ab766b33eb671505765d852"
+    },
+    {
+      "section": 4,
+      "heading": "2026-12-06 - Shared task instructions supplied by reference",
+      "commit": "f0672ff",
+      "path": "docs/planning/PA4-PLAN-PROMPT.md",
+      "sha256_utf8_lf": "704f6fba39f8357a51d78aebd4180a88fee167fa2e6a44b26344e7a921fe2f26"
+    },
+    {
+      "section": 5,
+      "heading": "2026-12-06 - Foundation decision instructions supplied by reference",
+      "commit": "f0672ff",
+      "path": "docs/planning/PA4-PLAN-PROMPT.md",
+      "sha256_utf8_lf": "a4afb6abe41eb108a306e439922a85f3e7232c5c6b9744759dcdc742fd8af058"
+    },
+    {
+      "section": 6,
+      "heading": "2026-12-06 - Foundation P00-P05 instructions supplied by reference",
+      "commit": "f0672ff",
+      "path": "docs/planning/PA4-PLAN-PROMPT.md",
+      "sha256_utf8_lf": "c82985ce805d1f8d0ad91ea7ea0fd269d84ae6b2c3c2c7cbf14b2fad4740d248"
+    },
+    {
+      "section": 7,
+      "heading": "2026-12-06 — Start Tiến’s P07 test-first work",
+      "commit": "3026872",
+      "path": "brief.md",
+      "sha256_utf8_lf": "87bf818ea16573c27b0af76633a49d21b4c24ee26e1784606d19949a38d9b3ea"
+    },
+    {
+      "section": 8,
+      "heading": "2026-12-06 — Verify P07 and start P09 test-first work",
+      "commit": "3026872",
+      "path": "brief.md",
+      "sha256_utf8_lf": "f66b933147550d3a2940c064735818d5b7cf2112c99b671bff7f8be900f2b274"
+    },
+    {
+      "section": 9,
+      "heading": "2026-12-06 — Commit the P09 checkpoint and implement screening and CV reads",
+      "commit": "3026872",
+      "path": "brief.md",
+      "sha256_utf8_lf": "bf3bee99d1813a01b10fbb5a6804515a2773bd617aab59022fa476def0270928"
+    },
+    {
+      "section": 10,
+      "heading": "2026-12-06 — Test and implement P12 interviews and results",
+      "commit": "3026872",
+      "path": "brief.md",
+      "sha256_utf8_lf": "85261914123d44e64ca1044d8b9be8594f0f5b0757737b55447c900adbc0e56c"
+    },
+    {
+      "section": 11,
+      "heading": "2026-12-07 - Thuy domain continuation request",
+      "commit": "7ba52be",
+      "path": "checks/pa4/THUY-DOMAIN-REQUEST-2026-12-07.txt",
+      "sha256_utf8_lf": "00c10ec38ebc944df5492a183b1dd3c2be0a8e3615932b6e4161397425d39fd5"
+    }
+  ],
+  "limitations": "Historical source records do not recover every chat message. Shared plan excerpts are instructions supplied by reference, not separate newly invented user prompts."
+}

@@ -1,0 +1,52 @@
+{
+  "recorded_date": "2026-12-07",
+  "timezone": "Asia/Saigon",
+  "kind": "working-tree snapshots after main pull and conflict resolution; not a submitted PA4 archive",
+  "head": "92e698aea81b1be5b9bc7de77dd99a3c0e9e10a7",
+  "branch": "feat-thuy-campaign-applicant",
+  "status_before_preparation": " M AGENTS.md\n M AI-LOG.md\n M BACKEND.md\n M brief.md\n?? archive/pa4/\n?? checks/pa4/AI-LOG-COVERAGE-REVIEW.json\n?? checks/pa4/BRIEF-SOURCE-REVIEW.json\n?? plan.md\n",
+  "files": [
+    {
+      "original_path": "AGENTS.md",
+      "snapshot_path": "archive/pa4/root/AGENTS.md",
+      "sha256": "e34f4225eee039166f96b879fa9d62bf3e6a65b14e1e5064ccfef02fa3f494de",
+      "bytes": 14419
+    },
+    {
+      "original_path": "AI-LOG.md",
+      "snapshot_path": "archive/pa4/root/AI-LOG.md",
+      "sha256": "6149edbefaffbac2968e7112182e09d90bbaf2cc4cb4c0b2b0c9394c723d0816",
+      "bytes": 112996
+    },
+    {
+      "original_path": "BACKEND.md",
+      "snapshot_path": "archive/pa4/root/BACKEND.md",
+      "sha256": "4cc25dd053a122e19b6d23448e81899a1d85dcf5a09e470d2054d12e135465e8",
+      "bytes": 19169
+    },
+    {
+      "original_path": "FRONTEND.md",
+      "snapshot_path": "archive/pa4/root/FRONTEND.md",
+      "sha256": "2995ddd6f3418acb9830a4e43465a7c5228a1db31bc01674f468297b14dcec3b",
+      "bytes": 10093
+    },
+    {
+      "original_path": "SELF_ASSESSMENT_REPORT.md",
+      "snapshot_path": "archive/pa4/root/SELF_ASSESSMENT_REPORT.md",
+      "sha256": "f391f643ec0435dbc612af784edb584213774053239d60b1f892de0eeefccd99",
+      "bytes": 10019
+    },
+    {
+      "original_path": "brief.md",
+      "snapshot_path": "archive/pa4/root/brief.md",
+      "sha256": "eebb5afeafb35b37591d61287ff140c379a9510186dd4879ae929490cb682373",
+      "bytes": 46784
+    },
+    {
+      "original_path": "README.md",
+      "snapshot_path": "archive/pa4/root/README.md",
+      "sha256": "329316bf79c1671771aa8e96b76ca6e17f874b8efcd4dcd3d1dfa9ff20d88a61",
+      "bytes": 3933
+    }
+  ]
+}
