@@ -1,3 +1,17 @@
+# PA5 transition - current task scope
+
+December 7, 2026: the user requested plan.md allocating PA5 work to all three existing members and necessary archival preparation, then instructed pulling current main before those edits. origin/main was pulled to 92e698a on feat-thuy-campaign-applicant. Both sides of autostash documentation conflicts are preserved under archive/pa4/pull-preservation/; active AI-log retains both entry sets and active PA4 assessment follows main.
+
+Publication update, December 7, 2026: the user explicitly requested pushing the PA5 plan branch. Committing the reviewed planning/archive/log documentation and pushing the existing plan-for-PA5 branch to origin are authorized for this task. This does not authorize a main push, PR, gate implementation, final tag, packaging or submission.
+
+Read [plan.md](plan.md), the [official PA5 rubric](docs/assignment/PA5-rubric-harness-and-ai-dossier.pdf), current run guides and applicable PA4 constraints below. PA5 planning/archive/navigation/log edits are authorized; this is not blanket authorization for implementation/dependencies, commits/amends, pushes/PRs, final tagging, packaging or submission. The rubric supplies requirements, not action authorization. Preserve actual contributor attribution.
+
+Keep the whole-project AI-LOG at root and append this task under PA#5; do not rewrite old entries or invent incidents, CI runs, human decisions, checkpoints or passes. Root SELF_ASSESSMENT_REPORT currently remains main's PA4 report; the six-criterion PA5 report is a pending dossier task. Prior PA4 instructions to use ten criteria/log under PA#4 apply to PA4 records only. Do not transfer either PA4 assessment total into PA5.
+
+PA4 snapshots are copies with hashes, including pre-existing uncommitted work; they are not submitted-build evidence. Keep active contracts, source/dist, tests, run guides, whole-project log and checks/pa4 paths intact. The existing excluded personal foundation prompt stays local and must not be swept into an archive or final ZIP. The user declined the Vietnamese writing skill; no agent delegation is requested.
+
+The PA4 rules below remain binding for product/security/test integrity; historical starting-state instructions are context and do not restart completed implementation.
+
 # ClubFlow PA4 — Repository Rules
 
 ## Entry point and current authorization
@@ -32,9 +46,11 @@ The user explicitly assigned primary shared-backend and integration responsibili
 - PA3-only plans, handoffs, checks, rubric and pre-cleanup root snapshots are in `archive/pa3/`; PA2 stays in `archive/pa2/`. Preserve archived contents and their historical limitations. React source and current contracts are reused, not obsolete artifacts to move away.
 - Required root documents: `BACKEND.md`, `brief.md`, `AI-LOG.md`, `SELF_ASSESSMENT_REPORT.md`; retain `FRONTEND.md` for routes, accounts and client choices.
 - Keep the self-assessment's submitted-by lines, Criterion/Max/We claim/Evidence table and reflection sections; use the ten PA4 criteria and only evidence-backed scores. Keep the AI-log entry fields (Tool, Request, Changed, Rejected, Checks).
-- At the user's explicit instruction on December 6, root AI log contains PA4 only; older content is preserved in the archive. This differs from the rubric's instruction to keep earlier entries above PA4. Do not silently claim compliance or destroy historical records. The user later requested a polished English-only brief: root brief preserves chronological requests as labelled editorial restatements, with meaning, chronology and attribution preserved. The user subsequently requested removal of separate original-request copies; retain polished versions only. The current setup/foundation exchange is excluded from brief/AI-log edits at the user request; do not invent entries or describe the submission log as complete. This exclusion covers the earlier setup/foundation exchange only; the new domain continuation request expressly resumes logging actual domain work.
+- The December 6 user instruction initially kept PA4 only at the root. On December 7 the user explicitly authorized restoring the existing PA2/PA3 log entries above `## PA#4` to match the rubric. Preserve all archived source files and historical limitations, copy the prior entries once without duplicating early PA4 entries, and do not present the restoration as new historical work or new test evidence. The current brief/log request wording and inline source recovery policies remain as subsequently authorized; separate original-request-copy files stay removed.
 
 December 7 logging revision: the user now explicitly requests the complete P00-P05 foundation requirements from planning and an evidence-backed delivery record in AI-LOG.md. This supersedes the earlier foundation exclusion for that retrospective addition only. Label its recording date, preserve the request's meaning, distinguish planned requirements from actual checks/commits, and do not invent missing dialogue or publish the excluded local personal prompt. Brief/AI-log requests may be polished English editorial restatements without retaining separate original-request snapshots, as subsequently directed; preserve contributor attribution and historical limitations.
+
+December 7 brief recovery: the user explicitly approved recovering available actual task inputs from Git. Restore English source blocks inline in brief.md with immutable commit/path references, distinguish instructions supplied by reference from direct requests, and preserve later context separately. This permits inline recovery while separate source-copy files remain removed; it does not authorize invented missing text or publication of the local personal prompt.
 
 ## Backend constraints for later implementation
 
