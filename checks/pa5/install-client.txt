@@ -1,0 +1,12 @@
+PA5 clean-file candidate (not final commit replay)
+Command: npm --prefix client ci --offline --ignore-scripts
+Node: 22.23.5
+
+added 23 packages, and audited 24 packages in 3s
+
+9 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+Exit: 0

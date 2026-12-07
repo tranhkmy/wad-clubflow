@@ -1,0 +1,13 @@
+PA5 clean-file candidate (not final commit replay)
+Command: npm ci --offline --ignore-scripts
+Node: 22.23.5
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 206 packages, and audited 207 packages in 33s
+
+107 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+Exit: 0

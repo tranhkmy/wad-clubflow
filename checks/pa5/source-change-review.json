@@ -1,0 +1,265 @@
+{
+  "review": [
+    {
+      "path": "client/package.json",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "client/src/app/App.jsx",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "client/src/app/FeatureRoutes.jsx",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "client/src/app/routes.js",
+      "formatting_only": false,
+      "expected_gate_fix": true
+    },
+    {
+      "path": "client/src/features/applicant/ApplicationForm.jsx",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "client/src/features/applicant/ApplicationPages.jsx",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "client/src/features/applicant/applicationModel.js",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "client/src/features/applicant/index.js",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "client/src/features/auth/SignIn.jsx",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "client/src/features/auth/auth.jsx",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "client/src/features/campaign/CampaignPages.jsx",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "client/src/features/campaign/FeatureUi.jsx",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "client/src/features/campaign/campaignModel.js",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "client/src/features/campaign/features.css",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "client/src/features/interview-setup/InterviewSetupScreen.jsx",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "client/src/features/interviewer/InterviewerScreens.jsx",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "client/src/features/results/ResultsScreen.jsx",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "client/src/features/review/ApplicationReviewScreen.jsx",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "client/src/features/review/cvUrl.js",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "client/src/features/schedule/SchedulePage.jsx",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "client/src/shared/api.js",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "client/src/styles/base.css",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "server/db/seed.mjs",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "server/db/synthetic-pdf.mjs",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "server/src/app.mjs",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "server/src/config/env.mjs",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "server/src/db/campaign-lock.mjs",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "server/src/db/database.mjs",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "server/src/features/application-review/cv-file.mjs",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "server/src/features/application-review/repository.mjs",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "server/src/features/application-review/router.mjs",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "server/src/features/applications/multipart.mjs",
+      "formatting_only": false,
+      "expected_gate_fix": true
+    },
+    {
+      "path": "server/src/features/applications/repository.mjs",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "server/src/features/applications/router.mjs",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "server/src/features/auth/router.mjs",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "server/src/features/campaigns/repository.mjs",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "server/src/features/campaigns/router.mjs",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "server/src/features/campaigns/validation.mjs",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "server/src/features/interview-results/repository.mjs",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "server/src/features/interview-results/router.mjs",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "server/src/features/interview-setup/repository.mjs",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "server/src/features/interview-setup/validation.mjs",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "server/src/features/scheduling/model.mjs",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "server/src/features/scheduling/repository.mjs",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "server/src/features/scheduling/router.mjs",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "server/src/middleware/auth.mjs",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "server/src/shared/errors.mjs",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "server/src/shared/passwords.mjs",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "server/src/shared/validation.mjs",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "server/src/start.mjs",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "server/test-support/fixture.mjs",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    },
+    {
+      "path": "server/test-support/scheduling.mjs",
+      "formatting_only": true,
+      "expected_gate_fix": false
+    }
+  ],
+  "control_character_equivalence": "All 65536 UTF-16 code units; only C0/DEL are removed/rejected, plus existing backslash route refusal."
+}

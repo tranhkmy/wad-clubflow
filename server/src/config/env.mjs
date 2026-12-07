@@ -30,28 +30,40 @@ export function loadConfig(env = process.env) {
   } catch {
     throw new ConfigurationError('DATABASE_URL must be a PostgreSQL connection URL.');
   }
-  if (!['postgres:', 'postgresql:'].includes(database.protocol)
-      || !database.hostname || database.pathname.length < 2) {
+  if (
+    !['postgres:', 'postgresql:'].includes(database.protocol) ||
+    !database.hostname ||
+    database.pathname.length < 2
+  ) {
     throw new ConfigurationError('DATABASE_URL must identify a PostgreSQL database.');
   }
 
   const rawPort = env.PORT ?? '3001';
-  if (typeof rawPort !== 'string' || !/^\d+$/.test(rawPort)
-      || Number(rawPort) < 1 || Number(rawPort) > 65535) {
+  if (
+    typeof rawPort !== 'string' ||
+    !/^\d+$/.test(rawPort) ||
+    Number(rawPort) < 1 ||
+    Number(rawPort) > 65535
+  ) {
     throw new ConfigurationError('PORT must be an integer between 1 and 65535.');
   }
 
   const appToday = required(env, 'APP_TODAY');
-  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(appToday)
-      || !Number.isFinite(Date.parse(appToday))) {
+  if (
+    !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(appToday) ||
+    !Number.isFinite(Date.parse(appToday))
+  ) {
     throw new ConfigurationError('APP_TODAY must be an ISO timestamp with an explicit offset.');
   }
 
   const uploadDir = path.resolve(serverRoot, required(env, 'UPLOAD_DIR'));
   const relativeToSource = path.relative(sourceRoot, uploadDir);
-  if (relativeToSource === ''
-      || (!path.isAbsolute(relativeToSource) && relativeToSource !== '..'
-          && !relativeToSource.startsWith('..' + path.sep))) {
+  if (
+    relativeToSource === '' ||
+    (!path.isAbsolute(relativeToSource) &&
+      relativeToSource !== '..' &&
+      !relativeToSource.startsWith('..' + path.sep))
+  ) {
     throw new ConfigurationError('UPLOAD_DIR must be outside server/src.');
   }
 

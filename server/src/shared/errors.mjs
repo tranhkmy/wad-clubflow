@@ -27,7 +27,11 @@ export function errorHandler(error, _req, res, next) {
   } else if (error?.type === 'entity.too.large') {
     publicError = validationError({ body: 'Use a smaller JSON body.' });
   } else {
-    publicError = new HttpError(500, 'INTERNAL_ERROR', 'The request could not be completed. Try again.');
+    publicError = new HttpError(
+      500,
+      'INTERNAL_ERROR',
+      'The request could not be completed. Try again.',
+    );
   }
 
   return res.status(publicError.status).json({
@@ -35,7 +39,9 @@ export function errorHandler(error, _req, res, next) {
       code: publicError.code,
       message: publicError.message,
       fields: publicError.fields,
-      ...(publicError.code === 'APPLICATION_EXISTS' && typeof publicError.applicationId === 'string' ? { applicationId: publicError.applicationId } : {}),
+      ...(publicError.code === 'APPLICATION_EXISTS' && typeof publicError.applicationId === 'string'
+        ? { applicationId: publicError.applicationId }
+        : {}),
     },
   });
 }

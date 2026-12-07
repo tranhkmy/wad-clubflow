@@ -6,27 +6,38 @@ import { openPrivateCv } from './cv-file.mjs';
 import { createReviewRepository } from './repository.mjs';
 
 function validateRequest(req, { write = false } = {}) {
-  if (Object.keys(req.query).length) throw validationError({ query: 'Do not send query parameters.' });
-  if (!write && req.body !== undefined) throw validationError({ body: 'Do not send a request body.' });
+  if (Object.keys(req.query).length)
+    throw validationError({ query: 'Do not send query parameters.' });
+  if (!write && req.body !== undefined)
+    throw validationError({ body: 'Do not send a request body.' });
 }
 
 function reviewChanges(body) {
-  if (!body || typeof body !== 'object' || Array.isArray(body) || Object.keys(body).length === 0
-      || Object.keys(body).some((key) => !['status', 'reviewerNotes'].includes(key))) {
+  if (
+    !body ||
+    typeof body !== 'object' ||
+    Array.isArray(body) ||
+    Object.keys(body).length === 0 ||
+    Object.keys(body).some((key) => !['status', 'reviewerNotes'].includes(key))
+  ) {
     throw validationError({ body: 'Provide a screening status or reviewer note only.' });
   }
   const fields = {};
   if (Object.hasOwn(body, 'status') && !['shortlisted', 'rejected'].includes(body.status)) {
     fields.status = 'Status must be shortlisted or rejected.';
   }
-  if (Object.hasOwn(body, 'reviewerNotes') && (typeof body.reviewerNotes !== 'string' || body.reviewerNotes.includes('\0'))) {
+  if (
+    Object.hasOwn(body, 'reviewerNotes') &&
+    (typeof body.reviewerNotes !== 'string' || body.reviewerNotes.includes('\0'))
+  ) {
     fields.reviewerNotes = 'Provide reviewer notes as text.';
   }
   if (Object.keys(fields).length) throw validationError(fields);
   return { status: body.status, reviewerNotes: body.reviewerNotes };
 }
 
-const skipOwnList = (req, _res, next) => next(req.params.applicationId === 'mine' ? 'route' : undefined);
+const skipOwnList = (req, _res, next) =>
+  next(req.params.applicationId === 'mine' ? 'route' : undefined);
 const cvNotFound = () => new HttpError(404, 'NOT_FOUND', 'CV not found.');
 
 function resourceId(id, notFound) {
@@ -44,20 +55,35 @@ export function createApplicationReviewRouter({ config, database, schemaName }) 
 
   router.get('/campaigns/:campaignId/applications', auth, executive, async (req, res) => {
     validateRequest(req);
-    res.json({ applications: await applications.list(resourceId(req.params.campaignId, campaignNotFound), req.auth.userId) });
+    res.json({
+      applications: await applications.list(
+        resourceId(req.params.campaignId, campaignNotFound),
+        req.auth.userId,
+      ),
+    });
   });
   router.get('/applications/:applicationId', skipOwnList, auth, executive, async (req, res) => {
     validateRequest(req);
-    res.json({ application: await applications.detail(resourceId(req.params.applicationId, applicationNotFound), req.auth.userId) });
+    res.json({
+      application: await applications.detail(
+        resourceId(req.params.applicationId, applicationNotFound),
+        req.auth.userId,
+      ),
+    });
   });
   router.patch('/applications/:applicationId/review', auth, executive, async (req, res) => {
     validateRequest(req, { write: true });
     const id = resourceId(req.params.applicationId, applicationNotFound);
-    res.json({ application: await applications.review(id, req.auth.userId, reviewChanges(req.body)) });
+    res.json({
+      application: await applications.review(id, req.auth.userId, reviewChanges(req.body)),
+    });
   });
   router.get('/applications/:applicationId/cv', auth, async (req, res) => {
     validateRequest(req);
-    const cv = await applications.authorizedCv(resourceId(req.params.applicationId, cvNotFound), req.auth);
+    const cv = await applications.authorizedCv(
+      resourceId(req.params.applicationId, cvNotFound),
+      req.auth,
+    );
     if (!cv) throw cvNotFound();
     const file = await openPrivateCv(config.uploadDir, cv.storage_key);
     if (!file) throw cvNotFound();

@@ -1,0 +1,49 @@
+name: ClubFlow gates
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: clubflow_ci
+          POSTGRES_PASSWORD: disposable-ci-only
+          POSTGRES_DB: clubflow_ci
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U clubflow_ci -d clubflow_ci"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      DATABASE_URL: postgresql://clubflow_ci:disposable-ci-only@127.0.0.1:5432/clubflow_ci
+      APP_TODAY: '2026-11-29T09:00:00+07:00'
+      PORT: '3001'
+      UPLOAD_DIR: ../.tmp/ci-uploads
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.5'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            client/package-lock.json
+            server/package-lock.json
+      - name: Install locked dependencies without lifecycle scripts
+        run: |
+          npm ci --ignore-scripts
+          npm --prefix client ci --ignore-scripts
+          npm --prefix server ci --ignore-scripts
+      - name: Generate ephemeral signing key
+        run: node -e "require('node:fs').appendFileSync(process.env.GITHUB_ENV, 'JWT_SECRET=' + require('node:crypto').randomBytes(48).toString('hex') + '\n')"
+      - name: Formatter
+        run: npm run format:check
+      - name: Linter
+        run: npm run lint
+      - name: Tests
+        run: npm test
+      - name: Candidate build
+        run: npm run build

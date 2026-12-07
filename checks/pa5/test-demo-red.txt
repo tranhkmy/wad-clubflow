@@ -1,0 +1,82 @@
+PA5 isolated deliberate demonstration
+Command: node --test --test-concurrency=1 test/auth.test.mjs
+Exit: 1
+TAP version 13
+# Subtest: S2 all five demo accounts receive correctly signed short-lived JWTs using actual time
+ok 1 - S2 all five demo accounts receive correctly signed short-lived JWTs using actual time
+  ---
+  duration_ms: 2307.0774
+  type: 'test'
+  ...
+# Subtest: S1 unknown-account and wrong-password refusals are identical after a successful login
+not ok 2 - S1 unknown-account and wrong-password refusals are identical after a successful login
+  ---
+  duration_ms: 216.6915
+  type: 'test'
+  location: 'D:\\BACKUPDATA\\TN\\HCMUS\\K1_Namba\\WAD\\PA3\\wad-clubflow\\.tmp\\pa5-gate-demo-yrl254\\server\\test\\auth.test.mjs:43:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+        error: {
+          code: 'INVALID_CREDENTIALS',
+          fields: {},
+    +     message: 'PA5 deliberate incorrect refusal.'
+    -     message: 'Email or password is incorrect.'
+        }
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    error:
+      code: 'INVALID_CREDENTIALS'
+      message: 'Email or password is incorrect.'
+      fields:
+  actual:
+    error:
+      code: 'INVALID_CREDENTIALS'
+      message: 'PA5 deliberate incorrect refusal.'
+      fields:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/BACKUPDATA/TN/HCMUS/K1_Namba/WAD/PA3/wad-clubflow/.tmp/pa5-gate-demo-yrl254/server/test/auth.test.mjs:52:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: S1 injection strings and operator objects cannot sign in or alter the account table
+ok 3 - S1 injection strings and operator objects cannot sign in or alter the account table
+  ---
+  duration_ms: 484.5121
+  type: 'test'
+  ...
+# Subtest: S1 login validates body fields and rejects caller-selected roles, identity and query input
+ok 4 - S1 login validates body fields and rejects caller-selected roles, identity and query input
+  ---
+  duration_ms: 149.3897
+  type: 'test'
+  ...
+# Subtest: S1 login returns contract field errors for malformed JSON without losing the allowed control
+ok 5 - S1 login returns contract field errors for malformed JSON without losing the allowed control
+  ---
+  duration_ms: 275.0661
+  type: 'test'
+  ...
+# Subtest: S3 real login succeeds without granting an attacker Origin wildcard or reflected access
+ok 6 - S3 real login succeeds without granting an attacker Origin wildcard or reflected access
+  ---
+  duration_ms: 400.8152
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 5
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5598.0549

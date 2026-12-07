@@ -1,0 +1,45 @@
+PA5 clean-file candidate, dedicated disposable database
+Command: node checks/pa5/run-candidate-browser.mjs
+PASS C1 public campaign
+PASS fixed-public-360 layout
+PASS fixed-public-1280 layout
+PASS C2 real sign in and C6 seeded own list
+PASS C5 invalid form remains editable
+PASS Client refuses disguised HTML by actual bytes without submission
+PASS C5 real PDF named index.js creates A04
+PASS fixed-own-a04-360 layout
+PASS fixed-own-a04-1280 layout
+PASS C6 protected uploaded CV opens
+PASS C5 existing application opens A01
+PASS Foreign application hidden
+PASS C3 draft save and publication on Express
+PASS fixed-editor-1280 layout
+PASS C4 seeded setup loads and saves
+PASS C7 independent screening through UI
+PASS Prepare genuine unassignable setup through API
+PASS UI displays the server Unassigned reason
+PASS fixed-unassigned-1280 layout
+PASS UI displays refused confirmation with unassigned application
+PASS Restore interviewer availability through API
+PASS Persist genuine applicant overlap through API
+PASS UI displays actual 09:00 applicant conflict and both IDs
+PASS fixed-conflict-1280 layout
+PASS UI displays refusal for conflicted confirmation
+PASS Resolve overlap through API
+PASS C8/C9 generate and confirm in UI
+PASS fixed-confirmed-schedule-360 layout
+PASS fixed-confirmed-schedule-1280 layout
+PASS Confirmed campaign editor locks
+PASS C10 assigned CV and assessment through UI
+PASS C11 decisions and publication through UI
+PASS C11 own notifications
+PASS fixed-notifications-360 layout
+PASS fixed-notifications-1280 layout
+PASS C11 own confirmed interview and published result
+PASS Restart without seed preserves publication
+PASS Restart preserves uploaded application and session
+PASS Rejected JWT clears browser session and asks sign-in
+PASS No browser runtime exceptions
+PASS Browser external traffic blocked by interception
+
+Exit: 0

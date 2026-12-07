@@ -1,0 +1,30 @@
+[
+  {
+    "checkpoint": "5d3caf0",
+    "fix": "9921838",
+    "test": "server/test/thuy-integration.test.mjs",
+    "test_unchanged_between_checkpoint_and_fix": true,
+    "fix_stat": "commit 99218386870e544cef0dc5981d3c5a39fded52b8\nAuthor:     jsapalebluedot <phuongthuynguyentran50@gmail.com>\nAuthorDate: Mon Dec 7 01:25:14 2026 +0700\nCommit:     jsapalebluedot <phuongthuynguyentran50@gmail.com>\nCommitDate: Mon Dec 7 01:25:14 2026 +0700\n\n    feat(pa4): complete applicant uploads and integrate team workflows\n\n client/dist/assets/index-C8lvHiZX.js               | 13 -----\n client/dist/assets/index-nEpo4YCC.js               | 13 +++++\n client/dist/index.html                             |  2 +-\n client/src/app/FeatureRoutes.jsx                   | 14 +++++-\n client/src/features/applicant/ApplicationForm.jsx  |  3 ++\n client/src/features/schedule/SchedulePage.jsx      |  2 +-\n client/src/shared/api.js                           |  1 +\n server/package-lock.json                           | 20 ++++++++\n server/package.json                                |  3 +-\n server/src/app.mjs                                 |  2 +\n server/src/features/application-review/cv-file.mjs |  3 +-\n server/src/features/applications/multipart.mjs     | 44 +++++++++++++++++\n server/src/features/applications/repository.mjs    | 57 ++++++++++++++++++++++\n server/src/features/applications/router.mjs        | 38 +++++++++++++++\n server/src/features/scheduling/model.mjs           |  3 +-\n server/src/shared/errors.mjs                       |  1 +\n 16 files changed, 199 insertions(+), 20 deletions(-)\n"
+  },
+  {
+    "checkpoint": "e248eb5",
+    "fix": "9921838",
+    "test": "server/test/schedule-contract-values.test.mjs",
+    "test_unchanged_between_checkpoint_and_fix": true,
+    "fix_stat": "commit 99218386870e544cef0dc5981d3c5a39fded52b8\nAuthor:     jsapalebluedot <phuongthuynguyentran50@gmail.com>\nAuthorDate: Mon Dec 7 01:25:14 2026 +0700\nCommit:     jsapalebluedot <phuongthuynguyentran50@gmail.com>\nCommitDate: Mon Dec 7 01:25:14 2026 +0700\n\n    feat(pa4): complete applicant uploads and integrate team workflows\n\n client/dist/assets/index-C8lvHiZX.js               | 13 -----\n client/dist/assets/index-nEpo4YCC.js               | 13 +++++\n client/dist/index.html                             |  2 +-\n client/src/app/FeatureRoutes.jsx                   | 14 +++++-\n client/src/features/applicant/ApplicationForm.jsx  |  3 ++\n client/src/features/schedule/SchedulePage.jsx      |  2 +-\n client/src/shared/api.js                           |  1 +\n server/package-lock.json                           | 20 ++++++++\n server/package.json                                |  3 +-\n server/src/app.mjs                                 |  2 +\n server/src/features/application-review/cv-file.mjs |  3 +-\n server/src/features/applications/multipart.mjs     | 44 +++++++++++++++++\n server/src/features/applications/repository.mjs    | 57 ++++++++++++++++++++++\n server/src/features/applications/router.mjs        | 38 +++++++++++++++\n server/src/features/scheduling/model.mjs           |  3 +-\n server/src/shared/errors.mjs                       |  1 +\n 16 files changed, 199 insertions(+), 20 deletions(-)\n"
+  },
+  {
+    "checkpoint": "7539e47",
+    "fix": "77d9988",
+    "test": "server/test/applications.test.mjs",
+    "test_unchanged_between_checkpoint_and_fix": true,
+    "fix_stat": "commit 77d9988c2b3fb8e0ae73f507c20c03630da04d4f\nAuthor:     jsapalebluedot <phuongthuynguyentran50@gmail.com>\nAuthorDate: Mon Dec 7 02:28:25 2026 +0700\nCommit:     jsapalebluedot <phuongthuynguyentran50@gmail.com>\nCommitDate: Mon Dec 7 02:28:25 2026 +0700\n\n    fix(pa4): validate NUL inputs and accept PDFs by actual bytes\n\n .../assets/{index-nEpo4YCC.js => index-H7vzlpsy.js} |  4 ++--\n client/dist/index.html                              |  2 +-\n client/src/features/applicant/ApplicationForm.jsx   |  7 +++++--\n client/src/features/applicant/applicationModel.js   |  7 ++++++-\n server/src/app.mjs                                  |  2 ++\n server/src/features/applications/multipart.mjs      |  4 ++--\n server/src/middleware/auth.mjs                      | 11 +++++++++--\n server/src/shared/validation.mjs                    | 21 +++++++++++++++++++++\n 8 files changed, 48 insertions(+), 10 deletions(-)\n"
+  },
+  {
+    "checkpoint": "bb9e09b",
+    "fix": "77d9988",
+    "test": "server/test/nul-resource-ids.test.mjs",
+    "test_unchanged_between_checkpoint_and_fix": true,
+    "fix_stat": "commit 77d9988c2b3fb8e0ae73f507c20c03630da04d4f\nAuthor:     jsapalebluedot <phuongthuynguyentran50@gmail.com>\nAuthorDate: Mon Dec 7 02:28:25 2026 +0700\nCommit:     jsapalebluedot <phuongthuynguyentran50@gmail.com>\nCommitDate: Mon Dec 7 02:28:25 2026 +0700\n\n    fix(pa4): validate NUL inputs and accept PDFs by actual bytes\n\n .../assets/{index-nEpo4YCC.js => index-H7vzlpsy.js} |  4 ++--\n client/dist/index.html                              |  2 +-\n client/src/features/applicant/ApplicationForm.jsx   |  7 +++++--\n client/src/features/applicant/applicationModel.js   |  7 ++++++-\n server/src/app.mjs                                  |  2 ++\n server/src/features/applications/multipart.mjs      |  4 ++--\n server/src/middleware/auth.mjs                      | 11 +++++++++--\n server/src/shared/validation.mjs                    | 21 +++++++++++++++++++++\n 8 files changed, 48 insertions(+), 10 deletions(-)\n"
+  }
+]

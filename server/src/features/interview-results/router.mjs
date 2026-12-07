@@ -4,8 +4,10 @@ import { HttpError, validationError } from '../../shared/errors.mjs';
 import { createInterviewResultsRepository } from './repository.mjs';
 
 function validateRequest(req, write = false) {
-  if (Object.keys(req.query).length) throw validationError({ query: 'Do not send query parameters.' });
-  if (!write && req.body !== undefined) throw validationError({ body: 'Do not send a request body.' });
+  if (Object.keys(req.query).length)
+    throw validationError({ query: 'Do not send query parameters.' });
+  if (!write && req.body !== undefined)
+    throw validationError({ body: 'Do not send a request body.' });
 }
 
 function resourceId(id, resource) {
@@ -15,8 +17,13 @@ function resourceId(id, resource) {
 
 const validDecision = (value) => value === 'pass' || value === 'fail';
 function checkBody(body, keys) {
-  if (body !== undefined && (!body || typeof body !== 'object' || Array.isArray(body)
-    || Object.keys(body).some((key) => !keys.includes(key)))) {
+  if (
+    body !== undefined &&
+    (!body ||
+      typeof body !== 'object' ||
+      Array.isArray(body) ||
+      Object.keys(body).some((key) => !keys.includes(key)))
+  ) {
     throw validationError({ body: 'Use only supported fields.' });
   }
 }
@@ -26,7 +33,8 @@ function assessmentInput(body) {
   const notes = typeof body?.notes === 'string' ? body.notes.trim() : '';
   const recommendation = body?.recommendation;
   const fields = {};
-  if (!notes || [...notes].length > 1000 || notes.includes('\0')) fields.notes = 'Enter notes of 1 to 1000 characters.';
+  if (!notes || [...notes].length > 1000 || notes.includes('\0'))
+    fields.notes = 'Enter notes of 1 to 1000 characters.';
   if (!validDecision(recommendation)) fields.recommendation = 'Choose pass or fail.';
   if (Object.keys(fields).length) throw validationError(fields);
   return { notes, recommendation };
@@ -59,20 +67,36 @@ export function createInterviewResultsRouter({ config, database, schemaName }) {
   router.put('/interviews/:interviewId/assessment', auth, interviewer, async (req, res) => {
     validateRequest(req, true);
     const id = resourceId(req.params.interviewId, 'Interview');
-    const { status, assessment } = await repository.assess(id, req.auth.userId, req.body, assessmentInput);
+    const { status, assessment } = await repository.assess(
+      id,
+      req.auth.userId,
+      req.body,
+      assessmentInput,
+    );
     res.status(status).json({ assessment });
   });
   router.get('/campaigns/:campaignId/results', auth, executive, async (req, res) => {
     validateRequest(req);
-    res.json(await repository.results(resourceId(req.params.campaignId, 'Campaign'), req.auth.userId));
+    res.json(
+      await repository.results(resourceId(req.params.campaignId, 'Campaign'), req.auth.userId),
+    );
   });
   router.patch('/applications/:applicationId/result', auth, executive, async (req, res) => {
     validateRequest(req, true);
-    res.json(await repository.decide(resourceId(req.params.applicationId, 'Application'), req.auth.userId, req.body, decisionInput));
+    res.json(
+      await repository.decide(
+        resourceId(req.params.applicationId, 'Application'),
+        req.auth.userId,
+        req.body,
+        decisionInput,
+      ),
+    );
   });
   router.post('/campaigns/:campaignId/results/publish', auth, executive, async (req, res) => {
     validateRequest(req);
-    res.json(await repository.publish(resourceId(req.params.campaignId, 'Campaign'), req.auth.userId));
+    res.json(
+      await repository.publish(resourceId(req.params.campaignId, 'Campaign'), req.auth.userId),
+    );
   });
   return router;
 }

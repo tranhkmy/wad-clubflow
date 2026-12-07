@@ -1,0 +1,68 @@
+
+> clubflow-harness@0.1.0 lint
+> eslint . --max-warnings=0
+
+
+D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\client\.tmp\thuy-component-build\features-BJ6LWfwC.js
+  48:14  error  Empty block statement  no-empty
+
+D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\client\.tmp\thuy-preview.jsx
+  50:27  error  Parsing error: Unexpected token <
+
+D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\client\src\app\App.jsx
+  1:8  error  'React' is defined but never used. Allowed unused vars must match /^_/u  no-unused-vars
+
+D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\client\src\app\FeatureRoutes.jsx
+  1:8  error  'React' is defined but never used. Allowed unused vars must match /^_/u  no-unused-vars
+
+D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\client\src\app\routes.js
+  25:58  error  Unexpected control character(s) in regular expression: \x00, \x1f  no-control-regex
+
+D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\client\src\features\applicant\ApplicationForm.jsx
+  1:8  error  'React' is defined but never used. Allowed unused vars must match /^_/u  no-unused-vars
+
+D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\client\src\features\applicant\ApplicationPages.jsx
+  1:8  error  'React' is defined but never used. Allowed unused vars must match /^_/u  no-unused-vars
+
+D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\client\src\features\auth\SignIn.jsx
+  1:8  error  'React' is defined but never used. Allowed unused vars must match /^_/u  no-unused-vars
+
+D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\client\src\features\auth\auth.jsx
+  1:8  error  'React' is defined but never used. Allowed unused vars must match /^_/u  no-unused-vars
+
+D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\client\src\features\campaign\CampaignPages.jsx
+  1:8  error  'React' is defined but never used. Allowed unused vars must match /^_/u  no-unused-vars
+
+D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\client\src\features\campaign\FeatureUi.jsx
+  1:8  error  'React' is defined but never used. Allowed unused vars must match /^_/u  no-unused-vars
+
+D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\client\src\features\interview-setup\InterviewSetupScreen.jsx
+  1:8  error  'React' is defined but never used. Allowed unused vars must match /^_/u  no-unused-vars
+
+D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\client\src\features\interviewer\InterviewerScreens.jsx
+  1:8  error  'React' is defined but never used. Allowed unused vars must match /^_/u  no-unused-vars
+
+D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\client\src\features\results\ResultsScreen.jsx
+  1:8  error  'React' is defined but never used. Allowed unused vars must match /^_/u  no-unused-vars
+
+D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\client\src\features\review\ApplicationReviewScreen.jsx
+  1:8  error  'React' is defined but never used. Allowed unused vars must match /^_/u  no-unused-vars
+
+D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\client\src\features\schedule\SchedulePage.jsx
+  1:8  error  'React' is defined but never used. Allowed unused vars must match /^_/u  no-unused-vars
+
+D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\client\src\main.jsx
+  1:8  error  'React' is defined but never used. Allowed unused vars must match /^_/u  no-unused-vars
+
+D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\src\features\applications\multipart.mjs
+  28:66  error  Unexpected control character(s) in regular expression: \x00, \x1f  no-control-regex
+
+D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\src\features\campaigns\repository.mjs
+  21:98  error  'department_id' is defined but never used. Allowed unused args must match /^_/u  no-unused-vars
+
+D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\server\test\seed.test.mjs
+  63:46  error  'password_hash' is defined but never used. Allowed unused args must match /^_/u  no-unused-vars
+  64:42  error  'storage_key' is defined but never used. Allowed unused args must match /^_/u    no-unused-vars
+
+✖ 21 problems (21 errors, 0 warnings)
+

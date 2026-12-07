@@ -1,0 +1,4 @@
+PA5 isolated deliberate demonstration
+Command: node node_modules\prettier\bin\prettier.cjs --write .tmp\pa5-gate-demo-yrl254\format.js --config .prettierrc.json --ignore-path .tmp\pa5-gate-demo-yrl254\empty-ignore
+Exit: 0
+.tmp/pa5-gate-demo-yrl254/format.js 45ms

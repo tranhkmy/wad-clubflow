@@ -15,7 +15,13 @@ export async function openPrivateCv(uploadDir, key) {
     const relativeKey = key.startsWith('clubflow/') ? key.slice('clubflow/'.length) : key;
     const file = await realpath(resolve(realRoot, relativeKey));
     const pathFromRoot = relative(realRoot, file);
-    if (!pathFromRoot || isAbsolute(pathFromRoot) || pathFromRoot === '..' || pathFromRoot.startsWith(`..${sep}`)) return null;
+    if (
+      !pathFromRoot ||
+      isAbsolute(pathFromRoot) ||
+      pathFromRoot === '..' ||
+      pathFromRoot.startsWith(`..${sep}`)
+    )
+      return null;
     if (!(await lstat(file)).isFile()) return null;
     handle = await open(file, 'r');
     const info = await handle.stat();

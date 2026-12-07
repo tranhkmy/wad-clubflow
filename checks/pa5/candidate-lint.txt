@@ -1,0 +1,9 @@
+PA5 clean-file candidate (not final commit replay)
+Command: npm run lint
+Node: 22.23.5
+
+> clubflow-harness@0.1.0 lint
+> eslint . --max-warnings=0
+
+
+Exit: 0

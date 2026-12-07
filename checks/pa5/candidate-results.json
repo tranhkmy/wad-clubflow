@@ -1,0 +1,51 @@
+{
+  "node": "22.23.5",
+  "npm": "11.13.0",
+  "postgresql": "17.12",
+  "base_commit": "4b3b83b21b0de6d4b530bdcd37109381e898384c",
+  "not_final_checkout": true,
+  "results": [
+    {
+      "command": "npm ci --offline --ignore-scripts",
+      "exit": 0,
+      "artifact": "install-root.txt",
+      "kind": "clean-file candidate; build additionally refreshed in current root"
+    },
+    {
+      "command": "npm --prefix client ci --offline --ignore-scripts",
+      "exit": 0,
+      "artifact": "install-client.txt",
+      "kind": "clean-file candidate; build additionally refreshed in current root"
+    },
+    {
+      "command": "npm --prefix server ci --offline --ignore-scripts",
+      "exit": 0,
+      "artifact": "install-server.txt",
+      "kind": "clean-file candidate; build additionally refreshed in current root"
+    },
+    {
+      "command": "npm run format:check",
+      "exit": 0,
+      "artifact": "candidate-format.txt",
+      "kind": "clean-file candidate; build additionally refreshed in current root"
+    },
+    {
+      "command": "npm run lint",
+      "exit": 0,
+      "artifact": "candidate-lint.txt",
+      "kind": "clean-file candidate; build additionally refreshed in current root"
+    },
+    {
+      "command": "npm test",
+      "exit": 0,
+      "artifact": "candidate-tests.txt",
+      "kind": "clean-file candidate; build additionally refreshed in current root"
+    },
+    {
+      "command": "npm run build",
+      "exit": 0,
+      "artifact": "candidate-build.txt",
+      "kind": "clean-file candidate; build additionally refreshed in current root"
+    }
+  ]
+}
