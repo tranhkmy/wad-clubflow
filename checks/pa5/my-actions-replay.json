@@ -1,0 +1,49 @@
+{
+  "source": "https://github.com/tranhkmy/wad-clubflow/actions",
+  "captured_date": "2026-12-07",
+  "total_count": 6,
+  "runs": [
+    {
+      "id": 47831476245,
+      "head_sha": "80f226e9abb922dea72b8aeb0853c942c2491ca4",
+      "event": "push",
+      "conclusion": "success",
+      "html_url": "https://github.com/tranhkmy/wad-clubflow/actions/runs/47831476245"
+    },
+    {
+      "id": 47831435161,
+      "head_sha": "b4c0cea3cc91eb25f35794aa68b0da7ec45c8a29",
+      "event": "pull_request",
+      "conclusion": "success",
+      "html_url": "https://github.com/tranhkmy/wad-clubflow/actions/runs/47831435161"
+    },
+    {
+      "id": 47831202251,
+      "head_sha": "b4c0cea3cc91eb25f35794aa68b0da7ec45c8a29",
+      "event": "push",
+      "conclusion": "success",
+      "html_url": "https://github.com/tranhkmy/wad-clubflow/actions/runs/47831202251"
+    },
+    {
+      "id": 47824746906,
+      "head_sha": "5ecfaaa5fa09670cf0e0d5de7a213af5214c266c",
+      "event": "push",
+      "conclusion": "success",
+      "html_url": "https://github.com/tranhkmy/wad-clubflow/actions/runs/47824746906"
+    },
+    {
+      "id": 47824719717,
+      "head_sha": "7da6f286bab8b0fa8392f034dad885e1366c44db",
+      "event": "pull_request",
+      "conclusion": "success",
+      "html_url": "https://github.com/tranhkmy/wad-clubflow/actions/runs/47824719717"
+    },
+    {
+      "id": 47823807345,
+      "head_sha": "7da6f286bab8b0fa8392f034dad885e1366c44db",
+      "event": "push",
+      "conclusion": "success",
+      "html_url": "https://github.com/tranhkmy/wad-clubflow/actions/runs/47823807345"
+    }
+  ]
+}

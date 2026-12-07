@@ -1,0 +1,219 @@
+PA5 fresh committed-copy replay
+Ref: HEAD
+Commit: 3fd097aa167c08fcd247b350910e647cd38cbe31
+Date: Mon Dec  7 13:53:38 UTC 2026
+
+$ node --version
+v26.11.1
+Exit status: 0
+
+$ npm --version
+11.20.0
+Exit status: 0
+
+$ git status --short
+Exit status: 0
+
+$ npm ci --ignore-scripts
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 206 packages, and audited 207 packages in 7s
+
+107 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+npm notice
+npm notice New major version of npm available! 11.20.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+Exit status: 0
+
+$ npm --prefix client ci --ignore-scripts
+
+added 23 packages, and audited 24 packages in 735ms
+
+9 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+Exit status: 0
+
+$ npm --prefix server ci --ignore-scripts
+
+added 95 packages, and audited 96 packages in 585ms
+
+32 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+Exit status: 0
+
+$ npm run format:check
+
+> clubflow-harness@0.1.0 format:check
+> prettier --check client/src client/index.html client/vite.config.js client/package.json server/src server/db server/test-support server/package.json package.json package-lock.json eslint.config.mjs .prettierrc.json .github/workflows scripts
+
+Checking formatting...
+All matched files use Prettier code style!
+Exit status: 0
+
+$ npm run lint
+
+> clubflow-harness@0.1.0 lint
+> eslint . --max-warnings=0
+
+Exit status: 0
+
+$ npm test
+
+> clubflow-harness@0.1.0 test
+> npm --prefix server test
+
+
+> clubflow-server@0.1.0 test
+> node --env-file-if-exists=.env --env-file-if-exists=.env.test --test --test-concurrency=1
+
+✔ S4 own application reads match the contract and hide foreign records and private fields (377.751541ms)
+✔ R2 a valid PDF submission creates independent A04 and preserves every seeded application (289.100542ms)
+✔ R3 duplicate Content returns A01 without overwriting records files or ID counters (288.170792ms)
+✔ R2 missing malformed and unknown fields are refused before an open duplicate with no mutation (707.780959ms)
+✔ S5 PDF signature and size limits are enforced with complete rejection cleanup (316.823041ms)
+✔ S5 duplicate multipart fields and files and malformed boundaries leave no stored data (278.924209ms)
+✔ R3 concurrent submissions create one record and private file and both refer to the same A04 (255.146292ms)
+✔ S4 application actions require a valid Applicant principal after successful read and write controls (378.307792ms)
+✔ S1 application queries operator objects and unknown references cannot expose or modify data (267.107041ms)
+✔ R2 prepared closure takes precedence over invalid forms and existing applications after authorization (304.041958ms)
+✔ S5 database refusal rolls back new application metadata counters availability and uploaded bytes (284.07075ms)
+✔ R7 prepared confirmation locks submission before duplicate and form validation while own reads stay available (263.664ms)
+✔ S5 an aborted partial multipart upload leaves no rows or files and the next valid submission succeeds (506.920583ms)
+✔ S5 byte-valid PDF is accepted independently of filename and MIME: ../../index.js / application/pdf (288.954542ms)
+✔ S5 byte-valid PDF is accepted independently of filename and MIME: cv.txt / text/html (256.181958ms)
+✔ S5 byte-valid PDF is accepted independently of filename and MIME: cv.pdf / application/octet-stream (265.585167ms)
+✔ S2 all five demo accounts receive correctly signed short-lived JWTs using actual time (431.861417ms)
+✔ S1 unknown-account and wrong-password refusals are identical after a successful login (94.26575ms)
+✔ S1 injection strings and operator objects cannot sign in or alter the account table (122.050958ms)
+✔ S1 login validates body fields and rejects caller-selected roles, identity and query input (46.696875ms)
+✔ S1 login returns contract field errors for malformed JSON without losing the allowed control (57.14475ms)
+✔ S3 real login succeeds without granting an attacker Origin wildcard or reflected access (54.744ms)
+✔ R1 public and Executive reads match the contract without private data (440.859625ms)
+✔ R1 incomplete publication returns exact field errors and preserves the saved draft (262.476792ms)
+✔ R1 saving and publishing changes public visibility while preserving existing references (326.189875ms)
+✔ R1 all missing publication fields are reported while an incomplete draft remains editable (261.387958ms)
+✔ R1 invalid dates and quota types are refused at save without modifying the last draft (265.781959ms)
+✔ R1 draft saves validate required keys identity and unknown or duplicate fields atomically (275.975375ms)
+✔ R1 new department and position IDs are server generated stable and preserve seeded applications (279.55875ms)
+✔ R1 a no-campaign initial fixture supports 201 creation then stable 200 draft updates (272.628166ms)
+✔ S4 campaign administration refuses absent invalid and wrong-role tokens after allowed controls (393.23025ms)
+✔ S1 unsupported campaign query input and injection IDs cannot leak or mutate data (271.49ms)
+✔ R1 malformed JSON and unexpected publication body cannot replace the saved draft (259.263375ms)
+✔ R1 unknown campaign reads and publication use the same generic 404 after success (485.159625ms)
+✔ R1 persisted closure and clock remain authoritative when an unconfirmed campaign is edited (310.969041ms)
+✔ R7 prepared confirmed-state fixture keeps campaign reads available and refuses both mutations (267.4ms)
+✔ S1 DB helper preserves bound HTTP input including injection strings without changing tables (48.686125ms)
+✔ S1 transaction helper commits successful writes and rolls back failed writes (1.832916ms)
+✔ S1 SQL refusal rolls back and releases the sole connection for a subsequent permitted HTTP request (4.723916ms)
+✔ S2 configuration accepts an explicit secret and refuses absent or blank JWT_SECRET (45.130042ms)
+✔ S1 foundation parses valid JSON and returns field errors for malformed JSON (28.442458ms)
+✔ S2 HTTP errors hide internal diagnostics and use the contract envelope (4.967625ms)
+✔ S3 attacker Origin receives no wildcard or reflected CORS permission on a successful request (3.041458ms)
+✔ S4 interview setup GET and PUT require an Executive and hide unknown campaigns (383.7725ms)
+✔ S4 applicant slot listing contains only slots and hides missing or unpublished campaigns (334.419709ms)
+✔ R5 unconfigured campaign has typed setup and can save canonical shared slots (317.222084ms)
+✔ S1 setup PUT validates strict types and campaign references without storing refused data (275.799583ms)
+✔ R7 setup rejects changes to an applicant-referenced slot even when its ID survives (268.365ms)
+✔ R7 setup cannot remove a slot used only by a draft schedule (280.864958ms)
+✔ R7 confirmed campaign setup stays readable but rejects even an identical write (244.421584ms)
+✔ S4 assigned interview reads use persisted IDs and exclude other assignments and screening notes (425.147042ms)
+✔ R8 assessment uses the persisted clock and one saved record across retries (329.137958ms)
+✔ R8 draft decisions belong to individual applications and do not publish or change screening (337.387584ms)
+✔ R8 publication is atomic across readiness refusals, duplicate requests and recipient-scoped notifications (450.400209ms)
+✔ S1 NUL resource IDs return generic not-found after successful authorized resource controls (424.420083ms)
+✔ S1 NUL login input is rejected with a field error after a valid login control (340.896042ms)
+✔ R1 NUL campaign and nested text fields return validation errors without changing a published campaign (276.763041ms)
+✔ S4 Executive review list is a safe summary and private detail is restricted (425.165209ms)
+✔ R4 switching A01 screening status or clearing its note preserves the A02 application (270.006708ms)
+✔ S1 malformed screening updates cannot change identity, position, status or notes (335.891458ms)
+✔ R4 re-screening removes only the affected draft placement and leaves siblings unchanged (272.788583ms)
+✔ R7 confirmed screening stays readable but rejects changes without removing the interview (250.322ms)
+✔ S4 CV reads return the exact PDF only to Executive, owner or confirmed assigned interviewer (385.86ms)
+✔ S4 a missing private CV file returns the same generic refusal as a missing application (258.305084ms)
+✔ R6 conflict assignments preserve the documented null reason while conflicts carry refusal details (392.866416ms)
+✔ R5 generate only shortlisted applications using qualified non-overlapping first available placements (425.365833ms)
+✔ R5 unplaceable shortlisted application remains unassigned with reason (340.05275ms)
+✔ R6 validation detects applicant, room and interviewer overlaps and permits adjacent slots (442.7865ms)
+✔ R7 confirmation checks closure, review and assignments, persists interviews and locks mutations (447.866666ms)
+✔ S4 auth middleware permits a verified principal and rejects absent or malformed bearer tokens (289.731167ms)
+✔ S4 JWT verification rejects tampered, unsigned, expired, wrong-key and wrong-algorithm tokens (58.756167ms)
+✔ S4 JWT middleware rejects missing expiry, excessive lifetime, future issuance and unknown roles (28.115375ms)
+✔ S4 role middleware refuses applicants and interviewers despite caller-selected role query (83.046ms)
+✔ S4 owner helper permits the verified owner and hides another applicants record (50.78925ms)
+✔ S4 app without harness injection exposes no protected test routes (28.005417ms)
+✔ R3 seed creates five hash-only accounts, independent A01-A03 and complete initial references (379.767125ms)
+✔ S5 seed creates real synthetic PDF structures with exact private metadata (0.893625ms)
+✔ R3 repeated seed removes A04 and stale app files, restores missing PDFs and preserves unrelated files (381.164375ms)
+✔ R7 ordinary listener restart preserves controlled persisted data, workflow clock and PDF bytes (27.002ms)
+✔ R3 schema rejects duplicate and cross-campaign applications while allowing incomplete and conflicting drafts (11.662958ms)
+✔ R1 seed derives the fixture calendar from APP_TODAY rather than fixed dates (190.470708ms)
+✔ S5 protected CV reader opens legacy seed and generated private keys after owner authorization (379.29025ms)
+✔ S4 own reads reveal only confirmed interviews and atomically published decisions using real workflow APIs (456.378875ms)
+✔ S4 notifications are empty before publication then caller owned ordered and stable on repeated publication (420.330833ms)
+ℹ tests 84
+ℹ suites 0
+ℹ pass 84
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24258.935084
+Exit status: 0
+
+$ npm run build
+
+> clubflow-harness@0.1.0 build
+> npm --prefix client run build
+
+
+> clubflow-client@0.0.0 build
+> vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 48 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.48 kB │ gzip:   0.30 kB
+dist/assets/index-B95yXmlJ.css    6.84 kB │ gzip:   1.90 kB
+dist/assets/index-BFczDXGU.js   330.48 kB │ gzip: 100.07 kB
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/react-router/dist/development/index.mjs" may not be preserved when bundling.
+    ╭─[ node_modules/react-router/dist/development/index.mjs:11:1 ]
+    │
+ 11 │ "use client";
+    │ ──────┬──────  
+    │       ╰──────── module level directive may not be preserved
+    │ 
+    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+────╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/react-router/dist/development/dom-export.mjs" may not be preserved when bundling.
+    ╭─[ node_modules/react-router/dist/development/dom-export.mjs:11:1 ]
+    │
+ 11 │ "use client";
+    │ ──────┬──────  
+    │       ╰──────── module level directive may not be preserved
+    │ 
+    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+────╯
+
+✓ built in 421ms
+Exit status: 0
+
+$ git diff --exit-code -- client/dist
+Exit status: 0
+
+$ git status --short
+Exit status: 0
+
+ALL GATES AND BUILD PASSED

@@ -853,3 +853,28 @@ Request: Review Thuý’s candidate before My’s final replay. After PR #20, pr
 Changed: Recorded that the integrated candidate was unavailable during the first audit. After the merge, reconciled the stashed documentation with Thuý’s version without dropping the stash. Integrated the PA2 incident, audit findings and committed gate references into `HARNESS.md`; updated the rules timeline, added the post-merge Actions inventory, and revised the provisional PA5 assessment to 80/100.
 Rejected: Claiming review before the candidate was available, counting local demonstrations as red CI, or treating the merged candidate as My’s final replay.
 Checks: Checked candidate availability during the original audit. After the pull, verified command parity and confirmed the main Actions run passed formatter, lint, tests and build at `5ecfaaa`. Compared the original test paths, contracts, mock and checker across the merge. No local runtime replay was claimed.
+
+
+### 2026-12-07 — My's independent PA5 release-source review
+
+Tool: ChatGPT (Codex).
+Request: review the latest merged PA5 plan and teammate work, then complete My's assigned independent replay, dossier and scoring; provide patches for manual commit/push/tag.
+Changed: replayed the root formatter, lint, test and build commands on a fresh worktree of 80f226e. Replayed the built-client walkthrough with a temporary Linux Chromium launch adaptation. Captured the actual Actions page and updated the verification claims, human gate and assessment.
+Rejected: inventing an earlier red Actions run, attributing assistant-operated demo actions to a human, or presenting a candidate as an already tagged final release.
+Checks: 84/84 server tests, 41/41 browser checks, zero runtime exceptions, all gate commands exit 0; six successful PA5 Actions runs. See checks/pa5/MY-FINAL-REVIEW.md. No source, test or gate changes.
+
+### 2026-12-07 — My's retained PA4 Git work (first-person confirmation)
+
+Tool: none for the manual Git actions and local RED/GREEN checks.
+Request: My chose to keep Git publication and test-first review on her own machine and asked the assistant for patches and instructions only.
+Changed: My confirms she personally ran RED/GREEN and the six scheduling commits and push. Git chronology: 16d5969, f34ce4a, 05e6ea4, 2a35454, 018cc20, e0e819c.
+Rejected: delegating the Git commit/push. The assistant prepared the code and patches; My retained acceptance and publication control.
+Checks: first-person confirmation obtained December 7, 2026, corroborated by the existing PA4 log's manual-commit instruction and the recorded branch history. No new historical test result was invented.
+
+### 2026-12-07 — My's local PA5 acceptance gates
+
+Tool: none for execution and inspection; ChatGPT supplied the replay script and instructions.
+Request: My retained the release acceptance check on her own computer before committing the final dossier.
+Changed: My ran the fresh committed-copy gate replay with PostgreSQL and generated checks/gates-final.txt. She inspected the tracked environment paths and AGENTS/AI-LOG histories.
+Rejected: Treating assistant-generated candidate output as her own run, committing local environment files, or claiming an exact-tag replay before the final tag exists.
+Checks: My supplied her terminal screenshot and output: all gates and build passed; 84 tests, 84 pass, 0 fail, 0 skipped; client/dist unchanged; only server/.env.example tracked. AGENTS has 14 revisions and AI-LOG history reaches PA2. See checks/gates-final.txt and HARNESS §6. The final tag and packaging are separate manual release steps.
