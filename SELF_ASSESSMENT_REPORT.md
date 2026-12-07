@@ -4,25 +4,25 @@ Submitted by: 24127086 — Trần Hoàng Khánh My
 Submitted by: 24127248 — Nguyễn Trần Phương Thuý  
 Submitted by: 24127308 — Nguyễn Hoàng Tiến
 
-**Preliminary total we claim: 75 / 100**
+**Provisional total: 80 / 100**
 
-Prepared December 7, 2026 against the six criteria in the official PA5 rubric. This is Thuy's evidence-backed draft for Tien/My review, not their approval, a lecturer grade or a release score. Main's former PA4 94/100 report remains preserved under archive/pa4/pull-preservation/main-92e698a-SELF_ASSESSMENT_REPORT.md (see manifest for exact path); no PA4 total is transferred to PA5.
+Updated December 7, 2026 after the `5ecfaaa` merge and incorporation of Tiến's audit. This revises Thuý's 75-point draft for My's final review. The former PA4 report remains [preserved](archive/pa4/pull-preservation/main-92e698a-SELF_ASSESSMENT_REPORT.md).
 
 | Criterion | Max | We claim | Evidence |
 |---|---:|---:|---|
-| 1. Rules file and how it changed | 15 | 13 | [Concise current rules](AGENTS.md), [all 13 historical revisions](checks/pa5/rules-timeline.md), full exact diff inventory, two explicit CV lines traced to I1/I3 and existing log entries. Current revision is uncommitted and independent review remains pending. |
-| 2. Gates that run and can fail | 25 | 20 | [HARNESS sections 2-3](HARNESS.md), actual clean offline installation, formatter/lint/test outputs, 84/84 tests and deliberate semantic RED/GREEN for each gate. Identical commands configured in push workflow; public Actions inventory has zero runs, workflow execution/multi-milestone history/final fresh-tag replay are absent. Local-gates band only. |
-| 3. Self-review | 25 | 18 | Three exact automated PA4 incidents I1-I3, real RED artifacts, existing fix commits and checkpoint assertion comparison in checks/pa5/incident-reference-review.json. All three currently come from PA4; no cross-milestone or independent Tien audit claimed. |
-| 4. Whole-project AI-LOG | 20 | 16 | Root log preserves PA2/PA3/PA4 entries and appends PA5 request, complete Thuy instructions, concrete changes, rejections and verification. Existing history grows across milestones. Foundation records include retrospective additions; comparison with actual prior submitted ZIPs and missing personal confirmations remain unresolved. |
-| 5. Human gates | 10 | 5 | HARNESS section 6 distinguishes user decisions from assistant execution and names actual boundaries/evidence. Genuine nondelegated work, real operator confirmations and current independent secret-history audit remain unverified. No human-only incident or Tool: none entry invented. |
-| 6. Harness commit history | 5 | 3 | Rules/log history exists across milestones; actual Git references in timeline. Some records are bunched/mixed; latest gates and dossier are uncommitted, with no retrospective split/backdate. Final archive retaining .git remains pending. |
-| **Total** | **100** | **75** | 13 + 20 + 18 + 16 + 5 + 3. Preliminary only. |
+| 1. Rules file and how it changed | 15 | 13 | [Active rules](AGENTS.md) and [14-revision timeline](checks/pa5/rules-timeline.md); CV rules trace to I1/I3 and PA2 navigation wording to I4. |
+| 2. Gates that run and can fail | 25 | 20 | [HARNESS §§2–3](HARNESS.md), clean candidate gate logs, 84/84 tests, deliberate local RED/GREEN per gate, and successful [main workflow](https://github.com/tranhkmy/wad-clubflow/actions/runs/47824746906) using the same commands. No visible red Actions run, multi-milestone CI history, or final replay. |
+| 3. Self-review | 25 | 23 | [HARNESS §5](HARNESS.md#5-self-review) records four incidents across PA2 and PA4, exact fixes, automated local detection for PA4, and a user report plus browser retest for PA2. The PA3 lead remains unverified. |
+| 4. Whole-project AI-LOG | 20 | 16 | [Root log](AI-LOG.md) preserves PA2–PA4 and includes both PA5 work packages. Earlier actual submissions were not independently verified; some entries are explicitly retrospective. |
+| 5. Human gates | 10 | 5 | [HARNESS §6](HARNESS.md#6-human-gates) and the [audit](checks/pa5/tien-evidence-packet.md) distinguish authorization, execution, merge accounts and redacted findings. An actual nondelegated task and corresponding log record are still missing. |
+| 6. Harness commit history | 5 | 3 | Genuine timeline across milestones; gates and dossier were bundled in `7da6f28`, and some earlier changes also mix scopes. Final archive retaining `.git` is pending. |
+| **Total** | **100** | **80** | 13 + 20 + 23 + 16 + 5 + 3. Provisional. |
 
 ## What we did not manage
 
-No historical Actions runs exist in the public inventory, so no authentic multi-milestone checks/ci-runs.png can be supplied now. checks/gates-final.txt requires My's independent exact-final fresh-copy replay after authorized commits; current evidence is an uncommitted clean-file candidate. Tien's independent cross-milestone incident packet, assertion/security-history audit and real human-only contribution evidence remain pending. Do not count assistant-run synthetic confirmation/publication as nondelegated work. No final tag, packaging or submission is authorized/performed.
+The [visible Actions runs](checks/pa5/actions-post-merge.md) are all green and all from PA5; a genuine `checks/ci-runs.png` capture is still pending and cannot establish earlier milestones. `checks/gates-final.txt` awaits My's independent fresh exact-final replay. Nondelegated-work evidence, the final tag, packaging and submission are pending.
 
-Current verification is Windows/Node22/PostgreSQL17 with offline installs and browser interception. The Linux CI workflow has not run; resource caps and OS-wide network isolation are not reproduced. ESLint9 carries an upstream support warning. Archived PA4 evidence remains historical, and previous submitted ZIPs were unavailable for direct log comparison.
+Thuý's local verification used Windows/Node 22/PostgreSQL 17 and browser interception. Ubuntu CI passed for the merged commit. Resource caps and OS-wide network isolation remain unverified. ESLint 9 carries an upstream support warning. The local PA4 ZIP and embedded logs matched preserved snapshots; their submission provenance was not independently checked.
 
 ## What we would do differently
 
@@ -30,4 +30,4 @@ Add all gates and push-triggered CI in PA2, retain actual red/green URLs and exa
 
 ## Assessment evidence and arithmetic
 
-See [HARNESS](HARNESS.md) and [handoff](checks/pa5/THUY-HANDOFF.md). Arithmetic is 75/100 before any lecturer adjustment; the former 94/96 PA4 claims are not PA5 inputs. This draft is not permission to name or create a submission ZIP.
+See [HARNESS](HARNESS.md), [Thuý's preparation handoff](checks/pa5/THUY-HANDOFF.md), and [Tiến's audit](checks/pa5/tien-evidence-packet.md). The provisional 80/100 is before any lecturer adjustment and awaits final review.
