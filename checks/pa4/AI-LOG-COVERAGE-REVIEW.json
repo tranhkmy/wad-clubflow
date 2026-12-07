@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-07",
+  "restoration_source": "archive/pa3/AI-LOG.md",
+  "archive_sha256_bytes": {
+    "archive\\pa2\\AI-LOG.md": "83c5e0de3acba11e23436a7cbfe5b84a5e54969dffe3dbadac8b58c8538d5eff",
+    "archive\\pa3\\AI-LOG.md": "d5f30eb1fd1c1165ec5583bed8706d40343657b47b95e37b41c16f0c82564d3e"
+  },
+  "root_pa2_body_sha256_utf8_lf": "2429abfe7787eb2c081d50822facf457f2472c1c00557338c07804dcb23152f6",
+  "root_pa3_body_sha256_utf8_lf": "7e1e77d9994c6df61fb21d707f4fb2a2242e778f515003c4e6f02b673170a782",
+  "existing_pa4_body_sha256_utf8_lf": "d62521e01ab17187a98297e4bb34e958e7668e2da3f548fd2cd4af55e0f3fb56",
+  "pa2_cross_archive_match": "Entry bodies identical after Markdown link-target normalization; copied once from PA3 snapshot to retain already-correct root links.",
+  "prior_milestone_task_headings": 25,
+  "existing_pa4_task_headings": 25,
+  "limitations": [
+    "Foundation delivery entry was added retrospectively and is still labelled with its actual recording date.",
+    "No new user correction quote or missing prompt was invented.",
+    "Restoration does not provide a pre-task commit where none existed."
+  ],
+  "correction_checkpoints": [
+    "5d3caf0",
+    "e248eb5",
+    "7539e47",
+    "bb9e09b"
+  ],
+  "verified_implementation_commits": [
+    "9921838",
+    "77d9988"
+  ]
+}

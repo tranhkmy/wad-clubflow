@@ -1,0 +1,695 @@
+# ClubFlow - Team AI Usage Log
+
+Course: CSC13008. Repository: https://github.com/tranhkmy/wad-clubflow.
+
+## Campaign implementation and revisions
+
+Tool: Codex. Actual requests and executed implementation checks are preserved in [checks/campaign-ai-log.md](archive/pa2/checks/campaign-ai-log.md) and brief.md. Files: index.html, styles.css, css/campaign.css, js/campaign.js, assigned brief/rules and campaign evidence. Changed: static campaign form, browser-local draft/publication, preview, responsive dashboard; later user-requested compaction and removal of redundant progress cards. Found/corrected: Unicode corruption caught visually; error-summary focus outline; exact evidence and limitations are in the linked campaign record. User's separate personal revision log is not included in this repository upload.
+
+## Scheduling implementation
+
+Scheduling history is in commits 57b95ad, 53230d5 and 85a1d26. Supplied Screen 3 instructions are in brief.md; actual recorded tests are in checks/schedule-local-tests.md. Files: schedule.html, css/schedule.css, js/schedule.js and scheduling evidence. This summary references existing records and does not invent a missing tool identity or human review.
+
+## Original Application Review contribution
+
+The following entry is preserved from the teammate's supplied log. Its evidence was subsequently integrated from origin/feature/application (75ab9d6, de6b8c8). Historical results refer to that checkpoint; later changes have fresh integration evidence below.
+
+### Log #03 – Screen 2: Application Review
+
+**Date:** 2026-11-09
+**Team Member:** Nguyễn Hoàng Tiến
+**AI Tool:** OpenCode coding agent (model claude-haiku-5-5)
+**Feature:** Application Review (applications.html, css/applications.css, js/applications.js)
+
+**Purpose:**
+
+Build Screen 2 from the team's prompt2.md, which combines the ClubFlow brief, the PA#2 rubric and the repository rules.
+
+**Prompt Used:**
+Build applications.html for ClubFlow, screen 2 of 3: Application Review. Build only this page, its CSS and its JavaScript. Do not build index.html or schedule.html. Link to them only.
+
+CONTEXT
+ClubFlow is a club recruitment prototype for CSC13008 PA#2. The main flow is index.html (Create Recruitment Campaign) -> applications.html (Application Review) -> schedule.html (Interview Scheduling). The Club Executive reviews the applications for one campaign, marks each one Shortlisted or Rejected, and continues to scheduling with the shortlisted applications.
+Read ClubFlow-final-project-brief.pdf and PA2-rubric-responsive-prototype.pdf before implementation.
+
+STACK AND FILES
+- Plain HTML5, plain CSS, and one JavaScript file: js/applications.js. No framework, no npm, no build step, no CDN, no external fonts, no new dependency. No other JavaScript framework.
+- Load styles.css first (the shared design system in the repository root), then css/applications.css (this page only). This follows AGENTS.md. Do not create css/common.css.
+- Put all page-specific rules under a page class on <body>: class="applications-page". Do not use generic selectors that could affect the other screens.
+- Add any CSS setting not in styles.css to css/applications.css.
+- No inline style attributes. No onclick attributes.
+- Static pages must open without a build step.
+
+PA#2 RULES (strict, from the PA#2 rubric)
+- Static page: every page must show all its content with JavaScript turned off. Summary counts, all 8 applications, all 8 detail blocks, all statuses and all notes are plain HTML. JavaScript only adds behaviour; it never creates or renders the content. Do not generate the page or its rows with JavaScript.
+- Every link or button that moves along the main flow opens the next page. Links to other pages are <a href> to a relative file name (applications.html, not /applications.html, not a folder). No href="#" on the main flow.
+- An action is a <button type="button">. Going to another page is an <a href>. A button with onclick does nothing when JavaScript is off, so none is used.
+- Links and buttons must not lead to a missing file or to #.
+- Relative links only.
+
+DESIGN TOKENS (already defined in the :root block of styles.css; use these names, do not redefine them or add a second :root block)
+- --color-accent: #2563eb (primary; white text on it passes 4.5:1).
+- --color-bg: #f8fafc (page background); --color-surface: #ffffff (cards, table, detail blocks).
+- --color-text: #111827 (body text).
+- --color-muted: #43556a (secondary text; passes 4.5:1 on white and on --color-bg).
+- --color-success: #166534 (text on white; passes 4.5:1). Use it for the Shortlisted status text only.
+- --color-border: #c8d0da (borders).
+- Disabled buttons and controls: use the existing rule in styles.css (button:disabled: background #eef2f6, text #43556a). Do not restyle it.
+- Existing button rules in styles.css (button, .button, button.button-primary) are reused. Do not restyle them. The "Continue to Interview Scheduling" link uses the .button class plus one rule in css/applications.css that sets its background to var(--color-accent) and its text to white.
+- Font: Arial, sans-serif (already set on body in styles.css).
+- Spacing: use only the existing custom properties --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px; --space-12: 48px. No other spacing values.
+- Body text 16px or larger, including table text. Text and button contrast at least 4.5:1.
+- Mobile first. Base styles are for 360px wide, one column. Use @media (min-width: 48rem) for 768px and @media (min-width: 80rem) for 1280px.
+- No fixed widths on layout containers; use max-width and percentages.
+- No !important in your CSS.
+- Do not use overflow: hidden or overflow-x: hidden on html, body or any wrapper to hide overflow. The only allowed scroll container is the table wrapper, which uses overflow-x: auto.
+- img and svg: max-width: 100%; height: auto.
+- Every button and every standalone link is at least 44px tall at 360px. Links inside a sentence are exempt.
+- One most important element: the "Continue to Interview Scheduling" link is the only filled, primary-coloured control on the page. Shortlist, Reject and the other controls are secondary (outlined or plain).
+
+SEMANTICS AND VALIDITY
+- <!DOCTYPE html>, <html lang="en">, <meta charset="UTF-8">, <meta name="viewport" content="width=device-width, initial-scale=1">.
+- <title>Application Review · ClubFlow</title>.
+- The top bar says "Application Review". It must NOT say "Create Recruitment Campaign" and must NOT say "DRAFT" or "DRAFT MODE".
+- Landmarks: <header> (site name and nav), <nav aria-label="Main">, <main>, <footer>.
+- Exactly one <h1>: "Application Review". Use <h2> for sections. Use <h3> for each application's heading inside the detail blocks. Never skip a heading level.
+- Navigation: "Create Recruitment Campaign" -> href="index.html"; "Application Review" is the current page and has aria-current="page"; "Interview Scheduling" -> href="schedule.html".
+- Every input and select has a visible <label> with a for attribute that matches its id.
+- The applications table has a <caption> and <th scope="col"> headers.
+- Do NOT include Dashboard, Settings, Help, Log out, or any other link outside the three screens.
+- Do NOT use these words anywhere on the page: "verified", "Verified", "100%", "credentials", "lorem ipsum", "DRAFT", "© 2025", "Privacy Policy", "Terms of Service", "Support Center".
+- The footer reads only: "ClubFlow · Tech & Media Club · Recruitment 2026".
+
+DATA (use exactly; do not change names, IDs, numbers or statuses)
+- Campaign: ClubFlow Recruitment 2026 (CF-2026-01), host Tech & Media Club.
+- Application period: October 1-30, 2026. The period is closed.
+- Interview date: November 10, 2026, 09:00-12:00, 20-minute interviews. Show this as one campaign detail line in the header, and nowhere else. Do not show any other interview date.
+- Applications are sample submissions received during the published campaign. The page must not say or imply that opening it creates applications.
+- Summary cards: Total applications 8; Unique applicants 7; Shortlisted 5; Rejected 3; Pending 0.
+- Positions and quotas: Content Member 3; Graphic Designer 2; Event Coordinator 3.
+- Applications:
+  A001 | Nguyễn Minh Anh | Content Member | Shortlisted
+  A002 | Trần Quốc Bảo | Graphic Designer | Shortlisted
+  A003 | Lê Hoàng Nam | Event Coordinator | Shortlisted
+  A004 | Phạm Ngọc Hà | Content Member | Shortlisted
+  A005 | Võ Thanh Tùng | Graphic Designer | Shortlisted
+  A006 | Đặng Mỹ Linh | Event Coordinator | Rejected
+  A007 | Bùi Gia Hân | Content Member | Rejected
+  A008 | Nguyễn Minh Anh | Graphic Designer | Rejected
+- A001 and A008 are the same student applying for two different positions. A decision on one does not change the other.
+- Interviewers are not shown on this page, so no interviewer name appears here.
+
+LONG ITEMS (the page must not break with long text; the rubric asks for at least one long Vietnamese name or title)
+- Long Vietnamese title: the <p> under the h1 reads exactly "Xét duyệt hồ sơ ứng tuyển cho chiến dịch ClubFlow Recruitment 2026 của Câu lạc bộ Tech & Media, gồm các vị trí Content Member, Graphic Designer và Event Coordinator." It wraps on every width.
+- Long CV file name: CV_NguyenThiPhuongThaoHoangNgocAnh_A001_Final_2026.pdf for A001. It has no spaces and must wrap, not overflow, at 360px (overflow-wrap: anywhere).
+- A001's motivation statement is about 250 words.
+- Applicant names stay exactly as in the data.
+
+DETAIL BLOCK FOR EACH APPLICATION (all 8 visible with JavaScript off)
+- Each block has id="a001" to id="a008" (lowercase of the application ID).
+- Application ID, applicant name, position, and a status text (Shortlisted or Rejected). The status is plain text in the HTML.
+- CV: plain text with the file name and size, for example CV_NguyenMinhAnh_A001.pdf, 1.2 MB. It is not a link.
+- Motivation statement: realistic English text. A001's is about 250 words. The other seven are 60 to 120 words. No statement is over 300 words. Do not show a word count.
+- Internal reviewer note, visible to the Executive: for example "Strong writing sample. Recommended for interview."
+- Two buttons: "Shortlist" and "Reject". Each is <button type="button" disabled> with JavaScript off. Under the buttons, one <p class="js-note"> reads: "Shortlist and Reject need JavaScript. With JavaScript off, the status shown is the status in this page's sample data, and no decision is recorded."
+- "Continue to Interview Scheduling" is a link <a href="schedule.html"> styled as the primary button. Place it once, under the table, outside the detail blocks.
+
+LIST CONTROLS (search, filter, sort, pagination, CSV export; these are features the brief gives Screen 2)
+- Search: <label for="search">Search by name or ID</label> and <input id="search" type="search">.
+- Status filter: <label for="status-filter">Status</label> and <select id="status-filter"> with options All, Shortlisted, Rejected.
+- Sort: <label for="sort">Sort by</label> and <select id="sort"> with options ID, Name.
+- Pagination: with JavaScript off, the text reads "Showing all 8 applications" and the Previous and Next buttons are <button type="button" id="prev"> and <button type="button" id="next">, both disabled. With JavaScript on, the text updates to "Page 1 of 2" (5 rows per page).
+- Export CSV: <button type="button" id="export">Export CSV</button>.
+- With JavaScript off, every list control is disabled, and one <p class="js-note"> reads: "Search, filter, sort, pagination and CSV export need JavaScript. With JavaScript off, all 8 applications are shown." With JavaScript on, the note is hidden and the controls are enabled.
+- No control on this page leads outside the three screens. None of them navigates.
+
+LAYOUT
+- 360px: one column. Summary cards wrap. The table sits inside a wrapper with overflow-x: auto. Long text wraps with overflow-wrap: anywhere. Detail blocks stack below the table.
+- 768px: summary cards in one row of up to five.
+- 1280px: table on the left, the detail blocks on the right. Both stay visible. No drawer that hides content.
+- Each table row links to its detail block with <a href="#a001"> (and the same for each ID). Each target id exists. Use scroll-margin-top so the heading is not hidden under the top bar.
+
+JAVASCRIPT (js/applications.js, only adds behaviour)
+- On load, remove the disabled attribute from every Shortlist, Reject and list control, and set the hidden attribute on every .js-note.
+- Shortlist sets that application's status text to Shortlisted. Reject sets it to Rejected. Each change affects only that application. Both update the summary counts (Shortlisted, Rejected, Pending) on the page. Show a feedback line (aria-live="polite") such as "A001 set to Shortlisted for this page only. It is not saved."
+- Search matches the name or ID. Status filter shows All, Shortlisted or Rejected. Sort orders the rows by ID or name. Pagination shows 5 rows per page with JavaScript on. The page-number text updates.
+- Export CSV downloads the currently visible rows as a CSV file generated in the browser. No network request.
+- Use addEventListener. Do not use onclick attributes.
+- Nothing is saved across reloads. Do not use localStorage. Do not write to any key used by another screen.
+
+CONSTRAINTS (from the Prompt 1 brief, the repository rules and the rubric)
+- Work only on this page: applications.html, css/applications.css, js/applications.js, applications evidence and the Screen 2 part of the documentation.
+- Do not modify index.html, schedule.html, css/campaign.css, css/schedule.css, js/campaign.js, js/schedule.js, SELF_ASSESSMENT_REPORT.md, or any other teammate's file or evidence.
+- Do not modify styles.css. Do not change its token values or its button rules. If a shared change is needed, stop and report it in the final message. Do not apply it.
+- Before changing any existing file, read it and check its contents.
+- Check git status and the current branch before any change. Work on the branch the team assigned to this screen (for example feature/applications), not on another member's branch. Do not force-push or overwrite remote work.
+- Do not fabricate. Do not invent prompts, screenshots, test results, bugs, fixes, Git commits or validator results. Do not claim a check passed unless you ran it on this page.
+- Do not create placeholder pages for index.html or schedule.html. If schedule.html does not exist yet, keep the link and mark the end-to-end navigation test BLOCKED until the team merges.
+- Record the actual prompt you were given, the tool and the date in AI-LOG.md (Screen 2 section). Record generated and modified files, the human review, bugs and fixes, and the checks you ran.
+- Motivation statements are AI-generated. A human must count each one with a word counter (300 words maximum) and check the text is realistic. Record the result.
+
+CHECKPOINTS (run in order; save evidence as you go)
+A. Before coding:
+  1. Run git status, git branch and git log --oneline -5. Record the branch and commit hash.
+  2. Write the implementation plan to checks/applications-implementation-plan.md.
+  3. Start the Screen 2 section of AI-LOG.md with the prompt, tool and date.
+B. After the first build (JavaScript off, 1280px): capture checks/applications-initial-1280.png. Record files created, features implemented, known limitations and early observations in checks/applications-implementation-plan.md. If browser tools are unavailable, record PENDING MANUAL CAPTURE and give instructions. Do not invent a screenshot.
+C. Responsive testing: test at 360, 768 and 1280 px, JavaScript off. Save the nine full-page screenshots in screenshots/ (applications-360.png, applications-768.png, applications-1280.png, and the same names for the rest, as in VERIFICATION). Save the actual results in checks/applications-responsive-tests.md. Never mark PASS without running the test.
+D. Functional testing (JavaScript on). Save in checks/applications-functional-tests.md. For each test record: test ID, steps, expected result, actual result, PASS / FAIL / NOT TESTED / BLOCKED, and evidence path. Required tests: Shortlist A001 changes only A001; Reject A008 leaves A001 unchanged; counts update after each decision; search by name and by ID; status filter; sort by ID and by name; pagination 5 rows per page and page text; Export CSV contents match visible rows; Continue link (BLOCKED until schedule.html exists); nothing persists after reload.
+E. HTML and JavaScript-disabled testing: upload applications.html to the W3C checker using File upload (not Text input). Save the result as checks/validator-applications.txt or validator-applications.png. Disable JavaScript and reload. Verify all 8 applications, 8 detail blocks, statuses, notes and the Not wired controls are visible, and the page is not an empty shell. Save results in checks/applications-no-js-test.md. Do not claim zero errors unless the validator actually ran.
+F. Bug fixes: for each genuine bug, before fixing record the reproduction steps, capture the issue if visible, and record the AI fix prompt. After fixing, retest and capture the result. Record in checks/applications-bug-fixes.md with files like checks/applications-bug-001-before.png and checks/applications-bug-001-after.png. Do not fabricate bugs or evidence.
+G. Commits: one commit for the page, one for the responsive pass, one for tests and evidence. Each commit message says what changed. Use your own git user.name and user.email. Record real commit hashes only.
+
+VERIFICATION (run each check and report only the results you actually ran)
+- JavaScript off: all 8 applications, 8 detail blocks, statuses, notes and list controls are visible. Continue link is present.
+- JavaScript on: search, filter, sort, pagination, CSV export, Shortlist and Reject each work.
+- At 360, 768 and 1280 px, in the browser console:
+  document.documentElement.scrollWidth > document.documentElement.clientWidth must print false.
+  document.documentElement.clientWidth must print the width you set.
+  [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > document.documentElement.clientWidth) must print []. Elements inside the table's scrolling wrapper are the only allowed exception.
+- At 360 px, every standalone button and link is at least 44px tall.
+- Screenshots: DevTools device toolbar, set the width, JavaScript off, then the three-dot menu and "Capture full size screenshot". Save as screenshots/applications-360.png, screenshots/applications-768.png, screenshots/applications-1280.png.
+- W3C validator: upload applications.html using the File upload option. Result must be 0 errors. Save the result as checks/validator-applications.txt or validator-applications.png. Do not use Text input for this static page.
+- Accessibility pane: one h1; landmarks header, nav, main, footer present; every input and select has a label.
+- Final review: list every deliverable and confirm it exists. Check no file outside this page's scope was changed (git diff --stat).
+
+OUTPUT
+- The full applications.html, css/applications.css and js/applications.js.
+- Any change you made to styles.css, or a statement that none was made. If a shared change is needed, describe it and do not apply it.
+- The exact text for PROTOTYPE.md sections 4 (Design choices) and 5 (Not wired yet) for this page. Write it as text to paste. Do not write PROTOTYPE.md. Section 4 must include the drawer decision: the brief asks for a drawer beside the list; this page uses a side column at 1280 px and stacked blocks below, with all details visible, because a drawer that hides content would break the rule that every page shows its content with JavaScript turned off. Section 5 must list the list controls and the Shortlist and Reject buttons as wired with JavaScript only.
+- The filenames and results of every checkpoint.
+- A list of anything you could not verify, and any BLOCKED items (for example the schedule.html link until the team merges).
+- Do not claim a check passed unless you ran it.
+**AI Response Summary:**
+
+Created applications.html, css/applications.css and js/applications.js. Did not change styles.css, index.html, css/campaign.css or js/campaign.js.
+
+**Actions Taken:**
+
+- Accepted: the page structure, the sample data from prompt2.md, the disabled Shortlist/Reject buttons with the JavaScript notes, the disabled list controls, and the side-column layout at 1280 px.
+- Changed after a failed check: the ID cells wrapped as "A00 / 1" at 360 px. Set white-space: nowrap on the ID cells.
+- Changed to meet the word count: A001's statement was 196 words against the prompt's "about 250". Added two sentences; the count is now 253. The other seven are 61 to 109 words.
+- Changed to meet the forbidden-word rule: the page contained the word "draft" in four applicant statements. Reworded all four.
+- Rejected: nothing was rejected. The prompt's rules were followed as written.
+
+**Testing and Verification:**
+
+- W3C Nu validator, run on the final applications.html as a multipart file upload (file= field) to validator.w3.org/nu, the endpoint the web upload form uses. Result: 0 errors. Saved as checks/validator-applications.txt. The browser upload form UI was not used.
+- Headless Edge with DevTools Protocol, 360 / 768 / 1280 px, JavaScript off and on: no horizontal scroll, no content past the right edge outside the table wrapper, no standalone control under 44 px, smallest text 16 px, viewport meta present. Results: checks/applications-responsive-tests.md.
+- 16 functional tests, JavaScript on, 1280 px: all PASS (includes Reject A001 and Shortlist A001 checking that A008 does not change). Results: checks/applications-functional-tests.md.
+- JavaScript-off check: all 8 applications and 8 detail blocks visible. Results: checks/applications-no-js-test.md.
+- One earlier attempt to take JavaScript-off screenshots with a command-line flag was invalid: JavaScript still ran. This was a checking-tool problem, not a page problem. Redone with DevTools script execution disabled.
+
+**Evidence:**
+
+- Screenshots: screenshots/applications-360.png, applications-768.png, applications-1280.png (JavaScript off, full page).
+- Validator: checks/validator-applications.txt.
+- Related files: applications.html, css/applications.css, js/applications.js.
+- Accessibility tree and contrast: checks/applications-accessibility.txt. CSV export downloaded and saved as checks/applications-export-page1.csv. Initial 1280 px screenshot: checks/applications-initial-1280.png (current version, not a first-build capture).
+
+**Final Outcome:**
+
+Screen 2 is built and passes the automated checks above.
+
+---
+
+
+## Integration corrections - November 9, 2026
+
+Tool: Codex. User request (English translation): "index.html still has review.html and README line 15; pull the latest code and fix the remaining errors you identified."
+
+Changed: pulled remote branches and fast-forwarded the local checkout to de6b8c8 to integrate the missing Applications evidence. Corrected Campaign CTA and README/rules filenames; restored complete three-screen PROTOTYPE.md after the newer branch had reinstated scaffold sections; added sample submission timestamps, readable illustrative CV disclosures and editable Executive notes; blocked scheduling continuation for zero shortlisted applications; raised Scheduling helper/ID text to 16px. Source functionality remains a static prototype with documented page-local state boundaries.
+
+Rejected: fabricating real student CVs, claiming server persistence or cross-page synchronization, rewriting historical prompts/test results, or claiming the self-assessment has team approval. New CV/timestamp content is explicitly illustrative. Personal Thuy_AI-LOG.md was not edited.
+
+Verification: nine full-page no-JavaScript screenshots refreshed; viewport/overflow/link/label/target checks passed. Browser assertions passed for CV disclosure, note editing, zero-shortlist block and restored navigation. Official W3C Nu returned zero errors/warnings on all three updated pages. Evidence: checks/integration-results.txt, checks/integration-review.md and current validator files/screenshots. Remaining manual review and cross-screen state limitations are listed in PROTOTYPE.md. No human review or commit/push is claimed for these uncommitted integration edits.
+
+## PA#3
+
+### 2026-11-29 — Repository preparation and plan review
+
+Tool: Codex. Request: exact user prompt is recorded in `brief.md`, PA3 section.
+
+Changed: preserved the original PA2 self-assessment byte-for-byte in `docs/pa2/`; replaced the root report with an unscored PA3 draft; created a pending-decision FRONTEND.md; updated README and the stale static-only .gitignore comment; annotated the implementation plan with the observed baseline, missing source files, decision status and current scheduling caveat. Preserved PA2 source and earlier log/prompt history. Added the PA3 setup review and evidence reading guide.
+
+Rejected: carrying PA2's 90/100 or checked archive claims into PA3; inventing rubric weights, approvals, credentials, test results or missing course files; installing libraries or implementing contracts/mock/client during this documentation setup. No commit, push or PR was made. The requested work is kept as a reviewable diff under the rule requiring explicit Git authorization; no historical checkpoint was fabricated.
+
+Checks: inspected Git status/history, repository files, .gitignore, plan, README, PROTOTYPE, self-assessment and prompt/log records. Initial shell calls did not enter the repository due to access denial; subsequent reads used explicit authorized repository access. These were tooling failures, not application test results. Final document and preservation checks are recorded in `checks/PA3-SETUP-REVIEW.md`. PA3 runtime, contract, build, browser and validator checks remain untested because their implementation/tool inputs are absent.
+
+
+### 2026-11-29 — Cross-check the plan against supplied assignment sources
+
+Tool: Codex. Request: source cross-check prompt and four file paths in `brief.md`.
+
+Changed: read the rubric and final brief via pdftotext, and the checker README/source; reported mismatches in brief replacement, exact PA#3 log heading, product-owner citation authority, checker prerequisites, example lifecycle ordering, scheduling rules, endpoint inventory and C9 checks. This review turn changed no files.
+
+Rejected: beginning app implementation before the requested cross-check; treating a checker PASS as browser-flow proof; treating team product proposals as approved owner answers. No runtime or checker PASS claimed.
+
+Checks: compared the plan and setup drafts with rubric sections What you hand in, FRONTEND, criteria 1–9, and final brief sections 3–6. Source inspection confirmed the checker has no offline-only mode, sends examples in one stateful run, reads the actual Demo accounts table, and reports value differences as notes by default. Contract/mock are absent, so live verification was not run.
+
+### 2026-11-29 — Apply cross-check corrections to setup documentation
+
+Tool: Codex. Request: user replied `ok` to the cross-check findings; actual request sequence in `brief.md`.
+
+Changed: revised the plan against official sources, added confirmed criterion maxima and deadline, replaced the expired timetable with dependency gates, clarified unresolved lifecycle/endpoint decisions, first-available scheduling fixtures and C9 prerequisites. Replaced root brief with PA3 requests, preserved the committed PA2 brief unchanged under docs/pa2, and used the exact `## PA#3` log heading. Updated README, FRONTEND, self-assessment and setup review to distinguish external source availability from files still absent in the repo.
+
+Rejected: the previous setup's choice to append PA3 to a PA2 root brief, its `## PA3` heading, and the plan's pre-mock checker gate; these were caught by the supplied rubric and checker source. Corrected documentation does not invent runtime failures, implementation commits, product-owner answers or passing app checks. Kept technical choices pending and claimed scores unassessed.
+
+Checks: documentation/preservation/diff checks recorded in checks/PA3-SETUP-REVIEW.md. No contract, mock, client, dependencies or Git history were changed. Runtime, contract execution, browser, build and rendered HTML checks remain untested.
+
+Preservation follow-up: byte comparison caught CRLF/LF differences between the copied PA2 report and its Git blob. Verified identical text after newline normalization and saved the exact HEAD blob; the repeated byte comparison passed. This is an archive verification fix, not a PA3 application test.
+
+
+### 2026-11-29 — Runnable scaffold and three-member work allocation
+
+Tool: Codex. Actual requests and user-selected BrowserRouter/plain CSS are recorded in brief.md.
+
+Changed: created a buildable Vite/React client without endpoint callers; selected router and locally bundled CSS; added both proxies, package-lock and dist. Copied original checker/README and official PDFs. Added planning-only API/mock workspaces and docs/TEAM-WORK.md with named steps, contracts/fixtures, feature folders and handoffs for all three members. Updated setup status and run instructions.
+
+Rejected: inventing approved demo accounts/product answers, implementing a mock before contract review/commit, showing fake campaign/role data, treating empty folders as finished features, adding optional libraries, creating commits without request or claiming that build/HTTP tests validate the C1–C11 flow.
+
+Checks: npm metadata/Node compatibility; npm install, clean npm ci and production builds succeeded. Build warnings about React Router use-client directives retained. Eleven actual dev/preview/proxy/preservation checks passed with temporary services stopped afterward; checker syntax and byte-copy checks passed. Evidence: checks/PA3-SCAFFOLD.md and checks/pa3-scaffold-checks.json. Browser/main-flow/contract execution/validator tests remain untested. No human approval of member ownership, Git commit, push or PR is claimed.
+
+
+### 2026-11-29 — Thuý campaign/applicant contract-first slice
+
+Tool: Codex. Request: user identified themself as Thuý, asked to do their part, and accepted the proposed demo accounts/error envelope for this review; exact text in brief.md.
+
+Changed: added eight draft endpoints across campaign, submission/own applications and notifications; defined fields/types/limits, roles, success/error shapes, 14 scenario-labelled request/answer blocks, draft account table and handoff/state ledger. Updated partial-contract status without claiming other owners' agreement or implementation.
+
+Rejected: treating the startup published/A01/A02 scenario and draft-save examples as an already valid global sequence; overlooking new-vs-duplicate precedence in the closed example; hard-coding auth/availability/CV endpoints before the other owners define them; inventing product-owner wording or a test-only reset API. Contract-design review caught these issues before any caller/mock implementation. They remain explicit shared decisions rather than fabricated runtime fixes.
+
+Checks: official parser functions in an isolated temporary static audit parsed 8 indexed endpoints/14 pairs, JSON, curl/account references, error envelopes and limited applicant-safe response checks; rerun issues:[]. A custom escape predicate initially produced false positives and was corrected after inspecting actual backslash counts. Generator length/newline failures were also corrected; none is presented as a browser bug. Preservation and link checks in checks/PA3-THUY-CONTRACT.md passed. Official checker file unchanged. No live checker/build/browser/validator rerun or commit/push/PR. API Changes entries describe all actual draft changes; mock untouched.
+
+
+### 2026-11-29 — Organize folders for PA3
+
+Tool: Codex. Request: exact user prompt in brief.md, `ê tổ chức folder lại theo pa3 đi`.
+
+Changed: moved static prototype/assets and PA2 checks/screenshots/docs into archive/pa2; moved current plans to docs/planning, Thuý handoff/ledger to docs/handoffs/thuy, and PA3 evidence to checks/pa3. Updated current relative links, documentation map and root README; kept required submission files/checker/client/API/mock paths. Added relocation manifest and checks. Historical paths in retained transcript text refer to their original checkpoint; PA2 files are now resolved from archive/pa2.
+
+Rejected: deleting PA2 evidence, rewriting historical results, leaving root index.html that could be mistaken for the React app, moving required submission documents away from root, or changing API behavior during organization. API Changes records link-only edits. No commit/push/PR.
+
+Checks: pre/post-move SHA256 matches for all 81 archived PA2 files; HTML resource/navigation and current Markdown-link checks, required-path/ignore/checker preservation checks. Initial link scan ran before this report existed and was repeated after writing it. Build and final results are recorded in checks/pa3/PA3-FOLDER-REORGANIZATION.md and adjacent JSON; no new browser or live-contract PASS claimed.
+
+
+### 2026-11-29 — Common instructions for teammates' agents
+
+Tool: Codex. Request: user asked to put the agent reading/assignment guidance in one file; actual prompt in brief.md.
+
+Changed: added Agent entry point near the top of root AGENTS.md: reading order with real document links, developer-member identity rules, My/Thuý/Tiến steps/folders, shared-file coordination, contract/mock/client gates and current archive/evidence locations. Kept the existing rules below intact. Appended the required actual-prompt/task log records.
+
+Rejected: guessing member authorization from a Git account, claiming the proposed split has every member's approval, claiming My/Tiến handoff files already exist, or treating a draft/static check as working API/UI. No new dependency, app, contract/mock behavior or commit/push/PR.
+
+Checks: all onboarding Markdown links/folder targets exist; member steps match docs/planning/TEAM-WORK.md; removing the added section reproduces the prior AGENTS.md content; git diff --check. Documentation-only change, so build/browser/API tests were not repeated.
+
+
+### 2026-11-29 — Authorized setup/Thuý-contract branch publication
+
+Tool: Codex. Request: user approved the branch/message and explicitly requested push; actual authorization in brief.md.
+
+Changed: prepared the accumulated setup, folder organization, agent instructions and Thuý review-draft contracts for branch feat-pa3-setup-and-thuy-contract using message `feat: setup PA3 and add Thuy contract`. Actual Git identity remains jsapalebluedot. This is the current checkpoint, not invented earlier history.
+
+Rejected: including ignored node_modules/.tmp/env files, force-pushing, changing the approved message, or presenting the draft contract/scaffold as completed C1–C11. No merge or PR requested.
+
+Checks before commit: whitespace check, empty initial index, dist inclusion and excluded temporary/dependency files. Existing build/static/preservation results remain recorded in checks/pa3. Staged file inspection and push outcomes are verified during publication and reported to the user; this entry does not pre-claim a successful remote push.
+
+
+### 2026-11-29 — Draft My/Tiến contracts and integrate all resources
+
+Tool: Codex. Request: `tạo contract luon cho 2 đứa này đi`; exact context in brief.md. Push was paused by the user's preceding message and remains on hold.
+
+Changed: added 01-auth, 03-interview-setup, 05-schedule, 06-interviews and 07-results; extended 04-applications with Executive review/protected CV; aligned 08 Applicant final reads and shared errors/index. Full resource review draft now covers 27 endpoints in 8 files with 43 scenario examples. Added My/Tiến handoff documents and an all-member integration review; updated agent entry, current docs and self-assessment gaps. All resource edits have Changes entries.
+
+Rejected: crediting generated contracts as My/Tiến-authored or approved; leaking private review/draft-result data into own/Interviewer projections; labelling same-student adjacent slots as a conflict; blocking C10/C11 with the source-data lock; silently inventing a clock/reset endpoint or product-owner policy to declare the stateful sequence solved. Proposed completion/retry/edit policies remain explicitly reviewable rather than asserted owner decisions.
+
+Checks: original parser functions used only statically: 27 endpoints/8 resources/43 pairs, JSON/curl/account/index/errors/privacy projections/Changes with issues:[]. Static cross-resource checks verify sample slot/date/duration/room/interviewer agreement, real conflict and adjacent non-overlap. Preservation/link/HEAD checks passed; original checker and client/mock unchanged. Evidence: checks/pa3/PA3-ALL-CONTRACTS.md and adjacent JSON. No live API/browser/validator/build rerun, no new commit/push/PR. All live lifecycle acceptance remains pending.
+
+
+### 2026-11-29 — Publish short PA3 setup/contracts branch
+
+Tool: Codex. Request: user explicitly requested push with a simple PA3 setup/contracts branch and message; exact text in brief.md.
+
+Changed: prepared remaining all-member contract drafts/documentation on feat-pa3-setup-contract for commit `feat: PA3 setup and contracts`. Existing setup checkpoint f1f9173 is preserved. No claim that My/Tiến or Thuý business UI/mock is implemented.
+
+Rejected: rewriting/amending the earlier setup commit, force-pushing, adding node_modules/.tmp/env files, or describing resource drafts/static coverage as completed runtime features. No merge/PR requested.
+
+Checks before publication: static parser recheck found 27 endpoints, 8 resources and 43 examples with no issues; whitespace check passed. Staged path exclusion/dist checks and remote push are verified during execution and reported separately; this log does not pre-claim remote success.
+
+
+### 2026-11-29 — Implement Thuý campaign/applicant components only
+
+Tool: Codex. Actual request and chosen boundary in brief.md: user asked to do Thuý's part, then selected `Chỉ viết component Thuý, để My nối auth/mock/router`. Used the Sites skill's local-only workflow in the existing requested Vite/React checkout; no registration, hosting, publication or app integration.
+
+Changed: implemented PublicCampaign/CampaignEditor and ApplicationForm/MyApplications/ApplicationDetail/ApplicantNotifications, scoped CSS and local models under Thuý's two feature folders. Components accept API-derived props/callbacks, never issue endpoint calls or create another auth/session. Implemented dynamic rows, draft versus publish checks, canonical-response preview, error mapping/input/file retention, synchronous duplicate-submit guards, PDF/5 MiB/300-word checks, duplicate record opening, own-list search/pagination and explicit own-result/notification fields. Added My integration guide and reproducible model/browser harness checks.
+
+Rejected: extending My's auth/API/mock/router after the user chose component-only work; writing sample entities/counts/tokens in product components; calling draft APIs before the mock/integration gate; claiming the unchanged setup app now has routed C1–C11. Published-edit policy remains an adapter gate, not an invented product-owner decision.
+
+Checks: 7 meaningful model tests passed; 61 Chrome harness assertions passed for six screens at 360/768/1280, labels/headings/targets, loading/error/empty and async validation/retention/duplicate cases. Initial viewport assertions counted Windows native scrollbar width (13 false failures); changed only the browser test's scrollbar rendering to test exact CSS widths. A removal-test selector quoting error was fixed, then final run passed. During code review, fixed focus-on-every-edit and disabled-slot-Retry risks; final tests confirm typing focus/Retry. These are distinguished from fabricated earlier app failures. Evidence: checks/pa3/THUY-COMPONENTS.md, thuy-components-browser.json and screenshots. Separate feature-entry Vite bundle and unchanged scaffold build passed; existing React Router use-client warnings remain.
+
+No production route/API/auth/mock code, contract or dependency changed. Final scope/diff/link/process checks accompany the evidence. No live checker, full-flow/role/reload/Back or W3C app validation claimed; no new commit/push/PR.
+
+
+### 2026-11-29 — Publish Thuý campaign/applicant components
+
+Tool: Codex. Request: user explicitly asked to push Thuý's named feature branch; actual prompt in brief.md.
+
+Changed: prepared the existing component-only changes and integration/evidence documents for feat-thuy-campaign-applicant, message `feat: Thuy campaign and applicant components`, under the existing contributor identity. Existing setup/contract commits are preserved.
+
+Rejected: a colon in the Git branch name, force-push/amend, inclusion of ignored harness fixtures/dependencies, or claiming shared auth/mock/router/live flow completion. No merge/PR requested.
+
+Checks before commit: whitespace, clean initial index, 61 recorded passing browser component assertions and no changes to protected API/mock/shared infrastructure. Staged path checks and remote verification are performed during publication and reported separately; this entry does not pre-claim push success.
+
+### 2026-11-29 — Integrate My's PA3 work after Thuý's merge
+
+Tool: Codex. Request: update My's implementation on the merged branch and prepare the commit and push instructions. See the request summary in brief.md.
+
+Changed: integrated C2 auth and role routing, C8–C9 scheduling and confirmation, and Thuý's campaign and applicant screens through shared router and API adapters. Added fixture-backed applicant reads for existing applications, interview slots and notifications. Preserved the merged contract and Thuý's component source.
+
+Rejected: treating the component harness or fixture-based checks as evidence that campaign writes, new applications, live C4/C7 data or result publication are complete.
+
+Checks: Vite build passed. Chromium verified the public campaign, protected sign-in, automatic redirect to the existing A01 application, empty notifications, browser Back, CSV export and the schedule editor at 360/768/1280 px. The course checker passed 12/43 examples. Evidence: checks/pa3/MY-C2-C8-C9.md.
+
+### 2026-11-29 — Add error examples and PUT rules to Tien contract files
+
+Tool: opencode, opencode-go/claude-haiku-5-5
+Request: add applicable 400/401/403/404 http examples to the 03, 06 and 07 contract files, state the PUT interview-setup 400 rules in 03, and add a proposed (labelled) notes limit in 06; edit only those three files, no commit.
+Changed: docs/api/03-interview-setup.md (error examples for GET/PUT interview-setup and GET interview-slots, PUT field-rule sentence, dated Changes line); docs/api/06-interviews.md (401/403 for mine and detail, 400/401/403/404 for assessment, proposed notes limit 1 to 1000 characters after trimming, dated Changes line); docs/api/07-results.md (401/403/404 for results read and publish, 400/401/403/404 for result PATCH, dated Changes line). No mock or client files changed.
+Rejected: the 200 empty-list example for GET interviews/mine (true only before confirmation, which would fail on the single ordered mock run); the optional 409 RESULTS_NOT_READY example (depends on the unresolved publication policy); changes to completion rule, idempotency, publication policy and A03 examples.
+Checks: git diff --stat -- docs/api mock showed only the three files; counted error examples per file (03: 11, 06: 9, 07: 10); line ranges listed. Not run: contract-check.mjs, because no mock/server.mjs existed when this entry was written; no live PASS is claimed.
+
+### 2026-11-30 — Finalize Tiến contracts and shared decisions
+
+Tool: opencode, opencode/deepseek-v4.1-flash-free
+Request: settle the PA3 shared decisions and finalize only Tiến's contract resources
+Changed: docs/api/03-interview-setup.md (D4 slot-change 409, setup lock, executable CONFLICT and labelled locked shape); docs/api/04-applications.md Executive/CV sections (400/401/403/404 examples, labelled locked shape, CV-403 clarification); docs/api/06-interviews.md (D6 completion/notes/idempotency, identical-retry, ASSESSMENT_EXISTS, labelled INTERVIEW_NOT_COMPLETED); docs/api/07-results.md (D7 policy, RESULTS_NOT_READY, identical republish, RESULTS_PUBLISHED, labelled schedule/completion shapes); docs/api/README.md (D2–D8 status, D3 precedence); docs/planning/CONTRACT-INTEGRATION.md (resolved decisions and cross-file list); docs/handoffs/thuy/EXAMPLE-LEDGER.md (integrated one-run target ledger); FRONTEND.md section 5 and its not-done line. Added dated Changes lines to every edited file. No mock or client files changed.
+Rejected: editing 02-campaigns.md, 05-schedule.md or 08-notifications.md; inventing a D8 product-owner citation or link; inventing a test-clock/reset endpoint; marking the cross-file 02/05/04/08 edits as done; running the live checker without a mock.
+Checks: custom static parser over docs/api found 27 indexed endpoints, 0 missing examples, 0 unlisted example endpoints and 0 request/answer pairing problems. mock/ and client/ are unchanged. Not run: contract-check.mjs live (no mock/server.mjs yet), Vite build and browser tests.
+
+### 2026-11-30 - Closure note in 02, progression notes in 05, settle decisions
+
+Tool: opencode, opencode-go/claude-haiku-5-5
+Request: write the closure-on-generate note into 02, add the D2 mock progression note and the after-confirm note to 05, resolve the D5 tie-order wording in 05, and record decisions B, C and D as team assumptions in FRONTEND and CONTRACT-INTEGRATION.
+Changed: docs/api/02-campaigns.md (acceptingApplications definition, closure note under the fields, dated Changes line); docs/api/05-schedule.md (D5 tie-order wording, closure-on-generate sentence replacing "closure is not needed to generate", D2 mock progression note, after-confirm note, dated Changes line stating the remaining D2 inconsistencies); docs/planning/CONTRACT-INTEGRATION.md (dated Changes line recording B, C, D); FRONTEND.md (three section 5 rows for B, C, D, and a dated Changes line). No mock or client files changed.
+Rejected: changing the CAMPAIGN_OPEN blocker examples and the ALREADY_CONFIRMED shape in 05 (they contradict D2, but were outside the requested edits; left for My and listed in the 05 Changes line); changing the publish example in 02 for decision C (recorded only); editing 03, 04, 06, 07 or 08 (not requested in this step).
+Checks: git status and git diff --stat showed only docs/api/02-campaigns.md, docs/api/05-schedule.md, docs/planning/CONTRACT-INTEGRATION.md, FRONTEND.md, brief.md and AI-LOG.md changed; git diff -- mock was empty; every edited file has CRLF on every line (0 lone LF) and no U+FFFD characters; each anchor edit matched exactly once. Not run: contract-check.mjs and the 27-endpoint static parser over docs/api (not run in this step), because no mock/server.mjs exists yet and the parser run is a separate step; no live PASS is claimed. Known remaining inconsistency: 3 examples still use {{token:studenta}} in 04 (outside this step) and the 05 CAMPAIGN_OPEN blockers remain.
+
+### 2026-11-30 - Blocker fix in 05 and setup 409 moved to 05
+
+Tool: opencode, opencode-go/claude-haiku-5-5
+Request: fix the pre-generate and post-generate CAMPAIGN_OPEN and ALREADY_CONFIRMED blocker text in 05 to match D2, and move the executable SETUP-SAVE-409-SLOT-CHANGE example from 03 to 05 after generate, leaving a labelled non-executable shape in 03.
+Changed: docs/api/05-schedule.md (pre-generate read keeps CAMPAIGN_OPEN with text "generate the schedule to close them"; generate and save answers canConfirm true and blockers []; validate answer keeps only APPLICANT_OVERLAP; confirm answer blockers []; confirm-open field message reworded; executable SETUP-SAVE-409-SLOT-CHANGE added after generate; dated Changes line); docs/api/03-interview-setup.md (executable 409 replaced by a labelled non-executable json shape pointing to 05; dated Changes line). No mock, client, FRONTEND or commit changes.
+Rejected: reordering the 05 examples (CONFIRM-OPEN still sits after GENERATE, so a single fresh-mock run would not produce its 409) because the request covered blocker text and step 2 only; changing the 04 token names (outside step 2); changing 02 (not requested).
+Checks: all http answers in 03 (14) and 05 (7) parse as JSON; no CAMPAIGN_OPEN blocker remains after generate; no ALREADY_CONFIRMED blocker remains. Incident: a first attempt used a helper named Rd, which PowerShell resolves to the Remove-Item alias, deleting docs/api/03-interview-setup.md from disk. It was restored from HEAD with git checkout (the file had no local changes before that, as git status showed) and the edit was re-run with a different helper name. Git HEAD had already moved to 6c1d704 (step 1 committed under the Tien identity on docs/pa3-tien-branch) before this step; this step did not commit. Not run: contract-check.mjs and the 27-endpoint parser (no mock/server.mjs exists yet).
+
+### 2026-11-30 - Fix 05 example order and 04 Executive token names
+
+Tool: opencode, opencode-go/claude-haiku-5-5
+Request: reorder the schedule examples to the one-run order (confirm-open 409 before generate, read after generate), remove the stale pre-generate CAMPAIGN_OPEN from the read, and correct the three {{token:studenta}} wrong-role examples in the Executive section of 04.
+Changed: docs/api/05-schedule.md (order is now CONFIRM-OPEN, GENERATE, READ, SETUP-SAVE-409, VALIDATE, SAVE, CONFIRM; READ shows canConfirm true with empty blockers; dated Changes line); docs/api/04-applications.md (three tokens in the Executive section changed to studentA; dated Changes line). No mock, client, FRONTEND or 02 changes.
+Rejected: changing 02 startup state and decision C (Thuy's file, awaiting approval); moving APP-CLOSED from 04 into 05 (Thuy's submission section, awaiting approval); changing the example order of the confirm 200 example's canConfirm false (left as stated in the answer, not a defect for this step).
+Checks: all http JSON answers in 04 (25) and 05 (7) parse; no CAMPAIGN_OPEN blocker code remains in 05; the Executive section of 04 has no lowercase studenta token. One regex attempt in this step cut a blockers array mid-way; the broken fragment was detected by the JSON parse and corrected before the log was written. Not run: contract-check.mjs and the 27-endpoint parser (no mock/server.mjs exists yet).
+
+### 2026-11-30 - 06/07 contract alignment, static contract check, 04/02 verification
+
+Tool: opencode, opencode-go/claude-haiku-5-5
+Request: finish 06 (interviews) and 07 (results), verify the Executive 04 section and the 02 closure note, and record a static contract check.
+Changed: docs/api/06-interviews.md (defined the after-interviews clock 2026-12-01T10:00:00+07:00 and the interview IDs created at confirmation; stated that request validation runs before the ASSESSMENT_EXISTS check; three assessment submittedAt values moved from 12:00 to 10:00; dated Changes line); docs/api/07-results.md (assessment submittedAt 10:00 in RESULTS-READ; publishedAt 10:05 in RESULTS-PUBLISH and PUBLISH-REPEAT, previously 14:00; sentence tying publication to the clock; dated Changes line); checks/pa3/static-contract-check.mjs (new static parser, Node built-ins only); checks/pa3/static-contract-2026-11-30.txt (its output). No edits to 02, 03, 04, 05, 08, README, mock or client in this step.
+Rejected: changing the 02 draft-start examples and decision C (Thuy's file; not approved); moving APP-CLOSED out of 04 (Thuy's file); editing the README POST applications role, which still says Executive but should say Applicant (My's file; reported only); adding notifications to 07 (08 is Thuy's file); running the live checker (no mock exists yet).
+Checks: static parser over docs/api: 27 indexed endpoints, 0 missing examples, 0 unlisted example requests, 0 request/answer pairing problems, 89 executable pairs, every token name is a FRONTEND demo account, every answer JSON parses, every error code appears in the README table; output saved to checks/pa3/static-contract-2026-11-30.txt. git diff -- mock is empty; 06 and 07 have CRLF on every line and no replacement characters. Not run: contract-check.mjs and any fresh-mock run, because no mock/server.mjs exists yet. The parser is a local check and is not the grader's checker; no live PASS is claimed.
+
+### 2026-11-30 — Connect setup and review to scheduling
+
+Tool: ChatGPT (Codex). Request: implement the next integration step for C4/C7 and C8–C9.
+
+Changed: connected setup and review updates to scheduling and enforced read-only behavior after confirmation.
+
+Rejected: treating passing API checks as proof that the C4/C7 React screens are integrated.
+
+Checks: the targeted HTTP walkthrough passed on the patch baseline. The full contract checker passed 38/89 examples. See checks/pa3/MY-C4-C7-INTEGRATION.md.
+
+### 2026-11-30 — Step 4: mock for Tiến endpoints
+
+Tool: opencode, opencode-go/claude-haiku-5-5
+Request: implement the mock for the Tiến endpoints (CV, interviews, assessment, results, result PATCH, publish, applicant notifications) with the four MOCK_MODE values, without changing the contract.
+Changed: mock/tiene.mjs (new handlers and in-memory state: assessments, decisions, publication, notifications); mock/data/tiene.json (A03 screened out, no interview); mock/server.mjs (one dispatch hook before the other routes, raw CV response with Content-Type application/pdf, applicant own-read takes interview and result from the module, A03 listed only after publication, the old hard-coded notifications answer removed); mock/README.md (Changes line). Interview IDs follow confirmation (I01 for A01, I02 for A02); the clock advances to 2026-12-01T10:05 on publish when MOCK_NOW is unset.
+Rejected: listing A03 in the applicant's own list before publication, because 04 APP-MINE expects only A01 and A02 at startup; a fixture-only fix for A03 in the review handler, because review is out of this step; changing any contract example to match the mock.
+Checks: node --check on mock/server.mjs and mock/tiene.mjs. Fresh mock on port 3002 (normal) with node contract-check.mjs --repo . --base http://localhost:3002: 73 of 87 examples answered as written; 03 14/14, 06 15/15, 07 18/18, 08 2/2, 04 21/25. Remaining failures outside this step: 04 POST applications x3 (Thuy, not mocked), 04 PATCH review A03 (review handler), 05 x8 (schedule fields and CAMPAIGN_CLOSED path), 02 x2 (campaign draft routes). Modes: normal, slow (2.0 s), error (500 envelope), empty (lists []) checked on GET interviews/mine and GET results. git diff -- docs/api unchanged by this step. Not run: W3C and browser checks; contract-check.mjs is not the grader's run.
+
+### 2026-11-30 — Step 5: client plumbing for Tiến features
+
+Tool: opencode, opencode-go/claude-haiku-5-5
+Request: add the route components and screen shells for Tiến's five screens, reusing shared/api.js, useAuth, DataState and FeatureUi, without registering the routes in App.jsx.
+Changed: client/src/app/FeatureRoutes.jsx (useCampaignResource helper; InterviewSetupRoute, ApplicationReviewRoute, ResultsRoute, InterviewListRoute, InterviewDetailRoute); new shells InterviewSetupScreen.jsx, ApplicationReviewScreen.jsx, InterviewerScreens.jsx (list and detail), ResultsScreen.jsx, each with an index.js. Shells render an h1, loading/Retry/empty through DataState, and counts computed from API rows. Routes are exported but NOT registered in client/src/app/App.jsx, so their paths still show the placeholder.
+Rejected: registering the routes in App.jsx, because the user asked for registration only after agreement with My; moving DataState/Field/ErrorSummary to shared/ (the user chose import from FeatureUi.jsx); building any screen content beyond shells (C4, C7, C10, C11 are steps 6 to 9).
+Checks: npm.cmd run build in client/ exits 0 (existing "use client" directive warnings from react-router are unchanged). client/dist is byte-identical to the committed build, which is expected because the new exports are unregistered and tree-shaken. Not run: direct-open and reload of the new screens (not registered, so they cannot be reached), the four MOCK_MODE checks, three-width checks, W3C validation.
+
+
+### 2026-11-30 — C4 setup, C7 review, C10 interviewer, C11 results
+
+Tool: opencode, opencode-go/claude-haiku-5-5
+Request: build all four Tiến screens (C10, C11, C4, C7) with the five routes registered in App.jsx after My's agreement.
+Changed: client/src/app/App.jsx (five routes added to the screens map and imports); client/src/app/FeatureRoutes.jsx (useCampaignResource now also returns the campaign, so C4 gets positions; ResultsRoute and review get campaignId; import of features/tiene.css); client/src/features/tiene.css (new, responsive layout, 44 px targets, scroll wrappers); client/src/features/review/ApplicationReviewScreen.jsx (C7: counts from rows, search without requests, status filter, sort, pagination, CSV of the filtered rows, drawer beside the list with protected CV iframe, motivation, internal note, Shortlist Candidate and Reject via PATCH, filters kept when the drawer closes, Continue to Interview Scheduling once one shortlisted); client/src/features/review/cvUrl.js (new, bearer CV fetch to an object URL); client/src/features/interview-setup/InterviewSetupScreen.jsx (C4: date, window, 15/20/30 duration, rooms from the API list, interviewers with positions and slots, client validation, 400 field mapping, read-only when confirmed, pending guard); client/src/features/interviewer/InterviewerScreens.jsx (C10: assigned list, detail with CV, one assessment form with 400/409 handling, saved assessment shown after submit); client/src/features/results/ResultsScreen.jsx (C11: per-application decision, publish with per-application field messages, read-only after publish).
+Rejected: moving DataState/Field/ErrorSummary to shared/ (import kept); reviewer-note and assessment limits beyond the contract; a second session or local role check (useAuth and api only); editing the mock to make A03 appear in the review list (mock gap, see Checks).
+Checks: npm.cmd run build in client/ exits 0 (existing "use client" warnings only). Fresh mock on port 3002, normal mode, driven with the same request bodies the screens send: C4 PUT 200; C7 list 200 (2 rows), shortlist A01 and A02 200, note 200, CV 200; C8 generate 200; C9 confirm 200 (a first run returned 409 only because my test setup omitted the Communications interviewer, which the blocker correctly reports); C10 list per interviewer (I01 content, I02 communications), other interviewer's detail 404, CV 200, assessment 201, different second assessment 409, blank notes 400; C11 publish before decisions 409, decisions 200, publish 200, republish 200, edit after publish 409; applicant notifications 3. Not run: browser checks (direct open, reload, Back, three widths, W3C) and the four MOCK_MODE runs through the UI. Port 3001 is held by PID 38440 and the Vite proxy is fixed to 3001, so the UI cannot reach a fresh mock.
+Known gaps: the mock review list (GET /api/campaigns/:id/applications) and PATCH review omit the screened-out A03, so C7 shows A01 and A02 only; results rows have no applicant names, so C11 shows application IDs.
+
+### 2026-11-30 — Complete PA3 verification and address contract failures
+
+Tool: ChatGPT (Codex). Request: run the rubric checks and resolve the failing contract examples.
+
+Changed: added mock multipart application submission, including duplicate and closed-campaign handling. Matched schedule and review response fields to the contract, added Executive campaign reads and date validation, and documented the unknown-campaign publish response.
+
+Rejected: treating fixture-based publication coverage as proof that a new campaign draft can be created and published. The remaining review response mismatch was corrected after the intermediate run reached 87/88.
+
+Checks: the default checker passed 88/88 examples on a fresh mock. The production preview passed smoke checks in four mock modes and opened A03 after a new PDF application. Direct routes were audited at 360, 768 and 1280 px in normal mode. Evidence: checks/pa3/FULL-CHECK.md.
+
+## PA#4
+
+Requests are recorded in English with their intent, technical constraints, dates and contributor attribution preserved. Separate original-request copies were removed at the user's direction. Foundation completion was documented on December 7 using planning documents, actual commits and recorded checks; its work date and recording date are distinguished.
+
+### 2026-12-04 — Revise the PA4 API contracts
+
+Tool: OpenCode, openai/gpt-6.2-sol
+Request: Assess whether the PA4 rubric requires a separate state matrix. If it does not, remove only the latest matrix-related brief/log entries and proceed with Step 2 of the contract revision, preserving the remaining request history and distinguishing static consistency from live API verification.
+Changed: Removed the prior standalone matrix entries from brief.md and AI-LOG.md at the user's request. Updated docs/api/ and FRONTEND.md for fresh-seed execution, campaign draft and publication examples, R3, studentB/A03 and studentA/A04, and result/notification examples.
+Rejected: Treating the optional matrix as a submission requirement or treating a static PASS as live PA4 verification.
+Checks: node checks/pa4/static-contract-check.mjs --repo . passed (118 pairs, 27 endpoints); git diff --exit-code -- mock server/test showed no changes. No live checker run.
+
+### 2026-12-06 — Specify the PA4 schema and seed
+
+Tool: OpenCode, openai/gpt-6.2-sol
+Request: Develop a PostgreSQL 17 data-model and reproducible-seed specification aligned with the current contracts. Define record ownership, relationships, deterministic fixtures and deliberate reset behavior; keep this design task separate from implementation.
+Changed: Added BACKEND.md with proposed relationships, demo accounts, exact seed state, clock progression, and future verification steps for reseeding and ordinary restarts.
+Rejected: Kept backend scaffolding, database setup, and live PA4 checks out of this documentation step.
+Checks: Cross-checked the seed against the committed API examples; the static checker passed 118 pairs across 27 endpoints. No live API or database verification was run.
+
+### 2026-12-06 — Prepare the repository for PA4
+
+Tool: Codex.
+Request: Read the supplied PA4 material, archive obsolete previous-milestone records, include the PA4 sources, and retain documentation formats. The user subsequently confirmed that the root log should contain PA4 only. Actual requests are in brief.md.
+Changed: Preserved byte-identical snapshots and moved PA3-only plans, handoffs, rubric and checks into archive/pa3 with a SHA-256 manifest. Added the supplied PA4 rubric, latest final brief and requirements guide. Retained current client/dist, API contracts, mock reference, BACKEND design and existing PA4 evidence/requests/log entries. Updated active document links and repository rules; reset self-assessment content to a ten-row unscored PA4 template while retaining its format.
+Rejected: Archiving shared React/current API resources or losing the existing PA4 contract/schema preparation. No backend implementation, tests-first history, teammate approval, PA5 requirements, final score, commit or push was invented. The explicit PA4-only root-log choice is recorded as a deviation from the rubric rather than described as compliant. No assertion, seed or endpoint example was weakened. The initial archive hash check caught an original-README/archive-guide naming collision; separated the filenames and recovered the original bytes, then verified 45/45 hashes.
+Checks: Read the supplied rubric/brief and checker instructions; compared supplied checker hashes with root copies (identical) and detected the final-brief revision. Archive hash, source-preservation, active-link, static contract and diff checks are recorded in checks/pa4/REPOSITORY-PREPARATION.md with actual outcomes. No server/database/browser acceptance run was performed.
+
+### 2026-12-06 — Create the PA4 planning prompt
+
+Tool: Codex.
+Request: Develop an incremental PA4 execution plan for all three members, making domain ownership, shared interfaces, dependencies, review gates and measurable completion criteria explicit. Record planned checks as requirements rather than completed evidence; the planning request is restated in brief.md.
+Changed: Added docs/planning/PA4-PLAN-PROMPT.md with a scoped reusable prompt, inherited member split, allocation of all 27 endpoints, proposed choices, P00–P16 dependencies/exit gates, R1–R8/S1–S5 tests-first mapping, clean-copy rehearsal, submission and conditional PA4-to-PA5 archive transition. Added navigation and current-task context.
+Rejected: No backend code, approvals, selected optional libraries, RED results, live passes, commits or PA5 requirements invented. Existing cleanup changes preserved; already-secure behavior must not be weakened to manufacture RED.
+Checks: Read status, rules, current API index, frontend configuration, backend schema/seed design, old allocation and marking requirements. Checked plan links, 27-endpoint allocation, 13 R/S coverage rows, P00–P16 sequence, Markdown fences and diff whitespace. No server/database/browser tests run for this planning-only task.
+
+### 2026-12-06 — Assign Thuý the shared backend lead
+
+Tool: Codex.
+Request: Assign Thuy primary responsibility for the shared backend foundation and integration while preserving My's scheduling/shared frontend ownership and Tien's setup/review/interview/results responsibilities. Record this as the user's allocation decision, without implying separate teammate approval.
+Changed: Updated PA4 plan and AGENTS.md to assign Thuý backend package/config/errors/auth/JWT, database/schema/seed/test foundation, shared security coordination, integration, rehearsal and documentation coordination. Transferred the login endpoint and S1 coordination/S2/S3 ownership consistently. Kept My's schedule/confirmation and inherited shared frontend files, and Tiến's feature responsibilities.
+Rejected: No separate teammate approval or implementation claimed; no change to historical PA3 allocations, API definitions, tests, seed, client/mock code, commits or pushes.
+Checks: Reviewed status and ownership references; checked step ownership, all 27 allocated endpoints, all 13 R/S rows, active document links and git diff whitespace. No runtime tests needed for this allocation edit.
+
+### 2026-12-06 — Extract Thuý foundation sub-prompt
+
+Tool: Codex.
+Request: Extract a self-contained P00-P05 foundation instruction with explicit scope, prerequisite decisions, test/commit checkpoints, evidence requirements and handoff boundaries. Creating the instruction does not itself authorize its execution or publication of the local personal prompt.
+Changed: Added docs/planning/PA4-THUY-FOUNDATION-PROMPT.md covering P00–P05 only, review/choices, Express/DB/schema/seed/auth/tests, meaningful RED/checkpoint/GREEN workflow, actual acceptance and a future teammate handoff. Linked it from the master plan and documentation map.
+Rejected: No foundation code, domain endpoints, frontend/mock edits, automatic commits/pushes or fabricated execution logs. Test-only guarded routes are explicitly excluded from production; deferred endpoint/security checks are not claimed complete.
+Checks: Reviewed current status/rules and P00–P05 allocation. Checked document links, scope/checkpoint boundaries, Markdown fences and diff whitespace. No implementation or runtime tests run for this prompt-writing task.
+
+### 2026-12-06 — Begin Thuý's foundation execution: review and decision checkpoint
+
+Tool: Codex.
+Request: Execute P00–P05 from docs/planning/PA4-THUY-FOUNDATION-PROMPT.md as Thuý and document all actual requirements with polished, critical wording. The invocation and clarification decisions are described in the brief.md entry. The user approved pg, crypto.scrypt, jsonwebtoken, node:test/assert/fetch, manual validation and local UPLOAD_DIR seed storage, and confirmed no disposable test database is ready.
+Changed: Recorded approved foundation choices and remaining prerequisites in BACKEND.md; appended the verbatim request, polished English interpretation and actual follow-ups to brief.md. Added checks/pa4/THUY-FOUNDATION-REVIEW.md and fresh static-check JSON with archive verification, current Git/environment findings, contract/seed boundaries, proposed file layout, safe DB setup instructions and the next test-first checkpoint.
+Rejected: Did not infer package installation, DB credentials, teammate approval or commit permission from the approved choices. Preserved all pre-existing archive/planning changes, API examples, mock/client and historical evidence. Did not weaken PostgreSQL authentication, reset an existing DB, fabricate a RED result from absent infrastructure, or describe static coverage as a live Express/security pass.
+Checks: Read repository rules, foundation/master prompts, supplied PDFs, current contracts, backend/frontend/checker documentation and historical ownership/integration records. Fresh static contract check PASS: 9 files, 118 pairs, 27 endpoints; 45/45 archive hashes match. PostgreSQL 17.12 responds to pg_isready on localhost:5432; psql read-only connection failed with "no password supplied", so DB access remains unverified. Node v24.17.0/npm 11.13.0 detected; Node 22 marking runtime not verified. Git source/test/contract and whitespace checks are recorded in the checkpoint report. No npm install/test, seed, live Express request, browser walk, full secret-history audit, commit or push was performed. Work stops at the P01 database prerequisite; no P03 RED/test-commit checkpoint is claimed.
+
+### 2026-12-06 — Refine the PA4 brief into consistent English
+
+Tool: Codex.
+Request: Revise the brief into a coherent professional English account that makes each request's purpose, constraints and decision rationale clear. Preserve chronology and authorization limits, and keep the recorded meaning and scope intact. The earlier separate-source retention policy was subsequently superseded by the user.
+Changed: Reworked the full brief into chronological English requests with consistent purpose, scope and decision language. Initially created a separate pre-edit request record; the user subsequently requested its removal in favor of the current English records. Added the language-refinement request and kept the request dates and authorization limits. The retained request record is the brief and AI log.
+Rejected: Did not present rewritten prose as verbatim historical prompts, add approvals, revise technical requirements, or claim implementation progress. The explicit all-English revision supersedes the earlier verbatim-at-root convention for this brief; the later user instruction retains the current English records only.
+Checks: Reviewed current Git status and relevant diffs; checked the brief's chronology, request coverage, local links, Markdown structure and whitespace. Reviewed server/test, docs/api and mock diffs; no changes to their content were made by this task. Documentation-only edit; no runtime tests, commits or pushes.
+
+### 2026-12-06 — Start P07 test-first work
+
+Tool: OpenCode, openai/gpt-6.2-sol.
+Request: Begin Tien's P07 work on `feat/tien-pa4` using the reviewed decisions and lecture specifications. Establish a real HTTP baseline and test-first checkpoint for setup and public slots; the user permits proceeding without an additional team-approval step, not inventing teammate sign-off.
+Changed: Added real HTTP setup/slot tests in `server/test/interview-setup.test.mjs`, clarified room availability for new slots in `docs/api/03-interview-setup.md`, and recorded baseline and RED evidence in `checks/pa4/TIEN-P07-RED.md`.
+Rejected: Did not count a missing local configuration as a feature failure or treat confirmation fixtures as live P11 evidence. Implementation awaits the separately authorized RED checkpoint.
+Checks: Verified branch/status and baseline diff. Static contract check passed before and after the changes (27 endpoints, 118 pairs). On disposable PostgreSQL 17.12 with Node 24.21.0, the configured baseline passed 25/25; after adding tests, the same 25 passed and all seven P07 tests failed on the expected missing-route 404. No commit or push.
+
+### 2026-12-06 — Verify P07 and start P09 test-first work
+
+Tool: OpenCode, openai/gpt-6.2-sol.
+Request: Advance to P09 by preparing real HTTP tests for independent screening and protected CV access. Include authorized Executive/owner/assigned-interviewer controls and privacy refusals, while distinguishing prepared confirmation fixtures from an integrated confirmation flow.
+Changed: Prepared seven real HTTP tests in `server/test/review-cv.test.mjs`. Recorded the baseline and RED results in `checks/pa4/TIEN-P09-RED.md`.
+Rejected: Did not count missing-route failures as proof of privacy or marker-rule coverage. Schedule fixtures do not substitute for P11 confirmation, and seed PDFs do not substitute for P08 upload verification. P09 implementation awaits the authorized RED commit.
+Checks: The P07 tests are unchanged since `685bcdc`. On disposable PostgreSQL 17.12 with Node 24.21.0, the baseline passed 32/32; after adding P09 tests, 32 passed and seven failed on the expected missing-route 404, with no skips or todos.
+
+### 2026-12-06 — Commit the P09 checkpoint and implement screening and CV reads
+
+Tool: OpenCode, openai/gpt-6.2-sol.
+Request: Implement the reviewed P09 screening and protected-CV routes after the authorized test checkpoint. Enforce role-specific projections, independent application updates and authorization before file access; verify the original assertions and disclose dependencies on later upload/confirmation work.
+Changed: Implemented and mounted the four P09 routes, updated BACKEND.md, and recorded the verification in checks/pa4/TIEN-P09-GREEN.md.
+Rejected: Did not count fixture confirmation or the seed PDF reads as integrated P11 or P08 upload coverage.
+Checks: All 39 server tests passed with the checkpoint tests unchanged. The static checker passed. The live 04-applications checker passed 19/26 in default mode; the seven failures depend on P08 routes or the A04 record they create.
+
+### 2026-12-06 — Test and implement P12 interviews and results
+
+Tool: OpenCode, openai/gpt-6.2-sol.
+Request: Deliver P12 through test-first development against the interview/results contracts. Use stored interview identities and persisted workflow time, preserve independent decisions and atomic result/notification publication, label fixture-backed evidence accurately and defer the handoff as requested.
+Changed: Added four real HTTP tests in `server/test/interviews-results.test.mjs` and committed RED as `9dc8147`. Implemented six Express routes for assigned interviews, assessments and Executive results, using stored interview IDs and the persisted workflow clock. Publication writes notifications atomically. Recorded the scope and results in `checks/pa4/TIEN-P12-RED.md` and `checks/pa4/TIEN-P12-GREEN.md`.
+Rejected: Fixture-backed checks do not establish live P11 confirmation or Applicant-facing verification. The handoff was deferred.
+Checks: On disposable PostgreSQL 17.12, `npm.cmd test` went from 39 passes and four expected missing-route failures to 43/43 passing with the checkpoint tests unchanged, no skips or todos. The static checker passed at 27 endpoints and 118 executable pairs.
+
+### 2026-12-07 — Prepare scheduling tests and implementation
+
+Tool: ChatGPT (Codex).
+Request: Deliver My's scheduling and confirmation responsibilities using the shared PostgreSQL foundation, with meaningful HTTP checks and shared-client session handling. Provide separate test/implementation patches and manual commit instructions, preserving the existing contracts, seeds and inherited work.
+
+Changed: wrote real HTTP R5/R6/R7 tests against independent PostgreSQL schemas, ran them before writing the schedule implementation, then implemented the five scheduling routes, database-backed draft/confirmation and atomic interview creation under the existing campaign lock. Reused the existing API response shape and updated the shared client to clear an invalid JWT session, including protected CV fetches.
+
+Rejected: counting the initial 404 RED run as proof of specific overlap defects; modifying seed, contract or old tests to make the scheduling checker pass; claiming the unrelated APP-CLOSED example works before P08 is implemented.
+
+Checks: 4 new RED tests failed on absent routes, 47/47 tests passed after implementation. Fresh-seed contract files 05, 06 and 07 passed 9/10, 19/19 and 24/24 respectively. Production build and JWT rotation/restart Chromium check passed. Verified no edits to existing tests, contract, schema or mock; evidence under checks/pa4/MY-P10-P11-GREEN.md. The user will create the actual Git commits.
+
+
+### 2026-12-07 — Begin Thuý's domain continuation: P06 review and test checkpoint
+
+Tool: Codex.
+Request: Continue Thuý's remaining domain work after the published foundation: P06 campaigns; P08 submissions/uploads/own views; her locks and own result/notification projections in P11/P12; coordinated P13–P15 after dependencies. Start with P06 REVIEW and preserve the test-commit/GREEN gates and member ownership. The new request expressly resumes logging domain work while excluding earlier setup/foundation chat. The request is recorded in brief.md.
+Changed: Updated AGENTS.md to reflect the newly authorized scope. Added 14 real HTTP campaign tests and a frozen JSON oracle copied from four current contract examples. Added review/coverage boundaries and actual pre-implementation/baseline evidence under checks/pa4. Appended the new request in polished English to brief.md; no earlier excluded conversation was backfilled.
+Rejected: Did not implement handlers before the required test commit; did not change contracts, canonical seed, released migration, foundation assertions, client/mock or other members' domains. Did not bypass draft/date constraints to manufacture a publication failure or classify missing-route failures as security proof. No new dependency, teammate approval, commit, push or completed future step was invented.
+Checks: Entry worktree/index clean at f0672ff. Read rubric/brief, current campaign/shared contracts, plan/handoff and foundation limitations. Node22 syntax passed. Original foundation baseline: 25/25 PASS, exit 0. Campaign candidate: 14 FAIL, exit 1 because campaign routes are absent; successful campaign controls are not yet available, so no meaningful rule/security RED is claimed. The final candidate adds route-level tampered/expired JWT and reference-deletion coverage; original committed tests remain unchanged. The initial oracle-preparation regex error was corrected before running the actual candidate. Static contract check PASS: 9 files, 118 pairs, 27 endpoints (documentation only). Original test/helper and production/API/mock/client diffs are unchanged; candidate files were explicitly reviewed and the index is empty. Details are in checks/pa4/THUY-P06-CAMPAIGNS-CHECKPOINT.md. No live campaign checker or GREEN implementation run.
+
+### 2026-12-07 — Authorized P06 implementation and P08 test review
+
+Tool: Codex.
+Request: Authorize the focused two-file P06 test/oracle commit before implementation, then continue the agreed domain scope under its existing ownership and test gates. The subsequent approval selects busboy for P08; it does not retrospectively broaden the original checkpoint authorization.
+Changed: Created test-only commit e40ab40, then added campaign routes/repository/validation, app registration and migration 002 for editable ordering. Seed applies the new migration while retaining established fixtures. Updated BACKEND/handoff and retained actual verification in checks/pa4/THUY-P06-CAMPAIGNS-GREEN.md. The busboy approval is recorded; no multipart package is installed yet.
+Rejected: No test/contract/checker weakening, released migration edit, teammate-domain implementation, implementation commit or push. Initial missing-route failures remain feature failures, not meaningful security RED. Prepared confirmation fixtures do not establish My's confirmation workflow. No earlier excluded foundation exchange was backfilled.
+Checks: Campaign tests 14/14 PASS; full suite 39/39 PASS; clean npm ci --offline --ignore-scripts exit 0 and clean-copy Node22 suite 39/39 PASS. Fresh-seed 02 checker with strict values 9/9 PASS, exit 0. First checker launcher had the wrong tools/ path and is retained; corrected launcher reseeded. A validation-message difference observed on the first non-strict run was corrected in implementation. Original test/oracle, docs/api, mock/client and package/lockfile diffs remain empty. No complete PA4/integration pass claimed.
+
+P08 continuation within this task: Prepared thirteen HTTP tests and a frozen current-contract oracle, plus a proposed CV storage handoff for Tien. Inspected busboy 1.6.0/streamsearch metadata without installing. Final candidate run: 13 FAIL, exit 1 at the missing own-read positive control; this is absent-feature evidence, not semantic security RED. Preserved the initial eleven-case run; completed additional lock/disconnect assertions and corrected a copied fixture variable before requesting the test commit. No P08 handler/dependency/contract or original assertion was changed. Details: checks/pa4/THUY-P08-SUBMISSION-CHECKPOINT.md.
+
+
+### 2026-12-07 — Merge teammate work and complete local PA4 integration
+
+Tool: Codex.
+Request: Complete the authorized work autonomously, retrieve both teammates' latest code, implement remaining functionality and merge the application. The request is recorded in brief.md. This authorization covers necessary local test/implementation commits and merge, not remote publication or submission.
+Changed: Preserved P06 as 5eeac4d, committed P08 tests at 6c15a20, fetched origin and merged main 3026872 (already containing both teammate tips) as dc26771. Preserved contributor records while resolving three document conflicts. Added P08 multipart/own views and caller-only confirmed result/notification projections using existing writers. Added real integration RED checkpoint 5d3caf0 and R6 value checkpoint e248eb5 before their corrections. Implementation 9921838 adds generated CV-key interoperability, common duplicate ID, frontend integration and rebuilt dist. Updated nine-section BACKEND, handoffs, README, rules, evidence and the unscored self-assessment.
+Rejected: No test/contract/checker/seed weakening, teammate impersonation, duplicate writer/auth system, secret publication, history rewrite, remote push/PR or P16/PA5 packaging. Kept genuine rule RED distinct from missing-route failures. Did not claim hard resource caps, Linux, OS-level network isolation, strict PDF-body equality, product-owner wording approval or complete historical log compliance.
+Checks: P08 13/13; first merged 77/77; final source-matched clean Node22 suite 78/78 in 140.8 seconds with one file worker and explicit concurrent-request coverage. npm ci --offline --ignore-scripts and client build passed. Eight independently seeded default contracts 118/118; final mode-aware run uses strict values except auth and binary-containing 04. Strict 04 retains its one bodyless-example/PDF-byte mismatch. Chromium built-client C1-C11/restart/session/layout 30/30, zero runtime exceptions; screenshot samples inspected. Preserved failed parallel clean run (76/78), missing-env invocation, browser harness retries and genuine integration/value REDs. Corrected unintended client Unicode decoding before final build. Original assertions/contracts/mock/checker unchanged; pattern audit found only existing test-variable candidates. Full commands/results/limits: checks/pa4/THUY-MERGED-ACCEPTANCE.md.
+
+### 2026-12-07 - Retrospective foundation record: P00-P05 work completed December 6
+
+Tool: Codex.
+Request: Establish the shared backend that enables My and Tien to implement their domains against one consistent application, database, authentication system and test infrastructure. This entry is added now at the user's explicit request, superseding the earlier exclusion for the foundation requirements and verified delivery. It reconstructs scope from the public planning documents and results from actual commits/evidence; it does not reproduce an unrecorded conversation or publish the excluded personal prompt.
+
+The complete applicable foundation scope from PA4-PLAN-PROMPT.md is recorded below. CONTRACT-INTEGRATION.md supplies historical interface/decision context; its older My-led auth allocation, A03 example and single-mock clock/rehearsal instructions are superseded by the current PA4 plan, seed and contracts.
+
+1. P00 - Preserve and verify the baseline. Inspect Git status/diffs and the supplied rubric, final brief, current API/checker and existing evidence. Preserve active React source/dist, current contracts and PA4 design; verify the 45-file archive manifest and links without repeating completed moves. Separate existing uncommitted preparation from future implementation. Keep the user-directed PA4-only root log policy visible as a rubric deviation. Do not invent a pre-task commit or reinterpret historical mock/static checks as live Express evidence.
+2. P01 - Resolve choices, ownership and interfaces. Retain PostgreSQL 17 through DATABASE_URL, Express with JavaScript ESM, React/BrowserRouter/plain CSS, relative /api and the existing session. Evaluate optional libraries/storage rather than treating proposals as approval. Actual approved foundation choices were pg with bound SQL, crypto.scrypt, jsonwebtoken, node:test/assert/fetch, manual validation and private local UPLOAD_DIR seed storage; multipart remained deferred until P08. Thuy owns shared package/lockfile, app registration, config/errors/auth, migrations/schema/seed/tests and integration; My retains scheduling/confirmation and shared frontend, Tien retains setup/review/CV reads/assessments/Executive results. Agree principal/error shapes, separate own/Executive projections, safe CV key/name/MIME/size boundaries, setup slot references, confirmed interview IDs and atomic publication/notification interfaces. Use separate disposable databases/upload folders. No teammate approval or product-owner answer may be inferred.
+3. P02 - Review the contract and seed before coding. Audit all 27 endpoints and 118 paired examples for fields/types/limits, roles/ownership, errors and independent fresh-seed prerequisites. Reconcile studentA's distinct A01/A02, studentB's rejected A03, next A04, exact private note and persisted clock. Treat D2-D8 as documented technical choices or open questions, not owner decisions. A genuine requirement correction requires explicit authorization, a dated Changes entry and its own checkpoint; do not alter examples or seed to mask an implementation defect. A static pass proves structure only.
+4. P03 - Build shared runtime and test infrastructure. Separate createApp from the all-interface PORT listener. Use one environment-reading module and safe .env.example listing every actual variable: DATABASE_URL, JWT_SECRET, PORT, APP_TODAY and UPLOAD_DIR; CORS/object-store settings only if actually selected. Require JWT_SECRET without fallback. Provide the documented error envelope, typed body/path/query validation, malformed-JSON 400, unknown-resource 404 and safe unexpected-error 500 without stack disclosure. Use parameterized queries and allowlisted internal identifiers, with one-client transaction commit/rollback/release. Build real HTTP tests on ephemeral ports with isolated schema/storage and cleanup. Keep domain/debug/reset routes out of the foundation. Verify npm ci --ignore-scripts and offline runtime without native/install-script/downloaded-engine requirements. Start within 30 seconds on Node22 slim with one CPU, 1 GB and 256 processes; these are marking requirements, not conditions reproduced by the Windows checks. Local Windows evidence must not be represented as reproducing them.
+5. P04 - Implement schema and repeatable seed. Test empty/repeated seed, relationship/uniqueness constraints, hash-only credentials, PDF metadata and restart persistence. Seed five distinct-role accounts; one published/open campaign with Content/Communications/Design, complete rooms/qualification/availability and 20-minute slots; submitted A01/A02, rejected A03 and next A04/cv-A04. Preserve A01's exact Executive-only note, Relevant writing experience. Create usable 1,024-byte synthetic PDFs, with no initial schedule/interview/assessment/decision/publication/notification. Permit incomplete drafts and stored draft conflicts for later API diagnosis. Reset only app-owned fixture data/files when explicitly seeding, never on startup or in unrelated storage. Derive and persist workflow time from APP_TODAY separately from actual JWT time; preserve state across ordinary restarts. Schema constraints alone do not establish API R3/R7/R8 or production-upload S5.
+6. P05 - Implement login and reusable security. Support all five valid logins, salted password hashes and identical unknown-account/wrong-password responses. Issue signed HS256 tokens with expiry at most 24 hours (implemented: one hour); verify signature, algorithm, expiry and valid claims. Derive principal/role only from the verified token, never body fields. Exercise absent, expired, tampered, unsigned and wrong-key/algorithm tokens through actual protected HTTP harness controls that also succeed when authorized. Test login injection/operator input, missing-secret startup, role/owner helpers and attacker Origin without wildcard/reflected CORS. Preserve already-secure foundation behavior rather than weakening it to manufacture RED; continue per-resource security checks when domain routes become available.
+
+Cross-cutting delivery requirements: use the prescribed REVIEW/RED/authorized-test-commit/GREEN gates, retain original assertions without skip/only/todo, inspect original-test/API/mock/untracked diffs, preserve truthful failures and approvals, and exclude secrets/environment files/uploads. Contract/rule/security requirements remain applicable to later domains, not foundation completion claims. Supply run/environment/account documentation, principal/error/transaction/namespace/CV-seed interfaces and a reproducible handoff so My and Tien can build independently. Rehearse clean installation, seed/reseed, actual HTTP auth, listener/config and restart behavior. At the foundation boundary stop before P06 and reserve domain routes, multipart, full C1-C11 and packaging/PA5 for later authorization. Later domain/integration entries record that separate authorization and its outcomes.
+
+Changed: Actual implementation was published as f0672ff, following preparation d35f473 and four authorized test-only commits: ee2709e (HTTP/config), 597d2cd (database bindings/transactions), be3f170 (schema/seed), and fffaf7a (login/JWT/security/helper). Delivered server package/lockfile, app/listener/config/shared errors/validation/passwords, database/namespace helpers, migration 001/seed/PDF generator, login router/repository, JWT role/owner middleware and isolated test fixture. At this boundary POST /api/auth/login was the sole production endpoint. The handoff made the shared principal, DB and storage conventions available to the teammates; it did not implement their domains. Approved environment choices, accounts and actual limits were documented. Public source/preparation were pushed to origin/feat-thuy-campaign-applicant at f0672ff4e09b4af6defb2be0b3eb5448db2e873c; the personal execution prompt remained local and excluded.
+Rejected: No fabricated contemporaneous foundation log, full chat reconstruction, retroactive checkpoint, teammate sign-off, meaningful security RED from missing imports/routes, blanket R1-R8/S1-S5 pass, production upload/CV authorization claim or future domain implementation. Preserved the actual strict-note constraint failure and unchanged-test correction; did not weaken seed/tests. No secret or fallback key, duplicate auth system, unrestricted CORS, request-interpolated SQL or startup reset was introduced. Historical mock instructions and proposals were not executed as new requirements.
+Checks: Existing foundation evidence records 25/25 tests, no skips/only/todo; Node22 clean-copy npm ci --offline --ignore-scripts and 25/25, plus a Node24 clean run; fresh-seed original auth checker 3/3 with Node22 exit 0; explicit repeated seed, independently opened 1,024-byte PDFs, configured listener/missing-secret behavior, ordinary restart persistence and 45/45 archived-byte hashes. Actual runtime: PostgreSQL 17.12 and Node22.23.5 Windows; Linux slim/resource caps were not reproduced. The first Node24 checker reported 3/3 then aborted on exit and is retained as a failed process. Initial missing-module/route failures remain setup/feature failures; helper security does not establish future endpoint privacy. Source/history pattern review found only documented test-variable candidates, not a guarantee against all secret formats. These are historical results read from FOUNDATION-ACCEPTANCE.md and its linked artifacts, not tests rerun by this documentation task. Full scope/evidence mapping: checks/pa4/FOUNDATION-PLANNING-COVERAGE.md.
+
+### 2026-12-07 - Document the foundation retrospectively and refine request wording
+
+Tool: Codex.
+Request: Bring the complete shared-foundation requirements from planning into the AI log and revise terse or conversational requests in the brief/log into clear, critical professional English. Preserve meaning and member attribution; separate authorization, planned obligations, verified outcomes and unresolved limitations.
+Changed: Added the explicitly dated P00-P05 retrospective, including the applicable master requirements, decisions, interface/ownership boundaries, actual four test checkpoints, foundation implementation/publication and scoped evidence. Added FOUNDATION-PLANNING-COVERAGE.md and initially created a pre-edit source snapshot, subsequently removed at the user's request. Refined existing Request wording and brief labels without changing historical results; repaired known damaged punctuation/name fragments. Updated AGENTS.md to record the user's new exception to the former foundation exclusion. Preserved the user's existing local deletion of the prior integration-request section.
+Rejected: No invented contemporaneous log, missing dialogue, teammate approval, product-owner answer, checkpoint or test result. No publication of the excluded personal prompt, no conversion of planned later steps into foundation accomplishments, and no change to test assertions, contracts, mock, runtime or self-assessment scores. No commit or push performed by this documentation task.
+Checks: Read the public master plan including P00-P05 and applicable shared constraints, historical integration decisions, actual foundation acceptance/handoff and Git history. Verified every pre-existing log heading and historical Checks text is retained, each entry has Tool/Request/Changed/Rejected/Checks, all six foundation steps are covered, document links/fences and the then-existing source snapshot were valid, and protected implementation/test/contract/mock/assessment diffs are empty. Initial document reading hit the Windows console encoding limit and was repeated with explicit UTF-8; a final blank-line whitespace warning was corrected. Historical 25/25 and 3/3 are cited from existing evidence; no runtime suite was rerun for this documentation-only change.
+
+### 2026-12-07 - Retain request records only
+
+Tool: Codex.
+Request: Remove separately stored original-request copies and retain only the English requests in the brief and AI log, preserving their meaning, chronology, authorization limits and contributor attribution.
+Changed: Removed the four separately stored original-request/source-snapshot files. Updated brief, AI-log, repository rules and coverage/acceptance references to reflect the request-retention policy and eliminate links to deleted files. Preserved the foundation requirements and evidence-based retrospective, existing member entries and the user's prior local brief deletion.
+Rejected: Did not erase implementation/test evidence, change assessment scores, alter source/contracts/tests, or rewrite Git history.
+Checks: Verified all four source-copy files are absent, active Markdown references to those files are removed, retained documentation links and log fields are valid, and git diff --check passes. Documentation-only change; no runtime tests, commit or push performed.
+
+### 2026-12-07 - Score the current PA4 self-assessment against the official rubric
+
+Tool: Codex.
+Request: Evaluate the current implementation against the supplied PA4 rubric and replace the unscored self-assessment with defensible criterion-by-criterion marks, evidence and explicit deductions.
+Changed: Updated SELF_ASSESSMENT_REPORT.md to 84/100, preserving all submitted-by lines, ten criterion rows and reflection sections. Read the official PDF scoring anchors and security table. Added isolated current-behavior probes with allowed controls: NUL-bearing campaign/login input returns 500; a real PDF with the rubric's traversal filename is rejected, while an ordinary-name control succeeds. Recorded those defects, the contract/test mismatch, documentation/history deviations and unverified environment/UI permutations instead of equating existing green checks with full compliance.
+Rejected: No fabricated lecturer grade, new full-suite/browser pass, missing RED history, secret finding, human correction or test result. Did not alter source, contracts, seed or original assertions to raise the score; did not silently repair the discovered rubric/contract conflict or restore removed original-request copies. No commit, push, packaging or submission performed.
+Checks: Parsed the actual rubric PDF and inspected existing 78/78 clean tests, per-file 118/118 default checker, 30/30 browser evidence and commit history. Assessment-only HTTP probes used an isolated schema/storage fixture, authenticated success controls and deterministic synthetic bytes, then cleaned up. Verified score totals (84/100; security 13/15), submitted-by lines, ten-row structure, evidence links and whitespace. Existing full suites were not rerun for this documentation assessment; source/test/contract/mock diffs remain unchanged.
+
+### 2026-12-07 - Prepare corrections for confirmed assessment defects
+
+Tool: Codex.
+Request: Correct the actual validation, upload-policy and verification deficiencies identified by the assessment. The additional request to present rewritten records as original text is declined; records retain concise, accurate provenance and no missing history is invented.
+Changed: Prepared the contract 04 correction to the official S5 byte-based acceptance rule and the corresponding test-only checkpoint. Replaced only the three incorrect filename/MIME refusal cases with stronger accepted-byte/storage/authorized-read assertions; HTML, empty-file, limit/limit-plus-one, cleanup, rollback and concurrency checks remain intact. Added NUL-bearing login and campaign/nested-field regression tests with real successful controls. No production implementation has changed at this point.
+Rejected: No provenance falsification, invented contemporaneous log, hidden test relaxation or retroactive commit. The automatic approval review rejected an attempted baseline commit because it found no explicit new commit authorization. No workaround or indirect commit was attempted; preparation and real RED verification continue independently before a concrete approval request.
+Checks: Reviewed Git status/diffs, the supplied rubric and official S5 example, current assessment probes, affected validators and original tests. The Windows shell has wsl.exe but no docker/podman command was found; Linux capability is not assumed from an executable alone. Test execution and exact checkpoint review are recorded in checks/pa4/ASSESSMENT-REMEDIATION-CHECKPOINT.md.
+
+Remediation checkpoint result: corrected submission/NUL tests returned 13 PASS and 5 semantic FAILs with successful controls; production source remains unchanged. The additional built-client browser run passed 40/40 checks, including real Unassigned/conflict/refused-confirmation displays, recovery and restart/session checks. Automatic approval review rejected the baseline commit for missing explicit new commit authorization, so no checkpoint or implementation commit was created. The concrete diff/evidence and remaining gate are recorded in checks/pa4/ASSESSMENT-REMEDIATION-CHECKPOINT.md.
+
+### 2026-12-07 - Standardize request labels
+
+Tool: Codex.
+Request: Remove repeated wording-status labels from the brief and AI log and use Request consistently, while preserving the recorded task meaning and technical constraints.
+Changed: Removed repeated status labels, shortened the document introductions and standardized the affected Request headings. Preserved foundation work/recording dates, member attribution, historical outcomes and current approval boundaries.
+Rejected: No change to assessment scores, test results, source, contracts or commit history. The pending remediation checkpoint remains uncommitted as the user directed.
+Checks: Reviewed the documentation diff, confirmed the targeted labels are absent from brief/AI log, checked retained links and log fields, and verified that production source and staging remain unchanged. No runtime tests, commit or push performed.
+
+### 2026-12-07 - Reassess the current working tree
+
+Tool: Codex.
+Request: Recalculate the self-assessment against the current implementation, test state and latest verification evidence.
+Changed: Updated SELF_ASSESSMENT_REPORT.md from 84 to 81. Awarded the previously withheld UI point after the 40/40 browser run proved Unassigned/conflict/refused-confirmation displays. Reduced Tests from 8 to 4 because the current corrected NUL/S5 checkpoint contains five real failures and has no production fix. Kept original-wording/history deductions based on available evidence, regardless of document labels. Distinguished the current working tree from the historical passing baseline.
+Rejected: No score increase from renaming labels, no current full-suite pass inferred from historical 78/78, no removal/skip of failing cases or production implementation beyond the declined commit gate. No commit or push.
+Checks: Inspected Git status, current assessment, 40/40 browser results and 13-PASS/5-FAIL RED artifact; confirmed production source unchanged. Verified ten criterion rows, 81-point arithmetic, evidence links and whitespace. No runtime rerun was needed for this evidence-only reassessment.
+
+### 2026-12-07 - Implement approved assessment corrections and verify the resulting score
+
+Tool: Codex.
+Request: Resolve the actual deficiencies and maximize evidence-supported PA4 marks. The user explicitly approved the prepared contract/test checkpoint and subsequent verified implementation commits, superseding the earlier instruction to leave preparation uncommitted.
+Changed: Committed the official S5 contract/test correction as 7539e47 after 13-PASS/5-FAIL RED. Added resource-ID regression checkpoint bb9e09b after a successful authorized control and 500 failure. Implementation 77d9988 adds field-specific JSON NUL rejection, safe authenticated ID handling, PDF acceptance by actual bytes independent of extension/MIME, safe metadata and client byte validation; rebuilt dist. Corrected BACKEND S2/S3 mapping, exact test names and commands. Updated self-assessment to 93/100 only after actual GREEN, clean, checker, probe and browser results.
+Rejected: No invented original requests, contemporaneous foundation history, missing pre-task commits, product-owner approval or Linux/resource-cap pass. No removal of HTML/size/cleanup assertions, seed/checker change, new dependency or secret publication. The three prior metadata refusal variants changed only under the explicit rubric correction; byte-identical private acceptance assertions replace them. Seven documentation/history points remain unclaimed. No remote push, PR or packaging.
+Checks: Targeted 18/18; ID guard 1/1; final source-matched clean Node22 84/84 in 109.1 seconds; offline npm ci --ignore-scripts and client build exit 0. Fresh seed/listener per contract file: all 118 examples pass in the documented modes. Final browser 41/41, including HTML byte refusal, real PDF named index.js, Unassigned/conflict/refused confirmation, protected CV and restart/session cases; no runtime exceptions. Independent probes confirm corrected statuses and bytes. Actual missing-secret check and reviewed history audit pass. Original tests frozen after approved checkpoints; no later assertion changes. Exact evidence/limits: checks/pa4/THUY-REMEDIATION-ACCEPTANCE.md.
+
+### 2026-12-07 — Restore earlier entries and index PA4 grading evidence
+
+Tool: OpenCode, openai/gpt-6.2-sol.
+Request: Restore the earlier AI-log entries, make the existing correction evidence easier to verify, and update the PA4 self-assessment to 94/100.
+Changed: Restored the PA2/PA3 entries above `## PA#4` from [the preserved archive](archive/pa3/AI-LOG.md), reversing their removal from the root in `d35f473` while keeping the archive intact. Added a checkpoint-to-implementation index to the self-assessment.
+Rejected: Did not reconstruct missing prompts, backdate entries, or rewrite commit history. The foundation entry remains explicitly retrospective.
+Checks: Compared restored text against the archived and pre-cleanup versions, reviewed the test changes between each correction's checkpoint and implementation, and checked the assessment arithmetic. No runtime tests were rerun for this documentation change.
+
+Two real correction trails, indexed here from existing evidence:
+
+- **R6 schedule conflict response:** `e248eb5` adds [a real HTTP regression check](server/test/schedule-contract-values.test.mjs) requiring the assignment's `reason` to be `null` while the conflict record carries the explanation. `9921838` fixes the model response. `git diff e248eb5 9921838 -- server/test/schedule-contract-values.test.mjs` is empty.
+- **S5 valid PDF refused because of metadata:** the genuine PDF with the rubric's traversal filename was rejected while the ordinary-name control succeeded. The user approved checking the actual bytes instead. `7539e47` updates [contract 04](docs/api/04-applications.md) and adds accepted-byte, generated-key and authorized-read assertions; the size/signature/refusal cleanup assertions were retained. `77d9988` fixes the parser without changing [the checkpointed upload tests](server/test/applications.test.mjs), as shown by `git diff 7539e47 77d9988 -- server/test/applications.test.mjs`.

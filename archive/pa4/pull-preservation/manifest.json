@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-07",
+  "main_commit": "92e698aea81b1be5b9bc7de77dd99a3c0e9e10a7",
+  "stash_commit": "dd78c3374d7910c31acd413a832c5f1ad726d628",
+  "note": "Exact pre-resolution Git blobs. Active assessment keeps main; local draft remains here. AI-log conflict resolution retains both added entry sets. Autostash is retained.",
+  "files": [
+    {
+      "path": "archive/pa4/pull-preservation/local-before-pull-AI-LOG.md",
+      "source": "stash@{0}:AI-LOG.md",
+      "sha256": "e4f2b99eb6f10db9e39262f549221f983443f12e32093381842e39bc35e49b6f"
+    },
+    {
+      "path": "archive/pa4/pull-preservation/main-92e698a-AI-LOG.md",
+      "source": "HEAD:AI-LOG.md",
+      "sha256": "03a5a7aca5049a4d97c9cf29b0766ebd11e6243a653ca92053b5d5a256b15035"
+    },
+    {
+      "path": "archive/pa4/pull-preservation/local-before-pull-SELF_ASSESSMENT_REPORT.md",
+      "source": "stash@{0}:SELF_ASSESSMENT_REPORT.md",
+      "sha256": "7814bab4afa02caf566bea3e680e2622673241db30c81dc97788dd18d3ec6b94"
+    },
+    {
+      "path": "archive/pa4/pull-preservation/main-92e698a-SELF_ASSESSMENT_REPORT.md",
+      "source": "HEAD:SELF_ASSESSMENT_REPORT.md",
+      "sha256": "f391f643ec0435dbc612af784edb584213774053239d60b1f892de0eeefccd99"
+    }
+  ]
+}

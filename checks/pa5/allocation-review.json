@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-07",
+  "scope": "PA5 allocation revision only",
+  "choice": "My reviews last; no early My prerequisite for Thuy/Tien preparation",
+  "checks": {
+    "sections_and_handoff_present": true,
+    "stale_assignments_removed": true,
+    "plan_links_resolve": true,
+    "archive_hashes_unchanged": true,
+    "product_tests_contracts_mock_unchanged": true,
+    "git_diff_check": "passed"
+  },
+  "runtime_tests": "not run"
+}
