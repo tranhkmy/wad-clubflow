@@ -631,3 +631,12 @@ Use the contingency time to verify an alternate earlier-milestone case or addres
 ### Review the merged gates and integrate the PA5 dossier
 
 When Thuý’s candidate is available, verify the cited commits, runs and links, incident wording, rule traces, attribution, scoring, and command parity. Return issues by owner before My’s final replay. After PR #20, the user also approved reconciling the stashed documentation and incorporating Tiến’s audit and the confirmed CI results into the merged dossier.
+
+
+## 2026-12-07 — My's PA5 final review
+
+Tool: ChatGPT (Codex). Request summary: review the merged PA5 plan and teammate changes, complete My's independent gate/browser review and update the dossier. The user selected manual commit, push and final tag using a patch. Record actual evidence and retain historical limitations.
+
+## 2026-12-07 — Manual acceptance replay follow-up
+
+Tool: ChatGPT (Codex) for documentation review; My retained the actual local execution. Request summary: verify the pasted gate and Git history results, record the manual acceptance and reassess the dossier against PA5. Keep the source and previous logs unchanged; reserve final tagging and packaging for My.

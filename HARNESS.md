@@ -1,6 +1,6 @@
 # ClubFlow harness and AI dossier - PA5
 
-Combined review candidate, December 7, 2026. Thuý's package was committed as `7da6f28` and merged into main at `5ecfaaa`. This dossier integrates [Tiến's evidence audit](checks/pa5/tien-evidence-packet.md); My's independent final replay is pending. See the [plan](plan.md) and [pre-publication candidate evidence](checks/pa5/THUY-HANDOFF.md).
+Combined review candidate, December 7, 2026. Thuý's package was committed as `7da6f28` and merged into main at `5ecfaaa`. This dossier integrates [Tiến's evidence audit](checks/pa5/tien-evidence-packet.md); My's independent source replay is recorded below; My subsequently ran the clean committed-source gates on her Mac; the final tag replay remains pending. See the [plan](plan.md) and [pre-publication candidate evidence](checks/pa5/THUY-HANDOFF.md).
 
 ## 1. Team
 
@@ -10,7 +10,7 @@ Combined review candidate, December 7, 2026. Thuý's package was committed as `7
 | Nguyễn Trần Phương Thuý | 24127248 | Shared backend/schema/auth/test and integration lead; campaigns, submission, own views and notifications |
 | Nguyễn Hoàng Tiến | 24127308 | Setup, screening/private notes/CV reads, assessments and Executive results/publication |
 
-Product attribution follows BACKEND and actual commits. Thuý prepared the gates and candidate evidence; Tiến's work package contributes the incident, assertion and credential-history audit. My's final replay is pending.
+Product attribution follows BACKEND and actual commits. Thuý prepared the gates and candidate evidence; Tiến's work package contributes the incident, assertion and credential-history audit. My's independent replay and current first-person confirmation are recorded in section 6 and the final verification addendum.
 
 ## 2. The gates
 
@@ -26,7 +26,7 @@ Prettier covers client/src, client entry/config/package, server src/db/test-supp
 
 The initial formatter artifact includes an empty scripts-directory setup error as well as real formatting findings; it is not used as semantic formatter RED. The deliberate formatter demo explicitly overrides ignore files so its scratch input is actually checked. All three demos are new PA5 local demonstrations, not earlier incidents or CI history. Reproduce with the documented environment: `node scripts/demonstrate-gates.mjs` (or `node --env-file=server/.env.test scripts/demonstrate-gates.mjs` if configuration is in that local file). It mutates copies only, verifies failing exits and restored passes, and retains scratch files under ignored .tmp.
 
-[Actions page](https://github.com/tranhkmy/wad-clubflow/actions). The [post-merge inventory](checks/pa5/actions-post-merge.md) records three successful PA5 runs, including the [main push at `5ecfaaa`](https://github.com/tranhkmy/wad-clubflow/actions/runs/47824746906). The older [zero-run inventory](checks/pa5/actions-inventory.json) is the pre-publication snapshot. No red Actions run or earlier-milestone Actions history was visible. `checks/ci-runs.png` is pending; a genuine capture can show the available runs but cannot establish the missing history.
+[Actions page](https://github.com/tranhkmy/wad-clubflow/actions). The [post-merge inventory](checks/pa5/actions-post-merge.md) records three successful PA5 runs, including the [main push at `5ecfaaa`](https://github.com/tranhkmy/wad-clubflow/actions/runs/47824746906). The older [zero-run inventory](checks/pa5/actions-inventory.json) is the pre-publication snapshot. No red Actions run or earlier-milestone Actions history was visible. The [current Actions capture](checks/ci-runs.png) and [inventory](checks/pa5/my-actions-replay.json) show six successful PA5 runs, including PR #21 and its main merge. The capture cannot establish missing historical runs.
 
 ## 3. How to run them
 
@@ -60,7 +60,7 @@ On Windows, use npm.cmd if PowerShell policy blocks npm.ps1. Runtime code reads 
 
 For the candidate build use `npm run build`. Demo only: from the configured disposable database run `npm --prefix server run seed`, then `npm --prefix server start`; separately `npm --prefix client run preview -- --port 5173`. Seed deliberately resets demo state and uploads; ordinary start never resets. Vite proxies /api to port 3001. Consult BACKEND and FRONTEND for accounts, routes and contract-specific reseeding. Browser replay requires Chrome and an otherwise unused 5198/9246: `node --env-file=server/.env checks/pa5/run-candidate-browser.mjs`; it seeds the configured database, runs the built client and intercepts external browser traffic. It is preparation verification, not a gate or proof of OS network isolation.
 
-Candidate logs under `checks/pa5` report 84/84 tests, build and browser results from Thuý's pre-publication clean-file candidate. The merged CI run is separate evidence. `checks/gates-final.txt` awaits My's fresh exact-final replay. Record command, versions, source hash, output and exit for each gate.
+Candidate logs under `checks/pa5` report 84/84 tests, build and browser results from Thuý's pre-publication clean-file candidate. The merged CI run is separate evidence. My independently replayed the gate commands on 80f226e; see [output](checks/pa5/my-gates-replay.txt). The final tag replay remains to be performed; record the release source, versions, actual outputs and exits in checks/gates-final.txt.
 
 ## 4. Rules file timeline
 
@@ -87,7 +87,7 @@ The additional malformed-ID trail `bb9e09b` → `77d9988` is in the PA4 referenc
 | Remote branch publication | The PA5 log records user authorization for `pa5-thuy`; Git records `7da6f28` and [PR #20](https://github.com/tranhkmy/wad-clubflow/pull/20) merged at `5ecfaaa`. Tiến's audit also records the merge account for PRs #18/#19. | These identify recorded repo actions, not who personally performed them without assistance. |
 | Requirement/test correction | User approval recorded in PA4 remediation log and 7539e47 contract/test checkpoint before 77d9988 | This is a recorded human decision boundary; assistant executed implementation. No extra human dialogue reconstructed. |
 | Schedule confirmation/result publication | Backend R7/R8 checks enforce authorized Executive actions and locks; synthetic rehearsals are assistant-run | No real-life operator action or human-only personal contribution is verified. Obtain actual actor record, not a guessed name. |
-| Real CV handling, secrets and final submission | AGENTS forbids real student data in seed/prompts and committed credentials. [Tiến's redacted audit](checks/pa5/tien-evidence-packet.md#redacted-secrets-and-harness-6--human-gates-draft) found no confirmed real-service credential in its audited scope. | Real CV handling and actual submission are not evidenced here. A genuine nondelegated action with its rationale and matching `Tool: none` or `Rejected` entry has not been established. |
+| Real CV handling, secrets and final submission | AGENTS forbids real student data in seed/prompts and committed credentials. [Tiến's redacted audit](checks/pa5/tien-evidence-packet.md#redacted-secrets-and-harness-6--human-gates-draft) found no confirmed real-service credential in its audited scope. | Real CV handling and actual submission are not evidenced here. My confirmed personally running RED/GREEN and commit/push for the six PA4 scheduling patches on her machine; she had chosen patches and manual Git actions to keep control of the review and publication. See the confirmed human gate log below. |
 
 The PA4 audits remain historical. Tiến's scan predates the merge and excludes ignored files and the final package. CI's password is an isolated disposable fixture. Human authorizations are distinguished from assistant execution.
 
@@ -96,4 +96,17 @@ The PA4 audits remain historical. Tiến's scan predates the merge and excludes 
 Set up formatter, lint and real HTTP tests with disposable PostgreSQL in CI at the first milestone, and retain the actual red/green run links alongside each fix. The PA5 local demos show these gates detect formatting, undefined names and a semantic refusal regression, but the late green Actions runs cannot supply semester-long CI history. Keep log entries and human decisions with the work and collect independent replay evidence before release. This reflection is presented for team review.
 
 
-Publication provenance: `7da6f28` is Thuý's published package and `5ecfaaa` is its merge commit. Earlier candidate manifests describe their own verification snapshot. The merged run does not substitute for My's final replay.
+Publication provenance: `7da6f28` is Thuý's published package and `5ecfaaa` is its merge commit. Earlier candidate manifests describe their own verification snapshot. The merged run is separate from My's independent replay and the final-tag release.
+
+
+### Human gate confirmation — December 7, 2026
+
+My confirms that she ran the PA4 R5–R7 RED/GREEN checks and the six commits/push herself on her machine. She had explicitly asked the assistant to provide files, patches and commands only, retaining control of Git publication and the test-first review. The chronology is visible at 16d5969, f34ce4a, 05e6ea4, 2a35454, 018cc20 and e0e819c on feat/my-pa4. The matching dated confirmation is in AI-LOG.md. No claim is made about human execution of production confirmation, publication or real CV uploads.
+
+### Independent verification addendum — December 7, 2026
+
+[My's review](checks/pa5/MY-FINAL-REVIEW.md) records the clean 80f226e source replay: formatter, lint, 84/84 tests and build passed; 41/41 built-client checks passed with no runtime exceptions. The final production dist reproduced without tracked changes. The live Actions screenshot is included. Final release actions (commit, tag final, replay exact-tag gates, inspect ZIP and submit) remain with the user. Do not report an exact-final-tag run until actually performed.
+
+### My's manual release verification — December 7, 2026
+
+My personally ran the fresh committed-copy replay on her Mac using the supplied script, with PostgreSQL running locally. The terminal screenshot and pasted output show all gates and the build passed, 84 tests / 84 pass / 0 fail / 0 skipped, unchanged client/dist and a clean replay checkout. The actual output is [checks/gates-final.txt](checks/gates-final.txt). My also ran the tracked environment path check (only server/.env.example exists in the current tracked tree), and inspected the AGENTS and AI-LOG histories. The 14 AGENTS revisions and AI-LOG history dating from PA2 agree with the existing timeline. This is a human-operated acceptance check, not the earlier assistant-operated Linux replay. It does not establish the absence of all historical secrets, a red CI run, or an exact final-tag replay. My retains final tagging, packaging and submission; these remain to be completed.
