@@ -797,3 +797,59 @@ Request: Push the completed Thuy PA5 work to branch pa5-thuy, with commit messag
 Changed: Prepared the new pa5-thuy branch and the reviewed implementation, gate configuration, retained build, dossier, complete instruction records and real local verification evidence for one user-requested commit. Recorded the new narrow commit/push authorization and retained the configured actual contributor identity. Earlier dirty-candidate records remain explicitly pre-publication evidence.
 Rejected: No main push, force push, PR, amend/history rewrite, invented peer approval or CI outcome, final tag, ZIP or submission. No environment files, real credentials, uploads, dependencies, ignored scratch files or excluded personal foundation prompt are selected. Original server tests, contracts, checker, mock and archives remain unchanged.
 Checks: Reviewed current Git status/diffs, protected paths, local gate/source-integrity evidence, contributor identity, origin and remote branch availability. The remote pa5-thuy branch was absent before preparation. Staged-path/content and whitespace review is recorded in checks/pa5/publication-review.json. The commit and push results and remote hash, rather than this preparatory entry, establish publication success. No runtime rerun is claimed for these publication-only documentation updates.
+
+### 2026-12-07 — Verify assistant incidents across milestones
+
+Tool: OpenCode (openai/gpt-6.2-sol).
+Request: Find three exact incidents across milestones with an automated detector and inspect the fixes.
+Changed: Drafted HARNESS §5 input in `checks/pa5/tien-evidence-packet.md` and recorded the PA2 CTA, PA4 R6, and PA4 S5 cases in `summary.md`.
+Rejected: Conflating the sidebar repair with the CTA, treating local RED as CI, or counting P07/P09/P12 missing-feature tests as assistant defects.
+Checks: Inspected `de677ab`, `520e5cd`, the Nov 9 user detection and retest, R6 regression evidence and `9921838`, and the S5 checkpoint/RED/repair at `7539e47` and `77d9988`.
+
+### 2026-12-07 — Trace rules changes, contributor attribution, and AI-log provenance
+
+Tool: OpenCode (openai/gpt-6.2-sol).
+Request: Verify rules evolution, attribution, and earlier log records.
+Changed: Added 13 rules revision pointers and attribution/log comparisons to `checks/pa5/tien-evidence-packet.md` and summarized them in `summary.md`.
+Rejected: Treating a local ZIP as a confirmed submission or its embedded archives as proof of earlier PA2/PA3 submissions.
+Checks: Compared rule history and source diffs, member tables, and the local ZIP’s three log hashes against the preserved copies after CRLF normalization. All three matched their respective snapshots.
+
+### 2026-12-07 — Audit test assertions and gate evidence
+
+Tool: OpenCode (openai/gpt-6.2-sol).
+Request: Check test preservation, distinguish the authorized S5 changes, and verify available gate evidence.
+Changed: Recorded checkpoint ranges and open candidate checks in `checks/pa5/tien-evidence-packet.md` and `summary.md`.
+Rejected: Treating a suppression-marker scan as a full assertion audit or a static check as final replay.
+Checks: Reviewed test diffs and S5 assertions, and searched tracked source for suppression markers. Static contract check passed 27 endpoints and 118 pairs. GitHub returned zero visible Actions runs; no integrated candidate was available for gate execution.
+
+### 2026-12-07 — Audit credential history and human decision records
+
+Tool: OpenCode (openai/gpt-6.2-sol).
+Request: Check credential history and document the authorization and evidence behind irreversible actions.
+Changed: Added redacted scan findings, environment field comparison, and HARNESS §6 draft rows to `checks/pa5/tien-evidence-packet.md` and summarized the gaps in `summary.md`.
+Rejected: Printing matched values, overwriting PA4 audit output, or inferring a human operator from an app role or merge account.
+Checks: Ran the scanner logic with its write omitted: 112 reachable commits, 835 selected history objects, 495 nonignored working files, no tracked private env path, and two hits on the same test fixture assignment. Compared the environment example to `env.mjs` and verified PR #18/#19 merger accounts and SHAs.
+
+### 2026-12-07 — Prepare the PA5 evidence packet and provisional scoring
+
+Tool: OpenCode (openai/gpt-6.2-sol).
+Request: Prepare a standalone packet and six provisional rubric rows for Thuý.
+Changed: Created `checks/pa5/tien-evidence-packet.md` with draft sections, rubric band recommendations, and follow-ups; updated `summary.md` with the handoff status.
+Rejected: Carrying over the PA4 score, overwriting the root assessment, or claiming teammate receipt or sign-off.
+Checks: Cross-checked the six criterion maxima and three incident records against the PA5 rubric and inspected evidence. The packet is available locally.
+
+### 2026-12-07 — Resolve the earlier-milestone incident evidence gap
+
+Tool: OpenCode (openai/gpt-6.2-sol).
+Request: Use a supported alternative if the earlier lead cannot be tied to an exact detection and fix.
+Changed: Marked the PA3 lead unverified and selected the documented PA2 CTA in `checks/pa5/tien-evidence-packet.md` and `summary.md`.
+Rejected: Inferring the exact PA3 example from aggregate results and a multi-change commit.
+Checks: Compared the PA3 log’s 87/88 note and the final 88/88 report with `b1c99a3`; confirmed the alternate PA2 trail and rule change in `520e5cd`.
+
+### 2026-12-07 — Review the merged gates and integrate the PA5 dossier
+
+Tool: OpenCode (openai/gpt-6.2-sol).
+Request: Review Thuý’s candidate before My’s final replay. After PR #20, proceed with the proposed dossier integration and reassessment.
+Changed: Recorded that the integrated candidate was unavailable during the first audit. After the merge, reconciled the stashed documentation with Thuý’s version without dropping the stash. Integrated the PA2 incident, audit findings and committed gate references into `HARNESS.md`; updated the rules timeline, added the post-merge Actions inventory, and revised the provisional PA5 assessment to 80/100.
+Rejected: Claiming review before the candidate was available, counting local demonstrations as red CI, or treating the merged candidate as My’s final replay.
+Checks: Checked candidate availability during the original audit. After the pull, verified command parity and confirmed the main Actions run passed formatter, lint, tests and build at `5ecfaaa`. Compared the original test paths, contracts, mock and checker across the merge. No local runtime replay was claimed.

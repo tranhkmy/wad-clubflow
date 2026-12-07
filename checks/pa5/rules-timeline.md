@@ -18,12 +18,14 @@ Generated December 7, 2026 from reachable Git history. Each revision is listed o
 | 2026-12-07 | `3abe167` | `December 7 remediation authorization: after initially requesting an uncommitted preparation, the user explicitly approved creating the contract/test checkpoint and verified implementation commits. Contract 04 and the S5 filename/MIME refusal expectation are corrected to the official rubric under checkpoint 7539e47; other original assertions remain intact. bb9e09b adds invalid-resource-ID controls before its fix. No new remote push, PR, history rewrite or provenance fabrication is authorized by this approval.` | PA4 approved remediation task, including I3 byte-valid PDFs. |
 | 2026-12-07 | `0fc8c56` | `December 7, 2026: the user requested plan.md allocating PA5 work to all three existing members and necessary archival preparation, then instructed pulling current main before those edits. origin/main was pulled to 92e698a on feat-thuy-campaign-applicant. Both sides of autostash documentation conflicts are preserved under archive/pa4/pull-preservation/; active AI-log retains both entry sets and active PA4 assessment follows main.` | PA5 planning and narrow branch publication request. |
 
-## Current uncommitted revision
+| 2026-12-07 | [`7da6f28`](https://github.com/tranhkmy/wad-clubflow/commit/7da6f286bab8b0fa8392f034dad885e1366c44db) | `- Private CV resolution must support both seeded and generated safe keys after authorization (incident I1; 5d3caf0 -> 9921838). Do not derive storage paths from original filenames.` | Thuý's PA5 implementation; explicit rule trace and concise active instructions. |
 
-The current request authorizes Thuy's PA5 package. AGENTS.md now gives concise current commands, product never rules and boundaries. Its former complete content is byte-preserved in docs/planning/PA4-AGENT-RULES.md and remains binding. No introducing commit is invented.
+## Current committed rules
+
+The JSON inventory is the pre-publication snapshot of the first 13 changes. For the exact fourteenth diff, run `git show 7da6f28 -- AGENTS.md`. The detailed prior rules remain binding in `docs/planning/PA4-AGENT-RULES.md`. The PA2 CTA incident also traces to the changed navigation instruction at `520e5cd:AGENTS.md:26`.
 
 Two exact new rule excerpts trace to real existing records:
 
 - "CV acceptance is based on actual PDF bytes and the 5 MB limit, not extension/MIME" - I3, approved remediation entry in AI-LOG, checkpoint 7539e47 and fix 77d9988. This is a newly explicit PA5 trace, not claimed as historical PA4 wording.
 - "Private CV resolution must support both seeded and generated safe keys after authorization" - I1, merge/completion entry in AI-LOG, checkpoint 5d3caf0 and fix 9921838.
-- Scope and commands follow the current request and gate-decisions.md. See git diff -- AGENTS.md for every uncommitted line.
+- Scope and commands follow the PA5 preparation request and [gate decisions](gate-decisions.md).

@@ -599,3 +599,35 @@ Boundaries and rejected actions: No test assertion edits, skip/only/todo, lint s
 ## PA5 publication request - December 7, 2026
 
 Request: Push Thuy's completed PA5 work to a new pa5-thuy branch with the exact commit message feat: add thuy part for pa5. This is an English editorial restatement. The new authorization covers the reviewed package and its publication; it does not authorize main/PR/final-tag/package/submission actions. Existing local evidence describes pre-publication source, not an independently replayed final build. Publication is established by the real Git commit/push result and remote hash, not this preparatory note.
+
+## 2026-12-07 — Execute Tiến’s PA5 evidence plan
+
+Tool: OpenCode (openai/gpt-6.2-sol).
+
+### Verify assistant incidents across milestones
+
+Time-box an earlier PA2 or PA3 lead, then verify two PA4 cases. Inspect the detection records and actual fix diffs. Collect three incidents across at least two milestones, including automated detection. Send Thuý the strongest verified records early and disclose any remaining gaps.
+
+### Trace rules changes, contributor attribution, and AI-log provenance
+
+Give Thuý the exact rule wording and change commits, with at least two evidence-backed links to incidents or log entries if supported. Check the rationale, chronology, contributor ownership, and concrete Changed/Rejected claims. Compare actual earlier submissions if available; label archive-only comparisons and preserve dated corrections.
+
+### Audit test assertions and gate evidence
+
+Compare the original test checkpoints, fixes, and candidate. Record the affected files, commit ranges, changes, and rationale. Inspect assertion removals, skipped or focused tests, suppressions, and broadened exclusions. Review Thuý’s gate configuration when available and verify that CI propagates failures. Distinguish historical local failures, demonstrations, and actual Actions runs.
+
+### Audit credential history and human decision records
+
+Review the existing redacted scanner and rerun it locally without exposing matched values. Record its scope and limits. Compare the environment example with actual configuration and distinguish placeholders and local fixtures from real-service credentials. Escalate any real credential privately to its owner. For human gates, distinguish authorization from execution and cite evidence for the actual operator where available.
+
+### Prepare the PA5 evidence packet and provisional scoring
+
+Provide Thuý with a Markdown evidence packet, dated AI-log entries, and six provisional rubric rows with evidence, deductions, and unresolved issues. If time is short, send a partial packet with explicit gaps and defer the optional JSON sidecar.
+
+### Resolve the earlier-milestone incident evidence gap
+
+Use the contingency time to verify an alternate earlier-milestone case or address the most consequential evidence gap. Do not count a lead that cannot be tied to the actual detection and fix; disclose the cross-milestone limitation if no alternative survives.
+
+### Review the merged gates and integrate the PA5 dossier
+
+When Thuý’s candidate is available, verify the cited commits, runs and links, incident wording, rule traces, attribution, scoring, and command parity. Return issues by owner before My’s final replay. After PR #20, the user also approved reconciling the stashed documentation and incorporating Tiến’s audit and the confirmed CI results into the merged dossier.
