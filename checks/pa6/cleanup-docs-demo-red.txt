@@ -1,0 +1,4 @@
+LOCAL PA6 DRIFT DEMONSTRATION; not a historical incident or CI run
+API/architecture documentation is stale. Run npm run docs:api.
+
+Exit code: 1

@@ -30,6 +30,8 @@ The initial formatter artifact includes an empty scripts-directory setup error a
 
 ## 3. How to run them
 
+For a fresh Windows clone of older commits, use `git clone --config core.autocrlf=false <repository-url> <folder>` before checkout. The current proposed .gitattributes fixes LF for formatter-owned paths even with Windows autocrlf enabled; archives and original tests retain their policies. See [actual Windows RED and proposed-fix verification](checks/pa5/score91-line-ending-review.txt). This change is uncommitted, not a historical checkpoint.
+
 Use Node 22.12+ (verified 22.23.5), npm (record actual version in replay), PostgreSQL 17 (candidate server reports its exact version in handoff evidence), and Chrome only for optional browser checks. From a fresh copy, install all locked dependencies without install scripts:
 
 ```sh
@@ -38,14 +40,14 @@ npm --prefix client ci --ignore-scripts
 npm --prefix server ci --ignore-scripts
 ```
 
-Create your own disposable PostgreSQL database and owner, never a teammate's database. For example, with PostgreSQL administrative access: `createuser --pwprompt clubflow_pa5`, then `createdb --owner=clubflow_pa5 clubflow_pa5`. This does not grant superuser or require a cloud service. The owner must be able to create/drop schemas in that database. Copy server/.env.example to server/.env and fill its placeholders locally. Use a separate server/.env.test if demo/test databases differ. Node loads .env.test after .env; exported environment values take precedence. Tests create/drop randomized schemas and use temporary upload folders. The shared suite does not require seeding the main clubflow schema first.
+Create your own disposable PostgreSQL database and owner, never a teammate's database. For example, with PostgreSQL administrative access: `createuser --pwprompt clubflow_pa5`, then `createdb --owner=clubflow_pa5 clubflow_pa5`. This does not grant superuser or require a cloud service. The owner must be able to create/drop schemas in that database. Copy server/.env.example to server/.env and set every listed variable locally using the table below. The example intentionally contains names without values; copying it alone is not a runnable configuration. Use a separate server/.env.test if demo/test databases differ. Node loads .env.test after .env; exported environment values take precedence. Tests create/drop randomized schemas and use temporary upload folders. The shared suite does not require seeding the main clubflow schema first.
 
 | Variable | Required configuration |
 |---|---|
 | DATABASE_URL | PostgreSQL URL for this disposable owner/database only |
 | JWT_SECRET | Generate locally with `node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"`; never save its output in evidence |
-| PORT | 3001 for the normal listener; tests use ephemeral listeners |
-| APP_TODAY | 2026-11-29T09:00:00+07:00; workflow clock only, not JWT wall time |
+| PORT | Set `3001` for the normal listener; tests use ephemeral listeners |
+| APP_TODAY | Set `2026-11-29T09:00:00+07:00`; workflow clock only, not JWT wall time |
 | UPLOAD_DIR | Private path outside server/src, e.g. ./uploads/pa5-demo, resolved relative to server/ |
 
 Then run these exact gate commands:
@@ -64,11 +66,11 @@ Candidate logs under `checks/pa5` report 84/84 tests, build and browser results 
 
 ## 4. Rules file timeline
 
-[Revision table](checks/pa5/rules-timeline.md) covers the 13 pre-publication rules revisions and the concise entry point committed in `7da6f28`. The [original exact-diff snapshot](checks/pa5/rules-history.json) covers the first 13; the timeline links the fourteenth diff. The two current CV rules trace to I1/I3 and the merge/remediation log entries; the PA2 navigation wording traces to I4.
+[Revision table](checks/pa5/rules-timeline.md) covers the 13 pre-publication rules revisions and the concise entry point committed in `7da6f28`. The [original exact-diff snapshot](checks/pa5/rules-history.json) covers the first 13; the [updated exact inventory](checks/pa5/score91-rules-history.json) covers all 14 committed changes. The current local correction has no invented introducing commit. The two current CV rules trace to I1/I3 and the merge/remediation log entries; the PA2 navigation wording traces to I4.
 
 ## 5. Self-review
 
-Four incidents span PA2 and PA4. The [PA4 reference review](checks/pa5/incident-reference-review.json) and [Tiến's audit](checks/pa5/tien-evidence-packet.md) trace the fix and test commits. The PA4 detection includes automated local checks; the PA2 detection was a user review followed by a browser retest.
+Four incidents span PA2 and PA4. The [PA4 reference review](checks/pa5/incident-reference-review.json) and [Tiến's audit](checks/pa5/tien-evidence-packet.md) trace the fix and test commits. The PA4 detection includes automated local checks; the PA2 detection was a user review followed by a browser retest. The [current citation audit](checks/pa5/score91-incident-review.md) independently resolves all four trails against exact source diffs, detector artifacts and unchanged checkpoint tests; [machine details](checks/pa5/score91-incident-review.json).
 
 | Incident | Assistant-produced defect | Detection and control | Fix and test integrity | Rule response |
 |---|---|---|---|---|
@@ -81,15 +83,20 @@ The additional malformed-ID trail `bb9e09b` → `77d9988` is in the PA4 referenc
 
 ## 6. Human gates
 
-| Action | Actual recorded actor/evidence | Current boundary and unresolved detail |
-|---|---|---|
-| Destructive database seed/reset | Existing PA4/PA5 commands were assistant-operated on local disposable state; this task creates a uniquely named PA5 DB | Database ownership/target must be checked before reset. This is not claimed as Tool: none human work. |
-| Remote branch publication | The PA5 log records user authorization for `pa5-thuy`; Git records `7da6f28` and [PR #20](https://github.com/tranhkmy/wad-clubflow/pull/20) merged at `5ecfaaa`. Tiến's audit also records the merge account for PRs #18/#19. | These identify recorded repo actions, not who personally performed them without assistance. |
-| Requirement/test correction | User approval recorded in PA4 remediation log and 7539e47 contract/test checkpoint before 77d9988 | This is a recorded human decision boundary; assistant executed implementation. No extra human dialogue reconstructed. |
-| Schedule confirmation/result publication | Backend R7/R8 checks enforce authorized Executive actions and locks; synthetic rehearsals are assistant-run | No real-life operator action or human-only personal contribution is verified. Obtain actual actor record, not a guessed name. |
-| Real CV handling, secrets and final submission | AGENTS forbids real student data in seed/prompts and committed credentials. [Tiến's redacted audit](checks/pa5/tien-evidence-packet.md#redacted-secrets-and-harness-6--human-gates-draft) found no confirmed real-service credential in its audited scope. | Real CV handling and actual submission are not evidenced here. My confirmed personally running RED/GREEN and commit/push for the six PA4 scheduling patches on her machine; she had chosen patches and manual Git actions to keep control of the review and publication. See the confirmed human gate log below. |
+Keep authorization, execution and product access roles distinct. These rows describe actual recorded work and current boundaries; they do not invent real-world product operations.
 
-The PA4 audits remain historical. Tiến's scan predates the merge and excludes ignored files and the final package. CI's password is an isolated disposable fixture. Human authorizations are distinguished from assistant execution.
+| Action and reason for control | Who authorized / who actually executed | Repository evidence and status |
+|---|---|---|
+| Destructive seed/reset: a mistaken target can erase existing applications/files | User authorized local verification; assistants ran synthetic fixtures against disposable DBs. No human-only execution is claimed. | BACKEND and AGENTS require checking the disposable target before seed. Schema-isolated tests and the current replay avoid production resets. No production migration/reset is evidenced. |
+| Requirement correction: tests must follow the official rule rather than convenient implementation | User explicitly approved the S5 requirement/test checkpoint; assistant implemented the repair | PA4 remediation log, 7539e47 before 77d9988, and incident I3. No silent test weakening or human implementation attribution. |
+| Manual acceptance and Git publication: retain control of what is accepted/published | My chose patches/instructions only, personally ran PA4 RED/GREEN and the six commits/push; confirmed first-person on December 7 | Dated Tool: none and Rejected entries in AI-LOG; 16d5969, f34ce4a, 05e6ea4, 2a35454, 018cc20, e0e819c; MY-FINAL-REVIEW.md. The reason is acceptance/publication control, not an invented need to avoid assistants. |
+| Independent PA5 release acceptance | My personally ran the committed-copy gates and inspected environment paths/rule/log history on her machine; assistant supplied the script | Existing Tool: none entry and checks/gates-final.txt source 3fd097a. Dist remained unchanged. Earlier Linux replay was assistant-operated and is kept separate. This is not an exact-final-tag run. |
+| Remote merge/publication records | Existing user approval and Git/PR records establish branch actions; metadata alone cannot establish the person at keyboard | 7da6f28, PR #20/5ecfaaa, later main merges. No new commit/push/PR is authorized by the current documentation request. |
+| Schedule confirmation and result publication: irreversible workflow visibility/locks | Only the responsible Executive role may act. Controlled tests/rehearsals were assistant-run | R7/R8 tests and existing PA4 evidence. No production operator or real schedule/result decision is asserted; real decisions remain with the responsible human. |
+| Real CV handling | No real-student CV operation is recorded in this synthetic course verification | AGENTS prohibits real CV/data in prompts and seed; private S5 access/cleanup checks remain. Do not invent a real upload or operator to earn points. |
+| Final tag, archive inspection and submission | Proposed operator My; no action is claimed complete or newly authorized here | Exact-tag replay, safe ZIP with .git and upload are explicit release items. Earlier manual acceptance is evidence of actual nondelegated work, not permission for an assistant to submit. |
+
+[Current redacted history/source audit](checks/pa5/score91-secret-review.json) covers the reachable repository and nonignored working files. The only candidates are reviewed test assignments and the disposable CI database fixture; no real-service credential was confirmed. It does not cover ignored local env/uploads or a future ZIP and cannot guarantee all possible credential formats. server/.env.example now lists all five variable names without values; section 3 supplies nonsecret setup defaults separately. This is a template correction, not a new runtime environment variable or dependency. No historical secret-audit output was overwritten.
 
 ## 7. What we would change
 
@@ -110,3 +117,17 @@ My confirms that she ran the PA4 R5–R7 RED/GREEN checks and the six commits/pu
 ### My's manual release verification — December 7, 2026
 
 My personally ran the fresh committed-copy replay on her Mac using the supplied script, with PostgreSQL running locally. The terminal screenshot and pasted output show all gates and the build passed, 84 tests / 84 pass / 0 fail / 0 skipped, unchanged client/dist and a clean replay checkout. The actual output is [checks/gates-final.txt](checks/gates-final.txt). My also ran the tracked environment path check (only server/.env.example exists in the current tracked tree), and inspected the AGENTS and AI-LOG histories. The 14 AGENTS revisions and AI-LOG history dating from PA2 agree with the existing timeline. This is a human-operated acceptance check, not the earlier assistant-operated Linux replay. It does not establish the absence of all historical secrets, a red CI run, or an exact final-tag replay. My retains final tagging, packaging and submission; these remain to be completed.
+
+### Current source and dossier correction - December 7, 2026
+
+The user's request to strengthen the assessment prompted a new committed-source replay and exact incident/rules/credential citation checks. See [source replay](checks/pa5/score91-source-replay.txt), [summary](checks/pa5/score91-source-replay.json) and [review record](checks/pa5/score91-review.json). This verification is assistant-operated and is not attributed to My.
+
+A default fresh Windows checkout of 01324b6 genuinely failed formatting on CRLF conversion: [RED](checks/pa5/score91-default-windows-red.txt). The proposed .gitattributes confines LF to formatter-owned paths; the [clone-local attribute verification](checks/pa5/score91-line-ending-review.txt) proves the same gate passes after checkout refresh. Original tests/archive policies are untouched. The current fix is uncommitted; no historical fix hash or CI failure is fabricated. The fresh committed-source replay explicitly persists core.autocrlf=false for older source. Existing final output and CI capture remain historical artifacts with their own source/run IDs, not recaptured final-tag evidence.
+
+## PA6 organization update - December 15, 2026
+
+Local PA6 organization work changes source locations and the gate-demonstration target to the extracted auth controller. Historical PA5 outputs remain tied to their original source. See checks/pa6/cleanup-review.md for this working-tree verification; it is not a final-tag replay, a published demo commit or a new CI run. Tien's former summary.md is retained in docs/planning/PA5-TIEN-SUMMARY.md.
+
+### API documentation review - December 15, 2026
+
+Local working-tree documentation review: [short task table](docs/planning/PA6-TASKS.md), [single API/architecture entry](docs/api-architecture.md), and [verification/limits](checks/pa6/api-docs/review.md). On Node 22.23.5, the unchanged default checker passes 118/118 examples over 27 endpoints using independently seeded disposable fixture schemas; original backend tests pass 84/84 with zero skips. Format/lint/build/docs drift pass. Canonical contracts, tests, mock, archives, PA4 evidence, checker and original migrations remain byte-identical (377 files). The initial Node 24 shutdown failure is retained separately. This is not a clean-source/final-tag replay or new release approval; pending D8 wording remains pending.

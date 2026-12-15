@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-07",
+  "reviewer": "Codex for current user request, not a new teammate sign-off",
+  "records": [
+    {
+      "incident": "I1",
+      "checkpoint": "5d3caf0a20d674d87049ef95cb2a7c3711136881",
+      "fix": "99218386870e544cef0dc5981d3c5a39fded52b8",
+      "test": "server/test/thuy-integration.test.mjs",
+      "checkpoint_test_unchanged_at_fix": true,
+      "red_artifact": "checks/pa4/thuy-integration-red.txt",
+      "red_sha256": "7405809220669338c09b85d0df1d87a4c8010cecaf636a7e85b71dbdf91cc0af",
+      "fix_source_diff_sha256": "23433d8f68e292a928822bb8a21aa1983455892976edf9433f59f12a204eb5cc"
+    },
+    {
+      "incident": "I2",
+      "checkpoint": "e248eb53fd4455c8804e54228f5fee8b10748914",
+      "fix": "99218386870e544cef0dc5981d3c5a39fded52b8",
+      "test": "server/test/schedule-contract-values.test.mjs",
+      "checkpoint_test_unchanged_at_fix": true,
+      "red_artifact": "checks/pa4/thuy-schedule-value-red.txt",
+      "red_sha256": "d26b2fd656e5a8dfb0b4cdb9ea7839a0e8bb0c7070b52691b3be5e2599bf9531",
+      "fix_source_diff_sha256": "23433d8f68e292a928822bb8a21aa1983455892976edf9433f59f12a204eb5cc"
+    },
+    {
+      "incident": "I3",
+      "checkpoint": "7539e47d456e1914135b3d606687d3c2468b8127",
+      "fix": "77d9988c2b3fb8e0ae73f507c20c03630da04d4f",
+      "test": "server/test/applications.test.mjs",
+      "checkpoint_test_unchanged_at_fix": true,
+      "red_artifact": "checks/pa4/thuy-remediation-red.txt",
+      "red_sha256": "ba0e6aaf35dbe182fe71f241c85697688edeb6bbde78b68c03b2d6a012db15ca",
+      "fix_source_diff_sha256": "d51f7be6b7d39117b53ff3f8c60285602217ac118731b28cd4eb06571f179c9d"
+    },
+    {
+      "incident": "I4",
+      "fix": "520e5cda653113907ea5ce0845bd72d82e553e12",
+      "detector": "user report retained in log; browser retest in archive/pa2/checks/integration-review.md",
+      "exact_cta_change_verified": true,
+      "rule_changed_in_same_commit": true,
+      "historical_automated_red": false
+    }
+  ]
+}

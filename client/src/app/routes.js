@@ -2,7 +2,7 @@ import { matchPath } from 'react-router-dom';
 
 export const roleRoutes = {
   executive: [
-    ['/exec', 'Executive home'],
+    ['/exec', 'Overview'],
     ['/exec/campaigns/current', 'Campaign'],
     ['/exec/campaigns/current/interview-setup', 'Interview setup'],
     ['/exec/campaigns/current/applications', 'Review applications'],
@@ -16,6 +16,7 @@ export const roleRoutes = {
     ['/notifications', 'Notifications'],
   ],
   interviewer: [
+    ['/interviewer', 'Overview'],
     ['/interviews', 'My interviews'],
     ['/interviews/:interviewId', 'Interview details'],
   ],

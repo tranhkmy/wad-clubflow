@@ -1,0 +1,12 @@
+contract-check — 118 example(s) in 9 file(s) of docs\api, sent to http://127.0.0.1:61712
+sign-in example: POST /api/auth/login (01-auth.md:17)
+
+PASS  01-auth.md:17  POST /api/auth/login → 200 (228 ms)
+        note : $.token: example "token-studentA", answer "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYXBwbGljYW
+PASS  01-auth.md:44  POST /api/auth/login → 200 (55 ms)
+        note : $.token: example "token-studentB", answer "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYXBwbGljYW
+PASS  01-auth.md:71  POST /api/auth/login → 401 (55 ms)
+
+
+3/3 examples answered as written; 0 FAIL line(s)
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94

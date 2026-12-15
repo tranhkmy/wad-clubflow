@@ -1,0 +1,43 @@
+{
+  "source_commit": "01324b62b5b9612060eea6bd90290f10133b531f",
+  "kind": "fresh local clone, actual detached committed-source replay, no final tag",
+  "results": [
+    {
+      "command": "npm ci --offline --ignore-scripts",
+      "exit": 0,
+      "seconds": 37.75
+    },
+    {
+      "command": "npm --prefix client ci --offline --ignore-scripts",
+      "exit": 0,
+      "seconds": 4.31
+    },
+    {
+      "command": "npm --prefix server ci --offline --ignore-scripts",
+      "exit": 0,
+      "seconds": 6.16
+    },
+    {
+      "command": "npm run format:check",
+      "exit": 0,
+      "seconds": 7.3
+    },
+    {
+      "command": "npm run lint",
+      "exit": 0,
+      "seconds": 7.28
+    },
+    {
+      "command": "npm test",
+      "exit": 0,
+      "seconds": 97.98
+    },
+    {
+      "command": "npm run build",
+      "exit": 0,
+      "seconds": 3.12
+    }
+  ],
+  "clean_checkout_after_build": true,
+  "all_pass": true
+}

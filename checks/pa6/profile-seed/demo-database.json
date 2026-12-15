@@ -1,0 +1,69 @@
+{
+  "source": "2026-12-15 local synthetic demo setup",
+  "host": "localhost",
+  "previousDatabase": "clubflow_thuy_foundation",
+  "previousDatabaseUntouched": true,
+  "database": "clubflow_demo_20261215_e9a1bfa4",
+  "newlyCreatedDatabase": true,
+  "migration": {
+    "schemaName": "clubflow",
+    "applied": [
+      "001-foundation",
+      "002-campaign-order"
+    ]
+  },
+  "seed": {
+    "schemaName": "clubflow",
+    "accounts": 5,
+    "applications": 3,
+    "cvFiles": 3
+  },
+  "logins": [
+    {
+      "email": "exec@clubflow.test",
+      "role": "executive",
+      "passed": true
+    },
+    {
+      "email": "studenta@clubflow.test",
+      "role": "applicant",
+      "passed": true
+    },
+    {
+      "email": "studentb@clubflow.test",
+      "role": "applicant",
+      "passed": true
+    },
+    {
+      "email": "int-content@clubflow.test",
+      "role": "interviewer",
+      "passed": true
+    },
+    {
+      "email": "int-comms@clubflow.test",
+      "role": "interviewer",
+      "passed": true
+    }
+  ],
+  "counts": {
+    "users": 5,
+    "clubs": 1,
+    "campaigns": 1,
+    "departments": 3,
+    "positions": 3,
+    "applications": 3,
+    "cvs": 3,
+    "rooms": 2,
+    "slots": 3,
+    "schedules": 0,
+    "interviews": 0,
+    "assessments": 0,
+    "notifications": 0
+  },
+  "publicCampaignPublishedAndOpen": true,
+  "authorizedSyntheticPdfRead": true,
+  "privateEnvUpdated": true,
+  "requiresBackendRestart": false,
+  "backendStartedWithDemoConfig": true,
+  "postSeedApiChecked": true
+}

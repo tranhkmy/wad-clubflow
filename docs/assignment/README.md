@@ -16,3 +16,7 @@ The older brief and PA3 rubric are in [archive/pa3/docs/assignment/](../../archi
 The user authorized the [PA5 allocation and repository preparation](../../plan.md), including preservation of existing work. Supplied assignment instructions do not independently authorize implementing all planned tasks, installing dependencies, committing, tagging, publishing or submitting.
 
 Required PA5 dossier/log/assessment prose is English. Six criteria total 100: rules 15, gates 25, self-review 25, whole-project AI-log 20, human gates 10, harness history 5. Preserve actual semester history; retrospective documentation cannot create it. Consult the PDF for exact requirements.
+
+## PA6 source and current requirements
+
+[PA6 rubric](PA6-rubric-final-demo-and-oral.pdf) was supplied and read on December 15, 2026, and copied byte-for-byte. SHA256: `bb5741b20008e374fe1bac252b8ad1e5e35c585eb3a269da5b33b46ad3b0a988`. [Reading guide](PA6-REQUIREMENTS.md) records the new dates, 60/40 scoring, fresh demo applications and oral requirements. It supersedes earlier PA6 scheduling/build restrictions, not historical PA5 evidence or marks.

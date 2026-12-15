@@ -10,7 +10,7 @@ This task authorizes this plan, archival snapshots and navigation/log updates. I
 
 Publication update: the user subsequently authorized committing the reviewed preparation documentation and pushing the existing plan-for-PA5 branch to origin. The planning-only implementation/release boundaries above remain applicable beyond this branch publication.
 
-Due: Monday December 7, 2026, 22:00 Asia/Saigon. PA6: Tuesday December 8, using the submitted final commit. Prioritize the sequence below; it does not invent elapsed work or member availability.
+Due: Monday December 7, 2026, 22:00 Asia/Saigon. PA6 update (December 15): Tuesday December 29, online; the demonstrated commit may include post-PA5 improvements and must be pushed before the slot. Prioritize the sequence below; it does not invent elapsed work or member availability.
 
 ## 2. Starting state and scoring priorities
 
@@ -173,7 +173,7 @@ Release sequence once authorized: freeze source/config and dossier claims; run f
 
 Check no existing final tag is overwritten implicitly. Verify both front/backend start and the retained dist corresponds to source. Keep disposable test/demo DBs separate and never seed a teammate's DB.
 
-ZIP name: 24127086-24127248-24127308_<PA5-assessed-total>.zip. ZIP the folder itself including hidden .git; GitHub Download ZIP and git archive omit required history. Verify an extracted copy, not just the archive listing. One actual member submits through their student account and records the real time. Under 2 hours late: -20%; 2-24 hours: -50%; after 24 hours: not accepted. PA6 uses the submitted final build.
+ZIP name: 24127086-24127248-24127308_<PA5-assessed-total>.zip. ZIP the folder itself including hidden .git; GitHub Download ZIP and git archive omit required history. Verify an extracted copy, not just the archive listing. One actual member submits through their student account and records the real time. Under 2 hours late: -20%; 2-24 hours: -50%; after 24 hours: not accepted. PA6 update (December 15): the demo may use a later improved commit pushed before the slot; the PA5 package remains historical evidence.
 
 ## 9. Review of this preparation
 
@@ -189,3 +189,8 @@ Step B1 is complete locally; Thuy's part of C is prepared for Tien integration, 
 
 
 Publication authorization update - December 7, 2026: the user explicitly requested committing Thuy's PA5 package with message `feat: add thuy part for pa5` and pushing it to the new `pa5-thuy` branch on origin. This supersedes the earlier no-new-commit/push boundary for this package only. Prior uncommitted-candidate descriptions and source manifests record the pre-publication verification state; they are not final-tag replay evidence. This authorizes no main push, PR, final tag, packaging or submission, and does not supply Tien's audit, My's final review or an Actions result.
+
+
+## 11. Current dossier correction - December 7, 2026
+
+After pulling main at 01324b6, the user requested evidence-backed improvements toward 91 points. This local correction updates active rules/status, citation/human-gate completeness, redacted history review and value-free configuration examples, and adds a verified formatter-owned LF policy after a real Windows fresh-clone failure. It preserves original tests, product source/dist, historical artifacts and teammate attribution. The source replay and scoring rationale are in HARNESS and checks/pa5/score91-review.json. Tien/My records now exist; this correction does not pretend they reviewed the new local edits. The latest report is a 91-point claim, not a guaranteed or submitted score. New commit/push/PR, final tag, package inspection and submission remain separately authorized steps.

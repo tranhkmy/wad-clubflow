@@ -1,0 +1,11 @@
+contract-check — 118 example(s) in 9 file(s) of docs\api, sent to http://127.0.0.1:61501
+sign-in example: POST /api/auth/login (01-auth.md:17)
+
+PASS  01-auth.md:17  POST /api/auth/login → 200 (518 ms)
+        note : $.token: example "token-studentA", answer "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYXBwbGljYW
+PASS  01-auth.md:44  POST /api/auth/login → 200 (76 ms)
+        note : $.token: example "token-studentB", answer "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYXBwbGljYW
+PASS  01-auth.md:71  POST /api/auth/login → 401 (72 ms)
+
+
+3/3 examples answered as written; 0 FAIL line(s)

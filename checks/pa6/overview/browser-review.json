@@ -1,0 +1,76 @@
+{
+  "source": "2026-12-15 uncommitted overview working tree",
+  "checks": [
+    "Executive lands on Overview with real seeded applications/applicant/review/schedule counts",
+    "executive-seed responsive layout and axe scans at four widths",
+    "Executive opening the root URL is directed to Overview",
+    "Executive public navigation replaces Home with its Overview link",
+    "Interviewer lands on Overview with an honest empty state before confirmation",
+    "Interviewer root entry and public navigation lead to its own Overview",
+    "Interviewer refresh requests only the assigned-interviews endpoint",
+    "Refresh reflects independent screening changes without fabricating placements",
+    "Draft placements are counted for Executive and remain invisible to Interviewer",
+    "Persisted real same-applicant conflict rows are not counted as valid placements",
+    "Confirmation changes draft statistics to confirmed interviews and assessment backlog",
+    "Interviewer Overview shows only its own confirmed assignment and no screening notes",
+    "interviewer-assigned responsive layout and axe scans at four widths",
+    "Submitting real feedback updates both role overviews without claiming attendance",
+    "A second Interviewer has independent counters",
+    "Saved decisions and published results remain separate states in Overview",
+    "A partial API failure shows its error rather than false zero counters while other sections remain usable",
+    "Retry recovers the failed statistics section",
+    "Interviewer cannot navigate into Executive Overview",
+    "Applicant cannot enter either staff Overview",
+    "Applicant retains the public Home entry and navigation",
+    "Signed-out Overview redirects to sign-in with its return path",
+    "Missing campaign has an explicit empty state instead of invented stats",
+    "No browser JavaScript exceptions"
+  ],
+  "accessibility": [
+    {
+      "name": "executive-seed",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "name": "executive-seed",
+      "width": 768,
+      "violations": []
+    },
+    {
+      "name": "executive-seed",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "name": "executive-seed",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "name": "interviewer-assigned",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "name": "interviewer-assigned",
+      "width": 768,
+      "violations": []
+    },
+    {
+      "name": "interviewer-assigned",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "name": "interviewer-assigned",
+      "width": 320,
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "syntheticStates": [
+    "one schedule read failure, then recovery",
+    "current campaign 404"
+  ]
+}

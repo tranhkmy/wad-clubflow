@@ -1,0 +1,5 @@
+{
+  "source": "pre-change local UI probe; synthetic session, no API write",
+  "workflowNavigation": 0,
+  "description": "Expected persistent navigation for Campaign → Application Review → Interview Scheduling"
+}

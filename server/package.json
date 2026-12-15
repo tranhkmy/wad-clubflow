@@ -9,6 +9,7 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env src/start.mjs",
     "test": "node --env-file-if-exists=.env --env-file-if-exists=.env.test --test --test-concurrency=1",
+    "migrate": "node --env-file-if-exists=.env db/migrate.mjs",
     "seed": "node --env-file-if-exists=.env db/seed.mjs"
   },
   "dependencies": {

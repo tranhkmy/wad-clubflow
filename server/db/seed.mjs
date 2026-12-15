@@ -1,4 +1,4 @@
-import { readFile, writeFile, mkdir, rename, rm, lstat, realpath } from 'node:fs/promises';
+import { writeFile, mkdir, rename, rm, lstat, realpath } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -6,6 +6,7 @@ import { createDatabase } from '../src/db/database.mjs';
 import { ConfigurationError, loadConfig } from '../src/config/env.mjs';
 import { hashPassword } from '../src/shared/passwords.mjs';
 import { syntheticPdf } from './synthetic-pdf.mjs';
+import { applyMigrations } from './migrations.mjs';
 
 const sourceRoot = fileURLToPath(new URL('../src/', import.meta.url));
 const campaignId = 'CF-2026-01';
@@ -101,43 +102,10 @@ export async function seedDatabase(config, { schemaName = 'clubflow' } = {}) {
       users.push({ id, name, role, email, hash: await hashPassword(password) });
     }
     const clock = calendar(config.appToday);
-    const campaignMigration = await readFile(
-      new URL('./migrations/002-campaign-order.sql', import.meta.url),
-      'utf8',
-    );
-    const migration = await readFile(
-      new URL('./migrations/001-foundation.sql', import.meta.url),
-      'utf8',
-    );
 
     try {
       await database.transaction(async (tx) => {
-        await tx.query('SELECT pg_advisory_xact_lock(hashtext($1))', [
-          'clubflow-seed:' + schemaName,
-        ]);
-        // Identifier is allowlisted above, never supplied by an HTTP request.
-        await tx.query('CREATE SCHEMA IF NOT EXISTS "' + schemaName + '"');
-        await tx.query('SET LOCAL search_path TO "' + schemaName + '"');
-        await tx.query(
-          'CREATE TABLE IF NOT EXISTS schema_migrations (version text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())',
-        );
-        const applied = await tx.query('SELECT version FROM schema_migrations WHERE version=$1', [
-          '001-foundation',
-        ]);
-        if (!applied.rows.length) {
-          await tx.query(migration);
-          await tx.query('INSERT INTO schema_migrations (version) VALUES ($1)', ['001-foundation']);
-        }
-        const campaignApplied = await tx.query(
-          'SELECT version FROM schema_migrations WHERE version=$1',
-          ['002-campaign-order'],
-        );
-        if (!campaignApplied.rows.length) {
-          await tx.query(campaignMigration);
-          await tx.query('INSERT INTO schema_migrations (version) VALUES ($1)', [
-            '002-campaign-order',
-          ]);
-        }
+        await applyMigrations(tx, schemaName);
         // Explicit app tables only: no CASCADE into unrelated schemas/tables.
         await tx.query(
           'TRUNCATE notifications, result_publications, result_decisions, assessments, interviews, schedule_assignments, schedules, cvs, application_availability, applications, interviewer_availability, interviewer_positions, room_availability, selected_rooms, slots, interview_setups, positions, departments, campaigns, rooms, users, clubs, workflow_state, id_counters',

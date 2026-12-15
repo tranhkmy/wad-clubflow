@@ -7,11 +7,16 @@
     "node": ">=22.12.0"
   },
   "scripts": {
+    "db:seed": "npm --prefix server run seed",
+    "db:migrate": "npm --prefix server run migrate",
+    "dev": "npm --prefix client run dev",
     "format:check": "prettier --check client/src client/index.html client/vite.config.js client/package.json server/src server/db server/test-support server/package.json package.json package-lock.json eslint.config.mjs .prettierrc.json .github/workflows scripts",
     "format:write": "prettier --write client/src client/index.html client/vite.config.js client/package.json server/src server/db server/test-support server/package.json package.json package-lock.json eslint.config.mjs .prettierrc.json .github/workflows scripts",
     "lint": "eslint . --max-warnings=0",
     "test": "npm --prefix server test",
-    "build": "npm --prefix client run build"
+    "build": "npm --prefix client run build",
+    "docs:api": "node scripts/build-api-docs.mjs",
+    "docs:api:check": "node scripts/build-api-docs.mjs --check"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",

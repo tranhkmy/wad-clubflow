@@ -1,0 +1,522 @@
+
+> clubflow-harness@0.1.0 test
+> npm --prefix server test
+
+
+> clubflow-server@0.1.0 test
+> node --env-file-if-exists=.env --env-file-if-exists=.env.test --test --test-concurrency=1
+
+TAP version 13
+# Subtest: S4 own application reads match the contract and hide foreign records and private fields
+ok 1 - S4 own application reads match the contract and hide foreign records and private fields
+  ---
+  duration_ms: 1330.9202
+  type: 'test'
+  ...
+# Subtest: R2 a valid PDF submission creates independent A04 and preserves every seeded application
+ok 2 - R2 a valid PDF submission creates independent A04 and preserves every seeded application
+  ---
+  duration_ms: 995.374
+  type: 'test'
+  ...
+# Subtest: R3 duplicate Content returns A01 without overwriting records files or ID counters
+ok 3 - R3 duplicate Content returns A01 without overwriting records files or ID counters
+  ---
+  duration_ms: 967.061
+  type: 'test'
+  ...
+# Subtest: R2 missing malformed and unknown fields are refused before an open duplicate with no mutation
+ok 4 - R2 missing malformed and unknown fields are refused before an open duplicate with no mutation
+  ---
+  duration_ms: 1145.5121
+  type: 'test'
+  ...
+# Subtest: S5 PDF signature and size limits are enforced with complete rejection cleanup
+ok 5 - S5 PDF signature and size limits are enforced with complete rejection cleanup
+  ---
+  duration_ms: 1123.9965
+  type: 'test'
+  ...
+# Subtest: S5 duplicate multipart fields and files and malformed boundaries leave no stored data
+ok 6 - S5 duplicate multipart fields and files and malformed boundaries leave no stored data
+  ---
+  duration_ms: 981.9511
+  type: 'test'
+  ...
+# Subtest: R3 concurrent submissions create one record and private file and both refer to the same A04
+ok 7 - R3 concurrent submissions create one record and private file and both refer to the same A04
+  ---
+  duration_ms: 1070.6948
+  type: 'test'
+  ...
+# Subtest: S4 application actions require a valid Applicant principal after successful read and write controls
+ok 8 - S4 application actions require a valid Applicant principal after successful read and write controls
+  ---
+  duration_ms: 1188.9275
+  type: 'test'
+  ...
+# Subtest: S1 application queries operator objects and unknown references cannot expose or modify data
+ok 9 - S1 application queries operator objects and unknown references cannot expose or modify data
+  ---
+  duration_ms: 1239.4985
+  type: 'test'
+  ...
+# Subtest: R2 prepared closure takes precedence over invalid forms and existing applications after authorization
+ok 10 - R2 prepared closure takes precedence over invalid forms and existing applications after authorization
+  ---
+  duration_ms: 1268.8166
+  type: 'test'
+  ...
+# Subtest: S5 database refusal rolls back new application metadata counters availability and uploaded bytes
+ok 11 - S5 database refusal rolls back new application metadata counters availability and uploaded bytes
+  ---
+  duration_ms: 933.3222
+  type: 'test'
+  ...
+# Subtest: R7 prepared confirmation locks submission before duplicate and form validation while own reads stay available
+ok 12 - R7 prepared confirmation locks submission before duplicate and form validation while own reads stay available
+  ---
+  duration_ms: 936.3082
+  type: 'test'
+  ...
+# Subtest: S5 an aborted partial multipart upload leaves no rows or files and the next valid submission succeeds
+ok 13 - S5 an aborted partial multipart upload leaves no rows or files and the next valid submission succeeds
+  ---
+  duration_ms: 1181.0009
+  type: 'test'
+  ...
+# Subtest: S5 byte-valid PDF is accepted independently of filename and MIME: ../../index.js / application/pdf
+ok 14 - S5 byte-valid PDF is accepted independently of filename and MIME: ../../index.js / application/pdf
+  ---
+  duration_ms: 926.536
+  type: 'test'
+  ...
+# Subtest: S5 byte-valid PDF is accepted independently of filename and MIME: cv.txt / text/html
+ok 15 - S5 byte-valid PDF is accepted independently of filename and MIME: cv.txt / text/html
+  ---
+  duration_ms: 939.0064
+  type: 'test'
+  ...
+# Subtest: S5 byte-valid PDF is accepted independently of filename and MIME: cv.pdf / application/octet-stream
+ok 16 - S5 byte-valid PDF is accepted independently of filename and MIME: cv.pdf / application/octet-stream
+  ---
+  duration_ms: 897.4383
+  type: 'test'
+  ...
+# Subtest: S2 all five demo accounts receive correctly signed short-lived JWTs using actual time
+ok 17 - S2 all five demo accounts receive correctly signed short-lived JWTs using actual time
+  ---
+  duration_ms: 1181.3678
+  type: 'test'
+  ...
+# Subtest: S1 unknown-account and wrong-password refusals are identical after a successful login
+ok 18 - S1 unknown-account and wrong-password refusals are identical after a successful login
+  ---
+  duration_ms: 180.4812
+  type: 'test'
+  ...
+# Subtest: S1 injection strings and operator objects cannot sign in or alter the account table
+ok 19 - S1 injection strings and operator objects cannot sign in or alter the account table
+  ---
+  duration_ms: 253.5741
+  type: 'test'
+  ...
+# Subtest: S1 login validates body fields and rejects caller-selected roles, identity and query input
+ok 20 - S1 login validates body fields and rejects caller-selected roles, identity and query input
+  ---
+  duration_ms: 67.3642
+  type: 'test'
+  ...
+# Subtest: S1 login returns contract field errors for malformed JSON without losing the allowed control
+ok 21 - S1 login returns contract field errors for malformed JSON without losing the allowed control
+  ---
+  duration_ms: 121.6172
+  type: 'test'
+  ...
+# Subtest: S3 real login succeeds without granting an attacker Origin wildcard or reflected access
+ok 22 - S3 real login succeeds without granting an attacker Origin wildcard or reflected access
+  ---
+  duration_ms: 125.2844
+  type: 'test'
+  ...
+# Subtest: R1 public and Executive reads match the contract without private data
+ok 23 - R1 public and Executive reads match the contract without private data
+  ---
+  duration_ms: 1577.5324
+  type: 'test'
+  ...
+# Subtest: R1 incomplete publication returns exact field errors and preserves the saved draft
+ok 24 - R1 incomplete publication returns exact field errors and preserves the saved draft
+  ---
+  duration_ms: 1168.1673
+  type: 'test'
+  ...
+# Subtest: R1 saving and publishing changes public visibility while preserving existing references
+ok 25 - R1 saving and publishing changes public visibility while preserving existing references
+  ---
+  duration_ms: 1500.2948
+  type: 'test'
+  ...
+# Subtest: R1 all missing publication fields are reported while an incomplete draft remains editable
+ok 26 - R1 all missing publication fields are reported while an incomplete draft remains editable
+  ---
+  duration_ms: 1149.9441
+  type: 'test'
+  ...
+# Subtest: R1 invalid dates and quota types are refused at save without modifying the last draft
+ok 27 - R1 invalid dates and quota types are refused at save without modifying the last draft
+  ---
+  duration_ms: 1047.7508
+  type: 'test'
+  ...
+# Subtest: R1 draft saves validate required keys identity and unknown or duplicate fields atomically
+ok 28 - R1 draft saves validate required keys identity and unknown or duplicate fields atomically
+  ---
+  duration_ms: 1099.8622
+  type: 'test'
+  ...
+# Subtest: R1 new department and position IDs are server generated stable and preserve seeded applications
+ok 29 - R1 new department and position IDs are server generated stable and preserve seeded applications
+  ---
+  duration_ms: 1038.4742
+  type: 'test'
+  ...
+# Subtest: R1 a no-campaign initial fixture supports 201 creation then stable 200 draft updates
+ok 30 - R1 a no-campaign initial fixture supports 201 creation then stable 200 draft updates
+  ---
+  duration_ms: 1151.4471
+  type: 'test'
+  ...
+# Subtest: S4 campaign administration refuses absent invalid and wrong-role tokens after allowed controls
+ok 31 - S4 campaign administration refuses absent invalid and wrong-role tokens after allowed controls
+  ---
+  duration_ms: 1290.2712
+  type: 'test'
+  ...
+# Subtest: S1 unsupported campaign query input and injection IDs cannot leak or mutate data
+ok 32 - S1 unsupported campaign query input and injection IDs cannot leak or mutate data
+  ---
+  duration_ms: 1056.9565
+  type: 'test'
+  ...
+# Subtest: R1 malformed JSON and unexpected publication body cannot replace the saved draft
+ok 33 - R1 malformed JSON and unexpected publication body cannot replace the saved draft
+  ---
+  duration_ms: 982.7281
+  type: 'test'
+  ...
+# Subtest: R1 unknown campaign reads and publication use the same generic 404 after success
+ok 34 - R1 unknown campaign reads and publication use the same generic 404 after success
+  ---
+  duration_ms: 996.5914
+  type: 'test'
+  ...
+# Subtest: R1 persisted closure and clock remain authoritative when an unconfirmed campaign is edited
+ok 35 - R1 persisted closure and clock remain authoritative when an unconfirmed campaign is edited
+  ---
+  duration_ms: 1055.835
+  type: 'test'
+  ...
+# Subtest: R7 prepared confirmed-state fixture keeps campaign reads available and refuses both mutations
+ok 36 - R7 prepared confirmed-state fixture keeps campaign reads available and refuses both mutations
+  ---
+  duration_ms: 1064.9563
+  type: 'test'
+  ...
+# Subtest: S1 DB helper preserves bound HTTP input including injection strings without changing tables
+ok 37 - S1 DB helper preserves bound HTTP input including injection strings without changing tables
+  ---
+  duration_ms: 301.3051
+  type: 'test'
+  ...
+# Subtest: S1 transaction helper commits successful writes and rolls back failed writes
+ok 38 - S1 transaction helper commits successful writes and rolls back failed writes
+  ---
+  duration_ms: 10.2282
+  type: 'test'
+  ...
+# Subtest: S1 SQL refusal rolls back and releases the sole connection for a subsequent permitted HTTP request
+ok 39 - S1 SQL refusal rolls back and releases the sole connection for a subsequent permitted HTTP request
+  ---
+  duration_ms: 14.741
+  type: 'test'
+  ...
+# Subtest: S2 configuration accepts an explicit secret and refuses absent or blank JWT_SECRET
+ok 40 - S2 configuration accepts an explicit secret and refuses absent or blank JWT_SECRET
+  ---
+  duration_ms: 204.5037
+  type: 'test'
+  ...
+# Subtest: S1 foundation parses valid JSON and returns field errors for malformed JSON
+ok 41 - S1 foundation parses valid JSON and returns field errors for malformed JSON
+  ---
+  duration_ms: 82.8539
+  type: 'test'
+  ...
+# Subtest: S2 HTTP errors hide internal diagnostics and use the contract envelope
+ok 42 - S2 HTTP errors hide internal diagnostics and use the contract envelope
+  ---
+  duration_ms: 19.6517
+  type: 'test'
+  ...
+# Subtest: S3 attacker Origin receives no wildcard or reflected CORS permission on a successful request
+ok 43 - S3 attacker Origin receives no wildcard or reflected CORS permission on a successful request
+  ---
+  duration_ms: 16.6612
+  type: 'test'
+  ...
+# Subtest: S4 interview setup GET and PUT require an Executive and hide unknown campaigns
+ok 44 - S4 interview setup GET and PUT require an Executive and hide unknown campaigns
+  ---
+  duration_ms: 1255.3852
+  type: 'test'
+  ...
+# Subtest: S4 applicant slot listing contains only slots and hides missing or unpublished campaigns
+ok 45 - S4 applicant slot listing contains only slots and hides missing or unpublished campaigns
+  ---
+  duration_ms: 1142.4159
+  type: 'test'
+  ...
+# Subtest: R5 unconfigured campaign has typed setup and can save canonical shared slots
+ok 46 - R5 unconfigured campaign has typed setup and can save canonical shared slots
+  ---
+  duration_ms: 1171.5057
+  type: 'test'
+  ...
+# Subtest: S1 setup PUT validates strict types and campaign references without storing refused data
+ok 47 - S1 setup PUT validates strict types and campaign references without storing refused data
+  ---
+  duration_ms: 1515.4672
+  type: 'test'
+  ...
+# Subtest: R7 setup rejects changes to an applicant-referenced slot even when its ID survives
+ok 48 - R7 setup rejects changes to an applicant-referenced slot even when its ID survives
+  ---
+  duration_ms: 1123.5067
+  type: 'test'
+  ...
+# Subtest: R7 setup cannot remove a slot used only by a draft schedule
+ok 49 - R7 setup cannot remove a slot used only by a draft schedule
+  ---
+  duration_ms: 1352.1904
+  type: 'test'
+  ...
+# Subtest: R7 confirmed campaign setup stays readable but rejects even an identical write
+ok 50 - R7 confirmed campaign setup stays readable but rejects even an identical write
+  ---
+  duration_ms: 1572.717
+  type: 'test'
+  ...
+# Subtest: S4 assigned interview reads use persisted IDs and exclude other assignments and screening notes
+ok 51 - S4 assigned interview reads use persisted IDs and exclude other assignments and screening notes
+  ---
+  duration_ms: 1573.1371
+  type: 'test'
+  ...
+# Subtest: R8 assessment uses the persisted clock and one saved record across retries
+ok 52 - R8 assessment uses the persisted clock and one saved record across retries
+  ---
+  duration_ms: 1123.6668
+  type: 'test'
+  ...
+# Subtest: R8 draft decisions belong to individual applications and do not publish or change screening
+ok 53 - R8 draft decisions belong to individual applications and do not publish or change screening
+  ---
+  duration_ms: 2115.58
+  type: 'test'
+  ...
+# Subtest: R8 publication is atomic across readiness refusals, duplicate requests and recipient-scoped notifications
+ok 54 - R8 publication is atomic across readiness refusals, duplicate requests and recipient-scoped notifications
+  ---
+  duration_ms: 3375.2045
+  type: 'test'
+  ...
+# Subtest: S1 NUL resource IDs return generic not-found after successful authorized resource controls
+ok 55 - S1 NUL resource IDs return generic not-found after successful authorized resource controls
+  ---
+  duration_ms: 2218.9571
+  type: 'test'
+  ...
+# Subtest: S1 NUL login input is rejected with a field error after a valid login control
+ok 56 - S1 NUL login input is rejected with a field error after a valid login control
+  ---
+  duration_ms: 1597.4145
+  type: 'test'
+  ...
+# Subtest: R1 NUL campaign and nested text fields return validation errors without changing a published campaign
+ok 57 - R1 NUL campaign and nested text fields return validation errors without changing a published campaign
+  ---
+  duration_ms: 1616.8469
+  type: 'test'
+  ...
+# Subtest: S4 Executive review list is a safe summary and private detail is restricted
+ok 58 - S4 Executive review list is a safe summary and private detail is restricted
+  ---
+  duration_ms: 1910.4771
+  type: 'test'
+  ...
+# Subtest: R4 switching A01 screening status or clearing its note preserves the A02 application
+ok 59 - R4 switching A01 screening status or clearing its note preserves the A02 application
+  ---
+  duration_ms: 1302.0898
+  type: 'test'
+  ...
+# Subtest: S1 malformed screening updates cannot change identity, position, status or notes
+ok 60 - S1 malformed screening updates cannot change identity, position, status or notes
+  ---
+  duration_ms: 1706.9357
+  type: 'test'
+  ...
+# Subtest: R4 re-screening removes only the affected draft placement and leaves siblings unchanged
+ok 61 - R4 re-screening removes only the affected draft placement and leaves siblings unchanged
+  ---
+  duration_ms: 1364.0713
+  type: 'test'
+  ...
+# Subtest: R7 confirmed screening stays readable but rejects changes without removing the interview
+ok 62 - R7 confirmed screening stays readable but rejects changes without removing the interview
+  ---
+  duration_ms: 1376.3319
+  type: 'test'
+  ...
+# Subtest: S4 CV reads return the exact PDF only to Executive, owner or confirmed assigned interviewer
+ok 63 - S4 CV reads return the exact PDF only to Executive, owner or confirmed assigned interviewer
+  ---
+  duration_ms: 2040.3734
+  type: 'test'
+  ...
+# Subtest: S4 a missing private CV file returns the same generic refusal as a missing application
+ok 64 - S4 a missing private CV file returns the same generic refusal as a missing application
+  ---
+  duration_ms: 1449.2549
+  type: 'test'
+  ...
+# Subtest: R6 conflict assignments preserve the documented null reason while conflicts carry refusal details
+ok 65 - R6 conflict assignments preserve the documented null reason while conflicts carry refusal details
+  ---
+  duration_ms: 1951.0773
+  type: 'test'
+  ...
+# Subtest: R5 generate only shortlisted applications using qualified non-overlapping first available placements
+ok 66 - R5 generate only shortlisted applications using qualified non-overlapping first available placements
+  ---
+  duration_ms: 1834.8337
+  type: 'test'
+  ...
+# Subtest: R5 unplaceable shortlisted application remains unassigned with reason
+ok 67 - R5 unplaceable shortlisted application remains unassigned with reason
+  ---
+  duration_ms: 1639.1809
+  type: 'test'
+  ...
+# Subtest: R6 validation detects applicant, room and interviewer overlaps and permits adjacent slots
+ok 68 - R6 validation detects applicant, room and interviewer overlaps and permits adjacent slots
+  ---
+  duration_ms: 1805.9215
+  type: 'test'
+  ...
+# Subtest: R7 confirmation checks closure, review and assignments, persists interviews and locks mutations
+ok 69 - R7 confirmation checks closure, review and assignments, persists interviews and locks mutations
+  ---
+  duration_ms: 2033.7983
+  type: 'test'
+  ...
+# Subtest: S4 auth middleware permits a verified principal and rejects absent or malformed bearer tokens
+ok 70 - S4 auth middleware permits a verified principal and rejects absent or malformed bearer tokens
+  ---
+  duration_ms: 1361.3569
+  type: 'test'
+  ...
+# Subtest: S4 JWT verification rejects tampered, unsigned, expired, wrong-key and wrong-algorithm tokens
+ok 71 - S4 JWT verification rejects tampered, unsigned, expired, wrong-key and wrong-algorithm tokens
+  ---
+  duration_ms: 249.1987
+  type: 'test'
+  ...
+# Subtest: S4 JWT middleware rejects missing expiry, excessive lifetime, future issuance and unknown roles
+ok 72 - S4 JWT middleware rejects missing expiry, excessive lifetime, future issuance and unknown roles
+  ---
+  duration_ms: 99.0245
+  type: 'test'
+  ...
+# Subtest: S4 role middleware refuses applicants and interviewers despite caller-selected role query
+ok 73 - S4 role middleware refuses applicants and interviewers despite caller-selected role query
+  ---
+  duration_ms: 249.7204
+  type: 'test'
+  ...
+# Subtest: S4 owner helper permits the verified owner and hides another applicants record
+ok 74 - S4 owner helper permits the verified owner and hides another applicants record
+  ---
+  duration_ms: 166.4947
+  type: 'test'
+  ...
+# Subtest: S4 app without harness injection exposes no protected test routes
+ok 75 - S4 app without harness injection exposes no protected test routes
+  ---
+  duration_ms: 88.8083
+  type: 'test'
+  ...
+# Subtest: R3 seed creates five hash-only accounts, independent A01-A03 and complete initial references
+ok 76 - R3 seed creates five hash-only accounts, independent A01-A03 and complete initial references
+  ---
+  duration_ms: 1679.2044
+  type: 'test'
+  ...
+# Subtest: S5 seed creates real synthetic PDF structures with exact private metadata
+ok 77 - S5 seed creates real synthetic PDF structures with exact private metadata
+  ---
+  duration_ms: 12.2398
+  type: 'test'
+  ...
+# Subtest: R3 repeated seed removes A04 and stale app files, restores missing PDFs and preserves unrelated files
+ok 78 - R3 repeated seed removes A04 and stale app files, restores missing PDFs and preserves unrelated files
+  ---
+  duration_ms: 1738.6242
+  type: 'test'
+  ...
+# Subtest: R7 ordinary listener restart preserves controlled persisted data, workflow clock and PDF bytes
+ok 79 - R7 ordinary listener restart preserves controlled persisted data, workflow clock and PDF bytes
+  ---
+  duration_ms: 123.9647
+  type: 'test'
+  ...
+# Subtest: R3 schema rejects duplicate and cross-campaign applications while allowing incomplete and conflicting drafts
+ok 80 - R3 schema rejects duplicate and cross-campaign applications while allowing incomplete and conflicting drafts
+  ---
+  duration_ms: 210.4367
+  type: 'test'
+  ...
+# Subtest: R1 seed derives the fixture calendar from APP_TODAY rather than fixed dates
+ok 81 - R1 seed derives the fixture calendar from APP_TODAY rather than fixed dates
+  ---
+  duration_ms: 857.1534
+  type: 'test'
+  ...
+# Subtest: S5 protected CV reader opens legacy seed and generated private keys after owner authorization
+ok 82 - S5 protected CV reader opens legacy seed and generated private keys after owner authorization
+  ---
+  duration_ms: 2149.6126
+  type: 'test'
+  ...
+# Subtest: S4 own reads reveal only confirmed interviews and atomically published decisions using real workflow APIs
+ok 83 - S4 own reads reveal only confirmed interviews and atomically published decisions using real workflow APIs
+  ---
+  duration_ms: 2075.3263
+  type: 'test'
+  ...
+# Subtest: S4 notifications are empty before publication then caller owned ordered and stable on repeated publication
+ok 84 - S4 notifications are empty before publication then caller owned ordered and stable on repeated publication
+  ---
+  duration_ms: 1982.0463
+  type: 'test'
+  ...
+1..84
+# tests 84
+# suites 0
+# pass 84
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 99117.06

@@ -1,0 +1,84 @@
+﻿.cf-profile {
+  position: relative;
+  flex-shrink: 0;
+}
+.cf-profile .cf-profile-toggle {
+  width: 48px;
+  height: 48px;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cf-orange, #ff8a3d);
+  color: #2d2c2b;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 150ms cubic-bezier(0.32, 0.94, 0.6, 1);
+}
+.cf-profile .cf-profile-toggle:hover {
+  background: #f5792d;
+}
+.cf-profile .cf-profile-panel {
+  position: absolute;
+  z-index: 25;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 300px;
+  max-width: calc(100vw - 48px);
+  padding: 20px;
+  border: 1px solid #d8d1ca;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px #2d2c2b14;
+  background: white;
+  color: #2d2c2b;
+  font:
+    16px/1.5 'DM Sans',
+    Arial,
+    sans-serif;
+  text-align: left;
+}
+.cf-profile .cf-profile-panel[hidden] {
+  display: none;
+}
+.cf-profile .cf-profile-panel h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.cf-profile .cf-profile-panel p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.cf-profile .cf-profile-panel a,
+.cf-profile .cf-profile-panel button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  text-decoration: none;
+  background: transparent;
+  color: #2d2c2b;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+.cf-profile .cf-profile-panel a:hover,
+.cf-profile .cf-profile-panel button:hover {
+  background: #f9f4f2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-profile .cf-profile-toggle {
+    transition: none;
+  }
+}

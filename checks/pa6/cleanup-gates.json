@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-15 Asia/Saigon",
+  "source": "uncommitted working tree after reorganization",
+  "head": "01324b62b5b9612060eea6bd90290f10133b531f",
+  "node": "v22.23.5",
+  "commands": [
+    {
+      "command": "npm run format:check",
+      "exitCode": 0,
+      "output": "checks/pa6/cleanup-format.txt"
+    },
+    {
+      "command": "npm run lint",
+      "exitCode": 0,
+      "output": "checks/pa6/cleanup-lint.txt"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "output": "checks/pa6/cleanup-tests.txt"
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0,
+      "output": "checks/pa6/cleanup-build.txt"
+    },
+    {
+      "command": "npm run docs:api:check",
+      "exitCode": 0,
+      "output": "checks/pa6/cleanup-docs.txt"
+    }
+  ]
+}

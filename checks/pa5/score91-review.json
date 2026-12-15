@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-07",
+  "source_commit": "01324b62b5b9612060eea6bd90290f10133b531f",
+  "kind": "current uncommitted local dossier/setup correction; no peer sign-off or release claim",
+  "claim": {
+    "rules": 15,
+    "gates": 21,
+    "self_review": 25,
+    "ai_log": 17,
+    "human_gates": 10,
+    "history": 3,
+    "total": 91
+  },
+  "old_log_brief_plan_preserved": true,
+  "product_tests_contracts_checker_archives_unchanged": true,
+  "pa4_snapshot_hashes": "all match",
+  "environment_example": "exactly five names, no values; local defaults supplied in HARNESS",
+  "fresh_source_replay": {
+    "source_commit": "01324b62b5b9612060eea6bd90290f10133b531f",
+    "kind": "fresh local clone, actual detached committed-source replay, no final tag",
+    "results": [
+      {
+        "command": "npm ci --offline --ignore-scripts",
+        "exit": 0,
+        "seconds": 37.75
+      },
+      {
+        "command": "npm --prefix client ci --offline --ignore-scripts",
+        "exit": 0,
+        "seconds": 4.31
+      },
+      {
+        "command": "npm --prefix server ci --offline --ignore-scripts",
+        "exit": 0,
+        "seconds": 6.16
+      },
+      {
+        "command": "npm run format:check",
+        "exit": 0,
+        "seconds": 7.3
+      },
+      {
+        "command": "npm run lint",
+        "exit": 0,
+        "seconds": 7.28
+      },
+      {
+        "command": "npm test",
+        "exit": 0,
+        "seconds": 97.98
+      },
+      {
+        "command": "npm run build",
+        "exit": 0,
+        "seconds": 3.12
+      }
+    ],
+    "clean_checkout_after_build": true,
+    "all_pass": true
+  },
+  "windows_red_preserved": true,
+  "proposed_lf_policy": "default Windows clone rematerialized under proposed clone-local attributes; formatter passes; production source/assertions unchanged",
+  "human_attribution": "current verification assistant-operated; existing My confirmation/manual replay preserved, no new human work invented",
+  "release_pending": [
+    "no new authorized commit/push",
+    "no final tag",
+    "no exact-tag replay",
+    "no ZIP creation/inspection",
+    "no submission"
+  ],
+  "links_harness_sections_assessment_rows_whitespace": "pass"
+}

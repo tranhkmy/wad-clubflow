@@ -1,0 +1,27 @@
+PA5 proposed LF-attribute verification, not a committed fix
+Source clone:01324b6, default Windows autocrlf setting
+Proposed .gitattributes applied through clone-local .git/info/attributes; checkout-index refreshes tracked files.
+
+$ checkout-index --all --force
+
+Exit: 0
+
+$ C:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js run format:check
+
+> clubflow-harness@0.1.0 format:check
+> prettier --check client/src client/index.html client/vite.config.js client/package.json server/src server/db server/test-support server/package.json package.json package-lock.json eslint.config.mjs .prettierrc.json .github/workflows scripts
+
+Checking formatting...
+All matched files use Prettier code style!
+
+Exit: 0
+
+Current proposed attributes:
+client/src/app/App.jsx: text: set
+client/src/app/App.jsx: eol: lf
+server/src/start.mjs: text: set
+server/src/start.mjs: eol: lf
+server/test/auth.test.mjs: text: unspecified
+server/test/auth.test.mjs: eol: unspecified
+archive/pa4/root/AGENTS.md: text: unset
+archive/pa4/root/AGENTS.md: eol: unspecified

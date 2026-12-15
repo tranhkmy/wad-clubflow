@@ -43,6 +43,8 @@ jobs:
         run: npm run format:check
       - name: Linter
         run: npm run lint
+      - name: API documentation
+        run: npm run docs:api:check
       - name: Tests
         run: npm test
       - name: Candidate build

@@ -1,0 +1,164 @@
+{
+  "desktop": {
+    "colors": [
+      "rgba(0, 0, 0, 0)",
+      "rgb(0, 97, 239)",
+      "rgb(45, 44, 43)",
+      "rgb(249, 244, 242)",
+      "rgb(68, 66, 63)",
+      "rgb(99, 96, 93)",
+      "rgb(255, 255, 255)",
+      "rgb(56, 96, 190)"
+    ],
+    "media": [
+      "(min-width: 48rem)",
+      "(min-width: 64rem)",
+      "(min-width: 90rem)",
+      "screen and (-ms-high-contrast: active), (-ms-high-contrast: none)",
+      "only screen and (min-width: 426px) and (max-width: 896px) and (orientation: landscape)",
+      "only screen and (max-width: 600px)",
+      "(min-width: 400px)",
+      "(min-width: 550px)",
+      "only screen and (max-width: 425px)",
+      "only screen and (min-width: 426px) and (max-width: 896px)",
+      "only screen and (min-width: 550px)",
+      "only screen and (min-width: 425px) and (max-width: 550px)",
+      "only screen and (min-width: 769px)",
+      "only screen and (min-width: 897px) and (max-width: 1023px)",
+      "only screen and (min-width: 1024px)",
+      "only screen and (min-width: 890px)",
+      "only screen and (min-width: 1280px)",
+      "only screen and (max-width: 768px)",
+      "only screen and (max-width: 428px)",
+      "only screen and (max-width: 476px)",
+      "only screen and (max-width: 896px) and (max-height: 425px) and (orientation: landscape)",
+      "only screen and (max-width: 530px)"
+    ],
+    "sections": [
+      {
+        "text": "Get your headspace",
+        "bg": "rgba(0, 0, 0, 0)",
+        "padding": "0px",
+        "gap": "normal"
+      },
+      {
+        "text": "Get some Headspace\nTry 14-days free\nOur plans\nMental health ",
+        "bg": "rgba(0, 0, 0, 0)",
+        "padding": "0px 0px 40px",
+        "gap": "normal"
+      },
+      {
+        "text": "Get some Headspace\nTry 14-days free\nOur plans\nMental health ",
+        "bg": "rgba(0, 0, 0, 0)",
+        "padding": "0px",
+        "gap": "normal"
+      },
+      {
+        "text": "Our content\nMeditation app\nMeditation articles\nBeginning med",
+        "bg": "rgba(0, 0, 0, 0)",
+        "padding": "0px",
+        "gap": "normal"
+      },
+      {
+        "text": "About us\nAbout Headspace\nAbout the Headspace app\nPress\nSitem",
+        "bg": "rgba(0, 0, 0, 0)",
+        "padding": "0px",
+        "gap": "normal"
+      },
+      {
+        "text": "Support\nTrust Center\nHelp\nContact us\nMental health resources",
+        "bg": "rgba(0, 0, 0, 0)",
+        "padding": "0px",
+        "gap": "normal"
+      },
+      {
+        "text": "Get the app",
+        "bg": "rgba(0, 0, 0, 0)",
+        "padding": "0px",
+        "gap": "normal"
+      },
+      {
+        "text": "© 2026 Headspace Inc.\nTerms & conditions\nPrivacy policy\nCons",
+        "bg": "rgba(0, 0, 0, 0)",
+        "padding": "24px 32px",
+        "gap": "normal"
+      },
+      {
+        "text": " Manage Consent PreferencesEssential CookiesAlways ActiveThe",
+        "bg": "rgba(0, 0, 0, 0)",
+        "padding": "0px",
+        "gap": "normal"
+      },
+      {
+        "text": "Back ButtonCookie List Search IconFilter IconClear checkbox ",
+        "bg": "rgba(0, 0, 0, 0)",
+        "padding": "0px",
+        "gap": "normal"
+      },
+      {
+        "text": "Clear checkbox label labelApply Cancel",
+        "bg": "rgba(0, 0, 0, 0)",
+        "padding": "0px",
+        "gap": "normal"
+      },
+      {
+        "text": "Consent Leg.Interest checkbox label label checkbox label lab",
+        "bg": "rgba(0, 0, 0, 0)",
+        "padding": "0px",
+        "gap": "normal"
+      }
+    ]
+  },
+  "hover": {
+    "bg": "rgb(0, 71, 235)",
+    "transform": "none"
+  },
+  "mobile": {
+    "header": [
+      {
+        "height": 64,
+        "padding": "0px 24px",
+        "text": "Try for free"
+      }
+    ],
+    "headings": [
+      {
+        "size": "36px",
+        "line": "36px",
+        "letter": "-1.08px"
+      },
+      {
+        "size": "24px",
+        "line": "28.8px",
+        "letter": "-0.72px"
+      },
+      {
+        "size": "32px",
+        "line": "35.2px",
+        "letter": "-0.96px"
+      }
+    ],
+    "buttons": [
+      {
+        "text": "",
+        "label": null
+      },
+      {
+        "text": "AI guidance",
+        "label": null
+      },
+      {
+        "text": "Guided meditations",
+        "label": null
+      },
+      {
+        "text": "Sleep resources",
+        "label": null
+      },
+      {
+        "text": "Expert-led programs",
+        "label": null
+      }
+    ]
+  }
+}

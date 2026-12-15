@@ -1,37 +1,91 @@
-# ClubFlow ? PA5 harness preparation
+# ClubFlow
 
-ClubFlow uses Vite/React, Express and PostgreSQL17. The user requested PA5 planning and archival preparation; the final dossier, missing gates, final-tag rehearsal and submission remain pending. See [the three-member plan](plan.md) for ownership, dependencies, evidence requirements and release boundaries.
+ClubFlow manages one club recruitment campaign: publication, applications and CV screening, interview scheduling, assessments, and applicant results.
 
-## Start here
+## Tech stack
 
-- [Repository rules](AGENTS.md), [official PA5 rubric](docs/assignment/PA5-rubric-harness-and-ai-dossier.pdf) and [ClubFlow product brief](docs/assignment/ClubFlow-final-project-brief.pdf).
-- [BACKEND.md](BACKEND.md) for database, environment, seed, API, tests and known limits; [FRONTEND.md](FRONTEND.md) for roles, routes and client behavior.
-- [Current API contracts](docs/api/README.md), [whole-project AI log](AI-LOG.md) and [task record](brief.md).
-- [PA4 preservation manifest](archive/pa4/README.md), including both assessment variants preserved after pulling main.
+| Layer | Technology |
+| --- | --- |
+| Frontend | React, Vite, React Router (BrowserRouter), plain CSS |
+| API | Node.js 22.12+, Express, JWT |
+| Persistence | PostgreSQL 17 through pg; private local PDF storage |
+| Checks | Prettier, ESLint, node:test/assert/fetch, GitHub Actions |
 
-## Run the current build
+## Development setup
 
-Use Node22+ (client requires >=22.12 on Node22) and PostgreSQL17. In server/, run npm ci --ignore-scripts; create local .env from .env.example and configure the variables documented in BACKEND. Use a disposable demo database before npm run seed, then npm start. Ordinary startup does not reset data. Use a separate disposable test database for npm test.
+Install the locked dependencies without lifecycle scripts:
 
-In client/, run npm ci --ignore-scripts and npm run dev, or npm run build followed by npm run preview. Both dev and preview proxy relative /api to localhost:3001. Use the real Express backend for the final build. The retained mock/ is a historical frontend reference and is not the PA4/PA5 backend.
+```sh
+npm ci --ignore-scripts
+npm --prefix client ci --ignore-scripts
+npm --prefix server ci --ignore-scripts
+```
 
-## Repository map
+Copy `server/.env.example` to `server/.env` only if a local file does not already exist. Configure all five variables using [BACKEND.md](BACKEND.md#2-how-to-run) and [HARNESS.md](HARNESS.md#3-how-to-run-them). Use your own disposable PostgreSQL database for seed and a separate disposable test database through `server/.env.test`. Never reset a shared database. Environment files and CV uploads stay private.
 
-| Path | Purpose |
-|---|---|
-| plan.md | PA5 member allocation, rubric targets, ordered exit checks and pending deliverables |
-| AGENTS.md | Active assistant instructions and retained PA4 constraints |
-| client/, client/dist/, server/ | Runnable product, retained build, backend schema/seed/tests and lockfiles |
-| docs/api/, BACKEND.md, FRONTEND.md | Active contract and setup guides; do not archive their only current copies |
-| AI-LOG.md, brief.md | Whole-project log and task provenance |
-| SELF_ASSESSMENT_REPORT.md | Currently main's PA4 assessment; replace with evidence-backed PA5 six-criterion report in the dossier phase |
-| docs/assignment/ | Official PA5/PA4 rubric and shared ClubFlow brief |
-| checks/pa4/ | Existing PA4 evidence, including authentic failures and limitations |
-| checks/ | PA5 gates-final.txt and ci-runs.png must be created from actual final replay and Actions history |
-| archive/pa4/ | Byte-preserved transition snapshots and pull-conflict versions; not submitted-build evidence |
-| archive/pa2/, archive/pa3/ | Historical milestone sources and checks, retained unchanged |
-| contract-check.mjs, contract-check-README.md | Original supplied checker and instructions, retained unchanged |
+For a disposable demo, seed explicitly, then start the API:
 
-HARNESS.md, formatter/linter/CI work and final evidence remain tasks in the plan. File presence and earlier PA4 pass counts do not establish PA5 acceptance.
+```sh
+npm --prefix server run seed
+npm --prefix server start
+```
 
-PA5 is due December7, 2026 at 22:00 Asia/Saigon. The final submitted commit is also the PA6 build on December8. Submission must retain hidden .git and client/dist and exclude dependencies, local environment files, uploads, temporary files and the excluded personal prompt. No final tag, package or submission has been produced by this preparation.
+In a second terminal:
+
+```sh
+npm --prefix client run dev
+```
+
+Open `http://localhost:5173`. Both Vite dev and preview proxy `/api` to `http://localhost:3001`. Ordinary API startup preserves data. On Windows, use `npm.cmd` if PowerShell blocks `npm.ps1`.
+
+## Verification
+
+```sh
+npm run format:check
+npm run lint
+npm test
+npm run build
+npm run docs:api:check
+```
+
+Preview the retained production build with `npm --prefix client run preview`. [HARNESS.md](HARNESS.md) documents local/CI gates and the exact scope of historical evidence. Run contract examples against a fresh seed per resource, as specified in [docs/api/README.md](docs/api/README.md).
+
+## Project structure
+
+```text
+client/
+  src/
+    api/          # Shared HTTP and protected CV requests
+    app/          # Router and API-backed route adapters
+    components/   # Shared form and state UI
+    context/      # One auth/session context
+    pages/        # Screens grouped by domain
+    styles/       # Bundled plain CSS
+    utils/        # Pure form models and validation
+  dist/           # Retained build required by the PA rubrics
+server/
+  src/
+    config/       # Single environment reader
+    routes/       # Paths and authentication/role middleware
+    controllers/  # Request/response handlers
+    services/     # Scheduling model, PDF parsing and private file reads
+    repositories/ # SQL, projections and transactional workflow rules
+    validators/   # Campaign/setup request validation
+    middleware/   # Verified JWT identity and roles
+    db/           # Pool, safe namespace and campaign locks
+    shared/       # Errors, passwords and shared input checks
+  db/             # Versioned SQL migrations and explicit seed
+  test/           # Original HTTP/security/seed tests
+  test-support/   # Isolated test fixtures
+scripts/          # Gate demonstration and combined API documentation
+```
+
+The single reading entry for architecture and the complete API contract is [docs/api-architecture.md](docs/api-architecture.md). Its contract sections are generated from the required per-resource files in `docs/api/`; regenerate with `npm run docs:api`. Keep those files for PA3/PA4 compliance and the original checker.
+
+## Course records
+
+[FRONTEND.md](FRONTEND.md) and [BACKEND.md](BACKEND.md) retain required run guides. [AI-LOG.md](AI-LOG.md), [brief.md](brief.md), [HARNESS.md](HARNESS.md), and [SELF_ASSESSMENT_REPORT.md](SELF_ASSESSMENT_REPORT.md) retain actual task/evidence records. The Markdown assessment is the PA5 dossier, not the PA6 PDF template.
+
+[docs/assignment/](docs/assignment/README.md) contains the supplied rubrics. [checks/](checks/README.md), `archive/`, and the historical `mock/` preserve evidence needed for workflow review. They are not production services. Git history and archives are retained.
+
+PA6 is online on December 29, 2026; materials are due December 27 at 22:00 Asia/Saigon. The demo may use improvements after PA5, with the demonstrated commit pushed before the slot and no uncommitted code changes. See [PA6 requirements](docs/assignment/PA6-REQUIREMENTS.md). This local cleanup does not publish a commit or submit course materials.

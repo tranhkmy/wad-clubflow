@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-15",
+  "runtime": "v22.23.5",
+  "mode": "original default checker; not strict-values",
+  "files": [
+    {
+      "file": "01-auth.md",
+      "exit": 0,
+      "examples": 3,
+      "passed": 3,
+      "fails": 0,
+      "covered": [
+        "POST /api/auth/login"
+      ]
+    },
+    {
+      "file": "02-campaigns.md",
+      "exit": 0,
+      "examples": 9,
+      "passed": 9,
+      "fails": 0,
+      "covered": [
+        "GET /api/campaigns/current",
+        "GET /api/campaigns/:campaignId",
+        "PUT /api/campaigns/current",
+        "POST /api/campaigns/:campaignId/publish"
+      ]
+    },
+    {
+      "file": "03-interview-setup.md",
+      "exit": 0,
+      "examples": 14,
+      "passed": 14,
+      "fails": 0,
+      "covered": [
+        "GET /api/campaigns/:campaignId/interview-setup",
+        "PUT /api/campaigns/:campaignId/interview-setup",
+        "GET /api/campaigns/:campaignId/interview-slots"
+      ]
+    },
+    {
+      "file": "04-applications.md",
+      "exit": 0,
+      "examples": 26,
+      "passed": 26,
+      "fails": 0,
+      "covered": [
+        "GET /api/applications/mine",
+        "GET /api/applications/mine/:applicationId",
+        "POST /api/campaigns/:campaignId/applications",
+        "GET /api/campaigns/:campaignId/applications",
+        "GET /api/applications/:applicationId",
+        "PATCH /api/applications/:applicationId/review",
+        "GET /api/applications/:applicationId/cv"
+      ]
+    },
+    {
+      "file": "05-schedule.md",
+      "exit": 0,
+      "examples": 10,
+      "passed": 10,
+      "fails": 0,
+      "covered": [
+        "POST /api/campaigns/:campaignId/schedule/confirm",
+        "PATCH /api/applications/:applicationId/review",
+        "POST /api/campaigns/:campaignId/schedule/generate",
+        "POST /api/campaigns/:campaignId/applications",
+        "GET /api/campaigns/:campaignId/schedule",
+        "PUT /api/campaigns/:campaignId/interview-setup",
+        "POST /api/campaigns/:campaignId/schedule/validate",
+        "PUT /api/campaigns/:campaignId/schedule"
+      ]
+    },
+    {
+      "file": "06-interviews.md",
+      "exit": 0,
+      "examples": 19,
+      "passed": 19,
+      "fails": 0,
+      "covered": [
+        "PATCH /api/applications/:applicationId/review",
+        "POST /api/campaigns/:campaignId/schedule/generate",
+        "POST /api/campaigns/:campaignId/schedule/confirm",
+        "GET /api/interviews/mine",
+        "GET /api/interviews/:interviewId",
+        "PUT /api/interviews/:interviewId/assessment"
+      ]
+    },
+    {
+      "file": "07-results.md",
+      "exit": 0,
+      "examples": 24,
+      "passed": 24,
+      "fails": 0,
+      "covered": [
+        "PATCH /api/applications/:applicationId/review",
+        "POST /api/campaigns/:campaignId/schedule/generate",
+        "POST /api/campaigns/:campaignId/schedule/confirm",
+        "PUT /api/interviews/:interviewId/assessment",
+        "GET /api/campaigns/:campaignId/results",
+        "POST /api/campaigns/:campaignId/results/publish",
+        "PATCH /api/applications/:applicationId/result"
+      ]
+    },
+    {
+      "file": "08-notifications.md",
+      "exit": 0,
+      "examples": 13,
+      "passed": 13,
+      "fails": 0,
+      "covered": [
+        "PATCH /api/applications/:applicationId/review",
+        "POST /api/campaigns/:campaignId/schedule/generate",
+        "POST /api/campaigns/:campaignId/schedule/confirm",
+        "PUT /api/interviews/:interviewId/assessment",
+        "PATCH /api/applications/:applicationId/result",
+        "POST /api/campaigns/:campaignId/results/publish",
+        "GET /api/notifications/mine",
+        "GET /api/applications/mine/:applicationId"
+      ]
+    }
+  ],
+  "total": 118,
+  "coveredEndpoints": 27
+}

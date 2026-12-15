@@ -59,7 +59,7 @@ mkdirSync(server);
 for (const name of ['src', 'db', 'test', 'test-support', 'package.json'])
   cpSync(path.join(root, 'server', name), path.join(server, name), { recursive: true });
 symlinkSync(path.join(root, 'server/node_modules'), path.join(server, 'node_modules'), 'junction');
-const auth = path.join(server, 'src/features/auth/router.mjs');
+const auth = path.join(server, 'src/controllers/auth-controller.mjs');
 const original = readFileSync(auth, 'utf8');
 if (!original.includes('Email or password is incorrect.'))
   throw new Error('Mutation anchor absent');

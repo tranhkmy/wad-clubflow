@@ -1,0 +1,112 @@
+{
+  "source": "uncommitted working tree, 2026-12-15",
+  "database": "existing createFixture helper: randomized isolated schema and temporary synthetic CV files; disposed after review",
+  "runtime": "v24.17.0",
+  "base": "http://127.0.0.1:4173",
+  "checks": [
+    "Exactly Home, Recruitment, About Us and separate Profile control",
+    "Bundled DM Sans loaded; 80px desktop header",
+    "No horizontal overflow and one main heading across public routes at 1440px",
+    "No horizontal overflow and one main heading across public routes at 768px",
+    "No horizontal overflow and one main heading across public routes at 390px",
+    "No horizontal overflow and one main heading across public routes at 320px",
+    "Mobile menu Escape closes and restores toggle focus",
+    "Mobile navigation closes after selecting a route",
+    "Real Express published campaign loaded in built client",
+    "Real departments, positions, descriptions rendered",
+    "Real sign-in returns to selected position without submitting an application",
+    "Existing authenticated applicant route remains reachable",
+    "Signed-in public navigation exposes role workspace",
+    "Synthetic API error, retry, and no published campaign",
+    "Defensive published-status guard excludes a synthetic draft response",
+    "Closed recruitment shows all roles with disabled apply controls",
+    "Loading feedback is exposed to assistive technology",
+    "Every intercepted public campaign request is anonymous",
+    "Reduced-motion preference disables transitions",
+    "No browser JavaScript exceptions"
+  ],
+  "accessibility": [
+    {
+      "route": "/",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/recruitment",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/about",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/login",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "violations": []
+    },
+    {
+      "route": "/recruitment",
+      "width": 768,
+      "violations": []
+    },
+    {
+      "route": "/about",
+      "width": 768,
+      "violations": []
+    },
+    {
+      "route": "/login",
+      "width": 768,
+      "violations": []
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/recruitment",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/about",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/login",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "route": "/recruitment",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "route": "/about",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "route": "/login",
+      "width": 320,
+      "violations": []
+    }
+  ],
+  "requestCount": 5,
+  "browserErrors": []
+}
