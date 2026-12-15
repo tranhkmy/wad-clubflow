@@ -1,3 +1,20 @@
 # Preserve the original archived bytes, including historical line endings.
 archive/pa3/** -text
 archive/pa4/** -text
+
+# Formatter checks require LF even in a fresh Windows checkout with autocrlf=true.
+# Keep original test bytes and historical archives outside this normalization policy.
+/client/src/** text eol=lf
+/client/index.html text eol=lf
+/client/vite.config.js text eol=lf
+/client/package.json text eol=lf
+/server/src/** text eol=lf
+/server/db/*.mjs text eol=lf
+/server/test-support/** text eol=lf
+/server/package.json text eol=lf
+/package.json text eol=lf
+/package-lock.json text eol=lf
+/eslint.config.mjs text eol=lf
+/.prettierrc.json text eol=lf
+/.github/workflows/*.yml text eol=lf
+/scripts/*.mjs text eol=lf

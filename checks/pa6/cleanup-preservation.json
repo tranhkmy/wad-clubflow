@@ -1,0 +1,207 @@
+{
+  "source": "HEAD plus uncommitted working-tree cleanup; no commit/tag/CI claimed",
+  "protectedFiles": 379,
+  "protectedHashesUnchanged": true,
+  "movedModulesWithEquivalentAST": 27,
+  "cssContentUnchanged": 2,
+  "routeHandlersEquivalent": 27,
+  "routeMethodsPathsAndMiddlewareEquivalent": true,
+  "appCompositionEquivalent": true,
+  "frontendRouteAdaptersEquivalent": true,
+  "combinedExecutableBlocksUnchanged": 236,
+  "moves": {
+    "moves": [
+      {
+        "from": "server/src/features/auth/controller.mjs",
+        "to": "server/src/controllers/auth-controller.mjs"
+      },
+      {
+        "from": "server/src/features/auth/router.mjs",
+        "to": "server/src/routes/auth-routes.mjs"
+      },
+      {
+        "from": "server/src/features/auth/repository.mjs",
+        "to": "server/src/repositories/auth-repository.mjs"
+      },
+      {
+        "from": "server/src/features/campaigns/controller.mjs",
+        "to": "server/src/controllers/campaigns-controller.mjs"
+      },
+      {
+        "from": "server/src/features/campaigns/router.mjs",
+        "to": "server/src/routes/campaigns-routes.mjs"
+      },
+      {
+        "from": "server/src/features/campaigns/repository.mjs",
+        "to": "server/src/repositories/campaigns-repository.mjs"
+      },
+      {
+        "from": "server/src/features/applications/controller.mjs",
+        "to": "server/src/controllers/applications-controller.mjs"
+      },
+      {
+        "from": "server/src/features/applications/router.mjs",
+        "to": "server/src/routes/applications-routes.mjs"
+      },
+      {
+        "from": "server/src/features/applications/repository.mjs",
+        "to": "server/src/repositories/applications-repository.mjs"
+      },
+      {
+        "from": "server/src/features/application-review/controller.mjs",
+        "to": "server/src/controllers/application-review-controller.mjs"
+      },
+      {
+        "from": "server/src/features/application-review/router.mjs",
+        "to": "server/src/routes/application-review-routes.mjs"
+      },
+      {
+        "from": "server/src/features/application-review/repository.mjs",
+        "to": "server/src/repositories/application-review-repository.mjs"
+      },
+      {
+        "from": "server/src/features/interview-setup/controller.mjs",
+        "to": "server/src/controllers/interview-setup-controller.mjs"
+      },
+      {
+        "from": "server/src/features/interview-setup/router.mjs",
+        "to": "server/src/routes/interview-setup-routes.mjs"
+      },
+      {
+        "from": "server/src/features/interview-setup/repository.mjs",
+        "to": "server/src/repositories/interview-setup-repository.mjs"
+      },
+      {
+        "from": "server/src/features/scheduling/controller.mjs",
+        "to": "server/src/controllers/scheduling-controller.mjs"
+      },
+      {
+        "from": "server/src/features/scheduling/router.mjs",
+        "to": "server/src/routes/scheduling-routes.mjs"
+      },
+      {
+        "from": "server/src/features/scheduling/repository.mjs",
+        "to": "server/src/repositories/scheduling-repository.mjs"
+      },
+      {
+        "from": "server/src/features/interview-results/controller.mjs",
+        "to": "server/src/controllers/interview-results-controller.mjs"
+      },
+      {
+        "from": "server/src/features/interview-results/router.mjs",
+        "to": "server/src/routes/interview-results-routes.mjs"
+      },
+      {
+        "from": "server/src/features/interview-results/repository.mjs",
+        "to": "server/src/repositories/interview-results-repository.mjs"
+      },
+      {
+        "from": "server/src/features/campaigns/validation.mjs",
+        "to": "server/src/validators/campaigns.mjs"
+      },
+      {
+        "from": "server/src/features/interview-setup/validation.mjs",
+        "to": "server/src/validators/interview-setup.mjs"
+      },
+      {
+        "from": "server/src/features/applications/multipart.mjs",
+        "to": "server/src/services/submission.mjs"
+      },
+      {
+        "from": "server/src/features/application-review/cv-file.mjs",
+        "to": "server/src/services/private-cv.mjs"
+      },
+      {
+        "from": "server/src/features/scheduling/model.mjs",
+        "to": "server/src/services/scheduling.mjs"
+      },
+      {
+        "from": "client/src/features/applicant/ApplicationForm.jsx",
+        "to": "client/src/pages/applicant/ApplicationForm.jsx"
+      },
+      {
+        "from": "client/src/features/applicant/applicationModel.js",
+        "to": "client/src/utils/application.js"
+      },
+      {
+        "from": "client/src/features/applicant/ApplicationPages.jsx",
+        "to": "client/src/pages/applicant/ApplicationPages.jsx"
+      },
+      {
+        "from": "client/src/features/auth/auth.jsx",
+        "to": "client/src/context/AuthContext.jsx"
+      },
+      {
+        "from": "client/src/features/auth/SignIn.jsx",
+        "to": "client/src/pages/auth/SignIn.jsx"
+      },
+      {
+        "from": "client/src/features/campaign/campaignModel.js",
+        "to": "client/src/utils/campaign.js"
+      },
+      {
+        "from": "client/src/features/campaign/CampaignPages.jsx",
+        "to": "client/src/pages/campaign/CampaignPages.jsx"
+      },
+      {
+        "from": "client/src/features/campaign/features.css",
+        "to": "client/src/styles/campaign.css"
+      },
+      {
+        "from": "client/src/features/campaign/FeatureUi.jsx",
+        "to": "client/src/components/FeatureUi.jsx"
+      },
+      {
+        "from": "client/src/features/interview-setup/InterviewSetupScreen.jsx",
+        "to": "client/src/pages/interview-setup/InterviewSetupScreen.jsx"
+      },
+      {
+        "from": "client/src/features/interviewer/InterviewerScreens.jsx",
+        "to": "client/src/pages/interviewer/InterviewerScreens.jsx"
+      },
+      {
+        "from": "client/src/features/results/ResultsScreen.jsx",
+        "to": "client/src/pages/results/ResultsScreen.jsx"
+      },
+      {
+        "from": "client/src/features/review/ApplicationReviewScreen.jsx",
+        "to": "client/src/pages/review/ApplicationReviewScreen.jsx"
+      },
+      {
+        "from": "client/src/features/review/cvUrl.js",
+        "to": "client/src/api/cv.js"
+      },
+      {
+        "from": "client/src/features/schedule/SchedulePage.jsx",
+        "to": "client/src/pages/schedule/SchedulePage.jsx"
+      },
+      {
+        "from": "client/src/features/tiene.css",
+        "to": "client/src/styles/workspace.css"
+      },
+      {
+        "from": "client/src/shared/api.js",
+        "to": "client/src/api/http.js"
+      }
+    ],
+    "removedBarrels": [
+      "client/src/features/applicant/index.js",
+      "client/src/features/campaign/index.js",
+      "client/src/features/interview-setup/index.js",
+      "client/src/features/interviewer/index.js",
+      "client/src/features/results/index.js",
+      "client/src/features/review/index.js"
+    ],
+    "summary": "docs/planning/PA5-TIEN-SUMMARY.md",
+    "removedPlaceholders": [
+      "client/src/features/applicant/.gitkeep",
+      "client/src/features/auth/.gitkeep",
+      "client/src/features/campaign/.gitkeep",
+      "client/src/features/interview-setup/.gitkeep",
+      "client/src/features/interviewer/.gitkeep",
+      "client/src/features/results/.gitkeep",
+      "client/src/features/review/.gitkeep",
+      "client/src/features/schedule/.gitkeep"
+    ]
+  }
+}

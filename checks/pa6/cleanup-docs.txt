@@ -1,0 +1,5 @@
+
+> clubflow-harness@0.1.0 docs:api:check
+> node scripts/build-api-docs.mjs --check
+
+Combined API/architecture documentation matches all nine canonical sources.

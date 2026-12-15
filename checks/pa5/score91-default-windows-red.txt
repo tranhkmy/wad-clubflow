@@ -1,0 +1,128 @@
+PA5 fresh committed-source replay; not final-tag evidence
+Date: 2026-12-07 Asia/Saigon
+Source: 01324b62b5b9612060eea6bd90290f10133b531f
+Node:22.23.5
+npm:11.13.0
+PostgreSQL:17.12 (existing dedicated PA5 database)
+No credentials copied or printed. Tests use randomized schemas.
+
+Cloning into 'D:\BACKUPDATA\TN\HCMUS\K1_Namba\WAD\PA3\wad-clubflow\.tmp\pa5-score91-1f5d2c82'...
+done.
+HEAD is now at 01324b6 Merge pull request #22 from tranhkmy/feat/my-pa5
+
+$ npm ci --offline --ignore-scripts
+
+added 206 packages, and audited 207 packages in 39s
+
+107 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+Exit: 0
+
+$ npm --prefix client ci --offline --ignore-scripts
+
+added 23 packages, and audited 24 packages in 5s
+
+9 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+Exit: 0
+
+$ npm --prefix server ci --offline --ignore-scripts
+
+added 95 packages, and audited 96 packages in 3s
+
+32 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+Exit: 0
+
+$ npm run format:check
+
+> clubflow-harness@0.1.0 format:check
+> prettier --check client/src client/index.html client/vite.config.js client/package.json server/src server/db server/test-support server/package.json package.json package-lock.json eslint.config.mjs .prettierrc.json .github/workflows scripts
+
+Checking formatting...
+[warn] client/src/app/App.jsx
+[warn] client/src/app/FeatureRoutes.jsx
+[warn] client/src/app/routes.js
+[warn] client/src/features/applicant/ApplicationForm.jsx
+[warn] client/src/features/applicant/applicationModel.js
+[warn] client/src/features/applicant/ApplicationPages.jsx
+[warn] client/src/features/applicant/index.js
+[warn] client/src/features/auth/auth.jsx
+[warn] client/src/features/auth/SignIn.jsx
+[warn] client/src/features/campaign/campaignModel.js
+[warn] client/src/features/campaign/CampaignPages.jsx
+[warn] client/src/features/campaign/features.css
+[warn] client/src/features/campaign/FeatureUi.jsx
+[warn] client/src/features/campaign/index.js
+[warn] client/src/features/interview-setup/index.js
+[warn] client/src/features/interview-setup/InterviewSetupScreen.jsx
+[warn] client/src/features/interviewer/index.js
+[warn] client/src/features/interviewer/InterviewerScreens.jsx
+[warn] client/src/features/results/index.js
+[warn] client/src/features/results/ResultsScreen.jsx
+[warn] client/src/features/review/ApplicationReviewScreen.jsx
+[warn] client/src/features/review/cvUrl.js
+[warn] client/src/features/review/index.js
+[warn] client/src/features/schedule/SchedulePage.jsx
+[warn] client/src/features/tiene.css
+[warn] client/src/main.jsx
+[warn] client/src/shared/api.js
+[warn] client/src/styles/base.css
+[warn] client/index.html
+[warn] client/vite.config.js
+[warn] client/package.json
+[warn] server/src/app.mjs
+[warn] server/src/config/env.mjs
+[warn] server/src/db/campaign-lock.mjs
+[warn] server/src/db/database.mjs
+[warn] server/src/db/namespace.mjs
+[warn] server/src/features/application-review/cv-file.mjs
+[warn] server/src/features/application-review/repository.mjs
+[warn] server/src/features/application-review/router.mjs
+[warn] server/src/features/applications/multipart.mjs
+[warn] server/src/features/applications/repository.mjs
+[warn] server/src/features/applications/router.mjs
+[warn] server/src/features/auth/repository.mjs
+[warn] server/src/features/auth/router.mjs
+[warn] server/src/features/campaigns/repository.mjs
+[warn] server/src/features/campaigns/router.mjs
+[warn] server/src/features/campaigns/validation.mjs
+[warn] server/src/features/interview-results/repository.mjs
+[warn] server/src/features/interview-results/router.mjs
+[warn] server/src/features/interview-setup/repository.mjs
+[warn] server/src/features/interview-setup/router.mjs
+[warn] server/src/features/interview-setup/validation.mjs
+[warn] server/src/features/scheduling/model.mjs
+[warn] server/src/features/scheduling/repository.mjs
+[warn] server/src/features/scheduling/router.mjs
+[warn] server/src/middleware/auth.mjs
+[warn] server/src/shared/errors.mjs
+[warn] server/src/shared/passwords.mjs
+[warn] server/src/shared/validation.mjs
+[warn] server/src/start.mjs
+[warn] server/db/seed.mjs
+[warn] server/db/synthetic-pdf.mjs
+[warn] server/test-support/fixture.mjs
+[warn] server/test-support/scheduling.mjs
+[warn] server/package.json
+[warn] package.json
+[warn] package-lock.json
+[warn] eslint.config.mjs
+[warn] .prettierrc.json
+[warn] .github/workflows/gates.yml
+[warn] scripts/demonstrate-gates.mjs
+[warn] Code style issues found in 71 files. Run Prettier with --write to fix.
+
+Exit: 1
+
+$ git status --short

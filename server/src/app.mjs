@@ -1,14 +1,14 @@
 import express from 'express';
 import { rejectNulJson } from './shared/validation.mjs';
-import { createApplicationRouter } from './features/applications/router.mjs';
-import { createCampaignRouter } from './features/campaigns/router.mjs';
+import { createApplicationRouter } from './routes/applications-routes.mjs';
+import { createCampaignRouter } from './routes/campaigns-routes.mjs';
 import { errorHandler, notFound } from './shared/errors.mjs';
 import { createDatabase } from './db/database.mjs';
-import { createAuthRouter } from './features/auth/router.mjs';
-import { createInterviewSetupRouter } from './features/interview-setup/router.mjs';
-import { createApplicationReviewRouter } from './features/application-review/router.mjs';
-import { createSchedulingRouter } from './features/scheduling/router.mjs';
-import { createInterviewResultsRouter } from './features/interview-results/router.mjs';
+import { createAuthRouter } from './routes/auth-routes.mjs';
+import { createInterviewSetupRouter } from './routes/interview-setup-routes.mjs';
+import { createApplicationReviewRouter } from './routes/application-review-routes.mjs';
+import { createSchedulingRouter } from './routes/scheduling-routes.mjs';
+import { createInterviewResultsRouter } from './routes/interview-results-routes.mjs';
 
 // The listener uses the production namespace and never supplies configureRoutes.
 // Harnesses may inject their own DB/namespace/routes without a second auth system.

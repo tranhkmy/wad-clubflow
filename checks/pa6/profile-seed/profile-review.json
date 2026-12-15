@@ -1,0 +1,39 @@
+{
+  "source": "2026-12-15 profile and synthetic seed, uncommitted working tree",
+  "checks": [
+    "Public navigation retains exactly Home, Recruitment, About Us with a separate Profile control",
+    "Profile popup stays within viewport at 1440/768/390/320; Escape restores focus; axe finds no violations",
+    "Outside click closes profile popup",
+    "Selecting Executive only suggests its email and never grants a session or sends a password",
+    "Wrong password is refused by the real API after selecting a role",
+    "Correct Executive login receives a real session and Profile links to its workspace",
+    "Applicant switch clears old session and requires its own real password",
+    "Interviewer switch clears old session and requires its own real password",
+    "Interviewer cannot gain Executive screens by choosing or navigating a role",
+    "Profile sign out clears authentication and returns to public Home",
+    "Applicant account selection preserves a protected selected-position return path",
+    "Unknown account suggestions do not select a role or an account",
+    "Switching accounts cancels pending sign-in and cannot restore a stale privileged session",
+    "Login requests contain credentials only; no client-selected role or identity is sent",
+    "No browser JavaScript exceptions"
+  ],
+  "accessibility": [
+    {
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "width": 768,
+      "violations": []
+    },
+    {
+      "width": 390,
+      "violations": []
+    },
+    {
+      "width": 320,
+      "violations": []
+    }
+  ],
+  "errors": []
+}

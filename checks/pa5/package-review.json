@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-07",
+  "archive": "24127086-24127248-24127308_91.zip",
+  "root_folder": "wad-clubflow",
+  "kind": "requested uncommitted working-tree ZIP, not exact-final-tag submission",
+  "head": "01324b62b5b9612060eea6bd90290f10133b531f",
+  "final_tag_exists": false,
+  "source_files": 551,
+  "git_metadata_files": 1567,
+  "initial_extraction_hashes_verified": 2118,
+  "git_fsck_exit": 0,
+  "dirty_status_preserved": " M .gitattributes\n M AGENTS.md\n M AI-LOG.md\n M HARNESS.md\n M SELF_ASSESSMENT_REPORT.md\n M brief.md\n M checks/pa5/rules-timeline.md\n M plan.md\n M server/.env.example\n?? checks/pa5/ZIP-REVIEW.md\n?? checks/pa5/package-object-review.json\n?? checks/pa5/score91-default-windows-red.json\n?? checks/pa5/score91-default-windows-red.txt\n?? checks/pa5/score91-incident-review.json\n?? checks/pa5/score91-incident-review.md\n?? checks/pa5/score91-line-ending-review.txt\n?? checks/pa5/score91-review.json\n?? checks/pa5/score91-rules-history.json\n?? checks/pa5/score91-secret-review.json\n?? checks/pa5/score91-source-replay.json\n?? checks/pa5/score91-source-replay.txt\n",
+  "exclusions_checked": true,
+  "results": [
+    {
+      "command": "npm ci --offline --ignore-scripts",
+      "exit": 0,
+      "seconds": 40.02
+    },
+    {
+      "command": "npm --prefix client ci --offline --ignore-scripts",
+      "exit": 0,
+      "seconds": 4.39
+    },
+    {
+      "command": "npm --prefix server ci --offline --ignore-scripts",
+      "exit": 0,
+      "seconds": 6.94
+    },
+    {
+      "command": "npm run format:check",
+      "exit": 0,
+      "seconds": 3.36
+    },
+    {
+      "command": "npm run lint",
+      "exit": 0,
+      "seconds": 7.16
+    },
+    {
+      "command": "npm test",
+      "exit": 0,
+      "seconds": 129.8
+    },
+    {
+      "command": "npm run build",
+      "exit": 0,
+      "seconds": 4.88
+    }
+  ],
+  "retained_dist_reproduced": true,
+  "git_copy_policy": "Preserve all non-Codex refs and commit IDs; exclude internal Codex checkpoint refs and prune their unreachable objects only in isolated package copy, because one retained the excluded personal prompt. Original .git untouched.",
+  "git_sanitization": {
+    "date": "2026-12-07",
+    "scope": "isolated extracted package .git only; original workspace .git untouched",
+    "excluded_internal_checkpoint_refs": [
+      "refs/codex/turn-diffs/captures/1796640397331/7cf44623-ebc4-424f-80c1-5052b4e63fab/base",
+      "refs/codex/turn-diffs/captures/1796654084582/4b150dac-e7a6-4f12-b5f8-7072d9826e8c/base",
+      "refs/codex/turn-diffs/checkpoints/1a4e973713521267b7f1b6636df4f05e/7d2fa8602cfb4041d243c9c76dce31fc/1796586594993/2ad967f3-8d1e-4716-babd-ed40a7a476a0",
+      "refs/codex/turn-diffs/checkpoints/1c253f0ac3a8407da8d92862a2d0a5b9/6b100415aa51845e16907843fd7b6055/1796654005299/30c1d782-7ba0-4440-9777-a4f456fe430d",
+      "refs/codex/turn-diffs/checkpoints/b2ad3e45b7d66ce02cd148794c3e1662/83ef08a771df512f327571aa9fc0e37e/1796543478718/f2685612-79a2-4ddc-8239-5ba55b8523b5",
+      "refs/codex/turn-diffs/checkpoints/e49252298db1406f48d71faeec7f223f/5294d285749c4aed2384ab7e91a08847/1796635790150/f1206f35-0a2b-4b61-a971-ef9ec91d2664"
+    ],
+    "all_non_codex_refs_and_object_ids_preserved": true,
+    "private_prompt_blob_and_tree_absent_after_prune": true,
+    "full_git_fsck_exit": 0,
+    "history_rewritten": false,
+    "note": "Internal Codex recovery snapshots are not project branch/tag history. Only the package copy drops those refs and prunes their unreachable objects to obey private-prompt exclusion.",
+    "private_content_printed_or_embedded_in_report": false
+  },
+  "verification_note": "Actual initial ZIP was extracted and all seven commands passed. Final ZIP adds documentation/evidence only, uses sanitized Git, and receives a second extracted-copy hash/Git-integrity check. Hash supplied externally to avoid recursive self-hashing."
+}

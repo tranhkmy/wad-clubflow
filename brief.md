@@ -640,3 +640,58 @@ Tool: ChatGPT (Codex). Request summary: review the merged PA5 plan and teammate 
 ## 2026-12-07 — Manual acceptance replay follow-up
 
 Tool: ChatGPT (Codex) for documentation review; My retained the actual local execution. Request summary: verify the pasted gate and Git history results, record the manual acceptance and reassess the dossier against PA5. Keep the source and previous logs unchanged; reserve final tagging and packaging for My.
+
+
+## PA5 correction request - December 7, 2026
+
+Request: Improve the current assignment toward 91 points. This is an English editorial restatement; it authorizes local fixes and meaningful verification, not invented evidence or new commit/push/tag/package/submission actions.
+
+Delivery: corrected current rules and full rule history, exact incident citations, actor-specific human gates, updated redacted source/history review, names-only environment template and documented local values. A genuine fresh-Windows CRLF formatter failure led to scoped LF attributes with separate RED/fix verification. A fresh detached 01324b6 replay with persisted LF checkout configuration passes all locked offline installs, formatter, lint, 84 original tests and build with no tracked build changes. The report claims 91/100 with explicit CI/log/history/release deductions and boundaries; this is a team assessment, not an awarded mark. See checks/pa5/score91-review.json and the linked actual outputs. Previous task inputs and historical evidence remain intact.
+
+
+## PA5 ZIP request - December 7, 2026
+
+Request: Create the assignment ZIP. Package the current working tree with .git, original source/tests, current dossier and retained build; exclude dependencies, local environment/credentials/uploads, scratch files and the excluded personal prompt. The user authorized a local archive and verification, not a new commit/push/final tag or submission. The snapshot includes uncommitted corrections above HEAD 01324b6; it is not a tagged final release. Evidence: checks/pa5/package-review.json and package-gates.txt when actual verification completes.
+
+
+ZIP verification result: extracted working-tree snapshot passes all offline installs/gates, 84 original tests and build with matching dist. Package-only removal of internal Codex recovery refs excludes the personal prompt while preserving every non-Codex ref and commit ID; original Git remains untouched. Final ZIP includes this evidence and remains an uncommitted working-tree snapshot without tag final. See checks/pa5/package-review.json. The SHA-256 sidecar describes the delivered archive, not a hash embedded into itself.
+
+## PA#6 - source organization (December 15, 2026)
+
+Request (English editorial restatement): Review the PA requirements and clean unnecessary files using https://github.com/htham-eituc/ADBS_FitLife and https://github.com/htham-eituc/Wecamp-Meomeo-Tutor-Assistant as organization/format references. Combine API architecture and contract into one reading file while continuing to comply with PA architecture, code organization and API requirements.
+
+The supplied PA6 PDF defines requirements, not authorization to publish or submit. This task authorizes local source/documentation cleanup and verification. Per-resource contract sources, tests, archived evidence and original Git history remain retained. No commit, push, tag, contribution-share decision or course submission is performed.
+
+### December 15, 2026 - Public website using the Headspace reference
+
+Tool: Codex.
+
+Request: Build shared public Home, Recruitment and About Us pages using https://www.headspace.com/ as the primary visual reference. Inspect its rendered appearance, DOM/computed styles, typography, controls, responsive layout and interactions before implementation; document measured tokens and licensed font alternatives in DESIGN.md. Use original ClubFlow branding, copy and illustrations. Keep exactly Home, Recruitment and About Us as primary navigation, with a separate sign-in action; support /, /recruitment, /about and /login. Integrate only the published campaign API, show all F1 campaign/department/position/instruction/date/quota/requirement data, require authentication on Apply and preserve the selected position. Handle loading, errors, no published campaign and closed recruitment. Preserve React/BrowserRouter/Vite/plain CSS, existing authentication/authorization, API contracts and business rules; add no out-of-scope modules or dependencies. Verify responsive layouts, accessibility and visual consistency. This is an English editorial restatement of the supplied request, not a verbatim prompt or new release authorization.
+
+### December 15, 2026 - Correct brief screen scope and separate functional pages
+
+Request: Read the original project brief again, correct the screens to their required functions, split each page into its own file and connect each module to its own handling logic. The brief's three prototype screens mean Executive campaign creation, application review and interview scheduling; retain the previously requested public pages as additions. Preserve existing API/security/business rules and teammate work. This is an English editorial restatement of the user's current request, not commit/release authorization.
+
+### December 15, 2026 - Selectively adopt FitLife organization
+
+Request: Apply FitLife's organization where appropriate and keep the existing ClubFlow design elsewhere. This English editorial restatement authorizes local changes/verification, not a stack replacement, API/rule changes or release.
+
+### December 15, 2026 - Registration request revised to profile/account selection and demo seed
+
+Request: Initially add registration, seed accounts and any required screen data, then migrate/seed the database. On learning self-service registration is outside the brief, the user revised this to a Profile icon with role/account selection. This is an English editorial restatement; selection still requires the existing provided-account authentication and does not grant roles in the client.
+
+### December 15, 2026 - Executive and Interviewer Overview landing pages
+
+Request: For Executive and Interviewer, replace the first Home page with Overview and show statistics about scheduling and interviews. This is an English editorial restatement. Implement basic workflow counts using existing role-authorized data, retain the three Executive workflow screens and the Interviewer's full assignment list, and keep guest/Applicant Home behavior.
+
+### December 15, 2026 - Simplify tasks and consolidate API documentation
+
+Request: Explain the team task split simply, shorten the table, review API contract cleanliness and present architecture plus all API modules in one file following the linked FitLife module-01 documentation. This English editorial restatement authorizes local documentation and verification, preserving the canonical resource contracts and existing API behavior.
+
+### December 15, 2026 - Assign remaining work only
+
+Request: Remove tasks for functionality already present and split only the remaining work into phases. This English editorial restatement authorizes a local planning update, not implementation, publication or a contribution-share claim.
+
+### December 15, 2026 - Publish frontend/project-structure branch
+
+Request: Commit and push the current work to feat-overall-frontend-and-project-structure with a similar commit message. This English editorial restatement records explicit branch-only publication authorization; no PR, main merge, final tag or submission is requested.

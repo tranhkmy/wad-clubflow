@@ -1,0 +1,233 @@
+﻿.cf-workspace {
+  background: #f9f4f2;
+  color: #2d2c2b;
+  min-height: 100vh;
+  font-family: 'DM Sans', Arial, sans-serif;
+}
+.cf-workspace .skip-link {
+  z-index: 20;
+}
+.cf-workspace-header {
+  width: 100%;
+  margin: 0;
+  padding: 16px max(24px, calc((100% - 1392px) / 2));
+  background: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  border: 0;
+}
+.cf-workspace-header > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+.cf-workspace-header span {
+  font-size: 14px;
+}
+.cf-workspace a {
+  color: inherit;
+}
+.cf-workspace-brand {
+  font-weight: 750;
+  font-size: 28px;
+  letter-spacing: -1px;
+  text-decoration: none;
+}
+.cf-workspace button {
+  background: #2d2c2b;
+  border-radius: 24px;
+  padding: 10px 20px;
+}
+.cf-workspace button:disabled {
+  cursor: default;
+}
+.cf-workspace .cf-workflow {
+  width: min(calc(100% - 48px), 1344px);
+  margin: 32px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.cf-workflow a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 12px 20px;
+  border-bottom: 2px solid #d8d1ca;
+  text-decoration: none;
+}
+.cf-workflow a[aria-current='page'] {
+  border-color: #2d2c2b;
+  font-weight: 700;
+}
+.cf-workflow a > span {
+  background: #ffdbbf;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 14px;
+}
+.cf-workflow a:nth-child(2) > span {
+  background: #e5d9f2;
+}
+.cf-workflow a:nth-child(3) > span {
+  background: #ffce00;
+}
+.cf-workspace-secondary {
+  width: min(calc(100% - 48px), 1344px);
+  margin: 16px auto 0;
+}
+.cf-workspace-secondary a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  text-decoration: none;
+}
+.cf-workspace-secondary a[aria-current='page'] {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.cf-workspace main {
+  width: min(calc(100% - 48px), 1344px);
+  padding: 24px 0 64px;
+}
+.cf-workspace main:focus {
+  outline: 0;
+}
+.cf-workspace main > section {
+  max-width: none;
+  width: 100%;
+}
+.cf-workspace .thuy-feature > header {
+  width: 100%;
+  margin: 0;
+}
+.cf-workspace .panel,
+.cf-workspace .schedule {
+  border-color: #d8d1ca;
+  border-radius: 16px;
+}
+.cf-workspace .tiene-screen section {
+  max-width: none;
+}
+.cf-workspace .tiene-split {
+  grid-template-columns: minmax(0, 1fr);
+}
+.cf-workspace .tiene-split > aside {
+  min-width: 0;
+}
+.cf-workspace .tiene-drawer {
+  border-color: #d8d1ca;
+  border-radius: 12px;
+  padding: 24px;
+  background: #f9f4f2;
+}
+.cf-workspace .tiene-table {
+  min-width: 36rem;
+}
+.cf-workspace .tiene-stats {
+  gap: 12px 24px;
+  padding-block: 12px;
+  border-block: 1px solid #d8d1ca;
+}
+.cf-workspace .tiene-stats li {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+.cf-workspace .tf-link-button,
+.cf-workspace .tiene-button {
+  border-radius: 24px;
+}
+.cf-workspace .tf-primary,
+.cf-workspace .tf-link-button.tf-primary {
+  background: #2d2c2b;
+  color: white;
+  border-color: #2d2c2b;
+}
+.cf-workspace-steps {
+  padding: 0;
+  list-style-position: inside;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+.cf-workspace-steps li {
+  padding-block: 24px;
+  border-top: 2px solid #2d2c2b;
+}
+.cf-workspace-steps h2 {
+  margin-top: 16px;
+}
+.cf-campaign-overview {
+  padding: 24px;
+  border-radius: 16px;
+  background: #ffdbbf;
+}
+.cf-schedule-confirmation {
+  font: inherit;
+  color: #2d2c2b;
+  width: min(calc(100% - 32px), 560px);
+  border: 0;
+  border-radius: 24px;
+  padding: 32px;
+}
+.cf-schedule-confirmation::backdrop {
+  background: #2d2c2b66;
+}
+@media (min-width: 70rem) {
+  .cf-workspace .tiene-split {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+@media (max-width: 47.999rem) {
+  .cf-workspace-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .cf-workspace .cf-workflow {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 16px;
+  }
+  .cf-workflow a {
+    min-height: 48px;
+    padding: 8px;
+  }
+  .cf-workflow a > span {
+    width: 28px;
+    height: 28px;
+  }
+  .cf-workspace main {
+    width: calc(100% - 32px);
+  }
+  .cf-workspace-steps {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .cf-workspace .tiene-drawer {
+    padding: 16px;
+  }
+}
+.cf-workspace textarea {
+  font: inherit;
+  width: 100%;
+  min-height: 120px;
+  padding: 12px;
+  border: 1px solid #9a9a9a;
+  border-radius: 8px;
+}
+.cf-workspace .tiene-drawer .tiene-toolbar > div {
+  width: 100%;
+}

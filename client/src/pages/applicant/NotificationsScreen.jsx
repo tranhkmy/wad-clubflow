@@ -1,0 +1,41 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { DataState, formatDateTime } from '../../components/FeatureUi.jsx';
+import '../../styles/campaign.css';
+
+const ownHref = (id) => `/applications/${encodeURIComponent(id)}`;
+export function ApplicantNotifications({
+  notifications = [],
+  state = 'ready',
+  error,
+  onRetry,
+  applicationHref = ownHref,
+}) {
+  return (
+    <section className="thuy-feature tf-stack">
+      <header>
+        <p className="tf-eyebrow">Applicant</p>
+        <h1>Notifications</h1>
+      </header>
+      <DataState
+        state={state}
+        error={error}
+        onRetry={onRetry}
+        empty={!notifications.length}
+        emptyMessage="You have no notifications."
+      >
+        <ul className="tf-notifications tf-stack">
+          {notifications.map((n) => (
+            <li key={n.id} className="tf-card">
+              <p>{n.message}</p>
+              <p className="tf-hint">{formatDateTime(n.createdAt)} (Asia/Saigon)</p>
+              <Link className="tf-link-button" to={applicationHref(n.applicationId)}>
+                View application {n.applicationId}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </DataState>
+    </section>
+  );
+}

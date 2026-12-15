@@ -878,3 +878,141 @@ Request: My retained the release acceptance check on her own computer before com
 Changed: My ran the fresh committed-copy gate replay with PostgreSQL and generated checks/gates-final.txt. She inspected the tracked environment paths and AGENTS/AI-LOG histories.
 Rejected: Treating assistant-generated candidate output as her own run, committing local environment files, or claiming an exact-tag replay before the final tag exists.
 Checks: My supplied her terminal screenshot and output: all gates and build passed; 84 tests, 84 pass, 0 fail, 0 skipped; client/dist unchanged; only server/.env.example tracked. AGENTS has 14 revisions and AI-LOG history reaches PA2. See checks/gates-final.txt and HARNESS §6. The final tag and packaging are separate manual release steps.
+
+
+### 2026-12-07 - Correct the PA5 dossier toward an evidence-backed 91-point claim
+
+Tool: Codex.
+Request: Improve the current PA5 work toward 91 points. This is an English editorial restatement of the user's request, not a guarantee of a lecturer mark or authorization for new commits/releases.
+Changed: Corrected stale pending-audit/review and publication wording in the concise active rules. Added the complete 14-revision exact inventory, four-incident parent/fix/checkpoint/control audit and current redacted credential-history/source review. Reconciled human authorizations with actual assistant/manual execution and existing first-person Tool: none evidence. Made the environment example list the five names without values, with working defaults in HARNESS. A real default-Windows fresh clone failed Prettier on CRLF; added LF attributes only for formatter-owned paths, retained RED and verified the proposed attributes in a disposable clone. Replayed all seven install/gate/build commands in a fresh detached clone of 01324b6 with persisted LF checkout configuration. Updated the preliminary dossier claim from 88 to 91 as 15/21/25/17/10/3 and retained all historical limitations.
+Rejected: No invented red CI, historical fix commit, human-only action, peer sign-off, prior submission provenance or guaranteed score. No test/assertion/seed/checker/product-source changes, weakened lint, dependency installation change or history rewrite. No new commit/amend/push/PR, final tag, ZIP or submission. Did not overwrite My's final-named replay or historical scanner outputs. Initial failed newline retries were setup attempts, not extra semantic incident claims; checkout refresh was needed to exercise the proposed attributes.
+Checks: Fresh committed-source replay: root/client/server npm ci --offline --ignore-scripts, formatter, lint, original 84/84 tests and build all exit 0; build leaves the clone clean. The ordinary Windows clone genuinely fails format with 71 CRLF files; proposed LF attributes pass after rematerializing formatter-owned tracked files in that disposable clone. Test/archive attributes unchanged. Current redacted scan initially covers 121 reachable commits and 979 history objects; every reported test/CI candidate is reviewed without publishing values. Exact incident/control/checkpoint preservation verified. Final link, template, score, archive/log/protected-path and whitespace validation is recorded in checks/pa5/score91-review.json. Exact-final-tag and ZIP verification remain pending. No full browser rerun is claimed; current edits do not change product source/dist.
+
+
+### 2026-12-07 - Create the requested PA5 repository ZIP
+
+Tool: Codex.
+Request: Create the assignment ZIP. This is an English editorial restatement of the user's current request. It authorizes local packaging and extracted-copy verification, not a new commit/push/final tag or submission.
+Changed: Prepared a folder-containing ZIP named 24127086-24127248-24127308_91.zip from the current working tree and full local .git. Includes the uncommitted 91-point dossier corrections and retained build. Selected tracked/nonignored source plus Git metadata; excludes dependencies, private environment files, uploads, scratch files and the excluded personal foundation prompt. The package is explicitly a working-tree snapshot at HEAD 01324b6 with uncommitted changes and no final tag.
+Rejected: No silent commit/amend/push/tag, hidden dirty-tree status or claim of exact-final-tag compliance. No GitHub Download ZIP/git archive, secret publication, prompt inclusion or submission. Preserved historical logs and exact source/archive evidence; copying rather than moving files.
+Checks: Reviewed all local Git blob/commit/tag objects including unreachable objects: 1,197 scanned, no tracked private env path, and only the reviewed disposable-CI/test fixture candidates. Matched values are not printed. Actual ZIP path exclusions, extracted hashes, Git integrity and extracted-copy gates/build results will be recorded in checks/pa5/package-review.json and package-gates.txt after execution. This preparatory entry alone does not claim success.
+
+
+Packaging verification result - December 7, 2026: the actual extracted snapshot passes all three offline installs, formatter, lint, 84/84 tests and build; retained dist reproduces byte-for-byte. Deep Git-tree inspection found the excluded personal prompt only under internal refs/codex recovery state, not any project branch/tag. The package copy excludes internal Codex checkpoint refs and prunes their unreferenced objects; all non-Codex refs/commit IDs and original workspace Git remain unchanged. git fsck passes and the private prompt object is absent from the package copy. The initially created intermediate ZIP is replaced by the sanitized final ZIP before delivery. Final ZIP file/hash/path verification is reported separately; no exact-final-tag or submission claim is made. Actual outputs: checks/pa5/package-gates.txt, package-review.json and package-git-sanitization.json.
+
+## PA#6
+
+### December 15, 2026 - Source organization and combined API reference
+
+Tool: Codex.
+
+Request: Clean the repository using the supplied FitLife and Tutor Assistant repositories as structural references, combine API architecture and contract into one file, and retain all applicable PA architecture/API requirements. The English restatement is in brief.md; no team member authorship or approval is inferred.
+
+Changed: Separated backend routes and controllers and moved SQL/workflow modules to repositories, pure scheduling/file helpers to services, and campaign/setup checks to validators. Organized frontend pages, shared UI, auth context, HTTP/CV helpers, styles and pure form models. Removed six re-export-only barrels and eight empty .gitkeep files. Moved the historical root summary.md to docs/planning/PA5-TIEN-SUMMARY.md. Replaced stale navigation/README text, added the supplied PA6 PDF and reading guide, and generated docs/api-architecture.md from the canonical contract sources. Added docs:api/docs:api:check, with the same drift check in CI. Rebuilt retained client/dist.
+
+Rejected: Deleting archives, tests, CI/test evidence, mock, supplied checker or canonical per-resource contracts would discard PA requirements/evidence. The sample repositories' databases, cloud/ORM requirements and authentication/storage shortcuts were not adopted. Original assertions, role checks, upload validation and workflow transaction order were retained. No history was rewritten or new historical checkpoint invented.
+
+Checks: Before refactoring, formatter/lint and all 84 original tests passed on Node 22.23.5. Structural verification compares the 27 extracted route handlers and middleware plus moved module ASTs, checks 379 protected-file hashes and checks all 236 HTTP/shell example blocks in the combined document. Initial post-extraction lint caught three unused config parameters; those were removed. Review also caught a temporary CSS relocation omission, restored from the pre-change snapshot before the successful build. Final local gate/browser output and exact limitations are recorded in checks/pa6/cleanup-review.md; no remote CI or committed demo-source result is claimed.
+
+Verification result for the December 15 cleanup: all five recorded local commands pass; the original suite is 84/84 with zero skipped; the built-client browser regression is 41/41 with no captured runtime exceptions. Protected hash/AST/example checks pass. The generated-document gate rejects deliberate drift and passes after restoration. These are uncommitted working-tree results; the remaining live-demo/release requirements are listed in checks/pa6/cleanup-review.md.
+
+### December 15, 2026 - Public website and shared visual foundation
+
+Tool: Codex.
+
+Request: Implement the supplied public-website request using Headspace's rendered website as the visual source of truth, with original ClubFlow content, shared components and live published recruitment. The faithful English editorial restatement is appended in brief.md. Local implementation/verification was authorized; no member authorship, human acceptance or release permission is inferred.
+
+Changed: Inspected live reference DOM, computed styles, loaded font families, desktop/mobile layout and CTA hover with Edge/Playwright. Recorded measurements and deliberate differences in DESIGN.md. Added scoped public tokens/components, original SVG community/journey artwork, local SIL-OFL DM Sans and responsive navigation/footer. Added Home, Recruitment and About Us; styled the existing sign-in form at /login while retaining /sign-in compatibility. Public campaign reads remain anonymous even for Executives and defensively require published status. Existing server-derived availability, advertised dates and role-aware validated next destination remain authoritative. Apply preserves the selected position. Added loading/error/retry/empty/closed states, native disclosures, reduced-motion handling and route focus. Updated current frontend/architecture documentation and retained build; preserved the existing source reorganization.
+
+Rejected: Copying proprietary Apercu, Headspace's logo/artwork or unlicensed assets; hardcoded recruitment data; draft exposure; client-invented closing rules; duplicate auth; new backend modules/dependencies; fabricated club history, testimonials or approvals. Did not change original server tests, per-resource contracts, mock, checker or archives. No commit/amend/push/PR/tag/ZIP/submission or human-only action was performed. No historical checkpoint, incident or exact-tag replay was invented.
+
+Checks: Formatter/lint/build/document-drift checks pass. Original backend suite passes 84/84, zero skipped. Final built-client browser review passes 20 behavior/layout checks and 16 axe scans with zero reported violations at 1440/768/390/320px. Real login/selected-position return uses the existing randomized-schema fixture without application submission; edge states are labeled synthetic response interceptions. Current ordinary campaign was only read, not reset. Protected paths compared against HEAD; actual details/screenshots/reproduction and limitations are in checks/pa6/public-website/review.md. Scratch-review locator and encoding setup errors were corrected before the successful final run; no product incident or historical RED is claimed. Node was v24.17.0; this is local uncommitted evidence, not the earlier Node 22 source replay or a new remote CI pass.
+
+### December 15, 2026 - Root development command
+
+Tool: Codex.
+Request: Investigate why npm run dev no longer works.
+Changed: Confirmed the root package had no dev script while client/package.json retained its Vite dev command. Added a root dev alias forwarding to npm --prefix client run dev and updated FRONTEND.md. Existing API start remains a separate command.
+Rejected: Adding dependencies or changing the existing client/server startup behavior. No commit or release action.
+Checks: npm run dev from root starts Vite successfully at http://127.0.0.1:5173/ in 319ms. Initial package formatting warning corrected with Prettier; package check passes afterward. Existing backend listens on port 3001. No original tests, API contracts or mock files changed.
+
+
+### December 15, 2026 - Align brief workflow and split pages with module handlers
+
+Tool: Codex.
+
+Request: Re-read the original project brief, fix the screens to their required functions, split each page and connect its own module handling. English editorial restatement appended to brief.md; local implementation/verification only.
+
+Changed: Corrected the earlier scope explanation: the brief's three core screens are Executive campaign creation, application review and interview scheduling; Home/Recruitment/About remain public additions. Split grouped page files and removed the central FeatureRoutes adapter collection. Added module hooks for data loading, forms/actions, auth, CV viewing, review, setup, scheduling, assessments/results and own views; retained reusable components/pure helpers. Added actual Executive entry and persistent workflow navigation, post-publication Applications/setup links, distinct applicant counts, drawer focus return, confirmed review controls, API-based confirmation blockers and a final confirmation dialog. Kept role guards, private data boundaries, server-derived availability and original D2 lifecycle. Updated current route/handler/API documentation and retained build.
+
+Rejected: Treating the three public pages as replacements for the brief's Executive screens, generic placeholder workspaces, invented data/host-club IDs, new endpoints/business rules, client-only authorization, weakened checks, changed seed/contracts/original tests, retrospective checkpoint/author claims or rewriting historical evidence. No commit/amend/push/PR/tag/ZIP/submission or teammate acceptance was performed.
+
+Checks: Final formatter/lint/build/docs drift checks pass; original suite 84/84, no skipped tests. Final built-client workflow 31 checks and public regression 20 checks pass; 16 public/auth axe scans report zero violations; no browser runtime exception. Workflow uses the real Express/PostgreSQL randomized-schema fixture, creates two synthetic applications, exercises independent review/private notes, genuine same-applicant conflict, saved/reloaded draft, explicit confirmation/read-only locks, two assigned assessments, publication and own notifications. All 375 protected files are byte-identical to task start. Initial extraction lint errors and JSX-left-in-handler build failure were corrected; the success rendering remains in the component. A test-fixture ID setup error was corrected without changing assertions. Exact local outputs, screenshots, source/runtime provenance and limits are in checks/pa6/page-modules/review.md. No new historical RED or remote CI pass is claimed.
+
+### December 15, 2026 - Selective FitLife API and migration organization
+
+Tool: Codex.
+
+Request: Apply the useful FitLife structure selectively and retain ClubFlow's existing implementation where it fits better. The request is restated in English in brief.md; no contributor ownership or release approval is inferred.
+
+Changed: Reviewed FitLife at 6a61217, then grouped client endpoint/method/payload operations into per-module API clients while page hooks retain state and orchestration. Preserved relative requests, token/401 behavior, public anonymity and private CV handling. Extracted existing migration registry/version ledger/advisory-lock logic from seed into a shared helper and added an explicit db:migrate command which applies pending versions without seed/reset/uploads. Seed retains its original transaction, fixture records, password hashing and staged CV file rollback. Kept both SQL migrations unchanged. Added the DB guide and current architecture/run-guide updates; rebuilt retained dist.
+
+Rejected: SQL Server/ORM or dependency changes, raw-SQL replacement of the password/PDF seed, automatic startup migration/reset, moving required DB paths, pass-through backend services, stored-procedure rewrites, demo role-picker authentication, cross-account caching, API/contract/rule changes, modified original assertions or fabricated history. No commit/amend/push/PR/tag/ZIP/submission.
+
+Checks: Original suite 84/84; new isolated migration checks 6/6 (fresh, repeat/preservation, older-schema upgrade, real SQL rollback, concurrency, namespace rejection). Formatter/lint/build/docs drift pass; the new DB README's initial formatter warning was corrected. Built-client real workflow 31 checks and public/auth regression 20 checks pass; 16 axe scans report zero violations and no browser runtime exception. All 377 protected files, including the original SQL, tests, contracts, mock, archives/checker and PA4 evidence, are byte-identical to task start. Tests use disposable randomized schemas and synthetic CVs; the normal clubflow schema was not migrated/reset. Exact outputs, reference, source/runtime provenance, remaining limitations and reproduction are in checks/pa6/fitlife-adaptation/review.md. This is uncommitted local evidence, not new remote CI, human acceptance or a final-tag replay.
+
+### December 15, 2026 - Profile account selector and isolated seeded demo
+
+Tool: Codex.
+
+Request: Add account/data seed and apply migrations. After clarification that self-service registration is outside scope, the user chose a Profile icon for switching provided roles/accounts instead. Final scope and original/revised requests are restated in brief.md.
+
+Changed: Added shared Profile menu to public/workspace headers with account identity, workspace, sign out and provided-account suggestions. Suggestions prefill email only and require a real password/API login. Switching clears old sessions, preserves only role-allowed next paths, clears form errors/password and cancels old pending login; JWT/backend remain authoritative. Added root db:seed alias. Created a new local empty demo database and private synthetic upload root, applied the existing migrations/seed, verified all five real logins/open public campaign/owner PDF and updated private local env to that target. Initial records remain the original five accounts, three departments/positions/applications/PDFs, two rooms/three slots; future schedule/assessment/results are created by workflow. Updated current guides and retained build.
+
+Rejected: Registration outside the agreed scope, role-picker bypass, client-selected role/identity in login, embedded selector passwords, invented approvals/teammate contributions, new endpoints/schema changes, altered original fixtures/assertions and release actions. Automatic approval review rejected a broad backup of the initially configured DB/CV directory as potentially containing data outside the proven disposable seed; the rejected command was not executed or bypassed. Used a newly created empty demo DB instead, leaving the old DB/files intact. Private env remains untracked; no backup containing current table/CV data or credentials was published.
+
+Checks: Formatter/lint/build/docs check pass; original suite 84/84, zero skipped. Profile 15, workflow 31 and public/auth 20 checks pass; 20 profile/public axe scans report zero violations and no browser runtime exception. Tested no grant on role selection, wrong-password refusal, all three actual roles, signout, next preservation and pending old-login cancellation. Root migrate and seed ran only after exact new-demo-target verification. API 3001 was started against the new config and five seeded logins rechecked. All 377 protected files are byte-identical to task start. An initial browser outside-click locator covered by the mobile popup was corrected without weakening assertions. Full sanitized target/outputs/screenshots, approval rejection explanation and limits are in checks/pa6/profile-seed/review.md. Preview helper stopped; no Vite dev was started. No commit/amend/push/PR/tag/ZIP/submission or remote CI claim.
+
+### December 15, 2026 - Remove Profile account switching and match brand color
+
+Tool: Codex.
+Request: Remove Switch account from the Profile popup and match its color to ClubFlow.
+Changed: Removed the shared popup's account suggestions, switch handler/imports and obsolete selector styling. Kept guest Sign in and signed-in account details/My workspace/Sign out. Replaced the blue icon background with ClubFlow orange (#ff8a3d via the existing token/fallback), using a dark glyph for contrast and an orange hover. Updated current frontend/architecture documentation and rebuilt retained dist.
+Rejected: No authentication, database, seed, API-contract or original test changes; no new dependency or release action.
+Checks: Formatter, lint, build and API-document drift check pass. Existing React Router bundler warnings remain. No backend-suite rerun or new browser acceptance is claimed for this limited UI change. Protected-path diff is unchanged; no commit/push/tag/submission.
+
+### December 15, 2026 - Role Overview with live workflow statistics
+
+Tool: Codex.
+
+Request: Replace Executive/Interviewer Home entry with Overview and show scheduling/interview statistics. The current English restatement is appended to brief.md; no new release or ownership claim is inferred.
+
+Changed: Added Executive Overview page/handler at /exec and Interviewer Overview page/handler at /interviewer. The latter is the Interviewer default while /interviews remains the full own-assignment list. Staff root entry and public Home navigation lead to their Overview; guest/Applicant Home remains public. Workspace/Profile targets follow role homes. Added shared OverviewStats and pure count/queue helpers. Executive reads existing current campaign/applications/schedule/results endpoints; Interviewer reads only assigned interviews. Counts distinguish applications/people, draft/confirmed placements, unassigned/conflict rows, assessment backlog and saved/published results. Added scoped loading/error/retry/refresh and responsive layout; updated current route/module/architecture guides and retained dist.
+
+Rejected: Advanced analytics/trend storage, invented counts or attendance/completion inferred from browser time, treating failed reads as zeros, unconfirmed/global interviews or screening notes for Interviewer, new endpoints/migrations/seed resets, weakened role guards or altered original tests/contracts. No commit/amend/push/PR/tag/ZIP/submission or teammate acceptance was performed.
+
+Checks: 7/7 pure statistics cases; final built Overview browser 24 checks and complete workflow regression 31 checks pass. Verified real screening/generation/genuine same-applicant conflict/confirmation/assessment/decision/publication updates, partial failure recovery, missing campaign, default/root/nav entry and role isolation in disposable fixture schemas. Eight Overview axe scans at 1440/768/390/320px report zero violations and no captured browser runtime exception. Formatter/lint/build/docs drift pass. All 377 protected files are byte-identical to task start. No backend source changed; the previous original 84/84 result was not rerun or relabeled as new evidence. Programmatic previews closed themselves and the user's Vite dev/database were left intact. Exact outputs/screenshots/runtime/source boundaries are in checks/pa6/overview/review.md.
+
+### December 15, 2026 - Short task table and API/architecture review
+
+Tool: Codex.
+Request: Explain the task split simply, shorten its table, check API contract cleanliness and consolidate architecture/API reading using the linked FitLife module-01 example.
+Changed: Added docs/planning/PA6-TASKS.md with three ownership rows and independent-fixture guidance. Restructured scripts/build-api-docs.mjs and regenerated docs/api-architecture.md into architecture, shared conventions, eight module endpoint tables, expandable complete contracts and execution rules. Historical status lines are omitted only from the generated reading view and linked as historical source; canonical per-resource files remain untouched. Added documentation navigation and the English editorial request in brief.md.
+Rejected: Replacing the stack or API conventions with FitLife's, deleting canonical contracts, changing endpoints/examples/behavior, claiming pending D8 owner decisions are resolved, modifying original checker/tests/mock or resetting demo data. No delegation or Vietnamese writing skill was used.
+Checks: Original default checker 118/118 across 27 endpoints on fresh isolated fixtures per resource; only two JWT and one PDF value notes. Initial Node 24 Windows shutdown assertion was retained and rerun with installed Node 22.23.5, without changing checker/assertions. Root format/lint/build/docs drift pass; original backend suite 84/84, zero skipped. Route inventory matches the index in both directions; 236 executable fences are identical, all local links resolve, and 377 protected files are unchanged. The initial missing-review-link check was rerun after creating the review. No new browser acceptance, remote CI, commit/push/tag/package/submission or contribution-share claim. Evidence and exact limits: checks/pa6/api-docs/review.md.
+
+### December 15, 2026 - Remove implemented features from remaining task plan
+
+Tool: Codex.
+Request: Exclude existing functionality from the phase-based task assignment.
+Changed: Read the current page/router inventory, API and Overview verification and PA6 requirements. Replaced PA6-TASKS.md with an English remaining-work plan: human review/understanding, timed full-flow rehearsal and real bug fixes, then presentation/oral materials. Marked F1-F11 and shared infrastructure as implemented, distinguished prior local checks from pending human/PA6 acceptance, and noted final deliverables were not found in the active repo rather than claiming they do not exist externally. Replaced the previous task table whose Vietnamese text was visibly corrupted by the earlier shell encoding path.
+Rejected: Rebuilding existing modules, assigning synthetic contribution shares, treating prior automated tests as a completed PA6 rehearsal, resetting data, altering canonical contracts or publishing without authorization.
+Checks: Documentation-only; API generation drift and targeted whitespace checks pass. Existing 84/84 backend and 118/118 contract results were read, not rerun or relabeled as new evidence. No product behavior, original tests/mock/contracts or release action changed.
+
+### December 15, 2026 - Publish frontend and project-structure work
+
+Tool: Codex.
+Request: Commit/push accumulated work on feat-overall-frontend-and-project-structure with a matching message. This is explicit branch publication authorization, superseding earlier local-only limits for this action.
+Changed: Reviewed the dirty workspace, target branch/remote, pending runtime/config changes, original-path preservation and publishable-file sizes. Prepared branch publication with message feat: overall frontend and project structure, preserving prior dossier/source organization and frontend work together with its evidence. Added this dated authorization record without rewriting earlier local-only history.
+Rejected: Private .env files, uploads, temporary/runtime files, internal recovery snapshots, invented authors or approval, force push, main merge, PR, final tag or submission.
+Checks: Secret-pattern scan of 670 publishable text files found no private path or secret token; its sole credential-URL match is the already tracked, disposable localhost CI database account in gates.yml. The latest unchanged runtime source passed format/lint/build/docs drift, original backend 84/84 and original default contract 118/118 on Node 22.23.5; no new rerun or remote CI pass is claimed here. Original server/test, docs/api and mock diffs remain empty. Commit/push output will identify the actual published source; no final-tag replay is claimed.
