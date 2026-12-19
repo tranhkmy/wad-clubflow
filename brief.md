@@ -695,3 +695,24 @@ Request: Remove tasks for functionality already present and split only the remai
 ### December 15, 2026 - Publish frontend/project-structure branch
 
 Request: Commit and push the current work to feat-overall-frontend-and-project-structure with a similar commit message. This English editorial restatement records explicit branch-only publication authorization; no PR, main merge, final tag or submission is requested.
+
+## 2026-12-16 — Preview campaign without saving edits
+
+Tool: OpenCode (openai/gpt-6.2-sol). Actual user request:
+
+```text
+step 2: should not keep edit persist after reload. check this first with the contracts and tests, do not change anything if they say so
+proceed with step 2
+```
+
+Scope: Check the contract and tests, then change Campaign Preview if compatible.
+
+## 2026-12-17 — Applicant interview slot labels
+
+Tool: OpenCode (openai/gpt-6.2-sol). Actual user request:
+
+```text
+proceed with step 3
+```
+
+Scope: Improve readability of the Applicant slot options and verify submission on the real API.

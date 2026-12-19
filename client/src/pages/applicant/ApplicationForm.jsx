@@ -1,8 +1,8 @@
 import { useApplicationForm } from './useApplicationForm.js';
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { DataState, ErrorSummary, Field, formatDateTime } from '../../components/FeatureUi.jsx';
-import { wordCount } from '../../utils/application.js';
+import { DataState, ErrorSummary, Field } from '../../components/FeatureUi.jsx';
+import { formatInterviewSlot, wordCount } from '../../utils/application.js';
 import '../../styles/campaign.css';
 
 function ApplicationFields({
@@ -160,7 +160,7 @@ function ApplicationFields({
           disabled={busy}
           aria-describedby={availabilityError ? `${availabilityId}-error` : undefined}
         >
-          <legend>Available interview slots</legend>
+          <legend>Available interview slots (Asia/Saigon)</legend>
           <DataState
             state={slotsState}
             error={slotsError}
@@ -185,9 +185,7 @@ function ApplicationFields({
                     )
                   }
                 />
-                <span>
-                  {formatDateTime(slot.startsAt)} – {formatDateTime(slot.endsAt)}
-                </span>
+                <span>{formatInterviewSlot(slot.startsAt, slot.endsAt)}</span>
               </label>
             ))}
           </DataState>

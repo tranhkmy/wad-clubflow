@@ -1016,3 +1016,19 @@ Request: Commit/push accumulated work on feat-overall-frontend-and-project-struc
 Changed: Reviewed the dirty workspace, target branch/remote, pending runtime/config changes, original-path preservation and publishable-file sizes. Prepared branch publication with message feat: overall frontend and project structure, preserving prior dossier/source organization and frontend work together with its evidence. Added this dated authorization record without rewriting earlier local-only history.
 Rejected: Private .env files, uploads, temporary/runtime files, internal recovery snapshots, invented authors or approval, force push, main merge, PR, final tag or submission.
 Checks: Secret-pattern scan of 670 publishable text files found no private path or secret token; its sole credential-URL match is the already tracked, disposable localhost CI database account in gates.yml. The latest unchanged runtime source passed format/lint/build/docs drift, original backend 84/84 and original default contract 118/118 on Node 22.23.5; no new rerun or remote CI pass is claimed here. Original server/test, docs/api and mock diffs remain empty. Commit/push output will identify the actual published source; no final-tag replay is claimed.
+
+### 2026-12-16 — Preview campaign without saving edits
+
+Tool: OpenCode (openai/gpt-6.2-sol).
+Request: Change Campaign Preview so unsaved edits do not survive reload, after checking whether contracts or tests require persistence.
+Changed: Updated `useCampaignEditorForm.js` and `CampaignEditorForm.jsx` to display a local Preview snapshot without saving. Retained the saved preview for read-only campaigns and rebuilt `client/dist`.
+Rejected: Did not change the API contract or existing tests; neither requires preview to save. The separate layout suggestions were outside this change.
+Checks: Real-backend browser regression failed before the fix on a PUT during Preview and passed after it; reload restores saved fields, explicit saves survive reload, and publish and Applicant smoke checks pass. Completed backend suite 84/84 with zero skips after earlier runner timeouts; format, lint, docs sync and build passed. Isolated lint excluded only temporary verification scripts not in the repo. No commit or publish action.
+
+### 2026-12-17 — Applicant interview slot labels
+
+Tool: OpenCode (openai/gpt-6.2-sol).
+Request: Proceed with the Applicant submission step and verify its existing contract behavior.
+Changed: `ApplicationForm.jsx` and `utils/application.js` render compact time ranges and identify Asia/Saigon in the slot legend; rebuilt `client/dist`.
+Rejected: Unnecessary changes to validation, slot IDs, submission logic, backend contracts or existing tests.
+Checks: 19/19 targeted tests passed. Real-backend browser checks passed for slot validation, separate submissions, duplicate redirect, reload, and retained CV, motivation and availability after a genuine closed-campaign refusal. Layout checks passed at 390 and 1440 px. Format, lint, API-doc sync and build passed; isolated lint excluded scratch tooling and database directories outside the repository.

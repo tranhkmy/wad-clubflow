@@ -23,7 +23,8 @@ export function CampaignEditorForm({
     feedback,
     busy,
     preview,
-    setPreview,
+    openPreview,
+    closePreview,
     summary,
     readOnly,
     hostClub,
@@ -288,20 +289,13 @@ export function CampaignEditorForm({
           >
             Save as Draft
           </button>
-          {readOnly ? (
-            <button type="button" disabled={busy || !saved} onClick={() => setPreview(saved)}>
-              Preview Campaign
-            </button>
-          ) : (
-            <button
-              type="submit"
-              name="intent"
-              value="preview"
-              disabled={busy || !onSave || !hostClub}
-            >
-              Preview Campaign
-            </button>
-          )}
+          <button
+            type="button"
+            disabled={busy || (readOnly ? !saved : !hostClub)}
+            onClick={openPreview}
+          >
+            Preview Campaign
+          </button>
           <button
             type="submit"
             name="intent"
@@ -329,8 +323,9 @@ export function CampaignEditorForm({
       {preview && (
         <section className="tf-stack" aria-label="Campaign preview">
           <h2>Preview: {preview.name || 'Campaign'}</h2>
+          {!readOnly && <p>Preview only. Campaign edits are not saved.</p>}
           <CampaignContent campaign={preview} />
-          <button type="button" onClick={() => setPreview(null)}>
+          <button type="button" onClick={closePreview}>
             Close preview
           </button>
         </section>
