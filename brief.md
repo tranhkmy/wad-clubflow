@@ -716,3 +716,13 @@ proceed with step 3
 ```
 
 Scope: Improve readability of the Applicant slot options and verify submission on the real API.
+
+## 2026-12-20 — Clarify Applicant status and notifications
+
+Tool: OpenCode (openai/gpt-6.2-sol). Actual user request:
+
+```text
+proceed with step 4
+```
+
+Scope: Clarify Applicant status and notification views and verify ownership and publication behavior on the real API.

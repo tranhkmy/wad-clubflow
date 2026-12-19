@@ -33,7 +33,8 @@ export function MyApplications({
           Browse positions
         </Link>
         <p className="tf-lead">
-          Each application has its own screening status, confirmed interview and published result.
+          Each position has a separate application. A shortlist means you passed CV screening; it
+          does not confirm an interview or mean you have been accepted.
         </p>
       </header>
       <DataState
@@ -98,9 +99,9 @@ export function MyApplications({
                 <tr>
                   <th scope="col">Application</th>
                   <th scope="col">Position and campaign</th>
-                  <th scope="col">Screening</th>
-                  <th scope="col">Interview</th>
-                  <th scope="col">Result</th>
+                  <th scope="col">CV screening</th>
+                  <th scope="col">Confirmed interview</th>
+                  <th scope="col">Published result</th>
                 </tr>
               </thead>
               <tbody>

@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { formatDateTime } from '../FeatureUi.jsx';
+import { formatInterviewSlot } from '../../utils/application.js';
 import '../../styles/campaign.css';
 
 export function ResultLabel({ result }) {
@@ -17,9 +17,13 @@ export function ResultLabel({ result }) {
 export function InterviewLabel({ interview }) {
   return interview ? (
     <>
-      {formatDateTime(interview.startsAt)} – {formatDateTime(interview.endsAt)}
-      <br />
-      {interview.room?.name}
+      {formatInterviewSlot(interview.startsAt, interview.endsAt)}
+      {interview.room?.name && (
+        <>
+          <br />
+          Room: {interview.room.name}
+        </>
+      )}
     </>
   ) : (
     <>No confirmed interview</>

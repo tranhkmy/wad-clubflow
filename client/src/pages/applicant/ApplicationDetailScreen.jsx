@@ -38,7 +38,9 @@ export function ApplicationDetail({
             <section className="tf-card">
               <h2>{application.position.title}</h2>
               <p>{application.campaignName}</p>
-              <ScreeningStatus status={application.status} />
+              <p>
+                CV screening: <ScreeningStatus status={application.status} />
+              </p>
               <p>Submitted {formatDateTime(application.submittedAt)} (Asia/Saigon)</p>
             </section>
             <section className="tf-card">
@@ -72,14 +74,14 @@ export function ApplicationDetail({
             </section>
             <div className="tf-grid tf-grid-two">
               <section className="tf-card">
-                <h2>Interview</h2>
+                <h2>Confirmed interview</h2>
                 <p>
                   <InterviewLabel interview={application.interview} />
                 </p>
                 {application.interview && <p>Times are shown in Asia/Saigon (UTC+07:00).</p>}
               </section>
               <section className="tf-card">
-                <h2>Final result</h2>
+                <h2>Published result</h2>
                 <p>
                   <ResultLabel result={application.result} />
                 </p>

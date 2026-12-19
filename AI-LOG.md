@@ -1032,3 +1032,11 @@ Request: Proceed with the Applicant submission step and verify its existing cont
 Changed: `ApplicationForm.jsx` and `utils/application.js` render compact time ranges and identify Asia/Saigon in the slot legend; rebuilt `client/dist`.
 Rejected: Unnecessary changes to validation, slot IDs, submission logic, backend contracts or existing tests.
 Checks: 19/19 targeted tests passed. Real-backend browser checks passed for slot validation, separate submissions, duplicate redirect, reload, and retained CV, motivation and availability after a genuine closed-campaign refusal. Layout checks passed at 390 and 1440 px. Format, lint, API-doc sync and build passed; isolated lint excluded scratch tooling and database directories outside the repository.
+
+### 2026-12-20 — Clarify Applicant status and notifications
+
+Tool: OpenCode (openai/gpt-6.2-sol).
+Request: Proceed with the Applicant own-applications and notifications step.
+Changed: Applicant list and detail views distinguish CV screening, confirmed interviews, and published results. `ApplicationLabels.jsx` reuses the compact interview range and labels the room; the notifications screen directs applicants to the linked result. Rebuilt `client/dist`.
+Rejected: Inferring draft interview or unpublished result state in the client, and changing the backend, contracts or existing tests.
+Checks: 19/19 targeted application and integration tests passed. Real-backend browser checks passed for owner CV access, visibility before confirmation and publication, distinct published decisions, and recipient-specific notifications; 390/1440 px layout checks passed. Format, lint, API-doc sync and production build passed in the isolated copy; lint excluded only scratch tooling and scratch database paths.

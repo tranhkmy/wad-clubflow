@@ -16,6 +16,7 @@ export function ApplicantNotifications({
       <header>
         <p className="tf-eyebrow">Applicant</p>
         <h1>Notifications</h1>
+        <p className="tf-lead">Open the linked application to see its published decision.</p>
       </header>
       <DataState
         state={state}
