@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { DataState, ErrorSummary, Field } from '../../components/FeatureUi.jsx';
 import { formatInterviewSlot, wordCount } from '../../utils/application.js';
 import '../../styles/campaign.css';
+import '../../styles/owned-page-layout.css';
 
 function ApplicationFields({
   campaign,
@@ -195,23 +196,25 @@ function ApplicationFields({
             </p>
           )}
         </fieldset>
-        <p role="status" aria-live="polite">
-          {busy ? 'Submitting application…' : ''}
-        </p>
-        <button
-          className="tf-primary"
-          type="submit"
-          disabled={
-            busy ||
-            !onSubmit ||
-            !campaign.acceptingApplications ||
-            campaign.scheduleConfirmed ||
-            !slots.length ||
-            slotsState !== 'ready'
-          }
-        >
-          Submit application
-        </button>
+        <div className="tf-apply-submit">
+          <p className="tf-apply-submit-status" role="status">
+            {busy ? 'Submitting application…' : ''}
+          </p>
+          <button
+            className="tf-primary"
+            type="submit"
+            disabled={
+              busy ||
+              !onSubmit ||
+              !campaign.acceptingApplications ||
+              campaign.scheduleConfirmed ||
+              !slots.length ||
+              slotsState !== 'ready'
+            }
+          >
+            Submit application
+          </button>
+        </div>
       </form>
     </div>
   );
@@ -238,7 +241,7 @@ export function ApplicationForm({
 }) {
   const ownState = existingApplications == null ? 'loading' : applicationsState;
   return (
-    <section className="thuy-feature tf-stack">
+    <section className="thuy-feature tf-stack tf-apply-page">
       <header>
         <p className="tf-eyebrow">Application</p>
         <h1>Apply{position?.title ? ` for ${position.title}` : ' for a position'}</h1>

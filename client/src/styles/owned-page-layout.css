@@ -1,0 +1,44 @@
+.tf-campaign-editor .tf-campaign-row-action {
+  justify-self: start;
+}
+
+.tf-campaign-editor .tf-campaign-preview {
+  margin: 0;
+}
+
+.tf-apply-page form {
+  max-inline-size: 52rem;
+}
+
+.tf-apply-page .tf-apply-submit-status {
+  margin: 0;
+}
+
+.tf-apply-page .tf-apply-submit-status:not(:empty) {
+  margin-block-end: 0.5rem;
+}
+
+.tf-apply-page .tf-apply-submit button {
+  inline-size: 100%;
+}
+
+.tf-application-detail .tf-detail-content {
+  display: grid;
+  gap: 1rem;
+  min-inline-size: 0;
+}
+
+.tf-notifications-page .tf-notification-list {
+  max-inline-size: 52rem;
+  margin-block-start: 1rem;
+}
+
+.tf-notifications-page .tf-notification-item {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+}
+
+.tf-notifications-page .tf-notification-item p {
+  margin: 0;
+}

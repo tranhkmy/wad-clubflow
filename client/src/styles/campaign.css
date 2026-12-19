@@ -123,6 +123,13 @@
 .thuy-feature input[type='file'] {
   overflow-wrap: anywhere;
 }
+.thuy-feature .tf-application-filters {
+  --tf-filter-control-min: 3rem;
+}
+.thuy-feature .tf-application-filters :is(input[type='search'], select) {
+  min-block-size: max(var(--tf-filter-control-min), calc(1.5em + 1.25rem + 2px));
+  line-height: 1.5;
+}
 .thuy-feature textarea {
   min-height: 7rem;
   resize: vertical;

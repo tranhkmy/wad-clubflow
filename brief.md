@@ -726,3 +726,23 @@ proceed with step 4
 ```
 
 Scope: Clarify Applicant status and notification views and verify ownership and publication behavior on the real API.
+
+## 2026-12-20 — Align My Applications filters and result summary
+
+Tool: OpenCode (openai/gpt-6.2-sol). Actual user request:
+
+```text
+proceed with step 5.1
+```
+
+Scope: Align filter sizes and show the matching count only for a nonblank search on My Applications.
+
+## 2026-12-20 — Improve Campaign and Applicant page layout
+
+Tool: OpenCode (openai/gpt-6.2-sol). Actual user request:
+
+```text
+proceed with the plan
+```
+
+Scope: Implement Steps 5.2–5.5 without restyling the shared template; keep teammate-owned steps for coordination.

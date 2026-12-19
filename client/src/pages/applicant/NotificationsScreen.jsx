@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { DataState, formatDateTime } from '../../components/FeatureUi.jsx';
 import '../../styles/campaign.css';
+import '../../styles/owned-page-layout.css';
 
 const ownHref = (id) => `/applications/${encodeURIComponent(id)}`;
 export function ApplicantNotifications({
@@ -12,7 +13,7 @@ export function ApplicantNotifications({
   applicationHref = ownHref,
 }) {
   return (
-    <section className="thuy-feature tf-stack">
+    <section className="thuy-feature tf-stack tf-notifications-page">
       <header>
         <p className="tf-eyebrow">Applicant</p>
         <h1>Notifications</h1>
@@ -25,9 +26,9 @@ export function ApplicantNotifications({
         empty={!notifications.length}
         emptyMessage="You have no notifications."
       >
-        <ul className="tf-notifications tf-stack">
+        <ul className="tf-notifications tf-stack tf-notification-list">
           {notifications.map((n) => (
-            <li key={n.id} className="tf-card">
+            <li key={n.id} className="tf-card tf-notification-item">
               <p>{n.message}</p>
               <p className="tf-hint">{formatDateTime(n.createdAt)} (Asia/Saigon)</p>
               <Link className="tf-link-button" to={applicationHref(n.applicationId)}>

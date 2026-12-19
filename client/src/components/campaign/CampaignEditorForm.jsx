@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { ErrorSummary, Field } from '../FeatureUi.jsx';
 import { newDepartment, newPosition } from '../../utils/campaign.js';
 import '../../styles/campaign.css';
+import '../../styles/owned-page-layout.css';
 import { CampaignContent } from './CampaignContent.jsx';
 export function CampaignEditorForm({
   campaign,
@@ -41,7 +42,7 @@ export function CampaignEditorForm({
     canEditPublished: canEditPublished,
   });
   return (
-    <div className="tf-stack">
+    <div className="tf-stack tf-campaign-editor">
       {readOnly && (
         <p className="tf-alert">
           {campaign?.scheduleConfirmed || saved?.scheduleConfirmed
@@ -136,6 +137,42 @@ export function CampaignEditorForm({
             )}
           </Field>
         </fieldset>
+        <div className="tf-actions" role="group" aria-label="Campaign actions">
+          <button
+            type="submit"
+            name="intent"
+            value="save"
+            disabled={busy || readOnly || !onSave || !hostClub}
+          >
+            Save as Draft
+          </button>
+          <button
+            type="button"
+            disabled={busy || (readOnly ? !saved : !hostClub)}
+            onClick={openPreview}
+          >
+            Preview Campaign
+          </button>
+          <button
+            type="submit"
+            name="intent"
+            value="publish"
+            className="tf-primary"
+            disabled={busy || readOnly || !onSave || !onPublish || !hostClub}
+          >
+            Publish Campaign
+          </button>
+        </div>
+        {preview && (
+          <section className="tf-stack tf-campaign-preview" aria-label="Campaign preview">
+            <h2>Preview: {preview.name || 'Campaign'}</h2>
+            {!readOnly && <p>Preview only. Campaign edits are not saved.</p>}
+            <CampaignContent campaign={preview} />
+            <button className="tf-campaign-row-action" type="button" onClick={closePreview}>
+              Close preview
+            </button>
+          </section>
+        )}
         <section className="tf-stack" aria-label="Department editor">
           <h2>Departments and positions</h2>
           {errors.departments && (
@@ -162,6 +199,7 @@ export function CampaignEditorForm({
                 )}
               </Field>
               <button
+                className="tf-campaign-row-action"
                 type="button"
                 aria-label={`Remove department ${di + 1}`}
                 onClick={() =>
@@ -244,6 +282,7 @@ export function CampaignEditorForm({
                     )}
                   </Field>
                   <button
+                    className="tf-campaign-row-action"
                     type="button"
                     aria-label={`Remove position ${pi + 1} from department ${di + 1}`}
                     onClick={() =>
@@ -258,6 +297,7 @@ export function CampaignEditorForm({
                 </fieldset>
               ))}
               <button
+                className="tf-campaign-row-action"
                 type="button"
                 onClick={() =>
                   department(di, (item) => ({
@@ -271,6 +311,7 @@ export function CampaignEditorForm({
             </fieldset>
           ))}
           <button
+            className="tf-campaign-row-action"
             type="button"
             disabled={busy || readOnly}
             onClick={() =>
@@ -280,32 +321,6 @@ export function CampaignEditorForm({
             Add department
           </button>
         </section>
-        <div className="tf-actions">
-          <button
-            type="submit"
-            name="intent"
-            value="save"
-            disabled={busy || readOnly || !onSave || !hostClub}
-          >
-            Save as Draft
-          </button>
-          <button
-            type="button"
-            disabled={busy || (readOnly ? !saved : !hostClub)}
-            onClick={openPreview}
-          >
-            Preview Campaign
-          </button>
-          <button
-            type="submit"
-            name="intent"
-            value="publish"
-            className="tf-primary"
-            disabled={busy || readOnly || !onSave || !onPublish || !hostClub}
-          >
-            Publish Campaign
-          </button>
-        </div>
       </form>
       {saved?.status === 'published' && (
         <nav className="tf-actions" aria-label="Campaign next steps">
@@ -319,16 +334,6 @@ export function CampaignEditorForm({
             View public recruitment
           </Link>
         </nav>
-      )}
-      {preview && (
-        <section className="tf-stack" aria-label="Campaign preview">
-          <h2>Preview: {preview.name || 'Campaign'}</h2>
-          {!readOnly && <p>Preview only. Campaign edits are not saved.</p>}
-          <CampaignContent campaign={preview} />
-          <button type="button" onClick={closePreview}>
-            Close preview
-          </button>
-        </section>
       )}
     </div>
   );

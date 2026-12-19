@@ -24,6 +24,7 @@ export function MyApplications({
     currentPage,
     visible,
   } = useMyApplicationsList({ applications: applications });
+  const hasSearch = search.trim().length > 0;
   return (
     <section className="thuy-feature tf-stack">
       <header>
@@ -45,9 +46,10 @@ export function MyApplications({
         emptyMessage="You have no applications yet."
       >
         <p>
-          {applications.length} application{applications.length === 1 ? '' : 's'}
+          {applications.length} application{applications.length === 1 ? '' : 's'} · Times in
+          Asia/Saigon
         </p>
-        <div className="tf-grid tf-grid-two">
+        <div className="tf-grid tf-grid-two tf-application-filters">
           <Field prefix={prefix} name="search" label="Search your applications">
             {(props) => (
               <input
@@ -79,6 +81,13 @@ export function MyApplications({
             )}
           </Field>
         </div>
+        <div role="status">
+          {hasSearch && (
+            <p>
+              {filtered.length} matching application{filtered.length === 1 ? '' : 's'}
+            </p>
+          )}
+        </div>
         {!filtered.length ? (
           <p className="tf-alert" role="status">
             No applications match your search and filter.
@@ -91,10 +100,7 @@ export function MyApplications({
             aria-label="Your applications table"
           >
             <table>
-              <caption>
-                {filtered.length} matching application{filtered.length === 1 ? '' : 's'}; times in
-                Asia/Saigon
-              </caption>
+              <caption>Application status by position</caption>
               <thead>
                 <tr>
                   <th scope="col">Application</th>

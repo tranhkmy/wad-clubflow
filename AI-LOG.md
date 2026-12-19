@@ -1040,3 +1040,19 @@ Request: Proceed with the Applicant own-applications and notifications step.
 Changed: Applicant list and detail views distinguish CV screening, confirmed interviews, and published results. `ApplicationLabels.jsx` reuses the compact interview range and labels the room; the notifications screen directs applicants to the linked result. Rebuilt `client/dist`.
 Rejected: Inferring draft interview or unpublished result state in the client, and changing the backend, contracts or existing tests.
 Checks: 19/19 targeted application and integration tests passed. Real-backend browser checks passed for owner CV access, visibility before confirmation and publication, distinct published decisions, and recipient-specific notifications; 390/1440 px layout checks passed. Format, lint, API-doc sync and production build passed in the isolated copy; lint excluded only scratch tooling and scratch database paths.
+
+### 2026-12-20 — Align My Applications filters and result summary
+
+Tool: OpenCode (openai/gpt-6.2-sol).
+Request: Implement the approved My Applications filter sizing and matching-count changes.
+Changed: Scoped the scalable control height in `campaign.css`, moved the timezone to the total, and gated the live matching count on a nonblank search in `MyApplicationsScreen.jsx`. Rebuilt `client/dist`.
+Rejected: No filter-hook or form rewrite; checks did not reproduce a filtering or submission defect. No table layout, contract or existing test change.
+Checks: Browser measured equal 48/60 px control heights at 390/768/1440 px with 16/20 px root fonts; keyboard, count states and the real-backend workflow passed. Controlled responses verified pagination reset and error-to-empty retry. Format, lint, API-doc sync and build passed; isolated lint excluded temporary harness files and scratch database paths.
+
+### 2026-12-20 — Improve Campaign and Applicant page layout
+
+Tool: OpenCode (openai/gpt-6.2-sol).
+Request: Proceed with the UI consistency plan while preserving the original template.
+Changed: Grouped Campaign actions and preview before the department editor; arranged Apply status and Submit, Application Details cards, and Notifications with page-scoped layout rules in `owned-page-layout.css`. Rebuilt `client/dist`.
+Rejected: Shared-template restyling and uncoordinated edits to the Executive screens assigned to teammates.
+Checks: Measured affected layouts at 390/768/1440 px. Real-backend browser regression, format, lint, API-doc sync and build passed. Isolated lint excluded local scratch harness and database paths. No backend suite rerun for the layout-only changes.
