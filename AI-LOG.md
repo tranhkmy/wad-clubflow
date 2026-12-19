@@ -1016,3 +1016,11 @@ Request: Commit/push accumulated work on feat-overall-frontend-and-project-struc
 Changed: Reviewed the dirty workspace, target branch/remote, pending runtime/config changes, original-path preservation and publishable-file sizes. Prepared branch publication with message feat: overall frontend and project structure, preserving prior dossier/source organization and frontend work together with its evidence. Added this dated authorization record without rewriting earlier local-only history.
 Rejected: Private .env files, uploads, temporary/runtime files, internal recovery snapshots, invented authors or approval, force push, main merge, PR, final tag or submission.
 Checks: Secret-pattern scan of 670 publishable text files found no private path or secret token; its sole credential-URL match is the already tracked, disposable localhost CI database account in gates.yml. The latest unchanged runtime source passed format/lint/build/docs drift, original backend 84/84 and original default contract 118/118 on Node 22.23.5; no new rerun or remote CI pass is claimed here. Original server/test, docs/api and mock diffs remain empty. Commit/push output will identify the actual published source; no final-tag replay is claimed.
+
+### 2026-12-19 — My's final ClubFlow implementation
+
+- Tool — Codex.
+- Request — Complete My's frontend and backend responsibilities from the team brief. Use existing accounts, the shared template and the original API contract. Publish on a separate branch.
+- Changed — Added demo account selectors on sign-in. Grouped Results under Application Review and Interview Setup under Interview Scheduling. Refined Overview links and the schedule editor. Added discard back to the last saved draft and included conflict messages in the CSV. Corrected the server's unassigned reason when an Executive clears a placement, while retaining the generation diagnostics.
+- Rejected — A duplicate signup or auth flow and a new scheduling API.
+- Checks — The HTTP regression reproduced the incorrect unassigned reason before the fix. PostgreSQL 17.12 then passed all 86 backend tests. Chromium completed the end-to-end workflow with 32 checks, including mobile layout at 390 px, conflict validation, discard, persisted save, confirmation and role visibility. Formatter, lint, API docs and production build passed.

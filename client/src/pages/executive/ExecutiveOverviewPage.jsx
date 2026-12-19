@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { useExecutiveOverview } from './useExecutiveOverview.js';
 import { DataState, formatDateTime } from '../../components/FeatureUi.jsx';
@@ -106,7 +106,11 @@ export function ExecutiveOverviewPage() {
                         Draft assignments become visible to applicants and interviewers after
                         confirmation.
                       </p>
-                      <Link to="/exec/campaigns/current/interview-setup">Interview setup</Link>
+                      {campaign.scheduleConfirmed ? (
+                        <Link to="/exec/campaigns/current/results">Review interview results</Link>
+                      ) : (
+                        <Link to="/exec/campaigns/current/interview-setup">Interview setup</Link>
+                      )}
                     </>
                   )}
                 </DataState>

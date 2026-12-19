@@ -1,10 +1,11 @@
 import { useSignIn } from './useSignIn.js';
 import React from 'react';
 
-import { Navigate } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { homes } from '../../context/AuthContext.jsx';
 import { Input, Button } from '../../components/public/Ui.jsx';
 import { allowedDestination } from '../../app/routes.js';
+import { demoAccounts } from '../../utils/demoAccounts.js';
 
 export function SignIn() {
   const {
@@ -28,7 +29,22 @@ export function SignIn() {
   return (
     <section className="cf-sign-in">
       <h1>Welcome back.</h1>
-      <p>Sign in to find your flow.</p>
+      <p>Sign in with an account provided by your club.</p>
+      <nav className="cf-sign-in-accounts" aria-label="Demo accounts">
+        {demoAccounts.map(({ key, label }) => {
+          const query = new URLSearchParams(next ? { next } : {});
+          query.set('account', key);
+          return (
+            <Link
+              key={key}
+              to={`/login?${query}`}
+              aria-current={account?.key === key ? 'page' : undefined}
+            >
+              {label}
+            </Link>
+          );
+        })}
+      </nav>
       {next?.startsWith('/apply/') && (
         <p className="cf-notice">
           Sign in with your Applicant account to continue to your selected position.

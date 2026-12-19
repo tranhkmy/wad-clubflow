@@ -3,7 +3,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ScheduleConfirmation } from '../../components/schedule/ScheduleConfirmation.jsx';
 
-import { fields, time, empty, exportCsv } from '../../utils/scheduling.js';
+import { fields, time, empty, exportCsv, assignmentIssue } from '../../utils/scheduling.js';
 export function SchedulePage() {
   const {
     confirmationOpen,
@@ -16,6 +16,7 @@ export function SchedulePage() {
     setActionError,
     busy,
     dirty,
+    discardChanges,
     edit,
     setEdit,
     mutate,
@@ -30,16 +31,13 @@ export function SchedulePage() {
   } = useSchedule();
   return (
     <section className="schedule">
-      <h1>Interview schedule</h1>
-      <p>
-        Generate a draft for shortlisted applications, resolve conflicts, then confirm the checked
-        schedule.
-      </p>
-      <p>
-        <Link to="/exec/campaigns/current/interview-setup">
-          Edit interview date, duration, interviewer availability and rooms
-        </Link>
-      </p>
+      <header className="cf-overview-heading">
+        <div>
+          <h1>Interview scheduling</h1>
+          <p>Generate a draft, check assignments, and confirm the schedule.</p>
+        </div>
+        <Link to="/exec/campaigns/current/interview-setup">Interview setup</Link>
+      </header>
       {loadError ? (
         <>
           <p role="alert">{loadError}</p>
@@ -65,9 +63,14 @@ export function SchedulePage() {
             {busy ? ' · Working…' : ''}
           </p>
           {!readOnly && !dirty && !edit && setup.slots.length > 0 && (
-            <button disabled={busy} onClick={() => mutate('generate')}>
-              Generate Draft
-            </button>
+            <div>
+              <p className="tf-hint">
+                Generating a draft closes applications and replaces any saved draft.
+              </p>
+              <button disabled={busy} onClick={() => mutate('generate')}>
+                Generate Draft
+              </button>
+            </div>
           )}
           <p>
             {rows.filter((row) => ['proposed', 'confirmed'].includes(row.status)).length} assigned ·{' '}
@@ -113,19 +116,8 @@ export function SchedulePage() {
                       <td>{row.room?.name ?? '—'}</td>
                       <td>
                         {readOnly ? 'Confirmed' : row.status}
-                        {(row.reason ||
-                          schedule.conflicts
-                            .filter((item) => item.applicationIds.includes(row.applicationId))
-                            .map((item) => item.message)
-                            .join(' ')) && (
-                          <>
-                            <br />
-                            {row.reason ||
-                              schedule.conflicts
-                                .filter((item) => item.applicationIds.includes(row.applicationId))
-                                .map((item) => item.message)
-                                .join(' ')}
-                          </>
+                        {assignmentIssue(schedule, row) && (
+                          <p className="tf-hint">{assignmentIssue(schedule, row)}</p>
                         )}
                       </td>
                       {!readOnly && (
@@ -162,6 +154,7 @@ export function SchedulePage() {
           )}
           {edit && (
             <form
+              className="cf-schedule-editor"
               onSubmit={(event) => {
                 event.preventDefault();
                 const assignments = inputs();
@@ -237,11 +230,20 @@ export function SchedulePage() {
           )}
           <div className="schedule-actions">
             {dirty && !edit && (
-              <button disabled={busy} onClick={() => mutate('save', { assignments: inputs() })}>
-                Save Changes
+              <>
+                <button disabled={busy} onClick={() => mutate('save', { assignments: inputs() })}>
+                  Save Changes
+                </button>
+                <button disabled={busy} onClick={discardChanges}>
+                  Discard Changes
+                </button>
+              </>
+            )}
+            {rows.length > 0 && (
+              <button disabled={busy} onClick={() => exportCsv(schedule)}>
+                Export CSV
               </button>
             )}
-            {rows.length > 0 && <button onClick={() => exportCsv(schedule)}>Export CSV</button>}
           </div>
           {!readOnly && (
             <>

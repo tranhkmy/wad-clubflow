@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { useInterviewerOverview } from './useInterviewerOverview.js';
 import { DataState, formatDateTime } from '../../components/FeatureUi.jsx';
@@ -56,14 +56,18 @@ export function InterviewerOverviewPage() {
                         <div>
                           <h3>{interview.applicant.fullName}</h3>
                           <p>
-                            {interview.position.title} · {interview.room?.name}
+                            {interview.position.title}
+                            {interview.room?.name ? ` · ${interview.room.name}` : ''}
                           </p>
                           <p>
                             {formatDateTime(interview.startsAt)} —{' '}
                             {formatDateTime(interview.endsAt)} (Asia/Saigon)
                           </p>
                         </div>
-                        <Link to={'/interviews/' + encodeURIComponent(interview.id)}>
+                        <Link
+                          to={'/interviews/' + encodeURIComponent(interview.id)}
+                          aria-label={`Open ${interview.id} for ${interview.applicant.fullName}`}
+                        >
                           Open {interview.id} ↗
                         </Link>
                       </li>
