@@ -1,17 +1,15 @@
 import { useSignIn } from './useSignIn.js';
 import React from 'react';
 
-import { Link, Navigate } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 import { homes } from '../../context/AuthContext.jsx';
 import { Input, Button } from '../../components/public/Ui.jsx';
 import { allowedDestination } from '../../app/routes.js';
-import { demoAccounts } from '../../utils/demoAccounts.js';
 
 export function SignIn() {
   const {
     session,
     sessionMessage,
-    account,
     next,
     values,
     setValues,
@@ -27,33 +25,12 @@ export function SignIn() {
     return <Navigate replace to={allowedDestination(next, role) ?? homes[role]} />;
   }
   return (
-    <section className="cf-sign-in">
+    <section className="cf-sign-in cf-daisy cfui-card">
       <h1>Welcome back.</h1>
       <p>Sign in with an account provided by your club.</p>
-      <nav className="cf-sign-in-accounts" aria-label="Demo accounts">
-        {demoAccounts.map(({ key, label }) => {
-          const query = new URLSearchParams(next ? { next } : {});
-          query.set('account', key);
-          return (
-            <Link
-              key={key}
-              to={`/login?${query}`}
-              aria-current={account?.key === key ? 'page' : undefined}
-            >
-              {label}
-            </Link>
-          );
-        })}
-      </nav>
       {next?.startsWith('/apply/') && (
-        <p className="cf-notice">
+        <p className="cf-notice cfui-alert">
           Sign in with your Applicant account to continue to your selected position.
-        </p>
-      )}
-      {account && (
-        <p className="cf-notice">
-          Sign in with the provided {account.label} account. Selecting a role does not grant access;
-          your account is verified when you sign in.
         </p>
       )}
       {sessionMessage && <p role="alert">{sessionMessage}</p>}
@@ -61,6 +38,7 @@ export function SignIn() {
         {['email', 'password'].map((name) => (
           <Input
             key={name}
+            className="cfui-input"
             id={name}
             name={name}
             label={name === 'email' ? 'Email' : 'Password'}
@@ -82,7 +60,7 @@ export function SignIn() {
             {message}
           </p>
         )}
-        <Button type="submit" disabled={pending}>
+        <Button className="cfui-btn" type="submit" disabled={pending}>
           {pending ? 'Signing in…' : 'Sign in'}
         </Button>
       </form>

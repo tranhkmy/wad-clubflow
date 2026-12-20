@@ -158,3 +158,154 @@
     gap: 8px;
   }
 }
+
+.cf-overview-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  margin: 0;
+}
+.cf-overview-details dt {
+  color: #63605d;
+  font-size: 0.875rem;
+}
+.cf-overview-details dd {
+  margin: 4px 0 0;
+  font-weight: 650;
+}
+.cf-overview-details small {
+  display: block;
+}
+.cf-capitalize {
+  text-transform: capitalize;
+}
+.schedule .cf-schedule-setup {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid #d8d1ca;
+  border-radius: 8px;
+  background: #fff;
+  font-weight: 650;
+  text-decoration: none;
+}
+.schedule .cf-schedule-setup:hover {
+  background: #f9f4f2;
+  border-color: #2d2c2b;
+}
+.schedule .cf-schedule-details {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-block: 20px;
+  padding: 16px 20px;
+  border: 1px solid #d8d1ca;
+  border-radius: 12px;
+  background: #f9f4f2;
+}
+.schedule .cf-schedule-totals {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 12px;
+  padding: 0;
+}
+.schedule .cf-schedule-totals li {
+  padding: 4px 10px;
+  border: 1px solid #d8d1ca;
+  border-radius: 6px;
+  font-size: 0.875rem;
+}
+.schedule .cf-schedule-empty {
+  margin-block: 20px;
+  padding: 18px 20px;
+  border: 1px dashed #d8d1ca;
+  border-radius: 12px;
+}
+.schedule .cf-schedule-empty h2 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+.schedule .cf-schedule-empty p {
+  margin: 0;
+  color: #63605d;
+}
+@media (max-width: 47.999rem) {
+  .schedule .cf-schedule-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cf-exec-progress {
+  min-width: 0;
+  padding-inline: clamp(16px, 3vw, 28px);
+  border: 1px solid #d8d1ca;
+  border-radius: 16px;
+  background: white;
+}
+.cf-exec-progress > h2 {
+  margin: 0;
+  padding-block: 18px;
+  font-size: 1.25rem;
+}
+.cf-exec-progress-row {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) minmax(0, 4fr) minmax(8rem, 1fr);
+  align-items: start;
+  gap: 18px;
+  padding-block: 18px;
+  border-top: 1px solid #d8d1ca;
+}
+.cf-exec-progress-row h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.cf-exec-progress-data {
+  min-width: 0;
+}
+.cf-exec-progress .cf-overview-stats {
+  gap: 12px;
+}
+.cf-exec-progress .cf-overview-stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+}
+.cf-exec-progress .cf-overview-stat dt,
+.cf-exec-progress-note {
+  font-size: 0.8125rem;
+  color: #63605d;
+  overflow-wrap: anywhere;
+}
+.cf-exec-progress .cf-overview-stat dd {
+  margin: 0;
+  font-size: 1.375rem;
+  font-variant-numeric: tabular-nums;
+}
+.cf-exec-progress-note {
+  margin: 10px 0 0;
+}
+.cf-exec-progress-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  font-size: 0.875rem;
+  text-align: right;
+}
+@media (max-width: 55rem) {
+  .cf-exec-progress-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .cf-exec-progress-links {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    text-align: left;
+  }
+}
