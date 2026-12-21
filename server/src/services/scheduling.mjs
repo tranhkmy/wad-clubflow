@@ -78,7 +78,7 @@ export function createScheduleModel({
         ? null
         : input?.reason ||
           (options(app).length
-            ? 'No compatible slot, interviewer and room combination is free.'
+            ? 'Assign an available slot, interviewer and room.'
             : 'No qualified interviewer and selected room share an available applicant slot.'),
     };
   }
@@ -111,11 +111,16 @@ export function createScheduleModel({
     const rows = [];
     const next = new Map();
     for (const app of shortlisted()) {
-      const input =
-        options(app).find((candidate) => {
-          const row = assignment(app, candidate);
-          return rows.every((other) => conflictsBetween(other, row).length === 0);
-        }) ?? emptyInput(app.id);
+      const candidates = options(app);
+      const input = candidates.find((candidate) => {
+        const row = assignment(app, candidate);
+        return rows.every((other) => conflictsBetween(other, row).length === 0);
+      }) ?? {
+        ...emptyInput(app.id),
+        ...(candidates.length
+          ? { reason: 'No compatible slot, interviewer and room combination is free.' }
+          : {}),
+      };
       next.set(app.id, input);
       rows.push(assignment(app, input));
     }

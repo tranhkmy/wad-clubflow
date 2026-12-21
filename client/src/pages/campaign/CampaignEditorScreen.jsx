@@ -15,7 +15,7 @@ export function CampaignEditor({
   canEditPublished,
 }) {
   return (
-    <section className="thuy-feature tf-stack">
+    <section className="thuy-feature tf-stack cf-daisy">
       <header>
         <p className="tf-eyebrow">Campaign management</p>
         <h1>{campaign ? 'Edit recruitment campaign' : 'Create recruitment campaign'}</h1>

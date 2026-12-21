@@ -1,4 +1,4 @@
-﻿import React, { useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { homes, useAuth } from '../../context/AuthContext.jsx';
 import { ProfileMenu } from '../ProfileMenu.jsx';
@@ -7,9 +7,9 @@ import '../../styles/workspace.css';
 import '../../styles/workspace-layout.css';
 
 const workflow = [
-  ['/exec/campaigns/current', 'Campaign'],
-  ['/exec/campaigns/current/applications', 'Application Review'],
-  ['/exec/campaigns/current/schedule', 'Interview Scheduling'],
+  { links: [roleRoutes.executive[1]] },
+  { links: [roleRoutes.executive[3], roleRoutes.executive[5]], label: 'Application Review' },
+  { links: [roleRoutes.executive[4], roleRoutes.executive[2]], label: 'Interview Scheduling' },
 ];
 export function WorkspaceLayout() {
   const { session } = useAuth();
@@ -22,8 +22,9 @@ export function WorkspaceLayout() {
     document.getElementById('main')?.focus({ preventScroll: true });
   }, [pathname]);
   const executive = session?.user.role === 'executive';
+  const currentGroup = workflow.find(({ links }) => links.some(([path]) => path === pathname));
   const secondary = executive
-    ? [roleRoutes.executive[0], roleRoutes.executive[2], roleRoutes.executive[5]]
+    ? [roleRoutes.executive[0], ...(currentGroup?.links.length > 1 ? currentGroup.links : [])]
     : (roleRoutes[session?.user.role] || []).filter(([path]) => !path.includes(':'));
   return (
     <div className="cf-workspace">
@@ -46,12 +47,25 @@ export function WorkspaceLayout() {
       </header>
       {executive && (
         <nav className="cf-workflow" aria-label="Recruitment workflow">
-          {workflow.map(([to, label], index) => (
-            <NavLink key={to} to={to} end>
-              <span aria-hidden="true">0{index + 1}</span>
-              {label}
-            </NavLink>
-          ))}
+          {workflow.map(({ links, label }, index) => {
+            const [[to, defaultLabel]] = links;
+            return (
+              <Link
+                key={to}
+                to={to}
+                aria-current={
+                  currentGroup?.links === links
+                    ? pathname === to
+                      ? 'page'
+                      : 'location'
+                    : undefined
+                }
+              >
+                <span aria-hidden="true">0{index + 1}</span>
+                {label ?? defaultLabel}
+              </Link>
+            );
+          })}
         </nav>
       )}
       {session && (

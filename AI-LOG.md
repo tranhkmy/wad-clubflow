@@ -1056,3 +1056,26 @@ Request: Proceed with the UI consistency plan while preserving the original temp
 Changed: Grouped Campaign actions and preview before the department editor; arranged Apply status and Submit, Application Details cards, and Notifications with page-scoped layout rules in `owned-page-layout.css`. Rebuilt `client/dist`.
 Rejected: Shared-template restyling and uncoordinated edits to the Executive screens assigned to teammates.
 Checks: Measured affected layouts at 390/768/1440 px. Real-backend browser regression, format, lint, API-doc sync and build passed. Isolated lint excluded local scratch harness and database paths. No backend suite rerun for the layout-only changes.
+
+### 2026-12-20 — Replay the PA6 candidate
+
+Tool: OpenCode (openai/gpt-6.2-sol).
+Request: Proceed with candidate integration verification and function-level walkthrough preparation.
+Changed: Added `checks/pa6/tien-step6-review.md` and linked it from the evidence index. Recorded the candidate, verified scope and remaining rehearsal tasks.
+Rejected: Counting the automated replay as a human rehearsal or attributing the pre-existing Preview failure to the assistant.
+Checks: On isolated `4e809e7`, format, lint, build, API-doc sync, 84/84 backend tests, 118/118 default contract examples, and both browser passes succeeded. The fresh-flow segment used A04/A05 and ran in 8.63 seconds with mixed UI/API actions.
+### 2026-12-19 — My's final ClubFlow implementation
+
+- Tool — Codex.
+- Request — Complete My's frontend and backend responsibilities from the team brief. Use existing accounts, the shared template and the original API contract. Publish on a separate branch.
+- Changed — Added demo account selectors on sign-in. Grouped Results under Application Review and Interview Setup under Interview Scheduling. Refined Overview links and the schedule editor. Added discard back to the last saved draft and included conflict messages in the CSV. Corrected the server's unassigned reason when an Executive clears a placement, while retaining the generation diagnostics.
+- Rejected — A duplicate signup or auth flow and a new scheduling API.
+- Checks — The HTTP regression reproduced the incorrect unassigned reason before the fix. PostgreSQL 17.12 then passed all 86 backend tests. Chromium completed the end-to-end workflow with 33 checks, including mobile layout at 390 px, conflict validation, discard, persisted save, confirmation and role visibility. Formatter, lint, API docs and production build passed.
+
+### 2026-12-21 — Integrate My’s daisyUI branch
+
+Tool: OpenCode (openai/gpt-6.2-sol).
+Request: Integrate My’s branch, keep Preview read-only, extend the existing daisyUI setup to the Applicant screens, and run formal checks.
+Changed: Resolved the local merge with `e00dada`, retained `openPreview` and `closePreview` alongside collapsible departments, adopted prefixed components on the four Applicant screens, and rebuilt `client/dist`. Added the integration verification report.
+Rejected: Restoring Preview’s implicit save or replacing native Applicant selection and upload controls.
+Checks: 86/86 backend tests, 118/118 default contract examples, formatting, lint, API-doc sync, build, and both browser replays passed on isolated staged tree `a6cd0ef`. An initial UI-driven run encountered a harness navigation race; the corrected replay passed. No merge commit or push was made.

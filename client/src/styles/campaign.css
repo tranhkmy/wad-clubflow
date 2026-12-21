@@ -255,3 +255,29 @@
     padding: 1.5rem;
   }
 }
+
+.thuy-feature .cf-campaign-department {
+  min-width: 0;
+  border: 1px solid #d8d1ca;
+  border-radius: 12px;
+  background: white;
+}
+.thuy-feature .cf-campaign-department > summary {
+  cursor: pointer;
+  padding: 12px 16px;
+}
+.thuy-feature .cf-campaign-department > summary span {
+  margin-inline-start: 12px;
+  color: #63605d;
+  font-size: 0.875rem;
+}
+.thuy-feature .cf-campaign-department-fields {
+  margin: 0 12px 12px;
+  gap: 12px;
+}
+.thuy-feature .cf-campaign-position {
+  gap: 12px;
+}
+.cf-workspace .cf-campaign-position textarea {
+  min-height: 4rem;
+}

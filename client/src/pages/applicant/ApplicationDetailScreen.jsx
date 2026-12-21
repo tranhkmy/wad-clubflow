@@ -19,7 +19,7 @@ export function ApplicationDetail({
     onOpenCv: onOpenCv,
   });
   return (
-    <section className="thuy-feature tf-stack tf-application-detail">
+    <section className="thuy-feature tf-stack tf-application-detail cf-daisy">
       <header>
         <p className="tf-eyebrow">My application</p>
         <h1>{application ? `Application ${application.id}` : 'Application details'}</h1>
@@ -36,7 +36,7 @@ export function ApplicationDetail({
       >
         {application && (
           <div className="tf-detail-content">
-            <section className="tf-card">
+            <section className="tf-card cfui-card">
               <h2>{application.position.title}</h2>
               <p>{application.campaignName}</p>
               <p>
@@ -45,14 +45,14 @@ export function ApplicationDetail({
               <p>Submitted {formatDateTime(application.submittedAt)} (Asia/Saigon)</p>
             </section>
             <div className="tf-grid tf-grid-two">
-              <section className="tf-card">
+              <section className="tf-card cfui-card">
                 <h2>Confirmed interview</h2>
                 <p>
                   <InterviewLabel interview={application.interview} />
                 </p>
                 {application.interview && <p>Times are shown in Asia/Saigon (UTC+07:00).</p>}
               </section>
-              <section className="tf-card">
+              <section className="tf-card cfui-card">
                 <h2>Published result</h2>
                 <p>
                   <ResultLabel result={application.result} />
@@ -62,7 +62,7 @@ export function ApplicationDetail({
                 )}
               </section>
             </div>
-            <section className="tf-card">
+            <section className="tf-card cfui-card">
               <h2>Student information</h2>
               <dl>
                 <dt>Full name</dt>
@@ -73,13 +73,13 @@ export function ApplicationDetail({
                 <dd>{application.applicant.email}</dd>
               </dl>
             </section>
-            <section className="tf-card">
+            <section className="tf-card cfui-card">
               <h2>CV and motivation</h2>
               <p>
                 {application.cv.fileName} ({Math.ceil(application.cv.sizeBytes / 1024)} KB)
               </p>
               {onOpenCv && (
-                <button type="button" disabled={cvBusy} onClick={openCv}>
+                <button className="cfui-btn" type="button" disabled={cvBusy} onClick={openCv}>
                   {cvBusy ? 'Opening CV…' : 'Open CV'}
                 </button>
               )}

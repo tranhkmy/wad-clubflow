@@ -17,6 +17,9 @@
     "react-router-dom": "7.18.7"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "daisyui": "5.8.3",
+    "tailwindcss": "4.3.5",
     "vite": "8.4.0"
   }
 }

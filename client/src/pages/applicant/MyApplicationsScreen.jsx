@@ -26,7 +26,7 @@ export function MyApplications({
   } = useMyApplicationsList({ applications: applications });
   const hasSearch = search.trim().length > 0;
   return (
-    <section className="thuy-feature tf-stack">
+    <section className="thuy-feature tf-stack cf-daisy">
       <header>
         <p className="tf-eyebrow">Applicant</p>
         <h1>My applications</h1>
@@ -55,6 +55,7 @@ export function MyApplications({
               <input
                 {...props}
                 type="search"
+                className="cfui-input"
                 value={search}
                 onChange={(e) => {
                   setSearch(e.target.value);
@@ -89,7 +90,7 @@ export function MyApplications({
           )}
         </div>
         {!filtered.length ? (
-          <p className="tf-alert" role="status">
+          <p className="tf-alert cfui-alert" role="status">
             No applications match your search and filter.
           </p>
         ) : (
@@ -99,7 +100,7 @@ export function MyApplications({
             role="region"
             aria-label="Your applications table"
           >
-            <table>
+            <table className="cfui-table">
               <caption>Application status by position</caption>
               <thead>
                 <tr>
@@ -114,7 +115,7 @@ export function MyApplications({
                 {visible.map((a) => (
                   <tr key={a.id}>
                     <th scope="row">
-                      <Link className="tf-link-button" to={applicationHref(a.id)}>
+                      <Link className="tf-link-button cfui-btn" to={applicationHref(a.id)}>
                         {a.id}
                       </Link>
                     </th>
@@ -141,6 +142,7 @@ export function MyApplications({
         {filtered.length > 0 && (
           <nav className="tf-actions" aria-label="Application pages">
             <button
+              className="cfui-btn"
               type="button"
               disabled={currentPage === 0}
               onClick={() => setPage(currentPage - 1)}
@@ -151,6 +153,7 @@ export function MyApplications({
               Page {currentPage + 1} of {pages}
             </span>
             <button
+              className="cfui-btn"
               type="button"
               disabled={currentPage + 1 >= pages}
               onClick={() => setPage(currentPage + 1)}

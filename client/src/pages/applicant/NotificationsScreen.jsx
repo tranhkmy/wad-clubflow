@@ -13,7 +13,7 @@ export function ApplicantNotifications({
   applicationHref = ownHref,
 }) {
   return (
-    <section className="thuy-feature tf-stack tf-notifications-page">
+    <section className="thuy-feature tf-stack tf-notifications-page cf-daisy">
       <header>
         <p className="tf-eyebrow">Applicant</p>
         <h1>Notifications</h1>
@@ -28,10 +28,10 @@ export function ApplicantNotifications({
       >
         <ul className="tf-notifications tf-stack tf-notification-list">
           {notifications.map((n) => (
-            <li key={n.id} className="tf-card tf-notification-item">
+            <li key={n.id} className="tf-card tf-notification-item cfui-card">
               <p>{n.message}</p>
               <p className="tf-hint">{formatDateTime(n.createdAt)} (Asia/Saigon)</p>
-              <Link className="tf-link-button" to={applicationHref(n.applicationId)}>
+              <Link className="tf-link-button cfui-btn" to={applicationHref(n.applicationId)}>
                 View application {n.applicationId}
               </Link>
             </li>

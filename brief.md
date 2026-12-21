@@ -746,3 +746,24 @@ proceed with the plan
 ```
 
 Scope: Implement Steps 5.2–5.5 without restyling the shared template; keep teammate-owned steps for coordination.
+
+## 2026-12-20 — Replay the PA6 candidate
+
+Tool: OpenCode (openai/gpt-6.2-sol). Actual user request:
+
+```text
+proceed with step 6
+```
+
+Scope: Verify the committed PA6 candidate and record integration evidence and walkthrough notes.
+
+## 2026-12-21 — Integrate My’s daisyUI branch
+
+Tool: OpenCode (openai/gpt-6.2-sol). Actual user request:
+
+```text
+use My's branch collapsible departments, keep no-save preview.
+proceed with the plan 1 to 4.
+```
+
+Scope: Integrate My’s branch, preserve Preview behavior, apply the same daisyUI setup to Applicant screens, and replay the formal checks.

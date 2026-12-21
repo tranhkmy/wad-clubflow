@@ -5,7 +5,6 @@ import { Link } from 'react-router-dom';
 import { ErrorSummary, Field } from '../FeatureUi.jsx';
 import { newDepartment, newPosition } from '../../utils/campaign.js';
 import '../../styles/campaign.css';
-import '../../styles/owned-page-layout.css';
 import { CampaignContent } from './CampaignContent.jsx';
 export function CampaignEditorForm({
   campaign,
@@ -42,7 +41,7 @@ export function CampaignEditorForm({
     canEditPublished: canEditPublished,
   });
   return (
-    <div className="tf-stack tf-campaign-editor">
+    <div className="tf-stack">
       {readOnly && (
         <p className="tf-alert">
           {campaign?.scheduleConfirmed || saved?.scheduleConfirmed
@@ -137,7 +136,174 @@ export function CampaignEditorForm({
             )}
           </Field>
         </fieldset>
-        <div className="tf-actions" role="group" aria-label="Campaign actions">
+        <section className="tf-stack" aria-label="Department editor">
+          <h2>Departments and positions</h2>
+          {errors.departments && (
+            <p className="tf-field-error" role="alert">
+              {errors.departments}
+            </p>
+          )}
+          {!draft.departments.length && <p>No departments have been added.</p>}
+          {draft.departments.map((d, di) => (
+            <details
+              key={d._key}
+              className="cf-campaign-department cfui-collapse cfui-collapse-arrow"
+              open={
+                Object.keys(errors).some((key) => key.startsWith(`departments.${di}.`)) || undefined
+              }
+            >
+              <summary className="cfui-collapse-title">
+                <strong>{d.name.trim() || `Department ${di + 1}`}</strong>
+                <span>
+                  {d.positions.length} {d.positions.length === 1 ? 'position' : 'positions'}
+                </span>
+              </summary>
+              <fieldset
+                disabled={busy || readOnly}
+                className="tf-stack cf-campaign-department-fields cfui-collapse-content"
+              >
+                <legend>Edit department {di + 1}</legend>
+                <Field
+                  prefix={prefix}
+                  name={`departments.${di}.name`}
+                  label="Department name"
+                  errors={errors}
+                >
+                  {(props) => (
+                    <input
+                      {...props}
+                      value={d.name}
+                      onChange={(e) =>
+                        department(di, (item) => ({ ...item, name: e.target.value }))
+                      }
+                    />
+                  )}
+                </Field>
+                <button
+                  type="button"
+                  aria-label={`Remove department ${di + 1}`}
+                  onClick={() =>
+                    change((item) => ({
+                      ...item,
+                      departments: item.departments.filter((_, i) => i !== di),
+                    }))
+                  }
+                >
+                  Remove department
+                </button>
+                {errors[`departments.${di}.positions`] && (
+                  <p className="tf-field-error" role="alert">
+                    {errors[`departments.${di}.positions`]}
+                  </p>
+                )}
+                {!d.positions.length && <p>No positions have been added to this department.</p>}
+                {d.positions.map((p, pi) => (
+                  <fieldset key={p._key} className="tf-stack cf-campaign-position">
+                    <legend>Position {pi + 1}</legend>
+                    <div className="tf-grid tf-grid-two">
+                      <Field
+                        prefix={prefix}
+                        name={`departments.${di}.positions.${pi}.title`}
+                        label="Position title"
+                        errors={errors}
+                      >
+                        {(props) => (
+                          <input
+                            {...props}
+                            value={p.title}
+                            onChange={(e) => position(di, pi, 'title', e.target.value)}
+                          />
+                        )}
+                      </Field>
+                      <Field
+                        prefix={prefix}
+                        name={`departments.${di}.positions.${pi}.quota`}
+                        label="Recruitment quota"
+                        errors={errors}
+                      >
+                        {(props) => (
+                          <input
+                            {...props}
+                            type="number"
+                            min="1"
+                            step="1"
+                            value={p.quota}
+                            onChange={(e) => position(di, pi, 'quota', e.target.value)}
+                          />
+                        )}
+                      </Field>
+                    </div>
+                    <div className="tf-grid tf-grid-two">
+                      <Field
+                        prefix={prefix}
+                        name={`departments.${di}.positions.${pi}.description`}
+                        label="Position description"
+                        errors={errors}
+                      >
+                        {(props) => (
+                          <textarea
+                            {...props}
+                            rows={2}
+                            value={p.description}
+                            onChange={(e) => position(di, pi, 'description', e.target.value)}
+                          />
+                        )}
+                      </Field>
+                      <Field
+                        prefix={prefix}
+                        name={`departments.${di}.positions.${pi}.requirements`}
+                        label="Requirements"
+                        errors={errors}
+                      >
+                        {(props) => (
+                          <textarea
+                            {...props}
+                            rows={2}
+                            value={p.requirements}
+                            onChange={(e) => position(di, pi, 'requirements', e.target.value)}
+                          />
+                        )}
+                      </Field>
+                    </div>
+                    <button
+                      type="button"
+                      aria-label={`Remove position ${pi + 1} from department ${di + 1}`}
+                      onClick={() =>
+                        department(di, (item) => ({
+                          ...item,
+                          positions: item.positions.filter((_, i) => i !== pi),
+                        }))
+                      }
+                    >
+                      Remove position
+                    </button>
+                  </fieldset>
+                ))}
+                <button
+                  type="button"
+                  onClick={() =>
+                    department(di, (item) => ({
+                      ...item,
+                      positions: [...item.positions, newPosition()],
+                    }))
+                  }
+                >
+                  Add position to department {di + 1}
+                </button>
+              </fieldset>
+            </details>
+          ))}
+          <button
+            type="button"
+            disabled={busy || readOnly}
+            onClick={() =>
+              change((item) => ({ ...item, departments: [...item.departments, newDepartment()] }))
+            }
+          >
+            Add department
+          </button>
+        </section>
+        <div className="tf-actions">
           <button
             type="submit"
             name="intent"
@@ -157,170 +323,12 @@ export function CampaignEditorForm({
             type="submit"
             name="intent"
             value="publish"
-            className="tf-primary"
+            className="tf-primary cfui-btn"
             disabled={busy || readOnly || !onSave || !onPublish || !hostClub}
           >
             Publish Campaign
           </button>
         </div>
-        {preview && (
-          <section className="tf-stack tf-campaign-preview" aria-label="Campaign preview">
-            <h2>Preview: {preview.name || 'Campaign'}</h2>
-            {!readOnly && <p>Preview only. Campaign edits are not saved.</p>}
-            <CampaignContent campaign={preview} />
-            <button className="tf-campaign-row-action" type="button" onClick={closePreview}>
-              Close preview
-            </button>
-          </section>
-        )}
-        <section className="tf-stack" aria-label="Department editor">
-          <h2>Departments and positions</h2>
-          {errors.departments && (
-            <p className="tf-field-error" role="alert">
-              {errors.departments}
-            </p>
-          )}
-          {!draft.departments.length && <p>No departments have been added.</p>}
-          {draft.departments.map((d, di) => (
-            <fieldset key={d._key} disabled={busy || readOnly} className="tf-stack">
-              <legend>Department {di + 1}</legend>
-              <Field
-                prefix={prefix}
-                name={`departments.${di}.name`}
-                label="Department name"
-                errors={errors}
-              >
-                {(props) => (
-                  <input
-                    {...props}
-                    value={d.name}
-                    onChange={(e) => department(di, (item) => ({ ...item, name: e.target.value }))}
-                  />
-                )}
-              </Field>
-              <button
-                className="tf-campaign-row-action"
-                type="button"
-                aria-label={`Remove department ${di + 1}`}
-                onClick={() =>
-                  change((item) => ({
-                    ...item,
-                    departments: item.departments.filter((_, i) => i !== di),
-                  }))
-                }
-              >
-                Remove department
-              </button>
-              {errors[`departments.${di}.positions`] && (
-                <p className="tf-field-error" role="alert">
-                  {errors[`departments.${di}.positions`]}
-                </p>
-              )}
-              {!d.positions.length && <p>No positions have been added to this department.</p>}
-              {d.positions.map((p, pi) => (
-                <fieldset key={p._key} className="tf-stack">
-                  <legend>Position {pi + 1}</legend>
-                  <div className="tf-grid tf-grid-two">
-                    <Field
-                      prefix={prefix}
-                      name={`departments.${di}.positions.${pi}.title`}
-                      label="Position title"
-                      errors={errors}
-                    >
-                      {(props) => (
-                        <input
-                          {...props}
-                          value={p.title}
-                          onChange={(e) => position(di, pi, 'title', e.target.value)}
-                        />
-                      )}
-                    </Field>
-                    <Field
-                      prefix={prefix}
-                      name={`departments.${di}.positions.${pi}.quota`}
-                      label="Recruitment quota"
-                      errors={errors}
-                    >
-                      {(props) => (
-                        <input
-                          {...props}
-                          type="number"
-                          min="1"
-                          step="1"
-                          value={p.quota}
-                          onChange={(e) => position(di, pi, 'quota', e.target.value)}
-                        />
-                      )}
-                    </Field>
-                  </div>
-                  <Field
-                    prefix={prefix}
-                    name={`departments.${di}.positions.${pi}.description`}
-                    label="Position description"
-                    errors={errors}
-                  >
-                    {(props) => (
-                      <textarea
-                        {...props}
-                        value={p.description}
-                        onChange={(e) => position(di, pi, 'description', e.target.value)}
-                      />
-                    )}
-                  </Field>
-                  <Field
-                    prefix={prefix}
-                    name={`departments.${di}.positions.${pi}.requirements`}
-                    label="Requirements"
-                    errors={errors}
-                  >
-                    {(props) => (
-                      <textarea
-                        {...props}
-                        value={p.requirements}
-                        onChange={(e) => position(di, pi, 'requirements', e.target.value)}
-                      />
-                    )}
-                  </Field>
-                  <button
-                    className="tf-campaign-row-action"
-                    type="button"
-                    aria-label={`Remove position ${pi + 1} from department ${di + 1}`}
-                    onClick={() =>
-                      department(di, (item) => ({
-                        ...item,
-                        positions: item.positions.filter((_, i) => i !== pi),
-                      }))
-                    }
-                  >
-                    Remove position
-                  </button>
-                </fieldset>
-              ))}
-              <button
-                className="tf-campaign-row-action"
-                type="button"
-                onClick={() =>
-                  department(di, (item) => ({
-                    ...item,
-                    positions: [...item.positions, newPosition()],
-                  }))
-                }
-              >
-                Add position to department {di + 1}
-              </button>
-            </fieldset>
-          ))}
-          <button
-            className="tf-campaign-row-action"
-            type="button"
-            disabled={busy || readOnly}
-            onClick={() =>
-              change((item) => ({ ...item, departments: [...item.departments, newDepartment()] }))
-            }
-          >
-            Add department
-          </button>
-        </section>
       </form>
       {saved?.status === 'published' && (
         <nav className="tf-actions" aria-label="Campaign next steps">
@@ -334,6 +342,16 @@ export function CampaignEditorForm({
             View public recruitment
           </Link>
         </nav>
+      )}
+      {preview && (
+        <section className="tf-stack" aria-label="Campaign preview">
+          <h2>Preview: {preview.name || 'Campaign'}</h2>
+          {!readOnly && <p>Preview only. Campaign edits are not saved.</p>}
+          <CampaignContent campaign={preview} />
+          <button type="button" onClick={closePreview}>
+            Close preview
+          </button>
+        </section>
       )}
     </div>
   );
