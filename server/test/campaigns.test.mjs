@@ -375,6 +375,10 @@ test('R7 prepared confirmed-state fixture keeps campaign reads available and ref
     }
   });
   const before = await allowedRead(f);
+  const rename = { ...copy(contract.completeDraft), hostClubName: 'Locked rename' };
+  const refused = await f.request('PUT', current, { account: 'exec', body: rename });
+  assert.equal(refused.status, 409);
+  assert.equal(refused.body.error.code, 'CAMPAIGN_LOCKED');
   assert.equal(before.campaign.scheduleConfirmed, true);
   assert.equal(before.campaign.acceptingApplications, false);
   for (const [method, route, body] of [['PUT', current, copy(contract.completeDraft)], ['POST', publish, undefined]]) {
@@ -382,5 +386,29 @@ test('R7 prepared confirmed-state fixture keeps campaign reads available and ref
     error(result, 409, 'CAMPAIGN_LOCKED', 'This campaign is read-only after schedule confirmation.');
     assert.deepEqual(result.body.error.fields, {});
   }
+  assert.deepEqual(await allowedRead(f), before);
+});
+
+test('Executive renames the same club, preserves it on legacy saves and publishes the new name', async (t) => {
+  const f = await scenario(t);
+  const body = { ...copy(contract.completeDraft), hostClubName: '  Makers & Media  ' };
+  const expected = { id: body.hostClubId, name: 'Makers & Media' };
+  assert.deepEqual((await saved(f, body)).campaign.hostClub, expected);
+  assert.deepEqual((await allowedRead(f)).campaign.hostClub, expected);
+  assert.deepEqual((await saved(f, copy(contract.completeDraft))).campaign.hostClub, expected);
+  await published(f);
+  assert.deepEqual((await f.request('GET', current)).body.campaign.hostClub, expected);
+});
+
+test('Invalid, unauthorized and failed saves cannot rename the club', async (t) => {
+  const f = await scenario(t);
+  const before = await allowedRead(f);
+  const body = { ...copy(contract.completeDraft), hostClubName: 'Other name' };
+  for (const hostClubName of ['   ', null, 123]) {
+    invalid(await f.request('PUT', current, { account: 'exec', body: { ...body, hostClubName } }), 'hostClubName');
+  }
+  assert.equal((await f.request('PUT', current, { account: 'studentB', body })).status, 403);
+  body.departments[0].id = 'unknown-department';
+  invalid(await f.request('PUT', current, { account: 'exec', body }));
   assert.deepEqual(await allowedRead(f), before);
 });

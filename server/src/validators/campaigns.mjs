@@ -11,13 +11,14 @@ export function parameterless(req) {
 }
 export function validateDraft(body, query = {}, publishing = false) {
   const fields = Object.create(null);
-  function row(value, keys, path) {
+  function row(value, keys, path, optional = []) {
     if (!object(value)) {
       fields[path || 'body'] = 'Send an object.';
       return false;
     }
     for (const key of Object.keys(value))
-      if (!keys.includes(key)) fields[path + key] = 'This field is not supported.';
+      if (!keys.includes(key) && !optional.includes(key))
+        fields[path + key] = 'This field is not supported.';
     for (const key of keys)
       if (!Object.hasOwn(value, key)) fields[path + key] = 'This field is required.';
     return true;
@@ -49,8 +50,14 @@ export function validateDraft(body, query = {}, publishing = false) {
       body,
       ['hostClubId', 'name', 'description', 'instructions', 'opensAt', 'closesAt', 'departments'],
       '',
+      ['hostClubName'],
     )
   ) {
+    if (
+      Object.hasOwn(body, 'hostClubName') &&
+      (typeof body.hostClubName !== 'string' || !body.hostClubName.trim())
+    )
+      fields.hostClubName = 'Enter a host club name.';
     text(body.hostClubId, 'hostClubId', 'Select an existing club.');
     for (const key of ['name', 'description', 'instructions'])
       text(

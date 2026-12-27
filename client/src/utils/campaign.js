@@ -28,6 +28,7 @@ export function newDepartment() {
 }
 export function campaignDraft(campaign, club) {
   return {
+    hostClubName: campaign?.hostClub?.name ?? club?.name ?? '',
     hostClubId: campaign?.hostClub?.id ?? club?.id ?? '',
     name: campaign?.name ?? '',
     description: campaign?.description ?? '',
@@ -45,9 +46,27 @@ export function campaignDraft(campaign, club) {
     })),
   };
 }
+// Retain persisted identities so applications and interviewer assignments keep their links.
+export function blankCampaignDraft(campaign) {
+  return campaignDraft({
+    hostClub: { id: campaign.hostClub.id },
+    departments: campaign.departments.map((department) => ({
+      id: department.id,
+      name: '',
+      positions: department.positions.map(({ id }) => ({
+        id,
+        title: '',
+        quota: '',
+        description: '',
+        requirements: '',
+      })),
+    })),
+  });
+}
 export function campaignPayload(draft) {
   return {
     hostClubId: draft.hostClubId,
+    hostClubName: draft.hostClubName.trim(),
     name: draft.name,
     description: draft.description,
     instructions: draft.instructions,
@@ -68,6 +87,7 @@ export function campaignPayload(draft) {
 }
 export function validateCampaign(draft, publish = false) {
   const errors = {};
+  if (!draft.hostClubName.trim()) errors.hostClubName = 'Enter a host club name.';
   if (!draft.hostClubId)
     errors.hostClubId = 'The host club is unavailable. Reload the campaign before saving.';
   for (const field of ['opensAt', 'closesAt']) {

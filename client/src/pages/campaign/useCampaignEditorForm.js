@@ -1,7 +1,12 @@
 import { useEffect, useId, useRef, useState } from 'react';
 
 import { Failure } from '../../components/FeatureUi.jsx';
-import { campaignDraft, campaignPayload, validateCampaign } from '../../utils/campaign.js';
+import {
+  blankCampaignDraft,
+  campaignDraft,
+  campaignPayload,
+  validateCampaign,
+} from '../../utils/campaign.js';
 
 export function useCampaignEditorForm({
   campaign,
@@ -12,6 +17,8 @@ export function useCampaignEditorForm({
 }) {
   const prefix = useId();
   const [draft, setDraft] = useState(() => campaignDraft(campaign, club));
+  const [alternate, setAlternate] = useState(null);
+  const [blankMode, setBlankMode] = useState(false);
   const [saved, setSaved] = useState(campaign ?? null);
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState('');
@@ -28,7 +35,7 @@ export function useCampaignEditorForm({
     saved?.scheduleConfirmed ||
     ((campaign?.status === 'published' || saved?.status === 'published') && !canEditPublished),
   );
-  const hostClub = campaign?.hostClub ?? saved?.hostClub ?? club;
+  const hostClub = saved?.hostClub ?? campaign?.hostClub ?? club;
   useEffect(() => {
     if (focusVersion) summary.current?.focus();
   }, [focusVersion]);
@@ -40,6 +47,14 @@ export function useCampaignEditorForm({
     setFeedback('');
     setPreview(null);
   };
+  function switchForm() {
+    if (busy || readOnly || !saved) return;
+    attempted.current = false;
+    setErrors({});
+    setAlternate(draft);
+    setBlankMode(!blankMode);
+    change(() => alternate ?? blankCampaignDraft(saved));
+  }
   const field = (name, value) => change((d) => ({ ...d, [name]: value }));
   const department = (di, updater) =>
     change((d) => ({
@@ -57,7 +72,10 @@ export function useCampaignEditorForm({
       setPreview(saved);
       return;
     }
-    setPreview({ ...campaignPayload(draft), hostClub });
+    setPreview({
+      ...campaignPayload(draft),
+      hostClub: { ...hostClub, name: draft.hostClubName.trim() },
+    });
   }
   async function submit(event) {
     event.preventDefault();
@@ -81,11 +99,15 @@ export function useCampaignEditorForm({
     lock.current = true;
     setBusy(true);
     try {
-      const response = await onSave(campaignPayload(draft));
+      const payload = campaignPayload(draft);
+      if (payload.hostClubName === hostClub?.name) delete payload.hostClubName;
+      const response = await onSave(payload);
       let canonical = response?.campaign;
       if (!canonical?.id)
         throw new Error('The saved campaign could not be loaded. Please try again.');
       setSaved(canonical);
+      setAlternate(null);
+      setBlankMode(false);
       if (intent === 'publish') {
         const published = await onPublish(canonical.id);
         if (!published?.campaign?.id || published.campaign.status !== 'published')
@@ -110,6 +132,8 @@ export function useCampaignEditorForm({
 
   return {
     prefix,
+    blankMode,
+    switchForm,
     draft,
     saved,
     errors,

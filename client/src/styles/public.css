@@ -95,6 +95,9 @@
 .cf-public a {
   color: inherit;
 }
+.cf-public:has(.cf-hero) :where(.cf-brand, nav a, .cf-footer a) {
+  color: var(--cf-ink);
+}
 .cf-public main a,
 .cf-public nav a {
   padding: 0;

@@ -1079,3 +1079,9 @@ Request: Integrate My’s branch, keep Preview read-only, extend the existing da
 Changed: Resolved the local merge with `e00dada`, retained `openPreview` and `closePreview` alongside collapsible departments, adopted prefixed components on the four Applicant screens, and rebuilt `client/dist`. Added the integration verification report.
 Rejected: Restoring Preview’s implicit save or replacing native Applicant selection and upload controls.
 Checks: 86/86 backend tests, 118/118 default contract examples, formatting, lint, API-doc sync, build, and both browser replays passed on isolated staged tree `a6cd0ef`. An initial UI-driven run encountered a harness navigation race; the corrected replay passed. No merge commit or push was made.
+
+### PA#5 follow-up - 2026-12-27 - Host club edit checkpoint
+
+The operator requested an editable Host club field including persistence. Before implementation, record an additive PUT /api/campaigns/current change: optional hostClubName renames the existing club with the draft in one transaction. Keep hostClubId, existing requests, Executive authorization and confirmation locks. No new club or role change. This is an operator request, not a product-owner ruling.
+
+2026-12-27 verification. The new HTTP rename test first received 400 instead of 200. After the change, 88/88 backend tests passed. An isolated Edge run checked blank-name validation, preview, save, reload, publication and the public name. Lint, API sync and the temporary-output client build passed. No demo data was edited.

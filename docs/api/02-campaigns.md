@@ -192,6 +192,7 @@ Executive only; no path/query parameters. JSON body replaces editable fields. Cr
 | Request field | Type | Requirement / limit |
 |---|---|---|
 | hostClubId | string | Required existing single-club ID |
+| hostClubName | string | Optional. A nonblank name is trimmed and saved on the existing club in the same transaction. Omit to preserve its name. The response uses hostClub.name. |
 | name, description, instructions | string | Required keys; blank allowed for draft |
 | opensAt, closesAt | ISO string or null | Required keys; parse supplied timestamps and order supplied dates |
 | departments | Department[] | Required; editable full collection; follows types above |
@@ -677,3 +678,5 @@ Content-Type: application/json
 - 2026-11-30 — Added the supported unknown-campaign publication example. The published startup fixture still does not exercise creating or publishing a new draft.
 
 - 2026-12-04: Added a fresh-seed sequence that saves the published, unconfirmed campaign as an incomplete draft, gets a 400 on publication, reads back the unchanged draft, then saves and publishes a complete draft. Retained the unknown-campaign 404 and documented creation without a current campaign as API-only.
+
+- 2026-12-27 - Executive draft saves can rename the existing host club via optional hostClubName. Authorization, IDs and confirmation locks are unchanged.

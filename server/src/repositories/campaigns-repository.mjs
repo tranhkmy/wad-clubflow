@@ -167,6 +167,12 @@ export function createCampaignRepository(database, { config, schemaName = 'clubf
           fields.departments = 'Retain positions referenced by applications or interview setup.';
       }
       if (Object.keys(fields).length) throw validationError(fields);
+      if (Object.hasOwn(input, 'hostClubName')) {
+        await tx.query('UPDATE ' + table('clubs') + ' SET name=$1 WHERE id=$2', [
+          input.hostClubName.trim(),
+          club.id,
+        ]);
+      }
       if (!c) {
         c = (
           await tx.query(

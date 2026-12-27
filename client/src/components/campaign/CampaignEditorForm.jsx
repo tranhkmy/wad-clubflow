@@ -1,8 +1,8 @@
-import { buttonVariants } from '@heroui/styles';
+import { ArrowRight, Plus } from 'lucide-react';
 import { initials } from '../overview/Recruitment.jsx';
 import { Button as HeroButton } from '@heroui/react';
 import { useCampaignEditorForm } from '../../pages/campaign/useCampaignEditorForm.js';
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { FormSection, ErrorSummary, Field } from '../FeatureUi.jsx';
@@ -19,6 +19,8 @@ export function CampaignEditorForm({
 }) {
   const {
     prefix,
+    blankMode,
+    switchForm,
     draft,
     saved,
     errors,
@@ -43,6 +45,19 @@ export function CampaignEditorForm({
     onPublish: onPublish,
     canEditPublished: canEditPublished,
   });
+  const [addedKey, setAddedKey] = useState(null);
+  function addDepartment() {
+    const added = newDepartment();
+    change((item) => ({ ...item, departments: [...item.departments, added] }));
+    setAddedKey(added._key);
+  }
+  function textField(name, placeholder) {
+    return {
+      placeholder,
+      value: draft[name],
+      onChange: (event) => field(name, event.target.value),
+    };
+  }
   const positions = draft.departments.flatMap((d) => d.positions);
   return (
     <div className="tf-stack campaign-page">
@@ -63,6 +78,24 @@ export function CampaignEditorForm({
           )}
         </div>
       )}
+      {saved && !readOnly && (
+        <div className="tf-actions justify-end">
+          {blankMode && (
+            <p className="grow">
+              Saving replaces the current campaign details. Existing applications stay linked.
+            </p>
+          )}
+          <HeroButton
+            type="button"
+            size="sm"
+            variant="outline"
+            isDisabled={busy}
+            onPress={switchForm}
+          >
+            {blankMode ? 'Edit current campaign' : 'Blank form'}
+          </HeroButton>
+        </div>
+      )}
       <ErrorSummary errors={errors} message={message} elementRef={summary} />
       <p role="status" aria-live="polite">
         {busy ? 'Saving…' : feedback}
@@ -71,26 +104,21 @@ export function CampaignEditorForm({
         <form noValidate onSubmit={submit} className="tf-stack" aria-busy={busy}>
           <FormSection disabled={busy || readOnly} className="tf-stack" title="Basic information">
             <div className="tf-grid tf-grid-two">
-              <Field prefix={prefix} name="hostClubId" label="Host club" errors={errors}>
-                {(props) => <input {...props} value={hostClub?.name ?? ''} readOnly />}
+              <Field
+                prefix={prefix}
+                name="hostClubName"
+                label="Host club"
+                errors={{ ...errors, hostClubName: errors.hostClubName || errors.hostClubId }}
+              >
+                {(props) => <input {...props} {...textField('hostClubName', 'Enter club name')} />}
               </Field>
               <Field prefix={prefix} name="name" label="Campaign name" errors={errors}>
-                {(props) => (
-                  <input
-                    {...props}
-                    value={draft.name}
-                    onChange={(e) => field('name', e.target.value)}
-                  />
-                )}
+                {(props) => <input {...props} {...textField('name', 'Enter campaign name')} />}
               </Field>
             </div>
             <Field prefix={prefix} name="description" label="Description" errors={errors}>
               {(props) => (
-                <textarea
-                  {...props}
-                  value={draft.description}
-                  onChange={(e) => field('description', e.target.value)}
-                />
+                <textarea {...props} {...textField('description', 'Describe the campaign')} />
               )}
             </Field>
             <h2>Application period</h2>
@@ -124,16 +152,23 @@ export function CampaignEditorForm({
               errors={errors}
             >
               {(props) => (
-                <textarea
-                  {...props}
-                  value={draft.instructions}
-                  onChange={(e) => field('instructions', e.target.value)}
-                />
+                <textarea {...props} {...textField('instructions', 'Explain how to apply')} />
               )}
             </Field>
           </FormSection>
           <section className="tf-stack" aria-label="Department editor">
-            <h2>Departments and positions</h2>
+            <div className="flex items-center justify-between gap-3">
+              <h2>Departments and positions</h2>
+              <HeroButton
+                variant="outline"
+                size="sm"
+                type="button"
+                isDisabled={busy || readOnly}
+                onPress={addDepartment}
+              >
+                <Plus size={16} aria-hidden="true" /> Add department
+              </HeroButton>
+            </div>
             {errors.departments && (
               <p className="tf-field-error" role="alert">
                 {errors.departments}
@@ -145,6 +180,7 @@ export function CampaignEditorForm({
                 key={d._key}
                 className="cf-campaign-department"
                 open={
+                  d._key === addedKey ||
                   Object.keys(errors).some((key) => key.startsWith(`departments.${di}.`)) ||
                   undefined
                 }
@@ -160,6 +196,12 @@ export function CampaignEditorForm({
                   className="tf-stack cf-campaign-department-fields"
                   title={'Edit department ' + (di + 1)}
                 >
+                  {addedKey === d._key && (
+                    <p role="status" className="flex flex-wrap items-center gap-2">
+                      <span className="pill green">Department added</span>
+                      Save the campaign to keep this department.
+                    </p>
+                  )}
                   <Field
                     prefix={prefix}
                     name={`departments.${di}.name`}
@@ -169,6 +211,8 @@ export function CampaignEditorForm({
                     {(props) => (
                       <input
                         {...props}
+                        autoFocus={addedKey === d._key}
+                        placeholder="Enter department name"
                         value={d.name}
                         onChange={(e) =>
                           department(di, (item) => ({ ...item, name: e.target.value }))
@@ -211,6 +255,7 @@ export function CampaignEditorForm({
                           {(props) => (
                             <input
                               {...props}
+                              placeholder="Enter position title"
                               value={p.title}
                               onChange={(e) => position(di, pi, 'title', e.target.value)}
                             />
@@ -228,6 +273,7 @@ export function CampaignEditorForm({
                               type="number"
                               min="1"
                               step="1"
+                              placeholder="Number of openings"
                               value={p.quota}
                               onChange={(e) => position(di, pi, 'quota', e.target.value)}
                             />
@@ -245,6 +291,7 @@ export function CampaignEditorForm({
                             <textarea
                               {...props}
                               rows={2}
+                              placeholder="Describe the role"
                               value={p.description}
                               onChange={(e) => position(di, pi, 'description', e.target.value)}
                             />
@@ -260,6 +307,7 @@ export function CampaignEditorForm({
                             <textarea
                               {...props}
                               rows={2}
+                              placeholder="List the requirements"
                               value={p.requirements}
                               onChange={(e) => position(di, pi, 'requirements', e.target.value)}
                             />
@@ -295,17 +343,8 @@ export function CampaignEditorForm({
                 </FormSection>
               </details>
             ))}
-            <HeroButton
-              type="button"
-              isDisabled={busy || readOnly}
-              onPress={() =>
-                change((item) => ({ ...item, departments: [...item.departments, newDepartment()] }))
-              }
-            >
-              Add department
-            </HeroButton>
           </section>
-          <div className="tf-actions">
+          <div className="grid grid-cols-2 gap-3 max-sm:[&>button]:w-full! sm:flex sm:flex-wrap sm:justify-end">
             <HeroButton
               variant="secondary"
               type="submit"
@@ -327,7 +366,7 @@ export function CampaignEditorForm({
               type="submit"
               name="intent"
               value="publish"
-              className="tf-primary"
+              className="tf-primary col-span-2"
               isDisabled={busy || readOnly || !onSave || !onPublish || !hostClub}
             >
               Publish Campaign
@@ -337,11 +376,11 @@ export function CampaignEditorForm({
         <aside className="stack">
           <div className="card">
             <div className="preview-head">
-              <span className={saved?.status === 'published' ? 'pill green' : 'pill'}>
-                {saved?.status === 'published' ? 'Published' : 'Draft'}
+              <span className={!blankMode && saved?.status === 'published' ? 'pill green' : 'pill'}>
+                {!blankMode && saved?.status === 'published' ? 'Published' : 'Draft'}
               </span>
               <h2>{draft.name || 'New campaign'}</h2>
-              <p className="sub">{hostClub?.name}</p>
+              <p className="sub">{draft.hostClubName}</p>
             </div>
             <div className="preview-body">
               <h3>Campaign preview</h3>
@@ -371,27 +410,23 @@ export function CampaignEditorForm({
               </div>
             ))}
           </div>
+          {!blankMode && saved?.status === 'published' && (
+            <nav className="card pad" aria-label="Campaign next steps">
+              <h2>Next steps</h2>
+              {[
+                ['Applications', '/exec/campaigns/current/applications'],
+                ['Configure interviewers and rooms', '/exec/campaigns/current/interview-setup'],
+                ['View public recruitment', '/recruitment'],
+              ].map(([label, to]) => (
+                <Link key={to} className="listrow" to={to}>
+                  <span className="grow">{label}</span>
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              ))}
+            </nav>
+          )}
         </aside>
       </div>
-      {saved?.status === 'published' && (
-        <nav className="tf-actions" aria-label="Campaign next steps">
-          <Link
-            className={buttonVariants({ variant: 'primary' })}
-            to="/exec/campaigns/current/applications"
-          >
-            Applications
-          </Link>
-          <Link
-            className={buttonVariants({ variant: 'outline' })}
-            to="/exec/campaigns/current/interview-setup"
-          >
-            Configure interviewers and rooms
-          </Link>
-          <Link className={buttonVariants({ variant: 'outline' })} to="/recruitment">
-            View public recruitment
-          </Link>
-        </nav>
-      )}
       {preview && (
         <section className="tf-stack" aria-label="Campaign preview">
           <h2>Preview: {preview.name || 'Campaign'}</h2>
