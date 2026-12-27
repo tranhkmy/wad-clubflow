@@ -1,5 +1,7 @@
 import { buttonVariants } from '@heroui/styles';
-import { Button as HeroButton } from '@heroui/react';
+import { CalendarDays, FileText, UserRound, Award, ArrowLeft } from 'lucide-react';
+import { DashboardCard } from '../../components/overview/OverviewStats.jsx';
+import { Button as HeroButton, Chip } from '@heroui/react';
 import { useApplicationDetail } from './useApplicationDetail.js';
 import React from 'react';
 import { Link } from 'react-router-dom';
@@ -25,7 +27,7 @@ export function ApplicationDetail({
       <header className="flex flex-wrap items-center justify-between gap-3">
         <h1>{application ? `Application ${application.id}` : 'Application details'}</h1>
         <Link className={buttonVariants({ variant: 'outline' })} to={applicationsHref}>
-          Back to my applications
+          <ArrowLeft aria-hidden="true" size={16} /> Back to my applications
         </Link>
       </header>
       <DataState
@@ -37,60 +39,99 @@ export function ApplicationDetail({
       >
         {application && (
           <div className="tf-detail-content">
-            <section className="tf-card">
-              <h2>{application.position.title}</h2>
-              <p>{application.campaignName}</p>
-              <p>
-                CV screening: <ScreeningStatus status={application.status} />
-              </p>
-              <p>Submitted {formatDateTime(application.submittedAt)} (Asia/Saigon)</p>
+            <section className="preview-head flex flex-wrap items-center justify-between gap-4 rounded-2xl">
+              <div className="min-w-0">
+                <p>{application.campaignName}</p>
+                <h2>{application.position.title}</h2>
+                <p>Submitted {formatDateTime(application.submittedAt)} (Asia/Saigon)</p>
+              </div>
+              <div className="flex items-center gap-2">
+                CV screening <ScreeningStatus status={application.status} />
+              </div>
             </section>
             <div className="tf-grid tf-grid-two">
-              <section className="tf-card">
-                <h2>Interview{application.interview ? ' (Asia/Saigon)' : ''}</h2>
-                <p>
+              <DashboardCard
+                className="tf-card p-5! sm:p-6! gap-4!"
+                icon={CalendarDays}
+                title={application.interview ? 'Interview (Asia/Saigon)' : 'Interview'}
+              >
+                <p className="text-lg font-medium">
                   <InterviewLabel interview={application.interview} />
                 </p>
-              </section>
-              <section className="tf-card">
-                <h2>Published result</h2>
-                <p>
-                  <ResultLabel result={application.result} />
-                </p>
+              </DashboardCard>
+              <DashboardCard
+                className="tf-card p-5! sm:p-6! gap-4!"
+                icon={Award}
+                title="Published result"
+              >
+                <div>
+                  <Chip
+                    variant="soft"
+                    color={
+                      !application.result
+                        ? 'default'
+                        : application.result.decision === 'pass'
+                          ? 'success'
+                          : 'danger'
+                    }
+                  >
+                    <ResultLabel result={application.result} />
+                  </Chip>
+                </div>
                 {application.result && (
                   <p>Published {formatDateTime(application.result.publishedAt)} (Asia/Saigon)</p>
                 )}
-              </section>
+              </DashboardCard>
             </div>
-            <section className="tf-card">
-              <h2>Student information</h2>
-              <dl>
-                <dt>Full name</dt>
-                <dd>{application.applicant.fullName}</dd>
-                <dt>Student ID</dt>
-                <dd>{application.applicant.studentId}</dd>
-                <dt>Email</dt>
-                <dd>{application.applicant.email}</dd>
-              </dl>
-            </section>
-            <section className="tf-card">
-              <h2>CV and motivation</h2>
-              <p>
-                {application.cv.fileName} ({Math.ceil(application.cv.sizeBytes / 1024)} KB)
-              </p>
-              {onOpenCv && (
-                <HeroButton type="button" isDisabled={cvBusy} onPress={openCv}>
-                  {cvBusy ? 'Opening CV…' : 'Open CV'}
-                </HeroButton>
-              )}
-              {cvError && (
-                <p className="tf-field-error" role="alert">
-                  {cvError}
+            <div className="tf-grid tf-grid-two">
+              <DashboardCard
+                className="tf-card p-5! sm:p-6! gap-4!"
+                icon={UserRound}
+                title="Student information"
+              >
+                <dl>
+                  {[
+                    ['Full name', application.applicant.fullName],
+                    ['Student ID', application.applicant.studentId],
+                    ['Email', application.applicant.email],
+                  ].map(([label, value]) => (
+                    <div key={label} className="flex flex-wrap justify-between gap-x-4">
+                      <dt>{label}</dt>
+                      <dd>{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </DashboardCard>
+              <DashboardCard
+                className="tf-card p-5! sm:p-6! gap-4!"
+                icon={FileText}
+                title="CV and motivation"
+                action={
+                  onOpenCv && (
+                    <HeroButton
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      isDisabled={cvBusy}
+                      onPress={openCv}
+                    >
+                      {cvBusy ? 'Opening CV...' : 'Open CV'}
+                    </HeroButton>
+                  )
+                }
+              >
+                <p>
+                  {application.cv.fileName} ({Math.ceil(application.cv.sizeBytes / 1024)} KB)
                 </p>
-              )}
-              <h3>Motivation statement</h3>
-              <p className="tf-prose">{application.motivation}</p>
-            </section>
+                {cvError && (
+                  <p className="tf-field-error" role="alert">
+                    {cvError}
+                  </p>
+                )}
+                <h3>Motivation statement</h3>
+                <p className="tf-prose">{application.motivation}</p>
+              </DashboardCard>
+            </div>
           </div>
         )}
       </DataState>

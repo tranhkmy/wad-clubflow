@@ -17,9 +17,9 @@ export function OverviewHeader({ refresh, children }) {
   );
 }
 
-export function DashboardCard({ title, action, children, icon: Icon }) {
+export function DashboardCard({ title, action, children, icon: Icon, className }) {
   return (
-    <Card>
+    <Card className={className}>
       <Card.Header>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Card.Title render={(props) => <h2 {...props} />} className="flex items-center gap-2">

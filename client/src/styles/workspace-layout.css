@@ -42,6 +42,8 @@
 }
 
 .cf-schedule-confirmation {
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
   font: inherit;
   color: #2d2c2b;
   width: min(calc(100% - 32px), 560px);

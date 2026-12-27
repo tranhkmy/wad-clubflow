@@ -16,9 +16,13 @@ export function useCampaignEditorForm({
   canEditPublished = false,
 }) {
   const prefix = useId();
-  const [draft, setDraft] = useState(() => campaignDraft(campaign, club));
+  const [blankMode, setBlankMode] = useState(() =>
+    Boolean(canEditPublished && campaign?.status === 'published' && !campaign.scheduleConfirmed),
+  );
+  const [draft, setDraft] = useState(() =>
+    blankMode ? blankCampaignDraft(campaign) : campaignDraft(campaign, club),
+  );
   const [alternate, setAlternate] = useState(null);
-  const [blankMode, setBlankMode] = useState(false);
   const [saved, setSaved] = useState(campaign ?? null);
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState('');
@@ -53,7 +57,7 @@ export function useCampaignEditorForm({
     setErrors({});
     setAlternate(draft);
     setBlankMode(!blankMode);
-    change(() => alternate ?? blankCampaignDraft(saved));
+    change(() => alternate ?? (blankMode ? campaignDraft(saved, club) : blankCampaignDraft(saved)));
   }
   const field = (name, value) => change((d) => ({ ...d, [name]: value }));
   const department = (di, updater) =>
