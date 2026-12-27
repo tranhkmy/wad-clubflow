@@ -1,7 +1,8 @@
+import { Button as HeroButton } from '@heroui/react';
 import { useAssessment } from '../../pages/interviewer/useAssessment.js';
 import React from 'react';
 
-import { ErrorSummary, Field } from '../FeatureUi.jsx';
+import { FormSection, ErrorSummary, Field } from '../FeatureUi.jsx';
 
 const recommendations = [
   ['pass', 'Pass'],
@@ -40,8 +41,7 @@ export function AssessmentForm({ interview, onSaved }) {
           />
         )}
       </Field>
-      <fieldset disabled={pending}>
-        <legend>Recommendation</legend>
+      <FormSection disabled={pending} title="Recommendation">
         <div className="tiene-checks">
           {recommendations.map(([value, label]) => (
             <label key={value}>
@@ -64,10 +64,10 @@ export function AssessmentForm({ interview, onSaved }) {
             {errors.recommendation}
           </p>
         )}
-      </fieldset>
-      <button type="submit" disabled={pending}>
+      </FormSection>
+      <HeroButton type="submit" isDisabled={pending}>
         {pending ? 'Submitting...' : 'Submit assessment'}
-      </button>
+      </HeroButton>
     </form>
   );
 }

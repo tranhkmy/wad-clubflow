@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { homes, useAuth } from '../context/AuthContext.jsx';
 import '../styles/profile-menu.css';
 
-function ProfileMenuContent() {
+function ProfileMenuContent({ initials }) {
   const { session, signOut } = useAuth();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
@@ -42,18 +42,20 @@ function ProfileMenuContent() {
         aria-controls={panelId}
         onClick={() => setOpen(!open)}
       >
-        <svg
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="8" r="3.5" />
-          <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
-        </svg>
+        {initials || (
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="8" r="3.5" />
+            <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
+          </svg>
+        )}
       </button>
       <div id={panelId} className="cf-profile-panel" hidden={!open}>
         <h2>{session ? session.user.name : 'Welcome to ClubFlow'}</h2>
@@ -64,6 +66,7 @@ function ProfileMenuContent() {
               <br />
               <strong>{session.user.role}</strong>
             </p>
+            {initials && <Link to="/recruitment">Public recruitment ↗</Link>}
             <Link to={homes[session.user.role]}>
               My workspace <span aria-hidden="true">↗</span>
             </Link>
@@ -89,7 +92,7 @@ function ProfileMenuContent() {
     </div>
   );
 }
-export function ProfileMenu() {
+export function ProfileMenu({ initials }) {
   const location = useLocation();
-  return <ProfileMenuContent key={location.key} />;
+  return <ProfileMenuContent initials={initials} key={location.key} />;
 }

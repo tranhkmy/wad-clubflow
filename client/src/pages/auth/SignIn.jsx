@@ -3,7 +3,8 @@ import React from 'react';
 
 import { Navigate } from 'react-router-dom';
 import { homes } from '../../context/AuthContext.jsx';
-import { Input, Button } from '../../components/public/Ui.jsx';
+import { Button } from '@heroui/react';
+import { Input } from '../../components/public/Ui.jsx';
 import { allowedDestination } from '../../app/routes.js';
 
 export function SignIn() {
@@ -25,11 +26,11 @@ export function SignIn() {
     return <Navigate replace to={allowedDestination(next, role) ?? homes[role]} />;
   }
   return (
-    <section className="cf-sign-in cf-daisy cfui-card">
+    <section className="cf-sign-in">
       <h1>Welcome back.</h1>
       <p>Sign in with an account provided by your club.</p>
       {next?.startsWith('/apply/') && (
-        <p className="cf-notice cfui-alert">
+        <p className="cf-notice">
           Sign in with your Applicant account to continue to your selected position.
         </p>
       )}
@@ -38,7 +39,7 @@ export function SignIn() {
         {['email', 'password'].map((name) => (
           <Input
             key={name}
-            className="cfui-input"
+
             id={name}
             name={name}
             label={name === 'email' ? 'Email' : 'Password'}
@@ -60,7 +61,7 @@ export function SignIn() {
             {message}
           </p>
         )}
-        <Button className="cfui-btn" type="submit" disabled={pending}>
+        <Button fullWidth type="submit" isDisabled={pending}>
           {pending ? 'Signing in…' : 'Sign in'}
         </Button>
       </form>

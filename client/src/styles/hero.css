@@ -1,0 +1,61 @@
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import '@heroui/styles/themes/default';
+@import '@heroui/styles/utilities';
+@import '@heroui/styles/components/button.css' layer(components);
+@import '@heroui/styles/components/card.css' layer(components);
+@import '@heroui/styles/components/chip.css' layer(components);
+@import '@heroui/styles/components/progress-bar.css' layer(components);
+@import '@heroui/styles/components/label.css' layer(components);
+@import '@heroui/styles/components/tooltip.css' layer(components);
+@import './preline.css';
+@source '../pages';
+@source '../components';
+
+:root {
+  --accent: #ee6725;
+  --accent-foreground: #241409;
+  --focus: #ab4519;
+  --cursor-interactive: pointer;
+}
+
+.cf-workspace {
+  --accent: var(--cf-orange);
+  --accent-hover: var(--cf-peach);
+  --accent-foreground: var(--cf-ink);
+  --accent-soft-foreground: var(--cf-ink);
+}
+.cf-workspace main .button {
+  @apply rounded-sm no-underline max-w-full;
+  font-family: var(--cf-font);
+}
+.cf-workspace main .button:not(.button--outline) {
+  @apply border-0;
+}
+.cf-workspace main .button--outline {
+  @apply border-solid;
+}
+button.button:focus-visible,
+button.button[data-focus-visible] {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.cf-workspace
+  main
+  :is(input:not([type='checkbox'], [type='radio'], [type='file']), select, textarea),
+.cf-sign-in .cf-field input {
+  border: 1px solid var(--cf-line);
+  border-radius: 12px;
+  background: var(--cf-white);
+  padding: 0.6rem 0.8rem;
+}
+.cf-public .cf-button.button {
+  height: auto;
+  white-space: normal;
+  @apply rounded-sm;
+}
+
+.cf-public main button.button--primary {
+  @apply rounded-sm bg-[var(--cf-ink)] text-white hover:bg-[var(--cf-orange)] hover:text-[var(--cf-ink)] min-h-11;
+}

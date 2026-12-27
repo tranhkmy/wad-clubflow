@@ -66,33 +66,6 @@
   flex-wrap: wrap;
   gap: 0.75rem;
 }
-.thuy-feature button,
-.thuy-feature .tf-link-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  max-width: 100%;
-  border: 1px solid var(--tf-accent);
-  border-radius: 0.4rem;
-  padding: 0.625rem 1rem;
-  font: inherit;
-  font-weight: 600;
-  color: var(--tf-accent);
-  background: white;
-  text-align: center;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-  cursor: pointer;
-}
-.thuy-feature .tf-primary {
-  color: white;
-  background: var(--tf-accent);
-}
-.thuy-feature button:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
-}
 .thuy-feature :focus-visible {
   outline: 3px solid #bd5600;
   outline-offset: 3px;

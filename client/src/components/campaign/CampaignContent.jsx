@@ -1,3 +1,4 @@
+import { buttonVariants } from '@heroui/styles';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { formatDateTime } from '../FeatureUi.jsx';
@@ -45,7 +46,10 @@ export function CampaignContent({ campaign, applyHref }) {
                       <strong>Requirements:</strong> {position.requirements || 'Not provided'}
                     </p>
                     {applyHref && position.id && campaign.acceptingApplications && (
-                      <Link className="tf-link-button tf-primary" to={applyHref(position.id)}>
+                      <Link
+                        className={buttonVariants({ variant: 'primary' })}
+                        to={applyHref(position.id)}
+                      >
                         Apply for {position.title}
                       </Link>
                     )}

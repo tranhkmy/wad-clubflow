@@ -93,7 +93,12 @@ No product-owner post is cited for the open wording and behavior questions. Reje
 | React and React DOM | 19.3.1 | UI and browser rendering |
 | React Router DOM | 7.18.7 | BrowserRouter, role guards, and navigation |
 | Vite | 8.4.0 | Development server, build, preview, and API proxy |
-| Plain CSS and React form state | — | Bundled styles and forms without a CSS or form library |
+| HeroUI React and styles | 3.2.9 | Form and action buttons, dashboard cards, status chips and progress bars |
+| Tailwind CSS and Vite plugin | 4.3.5 | Compile selected HeroUI styles alongside local CSS |
+| Preline UI | 5.1.0 | Base table and form styles beneath the workspace theme. |
+| Lucide React | 1.96.0 | Dashboard and interview icons |
+
+The signed-in workspace uses the supplied ClubFlow-Redesign.html reference. client/src/styles/redesign.css scopes its palette, horizontal navigation and responsive layouts to the workspace. The workspace and public pages share the bundled DM Sans font. Workspace actions use HeroUI Button and navigation actions use its buttonVariants with React Router links. The reference is not a runtime dependency. The Executive overview, application queue and room calendar use authorized API responses. The calendar shows saved room availability, while the assignment editor and confirmation rules remain authoritative.
 
 ## 7. Historical PA3 verification and known limits
 
@@ -151,7 +156,7 @@ Checks and synthetic fixture boundaries for this change are recorded separately 
 
 FitLife-style API boundaries are now explicit under `client/src/api/`: auth, campaigns, applications/review, interview setup, interviews/assessment, scheduling and results. They own the current endpoint/method/payload construction; the page hooks own state and orchestration, and the shared HTTP client still handles JSON/multipart errors and 401 invalidation. Anonymous public campaign reads remain anonymous. Generic resource reads continue to use shared paths and the abortable resource hook; private CV object-URL handling remains specialized in `api/cv.js`.
 
-No role-picker authentication, global cross-account data cache, new UI dependency or backend endpoint was adopted from the reference. Current source remains React/BrowserRouter/Vite/plain CSS. See [adaptation review](checks/pa6/fitlife-adaptation/review.md) for the exact checks.
+No role-picker authentication, global cross-account data cache, new UI dependency or backend endpoint was adopted from the reference. That revision used React/BrowserRouter/Vite/plain CSS. See [adaptation review](checks/pa6/fitlife-adaptation/review.md) for the exact checks.
 
 ## Profile menu and seeded demo - December 15, 2026
 

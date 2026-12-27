@@ -1,3 +1,7 @@
+import { ScreeningStatus } from '../../components/FeatureUi.jsx';
+import { Metrics } from '../../components/overview/Recruitment.jsx';
+
+import { Button as HeroButton } from '@heroui/react';
 import { useResults } from './useResults.js';
 import React from 'react';
 
@@ -31,8 +35,27 @@ export function ResultsScreen({
     publish,
   } = useResults({ results: results, publishedAt: initialPublished, campaignId: campaignId });
   return (
-    <section className="panel tiene-screen">
-      <h1>Results</h1>
+    <section className="results-page stack">
+      <div className="head">
+        <div>
+          <h1>Recruitment results</h1>
+          <p>Record final outcomes after interview assessments.</p>
+        </div>
+        <div className="actions">
+          <span className={locked ? 'pill green' : 'pill'}>
+            {locked ? 'Published' : 'Unpublished'}
+          </span>
+          {state === 'ready' && rows.length > 0 && (
+            <HeroButton
+              type="button"
+              onPress={publish}
+              isDisabled={locked || publishing || rows.length === 0}
+            >
+              {publishing ? 'Publishing...' : 'Publish results'}
+            </HeroButton>
+          )}
+        </div>
+      </div>
       <DataState
         state={state}
         error={error}
@@ -40,14 +63,18 @@ export function ResultsScreen({
         empty={noCampaign || rows.length === 0}
         emptyMessage="No applications are ready for results yet."
       >
-        <p>
-          {decided} of {rows.length} applications have a final decision.
-        </p>
-        <p>
-          {locked
-            ? `Published ${formatDateTime(publishedAt)}. Decisions are now read-only.`
-            : 'Not published yet.'}
-        </p>
+        <Metrics
+          items={[
+            ['Assessed', rows.filter((row) => row.assessment).length, 'Completed assessments'],
+            [
+              'Awaiting assessment',
+              rows.filter((row) => row.interviewId && !row.assessment).length,
+              'Scheduled interviews',
+            ],
+            ['Decisions saved', decided, 'Out of ' + rows.length + ' applications'],
+          ]}
+        />
+        {locked && <p>Published {formatDateTime(publishedAt)}. Decisions are now read-only.</p>}
         {notice && (
           <p className="tf-alert" role="status">
             {notice}
@@ -55,7 +82,7 @@ export function ResultsScreen({
         )}
         <ErrorSummary errors={publishErrors} message={publishMessage} />
 
-        <div className="tiene-scroll">
+        <div className="tiene-scroll card">
           <table className="tiene-table">
             <caption>Final decision for each application</caption>
             <thead>
@@ -74,7 +101,9 @@ export function ResultsScreen({
                 return (
                   <tr key={row.applicationId}>
                     <td>{row.applicationId}</td>
-                    <td>{row.screeningStatus}</td>
+                    <td>
+                      <ScreeningStatus status={row.screeningStatus} />
+                    </td>
                     <td>{row.interviewId ?? 'No interview'}</td>
                     <td>{row.assessment ? row.assessment.recommendation : 'None'}</td>
                     <td>
@@ -94,13 +123,13 @@ export function ResultsScreen({
                         <option value="pass">Pass</option>
                         <option value="fail">Fail</option>
                       </select>
-                      <button
+                      <HeroButton
                         type="button"
-                        onClick={() => saveDecision(row)}
-                        disabled={locked || pendingId !== null}
+                        onPress={() => saveDecision(row)}
+                        isDisabled={locked || pendingId !== null}
                       >
                         Save decision
-                      </button>
+                      </HeroButton>
                       {rowErrors[row.applicationId] && (
                         <p className="tf-field-error" role="alert">
                           {rowErrors[row.applicationId]}
@@ -113,14 +142,6 @@ export function ResultsScreen({
             </tbody>
           </table>
         </div>
-
-        <button
-          type="button"
-          onClick={publish}
-          disabled={locked || publishing || rows.length === 0}
-        >
-          {publishing ? 'Publishing...' : 'Publish results'}
-        </button>
       </DataState>
     </section>
   );

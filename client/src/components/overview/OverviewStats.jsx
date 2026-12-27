@@ -1,13 +1,57 @@
-﻿import React from 'react';
-export function OverviewStats({ items, label }) {
+import React from 'react';
+import { Button, Card, Chip, ProgressBar, Label } from '@heroui/react';
+import { RefreshCw } from 'lucide-react';
+
+export function OverviewHeader({ refresh, children }) {
   return (
-    <dl className="cf-overview-stats cfui-stats" aria-label={label}>
-      {items.map(({ title, value }) => (
-        <div className="cf-overview-stat cfui-stat" key={title}>
-          <dt className="cfui-stat-title">{title}</dt>
-          <dd className="cfui-stat-value">{value}</dd>
+    <header className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center gap-3">
+        <h1 className="text-2xl font-semibold text-foreground">Overview</h1>
+        {children}
+      </div>
+      <Button variant="outline" type="button" onPress={refresh} aria-label="Refresh overview">
+        <RefreshCw size={16} aria-hidden="true" />
+        Refresh
+      </Button>
+    </header>
+  );
+}
+
+export function DashboardCard({ title, action, children, icon: Icon }) {
+  return (
+    <Card>
+      <Card.Header>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <Card.Title render={(props) => <h2 {...props} />} className="flex items-center gap-2">
+            {Icon && <Icon size={19} aria-hidden="true" />}
+            {title}
+          </Card.Title>
+          {action}
         </div>
-      ))}
-    </dl>
+      </Card.Header>
+      <Card.Content className="flex flex-col gap-3">{children}</Card.Content>
+    </Card>
+  );
+}
+
+export function Count({ children, value }) {
+  return (
+    <div className="flex items-center justify-between gap-3">
+      <span>{children}</span>
+      <Chip variant="soft">{value}</Chip>
+    </div>
+  );
+}
+
+export function Completion({ label, value, total }) {
+  if (!total) return <Count value={value}>{label}</Count>;
+  return (
+    <ProgressBar aria-label={label} value={value} maxValue={total}>
+      <Label>{label}</Label>
+      <ProgressBar.Output>{value + ' / ' + total}</ProgressBar.Output>
+      <ProgressBar.Track>
+        <ProgressBar.Fill />
+      </ProgressBar.Track>
+    </ProgressBar>
   );
 }

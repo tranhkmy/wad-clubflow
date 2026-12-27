@@ -1,4 +1,5 @@
-﻿import React, { useEffect, useId, useRef } from 'react';
+import { Button as HeroButton } from '@heroui/react';
+import React, { useEffect, useId, useRef } from 'react';
 export function ScheduleConfirmation({ open, onClose, onConfirm, busy, error, schedule }) {
   const ref = useRef(null);
   const title = useId();
@@ -28,12 +29,17 @@ export function ScheduleConfirmation({ open, onClose, onConfirm, busy, error, sc
       </p>
       {error && <p role="alert">{error.message}</p>}
       <div className="schedule-actions">
-        <button type="button" disabled={busy} onClick={onConfirm}>
+        <HeroButton type="button" isDisabled={busy} onPress={onConfirm}>
           {busy ? 'Confirming…' : 'Confirm schedule'}
-        </button>
-        <button type="button" disabled={busy} onClick={() => ref.current.close()}>
+        </HeroButton>
+        <HeroButton
+          variant="secondary"
+          type="button"
+          isDisabled={busy}
+          onPress={() => ref.current.close()}
+        >
           Keep reviewing
-        </button>
+        </HeroButton>
       </div>
     </dialog>
   );

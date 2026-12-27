@@ -1,9 +1,99 @@
+import { Button } from '@heroui/react';
+import { buttonVariants } from '@heroui/styles';
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { useExecutiveOverview } from './useExecutiveOverview.js';
 import { DataState, formatDateTime } from '../../components/FeatureUi.jsx';
-import { OverviewStats } from '../../components/overview/OverviewStats.jsx';
-import '../../styles/overview.css';
+import { useExecutiveOverview } from './useExecutiveOverview.js';
+import { Metrics, initials } from '../../components/overview/Recruitment.jsx';
+
+const root = '/exec/campaigns/current';
+const review = root + '/applications';
+
+function Step({ number, title, description, done, active, to }) {
+  return (
+    <Link className="step" to={to}>
+      <span className={'dot ' + (done ? 'done' : active ? 'current' : '')}>
+        {done ? '✓' : number}
+      </span>
+      <div>
+        <b>{title}</b>
+        <p className="sub">{description}</p>
+      </div>
+      <span aria-hidden="true">→</span>
+    </Link>
+  );
+}
+function Pipeline({ stats, rows, locked }) {
+  const pending = rows
+    .filter((row) => row.status === 'submitted')
+    .toSorted((a, b) => Date.parse(a.submittedAt) - Date.parse(b.submittedAt));
+  const reviewed = stats.applications - pending.length;
+  const percent = stats.applications ? Math.round((reviewed * 100) / stats.applications) : 0;
+  return (
+    <div className="stack">
+      <div className="card pad">
+        <div className="card-head">
+          <div>
+            <h2>Application pipeline</h2>
+            <p className="sub">CV screening progress</p>
+          </div>
+          <Link className={buttonVariants({ variant: 'primary', size: 'sm' })} to={review}>
+            {locked ? 'View applications' : 'Review applications'} →
+          </Link>
+        </div>
+        <div className="rowbetween mb-2">
+          <b>
+            {reviewed} of {stats.applications} reviewed
+          </b>
+          <span className="sub">{percent}%</span>
+        </div>
+        <div className="progress">
+          <i style={{ width: percent + '%' }} />
+        </div>
+        <div className="actions mt-3">
+          <span className="pill yellow">Submitted</span>
+          <b>{pending.length}</b>
+          <span className="pill green">Shortlisted</span>
+          <b>{stats.shortlisted}</b>
+          <span className="pill red">Rejected</span>
+          <b>{reviewed - stats.shortlisted}</b>
+        </div>
+      </div>
+      <div className="card pad">
+        <div className="card-head">
+          <h2>{locked ? 'Pending applications' : 'Awaiting your review'}</h2>
+          <Link className="link-button" to={review}>
+            View all →
+          </Link>
+        </div>
+        {pending.length ? (
+          pending.slice(0, 5).map((a) => (
+            <div className="listrow" key={a.id}>
+              <span className="initial">{initials(a.applicant.fullName)}</span>
+              <div className="grow">
+                <b>{a.applicant.fullName}</b>
+                <p className="sub">
+                  {a.position.title} · {a.id}
+                </p>
+              </div>
+              <Link
+                to={review}
+                state={{ reviewId: a.id }}
+                className={buttonVariants({ variant: 'outline', size: 'sm' })}
+              >
+                {locked ? 'View' : 'Review'}
+              </Link>
+            </div>
+          ))
+        ) : (
+          <div className="empty">
+            {rows.length ? 'All applications reviewed' : 'No applications yet'}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
 export function ExecutiveOverviewPage() {
   const {
     current,
@@ -11,158 +101,232 @@ export function ExecutiveOverviewPage() {
     applications,
     schedule,
     results,
+    setup,
     refresh,
-    applicationStats,
+    applicationStats: stats,
     scheduleStats,
     resultStats,
   } = useExecutiveOverview();
+  const info = setup.data?.setup;
+  const published = campaign?.status === 'published';
+  const confirmed = campaign?.scheduleConfirmed;
+  const pending = stats?.awaitingReview;
+  const screened = !!stats?.applications && !pending;
+  const assigned = scheduleStats?.covered;
   return (
-    <section className="cf-overview cf-daisy">
-      <header className="cf-overview-heading">
-        <div>
-          <p>Executive</p>
-          <h1>Overview</h1>
-          <p>
-            Keep track of applications, scheduling and interview feedback for your current campaign.
-          </p>
-        </div>
-        <button type="button" className="cfui-btn" onClick={refresh}>
-          Refresh overview
-        </button>
-      </header>
+    <section className="recruit-home">
       <DataState
         {...current}
         empty={current.state === 'ready' && !campaign}
-        emptyMessage="No current campaign is available. Open Campaign to check your configuration."
+        emptyMessage="No current campaign."
       >
         {campaign && (
           <>
-            <div className="cf-campaign-overview cfui-card">
+            <div className="head">
               <div>
-                <h2>{campaign.name}</h2>
-                <dl className="cf-overview-details" aria-label="Campaign details">
-                  <div>
-                    <dt>Host club</dt>
-                    <dd>{campaign.hostClub?.name ?? '—'}</dd>
-                  </div>
-                  <div>
-                    <dt>Campaign status</dt>
-                    <dd className="cf-capitalize">{campaign.status}</dd>
-                  </div>
-                  <div>
-                    <dt>Recruitment status</dt>
-                    <dd>
-                      {campaign.scheduleConfirmed
-                        ? 'Schedule confirmed'
-                        : campaign.acceptingApplications
-                          ? 'Applications open'
-                          : 'Applications not open'}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Opens (Asia/Saigon)</dt>
-                    <dd>{formatDateTime(campaign.opensAt)}</dd>
-                  </div>
-                  <div>
-                    <dt>Closes (Asia/Saigon)</dt>
-                    <dd>{formatDateTime(campaign.closesAt)}</dd>
-                  </div>
-                </dl>
+                <h1 aria-label="Overview">Recruitment overview</h1>
+                <p>
+                  {campaign.name} · {campaign.hostClub?.name}
+                </p>
               </div>
-              <Link to="/exec/campaigns/current">Open campaign ↗</Link>
+              <div className="actions">
+                <span className={'pill ' + (campaign.acceptingApplications ? 'green' : '')}>
+                  {campaign.acceptingApplications ? 'Applications open' : 'Applications closed'}
+                </span>
+                <Link className={buttonVariants({ variant: 'outline' })} to={root}>
+                  View campaign ↗
+                </Link>
+              </div>
             </div>
-            <section className="cf-exec-progress cfui-card" aria-labelledby="overview-progress">
-              <h2 id="overview-progress">Recruitment progress</h2>
-              <div className="cf-exec-progress-row">
-                <h3>Applications</h3>
-                <div className="cf-exec-progress-data">
-                  <DataState {...applications}>
-                    {applicationStats && (
-                      <OverviewStats
-                        label="Application statistics"
-                        items={[
-                          { title: 'Received', value: applicationStats.applications },
-                          { title: 'Individual applicants', value: applicationStats.applicants },
-                          { title: 'Awaiting CV review', value: applicationStats.awaitingReview },
-                          { title: 'Shortlisted', value: applicationStats.shortlisted },
-                        ]}
-                      />
-                    )}
-                  </DataState>
-                </div>
-                <div className="cf-exec-progress-links">
-                  <Link to="/exec/campaigns/current/applications">Review applications</Link>
-                </div>
-              </div>
-              <div className="cf-exec-progress-row">
-                <h3>Scheduling</h3>
-                <div className="cf-exec-progress-data">
+            {stats && (
+              <Metrics
+                items={[
+                  [
+                    'Total applications',
+                    stats.applications,
+                    'From ' +
+                      stats.applicants +
+                      ' unique ' +
+                      (stats.applicants === 1 ? 'applicant' : 'applicants'),
+                  ],
+                  [
+                    'Awaiting review',
+                    pending,
+                    stats.applications - pending + ' of ' + stats.applications + ' reviewed',
+                  ],
+                  [
+                    'Shortlisted',
+                    stats.shortlisted,
+                    assigned == null
+                      ? ''
+                      : assigned +
+                        (assigned === 1 ? ' interview assigned' : ' interviews assigned'),
+                  ],
+                ]}
+              />
+            )}
+            <div className="grid-main">
+              <DataState {...applications}>
+                {stats && (
+                  <Pipeline
+                    stats={stats}
+                    rows={applications.data.applications}
+                    locked={confirmed}
+                  />
+                )}
+              </DataState>
+              <div className="stack">
+                <div className="card pad">
+                  <div className="card-head">
+                    <h2>Recruitment progress</h2>
+                  </div>
+                  <Step
+                    number="1"
+                    title={published ? 'Campaign published' : 'Campaign draft'}
+                    done={published}
+                    active={!published}
+                    description={
+                      published ? 'Recruitment information is live' : 'Review campaign settings'
+                    }
+                    to={root}
+                  />
+                  <Step
+                    number="2"
+                    title="CV screening"
+                    done={screened}
+                    active={published && !screened && !confirmed}
+                    description={
+                      !stats
+                        ? '—'
+                        : pending
+                          ? pending + ' pending ' + (pending === 1 ? 'application' : 'applications')
+                          : screened
+                            ? 'All applications reviewed'
+                            : 'No applications yet'
+                    }
+                    to={review}
+                  />
                   <DataState {...schedule}>
-                    {scheduleStats && (
-                      <>
-                        <OverviewStats
-                          label="Scheduling statistics"
-                          items={[
-                            { title: 'Draft placements', value: scheduleStats.draftPlacements },
-                            {
-                              title: 'Confirmed interviews',
-                              value: scheduleStats.confirmedInterviews,
-                            },
-                            { title: 'Unassigned', value: scheduleStats.unassigned },
-                            { title: 'Conflicts', value: scheduleStats.conflicts },
-                          ]}
-                        />
-                        {applications.state === 'ready' && scheduleStats.shortlisted > 0 && (
-                          <p className="cf-exec-progress-note">
-                            {scheduleStats.covered} of {scheduleStats.shortlisted} shortlisted
-                            applications have a valid slot.
-                          </p>
-                        )}
-                      </>
-                    )}
+                    <Step
+                      number="3"
+                      title="Interview scheduling"
+                      done={confirmed}
+                      active={screened && !confirmed}
+                      description={
+                        confirmed
+                          ? 'Schedule confirmed'
+                          : scheduleStats?.conflicts
+                            ? scheduleStats.conflicts + ' conflicts'
+                            : schedule.data?.schedule?.assignments?.length > 0
+                              ? 'Draft generated'
+                              : 'Not scheduled'
+                      }
+                      to={root + '/schedule'}
+                    />
                   </DataState>
-                </div>
-                <div className="cf-exec-progress-links">
-                  <Link to="/exec/campaigns/current/schedule">Manage schedule</Link>
-                  {!campaign.scheduleConfirmed && (
-                    <Link to="/exec/campaigns/current/interview-setup">Interview setup</Link>
-                  )}
-                </div>
-              </div>
-              <div className="cf-exec-progress-row">
-                <h3>Interview feedback</h3>
-                <div className="cf-exec-progress-data">
                   <DataState {...results}>
-                    {resultStats && (
-                      <>
-                        <OverviewStats
-                          label="Interview feedback statistics"
-                          items={[
-                            { title: 'Interviews created', value: resultStats.interviews },
-                            { title: 'Assessments submitted', value: resultStats.assessed },
-                            { title: 'Awaiting assessment', value: resultStats.awaitingAssessment },
-                            { title: 'Decisions saved', value: resultStats.decisions },
-                          ]}
-                        />
-                        <p className="cf-exec-progress-note">
-                          {resultStats.publishedAt
-                            ? `Results published ${formatDateTime(resultStats.publishedAt)} (Asia/Saigon).`
-                            : 'Results have not been published.'}
-                        </p>
-                      </>
+                    <Step
+                      number="4"
+                      title="Final results"
+                      done={!!resultStats?.publishedAt}
+                      active={confirmed && !resultStats?.publishedAt}
+                      description={
+                        resultStats?.publishedAt
+                          ? 'Published ' + formatDateTime(resultStats.publishedAt)
+                          : confirmed
+                            ? resultStats?.decisions + ' decisions saved'
+                            : 'Not published'
+                      }
+                      to={root + '/results'}
+                    />
+                  </DataState>
+                </div>
+                <div className="card pad">
+                  <div className="card-head">
+                    <h2>Interview setup</h2>
+                    <Link className="link-button" to={root + '/interview-setup'}>
+                      {confirmed ? 'View' : 'Edit'} →
+                    </Link>
+                  </div>
+                  <DataState {...setup}>
+                    {info && (
+                      <div className="details">
+                        <div>
+                          <span className="muted">Date</span>
+                          <b>
+                            {info.interviewDate
+                              ? new Date(info.interviewDate + 'T00:00:00Z').toLocaleDateString(
+                                  'en-GB',
+                                  {
+                                    day: 'numeric',
+                                    month: 'short',
+                                    year: 'numeric',
+                                    timeZone: 'UTC',
+                                  },
+                                )
+                              : 'Not set'}
+                          </b>
+                        </div>
+                        <div>
+                          <span className="muted">Window</span>
+                          <b>
+                            {info.windowStart && info.windowEnd
+                              ? info.windowStart + '–' + info.windowEnd
+                              : 'Not set'}
+                          </b>
+                        </div>
+                        <div>
+                          <span className="muted">Rooms selected</span>
+                          <b>{info.selectedRoomIds?.length ?? 0}</b>
+                        </div>
+                      </div>
                     )}
                   </DataState>
                 </div>
-                <div className="cf-exec-progress-links">
-                  <Link to="/exec/campaigns/current/results">Manage results</Link>
-                </div>
               </div>
-            </section>
-            <nav className="cf-overview-actions" aria-label="Executive quick actions">
-              <Link to="/exec/campaigns/current">Campaign</Link>
-              <Link to="/exec/campaigns/current/applications">Application Review</Link>
-              <Link to="/exec/campaigns/current/schedule">Interview Scheduling</Link>
-            </nav>
+            </div>
+            <details className="card pad mt-4">
+              <summary>Campaign details</summary>
+              <div className="details">
+                <div>
+                  <span>Opens (Asia/Saigon)</span>
+                  <b>{formatDateTime(campaign.opensAt)}</b>
+                </div>
+                <div>
+                  <span>Closes (Asia/Saigon)</span>
+                  <b>{formatDateTime(campaign.closesAt)}</b>
+                </div>
+                {scheduleStats && (
+                  <div>
+                    <span>Draft / Confirmed / Unassigned / Conflicts</span>
+                    <b>
+                      {[
+                        scheduleStats.draftPlacements,
+                        scheduleStats.confirmedInterviews,
+                        scheduleStats.unassigned,
+                        scheduleStats.conflicts,
+                      ].join(' / ')}
+                    </b>
+                  </div>
+                )}
+                {resultStats && (
+                  <div>
+                    <span>Interviews / Assessed / Pending / Decisions</span>
+                    <b>
+                      {[
+                        resultStats.interviews,
+                        resultStats.assessed,
+                        resultStats.awaitingAssessment,
+                        resultStats.decisions,
+                      ].join(' / ')}
+                    </b>
+                  </div>
+                )}
+                <Button variant="outline" size="sm" type="button" onPress={refresh}>
+                  Refresh overview
+                </Button>
+              </div>
+            </details>
           </>
         )}
       </DataState>

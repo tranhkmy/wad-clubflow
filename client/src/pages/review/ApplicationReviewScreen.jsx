@@ -1,3 +1,7 @@
+import { buttonVariants } from '@heroui/styles';
+import { Metrics } from '../../components/overview/Recruitment.jsx';
+import { useLocation } from 'react-router-dom';
+import { Button as HeroButton } from '@heroui/react';
 import { useApplicationReview } from './useApplicationReview.js';
 import React from 'react';
 import { Link } from 'react-router-dom';
@@ -60,6 +64,7 @@ export function ApplicationReviewScreen({
   campaignId,
   readOnly = false,
 }) {
+  const { state: navState } = useLocation();
   const {
     rows,
     query,
@@ -78,14 +83,21 @@ export function ApplicationReviewScreen({
     pageRows,
     selected,
     onUpdated,
-  } = useApplicationReview({ applications: applications });
+  } = useApplicationReview({ applications, initialId: navState?.reviewId });
   return (
-    <section className="panel tiene-screen">
-      <h1>Application review</h1>
-      <p>
-        Review each position application separately. Shortlisting passes CV screening; it does not
-        publish a final result.
-      </p>
+    <section className="review-page">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1>Application review</h1>
+        {counts.shortlisted >= 1 && (
+          <Link
+            className={buttonVariants({ variant: 'outline' })}
+            to="/exec/campaigns/current/schedule"
+          >
+            Continue to Interview Scheduling
+          </Link>
+        )}
+      </div>
+
       {readOnly && (
         <p className="tf-alert" role="status">
           The schedule is confirmed. Applications and internal notes are read-only.
@@ -98,150 +110,152 @@ export function ApplicationReviewScreen({
         empty={noCampaign || rows.length === 0}
         emptyMessage="No applications have been submitted yet."
       >
-        <ul className="tiene-stats" aria-label="Application counts">
-          <li>Total: {counts.total}</li>
-          <li>Applicants: {counts.applicants}</li>
-          <li>Submitted: {counts.submitted}</li>
-          <li>Shortlisted: {counts.shortlisted}</li>
-          <li>Rejected: {counts.rejected}</li>
-        </ul>
-
-        <div className="tiene-toolbar" role="search">
-          <div>
-            <label htmlFor="review-search">Search applicant, position or ID</label>
-            <input
-              id="review-search"
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-            />
-          </div>
-          <div>
-            <label htmlFor="review-status">Status</label>
-            <select
-              id="review-status"
-              value={status}
-              onChange={(event) => setStatus(event.target.value)}
+        <Metrics
+          items={[
+            ['Total applications', counts.total, 'Applicants: ' + counts.applicants],
+            ['Awaiting review', counts.submitted, 'Submitted applications'],
+            ['Shortlisted', counts.shortlisted, counts.rejected + ' rejected'],
+          ]}
+        />
+        <div className="tabs">
+          {statusOptions.map(([key, title]) => (
+            <HeroButton
+              size="sm"
+              type="button"
+              key={key}
+              variant={status === key ? 'primary' : 'ghost'}
+              aria-pressed={status === key}
+              onPress={() => setStatus(key)}
             >
-              {statusOptions.map(([value, label]) => (
-                <option key={value} value={value}>
-                  {label}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label htmlFor="review-sort">Sort by</label>
-            <select id="review-sort" value={sort} onChange={(event) => setSort(event.target.value)}>
-              {sortOptions.map(([value, label]) => (
-                <option key={value} value={value}>
-                  {label}
-                </option>
-              ))}
-            </select>
-          </div>
-          <button
-            type="button"
-            onClick={() => exportCsv(visible, campaignId)}
-            disabled={visible.length === 0}
-          >
-            Export CSV
-          </button>
+              {key === 'all' ? 'All' : title}
+              <span className="count">{key === 'all' ? counts.total : counts[key]}</span>
+            </HeroButton>
+          ))}
         </div>
 
-        <div className="tiene-split">
-          <div className="tiene-screen">
-            {visible.length === 0 ? (
-              <p className="tf-alert">No applications match these filters.</p>
-            ) : (
-              <>
-                <div className="tiene-scroll">
-                  <table className="tiene-table">
-                    <caption>Applications, {visible.length} shown</caption>
-                    <thead>
-                      <tr>
-                        <th scope="col">Application</th>
-                        <th scope="col">Applicant</th>
-                        <th scope="col">Position</th>
-                        <th scope="col">Submitted</th>
-                        <th scope="col">Status</th>
-                        <th scope="col">Details</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {pageRows.map((row) => (
-                        <tr key={row.id}>
-                          <td>{row.id}</td>
-                          <td>{row.applicant.fullName}</td>
-                          <td>{row.position.title}</td>
-                          <td>{formatDateTime(row.submittedAt)}</td>
-                          <td>
-                            <ScreeningStatus status={row.status} />
-                          </td>
-                          <td>
-                            <button
-                              type="button"
-                              id={`review-application-${row.id}`}
-                              onClick={() => setSelectedId(row.id)}
-                              aria-label={`Open application ${row.id}`}
-                              aria-pressed={selectedId === row.id}
-                            >
-                              Open
-                            </button>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-                <nav aria-label="Pagination" className="tiene-toolbar">
-                  <button
-                    type="button"
-                    onClick={() => setPage(currentPage - 1)}
-                    disabled={currentPage <= 1}
-                  >
-                    Previous
-                  </button>
-                  <span>
-                    Page {currentPage} of {pages}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setPage(currentPage + 1)}
-                    disabled={currentPage >= pages}
-                  >
-                    Next
-                  </button>
-                </nav>
-              </>
-            )}
-            <p>
-              {counts.shortlisted >= 1 ? (
-                <Link className="tiene-button" to="/exec/campaigns/current/schedule">
-                  Continue to Interview Scheduling
-                </Link>
-              ) : (
-                'Shortlist at least one application to continue to Interview Scheduling.'
-              )}
-            </p>
+        <div className="card">
+          <div className="tiene-toolbar toolbar" role="search">
+            <div>
+              <label htmlFor="review-search">Search applicant, position or ID</label>
+              <input
+                id="review-search"
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+              />
+            </div>
+
+            <div>
+              <label htmlFor="review-sort">Sort by</label>
+              <select
+                id="review-sort"
+                value={sort}
+                onChange={(event) => setSort(event.target.value)}
+              >
+                {sortOptions.map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <HeroButton
+              variant="secondary"
+              type="button"
+              onPress={() => exportCsv(visible, campaignId)}
+              isDisabled={visible.length === 0}
+            >
+              Export CSV
+            </HeroButton>
           </div>
 
-          {selected && (
-            <aside aria-label="Application details">
-              <ApplicationDrawer
-                key={selected.id}
-                application={selected}
-                readOnly={readOnly}
-                onUpdated={onUpdated}
-                onClose={() => {
-                  setSelectedId(null);
-                  requestAnimationFrame(() =>
-                    document.getElementById(`review-application-${selected.id}`)?.focus(),
-                  );
-                }}
-              />
-            </aside>
-          )}
+          <div className="tiene-split">
+            <div className="tiene-screen">
+              {visible.length === 0 ? (
+                <p className="tf-alert">No applications match these filters.</p>
+              ) : (
+                <>
+                  <div className="tiene-scroll">
+                    <table className="tiene-table">
+                      <caption>Applications, {visible.length} shown</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Application</th>
+                          <th scope="col">Applicant</th>
+                          <th scope="col">Position</th>
+                          <th scope="col">Submitted</th>
+                          <th scope="col">Status</th>
+                          <th scope="col">Details</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {pageRows.map((row) => (
+                          <tr key={row.id}>
+                            <td>{row.id}</td>
+                            <td>{row.applicant.fullName}</td>
+                            <td>{row.position.title}</td>
+                            <td>{formatDateTime(row.submittedAt)}</td>
+                            <td>
+                              <ScreeningStatus status={row.status} />
+                            </td>
+                            <td>
+                              <HeroButton
+                                type="button"
+                                id={`review-application-${row.id}`}
+                                onPress={() => setSelectedId(row.id)}
+                                aria-label={`Open application ${row.id}`}
+                                aria-pressed={selectedId === row.id}
+                              >
+                                Open
+                              </HeroButton>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <nav aria-label="Pagination" className="tiene-toolbar">
+                    <HeroButton
+                      variant="secondary"
+                      type="button"
+                      onPress={() => setPage(currentPage - 1)}
+                      isDisabled={currentPage <= 1}
+                    >
+                      Previous
+                    </HeroButton>
+                    <span>
+                      Page {currentPage} of {pages}
+                    </span>
+                    <HeroButton
+                      variant="secondary"
+                      type="button"
+                      onPress={() => setPage(currentPage + 1)}
+                      isDisabled={currentPage >= pages}
+                    >
+                      Next
+                    </HeroButton>
+                  </nav>
+                </>
+              )}
+            </div>
+
+            {selected && (
+              <aside aria-label="Application details">
+                <ApplicationDrawer
+                  key={selected.id}
+                  application={selected}
+                  readOnly={readOnly}
+                  onUpdated={onUpdated}
+                  onClose={() => {
+                    setSelectedId(null);
+                    requestAnimationFrame(() =>
+                      document.getElementById(`review-application-${selected.id}`)?.focus(),
+                    );
+                  }}
+                />
+              </aside>
+            )}
+          </div>
         </div>
       </DataState>
     </section>

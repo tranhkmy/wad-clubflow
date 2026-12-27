@@ -1,7 +1,24 @@
+import { Button as HeroButton, Card } from '@heroui/react';
 import React from 'react';
 
 export function fieldId(prefix, name) {
   return `${prefix}-${name.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
+}
+
+export function FormSection({ title, className = '', children, ...props }) {
+  const titleId = React.useId();
+  return (
+    <fieldset {...props} aria-labelledby={titleId} className={`pad ${className}`}>
+      <Card.Title
+        id={titleId}
+        render={(props) => <h2 {...props} />}
+        className="col-span-full font-bold"
+      >
+        {title}
+      </Card.Title>
+      {children}
+    </fieldset>
+  );
 }
 
 export function Field({ prefix, name, label, errors = {}, hint, children }) {
@@ -65,9 +82,9 @@ export function DataState({ state = 'ready', error, onRetry, empty, emptyMessage
     return (
       <div className="tf-alert tf-alert-error" role="alert">
         <p>{Failure(error).message}</p>
-        <button type="button" onClick={onRetry} disabled={!onRetry}>
+        <HeroButton variant="secondary" type="button" onPress={onRetry} isDisabled={!onRetry}>
           Retry
-        </button>
+        </HeroButton>
       </div>
     );
   if (empty) return <p className="tf-alert">{emptyMessage}</p>;

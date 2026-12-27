@@ -1,8 +1,3 @@
-﻿.cf-overview {
-  display: grid;
-  gap: 28px;
-  min-width: 0;
-}
 .cf-workspace .cf-overview-heading {
   width: 100%;
   margin: 0;
@@ -15,7 +10,7 @@
 }
 .cf-overview-heading h1 {
   margin: 0 0 12px;
-  font-size: clamp(32px, 4vw, 48px);
+  font-size: clamp(30px, 4vw, 40px);
   letter-spacing: -0.03em;
   line-height: 1.1;
 }
@@ -29,136 +24,6 @@
 .cf-overview-heading > button {
   flex-shrink: 0;
 }
-.cf-overview .cf-campaign-overview {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-.cf-overview .cf-campaign-overview h2 {
-  margin: 0 0 12px;
-}
-.cf-overview .cf-campaign-overview p {
-  margin: 8px 0;
-}
-.cf-overview-section {
-  max-width: none;
-  padding: 28px;
-  min-width: 0;
-  background: white;
-  border: 1px solid #d8d1ca;
-  border-radius: 16px;
-}
-.cf-overview-section h2 {
-  margin: 0 0 16px;
-  font-size: 24px;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-}
-.cf-overview-section-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  margin-bottom: 20px;
-}
-.cf-overview-section-heading h2 {
-  margin: 0;
-}
-.cf-overview-stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
-  margin: 0;
-}
-.cf-overview-stat {
-  border-top: 2px solid #ff8a3d;
-  padding-top: 16px;
-  min-width: 0;
-}
-.cf-overview-stat:nth-child(2) {
-  border-color: #b9a0dc;
-}
-.cf-overview-stat:nth-child(3) {
-  border-color: #ffce00;
-}
-.cf-overview-stat:nth-child(4) {
-  border-color: #88b8de;
-}
-.cf-overview-stat dt {
-  font-size: 14px;
-  color: #63605d;
-}
-.cf-overview-stat dd {
-  font-size: 40px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-  margin: 8px 0 0;
-}
-.cf-overview-panels {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
-}
-.cf-overview-panels .cf-overview-stats {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.cf-overview-note {
-  margin-top: 24px;
-  font-size: 14px;
-}
-.cf-overview-actions {
-  border-top: 1px solid #d8d1ca;
-  padding-top: 16px;
-}
-.cf-overview .cf-overview-interviews {
-  padding: 0;
-  margin: 24px 0 0;
-  list-style: none;
-}
-.cf-overview-interviews li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  border-top: 1px solid #d8d1ca;
-  padding: 20px 0;
-}
-.cf-overview-interviews h3 {
-  font-size: 20px;
-  margin: 0 0 8px;
-}
-.cf-overview-interviews p {
-  margin: 4px 0;
-}
-.cf-overview-interviews a {
-  flex-shrink: 0;
-}
-@media (max-width: 47.999rem) {
-  .cf-workspace .cf-overview-heading,
-  .cf-overview .cf-campaign-overview {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .cf-overview-section {
-    padding: 20px;
-  }
-  .cf-overview-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-  }
-  .cf-overview-panels {
-    grid-template-columns: 1fr;
-  }
-  .cf-overview-interviews li {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-  }
-}
-
 .cf-overview-details {
   display: flex;
   flex-wrap: wrap;
@@ -179,29 +44,13 @@
 .cf-capitalize {
   text-transform: capitalize;
 }
-.schedule .cf-schedule-setup {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 8px 16px;
-  border: 1px solid #d8d1ca;
-  border-radius: 8px;
-  background: #fff;
-  font-weight: 650;
-  text-decoration: none;
-}
-.schedule .cf-schedule-setup:hover {
-  background: #f9f4f2;
-  border-color: #2d2c2b;
-}
 .schedule .cf-schedule-details {
+  margin-block: 20px;
+}
+.schedule .cf-schedule-details .cf-overview-details {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-block: 20px;
-  padding: 16px 20px;
-  border: 1px solid #d8d1ca;
-  border-radius: 12px;
-  background: #f9f4f2;
+  padding: 16px 40px 16px 20px;
 }
 .schedule .cf-schedule-totals {
   list-style: none;
@@ -232,80 +81,7 @@
   color: #63605d;
 }
 @media (max-width: 47.999rem) {
-  .schedule .cf-schedule-details {
+  .schedule .cf-schedule-details .cf-overview-details {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.cf-exec-progress {
-  min-width: 0;
-  padding-inline: clamp(16px, 3vw, 28px);
-  border: 1px solid #d8d1ca;
-  border-radius: 16px;
-  background: white;
-}
-.cf-exec-progress > h2 {
-  margin: 0;
-  padding-block: 18px;
-  font-size: 1.25rem;
-}
-.cf-exec-progress-row {
-  display: grid;
-  grid-template-columns: minmax(8rem, 1fr) minmax(0, 4fr) minmax(8rem, 1fr);
-  align-items: start;
-  gap: 18px;
-  padding-block: 18px;
-  border-top: 1px solid #d8d1ca;
-}
-.cf-exec-progress-row h3 {
-  margin: 0;
-  font-size: 1rem;
-}
-.cf-exec-progress-data {
-  min-width: 0;
-}
-.cf-exec-progress .cf-overview-stats {
-  gap: 12px;
-}
-.cf-exec-progress .cf-overview-stat {
-  display: flex;
-  flex-direction: column-reverse;
-  gap: 4px;
-  padding: 0;
-  border: 0;
-}
-.cf-exec-progress .cf-overview-stat dt,
-.cf-exec-progress-note {
-  font-size: 0.8125rem;
-  color: #63605d;
-  overflow-wrap: anywhere;
-}
-.cf-exec-progress .cf-overview-stat dd {
-  margin: 0;
-  font-size: 1.375rem;
-  font-variant-numeric: tabular-nums;
-}
-.cf-exec-progress-note {
-  margin: 10px 0 0;
-}
-.cf-exec-progress-links {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
-  font-size: 0.875rem;
-  text-align: right;
-}
-@media (max-width: 55rem) {
-  .cf-exec-progress-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-  }
-  .cf-exec-progress-links {
-    flex-direction: row;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px 16px;
-    text-align: left;
   }
 }

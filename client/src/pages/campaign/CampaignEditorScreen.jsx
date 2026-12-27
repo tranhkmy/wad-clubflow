@@ -15,14 +15,9 @@ export function CampaignEditor({
   canEditPublished,
 }) {
   return (
-    <section className="thuy-feature tf-stack cf-daisy">
+    <section className="thuy-feature tf-stack">
       <header>
-        <p className="tf-eyebrow">Campaign management</p>
-        <h1>{campaign ? 'Edit recruitment campaign' : 'Create recruitment campaign'}</h1>
-        <p className="tf-lead">
-          Prepare the campaign and its positions. Required publication fields are checked before
-          publishing.
-        </p>
+        <h1>{campaign ? 'Campaign settings' : 'Create recruitment campaign'}</h1>
       </header>
       <DataState state={state} error={error} onRetry={onRetry}>
         <CampaignEditorForm

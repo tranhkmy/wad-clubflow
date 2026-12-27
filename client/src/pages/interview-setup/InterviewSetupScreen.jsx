@@ -1,7 +1,16 @@
+import { buttonVariants } from '@heroui/styles';
+import { Link } from 'react-router-dom';
+import { Button as HeroButton } from '@heroui/react';
 import { useInterviewSetup } from './useInterviewSetup.js';
 import React from 'react';
 
-import { DataState, ErrorSummary, Field, formatDateTime } from '../../components/FeatureUi.jsx';
+import {
+  FormSection,
+  DataState,
+  ErrorSummary,
+  Field,
+  formatDateTime,
+} from '../../components/FeatureUi.jsx';
 import { durations, toggle } from '../../utils/interviewSetup.js';
 export function InterviewSetupScreen({
   state,
@@ -28,8 +37,19 @@ export function InterviewSetupScreen({
     interviewers,
   } = useInterviewSetup({ setup: initial });
   return (
-    <section className="panel tiene-screen">
-      <h1>Interview setup</h1>
+    <section className="panel tiene-screen setup-page">
+      <div className="head">
+        <div>
+          <h1>Interview setup</h1>
+          <p>Configure the interview window, rooms and interviewer availability.</p>
+        </div>
+        <Link
+          className={buttonVariants({ variant: 'outline' })}
+          to="/exec/campaigns/current/schedule"
+        >
+          Back to schedule
+        </Link>
+      </div>
       <DataState
         state={state}
         error={error}
@@ -52,97 +72,99 @@ export function InterviewSetupScreen({
         )}
 
         <form onSubmit={save} noValidate>
-          <fieldset disabled={readOnly || pending}>
-            <legend>Interview date, time window and duration</legend>
-            <Field prefix="setup" name="interviewDate" label="Interview date" errors={errors}>
-              {(props) => (
-                <input
-                  type="date"
-                  value={form.interviewDate}
-                  onChange={(e) => update('interviewDate', e.target.value)}
-                  {...props}
-                />
-              )}
-            </Field>
-            <Field
-              prefix="setup"
-              name="windowStart"
-              label="Window start (24-hour, HH:mm)"
-              errors={errors}
-            >
-              {(props) => (
-                <input
-                  type="time"
-                  value={form.windowStart}
-                  onChange={(e) => update('windowStart', e.target.value)}
-                  {...props}
-                />
-              )}
-            </Field>
-            <Field
-              prefix="setup"
-              name="windowEnd"
-              label="Window end (24-hour, HH:mm)"
-              errors={errors}
-            >
-              {(props) => (
-                <input
-                  type="time"
-                  value={form.windowEnd}
-                  onChange={(e) => update('windowEnd', e.target.value)}
-                  {...props}
-                />
-              )}
-            </Field>
-            <Field
-              prefix="setup"
-              name="slotDurationMinutes"
-              label="Slot duration for the whole campaign"
-              errors={errors}
-            >
-              {(props) => (
-                <select
-                  value={form.slotDurationMinutes}
-                  onChange={(e) => update('slotDurationMinutes', e.target.value)}
-                  {...props}
-                >
-                  <option value="">Choose a duration</option>
-                  {durations.map((value) => (
-                    <option key={value} value={value}>
-                      {value} minutes
-                    </option>
-                  ))}
-                </select>
-              )}
-            </Field>
-          </fieldset>
-
-          <fieldset disabled={readOnly || pending}>
-            <legend>Rooms (from the existing list)</legend>
-            {rooms.length === 0 && <p className="tf-alert">No rooms are available.</p>}
-            <div className="tiene-checks">
-              {rooms.map((room) => (
-                <label key={room.id}>
+          <div className="setup-grid">
+            <FormSection disabled={readOnly || pending} title="Interview window">
+              <Field prefix="setup" name="interviewDate" label="Interview date" errors={errors}>
+                {(props) => (
                   <input
-                    type="checkbox"
-                    checked={form.selectedRoomIds.includes(room.id)}
-                    onChange={() =>
-                      update('selectedRoomIds', toggle(form.selectedRoomIds, room.id))
-                    }
+                    type="date"
+                    value={form.interviewDate}
+                    onChange={(e) => update('interviewDate', e.target.value)}
+                    {...props}
                   />
-                  {room.name}
-                </label>
-              ))}
-            </div>
-            {errors.selectedRoomIds && (
-              <p className="tf-field-error" role="alert">
-                {errors.selectedRoomIds}
-              </p>
-            )}
-          </fieldset>
+                )}
+              </Field>
+              <Field prefix="setup" name="windowStart" label="Start time" errors={errors}>
+                {(props) => (
+                  <input
+                    type="time"
+                    value={form.windowStart}
+                    onChange={(e) => update('windowStart', e.target.value)}
+                    {...props}
+                  />
+                )}
+              </Field>
+              <Field prefix="setup" name="windowEnd" label="End time" errors={errors}>
+                {(props) => (
+                  <input
+                    type="time"
+                    value={form.windowEnd}
+                    onChange={(e) => update('windowEnd', e.target.value)}
+                    {...props}
+                  />
+                )}
+              </Field>
+              <Field
+                prefix="setup"
+                name="slotDurationMinutes"
+                label="Slot duration"
+                errors={errors}
+              >
+                {(props) => (
+                  <select
+                    value={form.slotDurationMinutes}
+                    onChange={(e) => update('slotDurationMinutes', e.target.value)}
+                    {...props}
+                  >
+                    <option value="">Choose a duration</option>
+                    {durations.map((value) => (
+                      <option key={value} value={value}>
+                        {value} minutes
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </Field>
+            </FormSection>
 
-          <fieldset disabled={readOnly || pending}>
-            <legend>Interviewers, positions and available slots</legend>
+            <FormSection disabled={readOnly || pending} title="Rooms">
+              {rooms.length === 0 && <p className="tf-alert">No rooms are available.</p>}
+              <div className="tiene-checks">
+                {rooms.map((room) => (
+                  <label key={room.id}>
+                    <input
+                      type="checkbox"
+                      checked={form.selectedRoomIds.includes(room.id)}
+                      onChange={() =>
+                        update('selectedRoomIds', toggle(form.selectedRoomIds, room.id))
+                      }
+                    />
+                    {room.name}
+                  </label>
+                ))}
+              </div>
+              <div className="info-inline">
+                <span>Potential capacity</span>
+                <b>
+                  {rooms
+                    .filter((room) => form.selectedRoomIds.includes(room.id))
+                    .reduce(
+                      (n, room) =>
+                        n +
+                        slots.filter((slot) => room.availabilitySlotIds.includes(slot.id)).length,
+                      0,
+                    )}{' '}
+                  slots
+                </b>
+              </div>
+              {errors.selectedRoomIds && (
+                <p className="tf-field-error" role="alert">
+                  {errors.selectedRoomIds}
+                </p>
+              )}
+            </FormSection>
+          </div>
+          <FormSection disabled={readOnly || pending} title="Interviewer availability">
             {interviewers.length === 0 && (
               <p className="tf-alert">No interviewers are available.</p>
             )}
@@ -152,8 +174,7 @@ export function InterviewSetupScreen({
                 availabilitySlotIds: [],
               };
               return (
-                <fieldset key={person.id}>
-                  <legend>{person.name}</legend>
+                <FormSection key={person.id} title={person.name}>
                   <p>Positions</p>
                   <div className="tiene-checks">
                     {positions.map((position) => (
@@ -180,14 +201,14 @@ export function InterviewSetupScreen({
                       </label>
                     ))}
                   </div>
-                </fieldset>
+                </FormSection>
               );
             })}
-          </fieldset>
+          </FormSection>
 
-          <button type="submit" disabled={readOnly || pending}>
+          <HeroButton type="submit" isDisabled={readOnly || pending}>
             {pending ? 'Saving...' : 'Save interview setup'}
-          </button>
+          </HeroButton>
         </form>
       </DataState>
     </section>
