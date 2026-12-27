@@ -1,3 +1,5 @@
+import { buttonVariants } from '@heroui/styles';
+import { Button as HeroButton } from '@heroui/react';
 import { useApplicationDrawer } from '../../pages/review/useApplicationDrawer.js';
 import React from 'react';
 
@@ -43,7 +45,12 @@ export function ApplicationDrawer({ application, onUpdated, onClose, readOnly = 
             title={`CV of ${application.applicant.fullName} for application ${id}`}
           />
           <p>
-            <a className="tiene-button" href={cv.url} target="_blank" rel="noopener">
+            <a
+              className={buttonVariants({ variant: 'outline' })}
+              href={cv.url}
+              target="_blank"
+              rel="noopener"
+            >
               Open CV in a new tab
             </a>
           </p>
@@ -70,34 +77,35 @@ export function ApplicationDrawer({ application, onUpdated, onClose, readOnly = 
             onChange={(event) => setNote(event.target.value)}
             disabled={detail.state !== 'ready' || pending || readOnly}
           />
-          <button
+          <HeroButton
             type="button"
-            onClick={() => act({ reviewerNotes: note })}
-            disabled={detail.state !== 'ready' || pending || readOnly}
+            onPress={() => act({ reviewerNotes: note })}
+            isDisabled={detail.state !== 'ready' || pending || readOnly}
           >
             Save note
-          </button>
+          </HeroButton>
         </div>
       </div>
 
       <div className="tiene-toolbar">
-        <button
+        <HeroButton
           type="button"
-          onClick={() => act({ status: 'shortlisted' })}
-          disabled={pending || readOnly || detail.state !== 'ready' || current === 'shortlisted'}
+          onPress={() => act({ status: 'shortlisted' })}
+          isDisabled={pending || readOnly || detail.state !== 'ready' || current === 'shortlisted'}
         >
           Shortlist Candidate
-        </button>
-        <button
+        </HeroButton>
+        <HeroButton
+          variant="danger-soft"
           type="button"
-          onClick={() => act({ status: 'rejected' })}
-          disabled={pending || readOnly || detail.state !== 'ready' || current === 'rejected'}
+          onPress={() => act({ status: 'rejected' })}
+          isDisabled={pending || readOnly || detail.state !== 'ready' || current === 'rejected'}
         >
           Reject
-        </button>
-        <button type="button" onClick={onClose}>
+        </HeroButton>
+        <HeroButton variant="secondary" type="button" onPress={onClose}>
           Close details
-        </button>
+        </HeroButton>
       </div>
     </section>
   );

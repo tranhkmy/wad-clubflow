@@ -4,7 +4,7 @@ const PAGE_SIZE = 10;
 
 // Exports the rows currently shown by the filters. Only the safe summary columns are included.
 
-export function useApplicationReview({ applications }) {
+export function useApplicationReview({ applications, initialId }) {
   const [rows, setRows] = useState(applications ?? []);
   useEffect(() => setRows(applications ?? []), [applications]);
   const [query, setQuery] = useState('');
@@ -12,7 +12,7 @@ export function useApplicationReview({ applications }) {
   const [status, setStatus] = useState('all');
   const [sort, setSort] = useState('submittedAt-asc');
   const [page, setPage] = useState(1);
-  const [selectedId, setSelectedId] = useState(null);
+  const [selectedId, setSelectedId] = useState(initialId ?? null);
 
   // Search runs over rows the API already returned, so each keystroke sends no request.
   useEffect(() => {

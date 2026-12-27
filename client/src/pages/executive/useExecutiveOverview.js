@@ -9,12 +9,14 @@ export function useExecutiveOverview() {
   const child = (suffix) => (campaign ? campaignPath(campaign.id) + suffix : null);
   const applications = useResource(child('/applications'), session.token);
   const schedule = useResource(child('/schedule'), session.token);
+  const setup = useResource(child('/interview-setup'), session.token);
   const results = useResource(child('/results'), session.token);
   function refresh() {
     current.onRetry();
     applications.onRetry();
     schedule.onRetry();
     results.onRetry();
+    setup.onRetry();
   }
   return {
     current,
@@ -22,6 +24,7 @@ export function useExecutiveOverview() {
     applications,
     schedule,
     results,
+    setup,
     refresh,
     applicationStats: applicationOverview(applications.data?.applications),
     scheduleStats: schedulingOverview(schedule.data?.schedule, applications.data?.applications),

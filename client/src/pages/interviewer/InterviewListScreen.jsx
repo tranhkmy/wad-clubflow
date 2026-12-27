@@ -1,3 +1,4 @@
+import { buttonVariants } from '@heroui/styles';
 import React from 'react';
 import { Link } from 'react-router-dom';
 
@@ -13,17 +14,14 @@ export function InterviewListScreen({ state, error, onRetry, interviews }) {
         error={error}
         onRetry={onRetry}
         empty={rows.length === 0}
-        emptyMessage="No interviews are assigned to you yet. They appear after the Executive confirms the schedule."
+        emptyMessage="No interviews assigned yet."
       >
-        <p>
-          {rows.length} assigned {rows.length === 1 ? 'interview' : 'interviews'}.
-        </p>
         <div className="tiene-scroll">
           <table className="tiene-table">
-            <caption>Assigned interviews</caption>
+            <caption>Assigned interviews ({rows.length})</caption>
             <thead>
               <tr>
-                <th scope="col">Start</th>
+                <th scope="col">Start (Asia/Saigon)</th>
                 <th scope="col">Applicant</th>
                 <th scope="col">Position</th>
                 <th scope="col">Room</th>
@@ -40,7 +38,10 @@ export function InterviewListScreen({ state, error, onRetry, interviews }) {
                   <td>{row.room.name}</td>
                   <td>{row.assessment ? 'Submitted' : 'Not submitted'}</td>
                   <td>
-                    <Link className="tiene-button" to={`/interviews/${encodeURIComponent(row.id)}`}>
+                    <Link
+                      className={buttonVariants({ variant: 'outline' })}
+                      to={`/interviews/${encodeURIComponent(row.id)}`}
+                    >
                       Open {row.id}
                     </Link>
                   </td>

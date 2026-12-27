@@ -12,13 +12,16 @@
     "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {
+    "@heroui/react": "3.2.9",
+    "@heroui/styles": "3.2.9",
+    "lucide-react": "1.96.0",
+    "preline": "5.1.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-router-dom": "7.18.7"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.5",
-    "daisyui": "5.8.3",
     "tailwindcss": "4.3.5",
     "vite": "8.4.0"
   }

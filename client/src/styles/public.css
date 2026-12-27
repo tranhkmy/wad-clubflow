@@ -8,7 +8,8 @@
 
 /* Reference measurements and deliberate substitutions are recorded in DESIGN.md.
    Responsive boundaries: 48rem tablet, 64rem desktop, 90rem wide desktop. */
-.cf-public {
+.cf-public,
+.cf-workspace {
   --cf-ink: #2d2c2b;
   --cf-muted: #63605d;
   --cf-white: #fff;

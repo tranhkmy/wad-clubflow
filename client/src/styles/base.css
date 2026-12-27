@@ -38,11 +38,11 @@ p,
 a {
   overflow-wrap: anywhere;
 }
-a {
+a:not(.button) {
   color: #164a9f;
 }
-nav a,
-main a,
+nav a:not(.button),
+main a:not(.button),
 .skip-link {
   display: inline-flex;
   align-items: center;
@@ -70,14 +70,14 @@ nav,
   align-items: center;
   gap: 0.5rem 1rem;
 }
-button,
+button:not(.button),
 input,
 select {
   font: inherit;
   min-height: 44px;
   max-width: 100%;
 }
-button {
+button:not(.button) {
   background: #164a9f;
   color: white;
   border: 0;

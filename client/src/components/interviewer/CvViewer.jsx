@@ -1,3 +1,5 @@
+import { buttonVariants } from '@heroui/styles';
+import { Button as HeroButton } from '@heroui/react';
 import { useCvViewer } from '../../pages/interviewer/useCvViewer.js';
 import React from 'react';
 
@@ -7,24 +9,29 @@ export function CvViewer({ applicationId, applicantName }) {
     <section aria-labelledby="cv-heading">
       <h2 id="cv-heading">CV</h2>
       {cv.state === 'idle' && (
-        <button type="button" onClick={load}>
+        <HeroButton type="button" onPress={load}>
           Load CV
-        </button>
+        </HeroButton>
       )}
       {cv.state === 'loading' && <p role="status">Loading CV...</p>}
       {cv.state === 'error' && (
         <div className="tf-alert tf-alert-error" role="alert">
           <p>{cv.message}</p>
-          <button type="button" onClick={load}>
+          <HeroButton variant="secondary" type="button" onPress={load}>
             Retry
-          </button>
+          </HeroButton>
         </div>
       )}
       {cv.state === 'ready' && (
         <>
           <iframe className="tiene-cv" src={cv.url} title={`CV of ${applicantName}`} />
           <p>
-            <a className="tiene-button" href={cv.url} target="_blank" rel="noopener">
+            <a
+              className={buttonVariants({ variant: 'outline' })}
+              href={cv.url}
+              target="_blank"
+              rel="noopener"
+            >
               Open CV in a new tab
             </a>
           </p>

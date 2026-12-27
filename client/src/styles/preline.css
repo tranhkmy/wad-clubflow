@@ -1,0 +1,94 @@
+@import 'preline/theme.css';
+@import 'preline/variants.css';
+
+/* Preline semantic tokens mapped to the ClubFlow palette in public.css. */
+.cf-workspace {
+  --background: var(--cf-cream);
+  --foreground: var(--cf-ink);
+  --layer: var(--cf-white);
+  --layer-line: var(--cf-line);
+  --layer-foreground: var(--cf-ink);
+  --layer-hover: var(--cf-cream);
+  --layer-focus: var(--cf-cream);
+  --card: var(--cf-white);
+  --card-line: var(--cf-line);
+  --navbar: var(--cf-white);
+  --navbar-line: var(--cf-line);
+  --navbar-nav-foreground: var(--cf-muted);
+  --muted-foreground-1: var(--cf-muted);
+  --muted-foreground-2: var(--cf-muted);
+  --table-line: var(--cf-line);
+  --primary: var(--cf-orange);
+  --primary-line: var(--cf-orange);
+  --primary-foreground: var(--cf-ink);
+  --primary-hover: var(--cf-peach);
+  --primary-active: var(--cf-ink);
+  --primary-focus: var(--cf-ink);
+  --font-custom-default: var(--cf-font);
+  @apply bg-background text-foreground font-custom-default min-h-screen;
+}
+/* Local reset for the template. Keep Tailwind Preflight off the public pages. */
+.cf-workspace .skip-link {
+  @apply z-40;
+}
+.cf-workspace .cf-workspace-header {
+  @apply m-0 w-full py-4 bg-navbar border-navbar-line;
+}
+.cf-workspace .cf-workspace-nav a {
+  @apply text-sm text-navbar-nav-foreground hover:text-primary-focus focus:text-primary-focus whitespace-nowrap no-underline p-0 gap-2;
+}
+.cf-workspace .cf-workspace-nav a[aria-current] {
+  @apply font-semibold text-primary-active;
+}
+.cf-workspace .cf-account-bar > a {
+  @apply no-underline text-layer-foreground;
+}
+.cf-workspace main {
+  @apply w-full max-w-340 mx-auto p-4 sm:p-6;
+}
+.cf-workspace main:focus {
+  outline: 0;
+}
+.cf-workspace main > section,
+.cf-workspace .cf-overview section {
+  @apply max-w-none min-w-0;
+}
+.cf-workspace .thuy-feature > header,
+.cf-workspace .cf-overview header {
+  @apply m-0 p-0 w-full border-none;
+}
+.cf-overview :where(h1, h2, h3, p, dd, dl, ul) {
+  margin: 0;
+}
+.cf-overview dl dd {
+  margin-inline-start: 0;
+}
+.cf-overview :where(p, dt, dd, h2, h3) {
+  overflow-wrap: anywhere;
+}
+.cf-overview .cf-status-pill {
+  @apply inline-flex items-center gap-x-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-layer-hover text-foreground;
+}
+.cf-overview .cf-status-pill[data-active='true'] {
+  @apply bg-success/10 text-[var(--cf-green)];
+}
+.cf-workspace :is(.tf-table-wrap, .schedule-scroll, .tiene-table) thead th {
+  @apply px-6 py-3 text-start text-xs font-semibold uppercase text-muted-foreground-1 bg-layer-hover whitespace-nowrap;
+}
+.cf-workspace .tf-application-list .tf-table-wrap {
+  @apply max-w-full min-w-0 overflow-x-auto bg-layer border border-solid border-layer-line rounded-xl shadow-2xs;
+}
+.cf-workspace .tf-application-list .tf-table-wrap caption {
+  @apply text-left px-6 py-4 font-semibold;
+}
+.cf-workspace main :is(td, th) {
+  @apply border-table-line px-6 py-4;
+}
+.cf-workspace main tbody tr:hover {
+  @apply bg-layer-hover;
+}
+.cf-workspace .panel,
+.cf-workspace .schedule,
+.cf-workspace .tf-card {
+  @apply bg-card border border-solid border-card-line shadow-2xs rounded-xl;
+}

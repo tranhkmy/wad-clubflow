@@ -1,3 +1,5 @@
+import { buttonVariants } from '@heroui/styles';
+import { Button as HeroButton } from '@heroui/react';
 import { useApplicationDetail } from './useApplicationDetail.js';
 import React from 'react';
 import { Link } from 'react-router-dom';
@@ -19,11 +21,10 @@ export function ApplicationDetail({
     onOpenCv: onOpenCv,
   });
   return (
-    <section className="thuy-feature tf-stack tf-application-detail cf-daisy">
-      <header>
-        <p className="tf-eyebrow">My application</p>
+    <section className="thuy-feature tf-stack tf-application-detail">
+      <header className="flex flex-wrap items-center justify-between gap-3">
         <h1>{application ? `Application ${application.id}` : 'Application details'}</h1>
-        <Link className="tf-link-button" to={applicationsHref}>
+        <Link className={buttonVariants({ variant: 'outline' })} to={applicationsHref}>
           Back to my applications
         </Link>
       </header>
@@ -36,7 +37,7 @@ export function ApplicationDetail({
       >
         {application && (
           <div className="tf-detail-content">
-            <section className="tf-card cfui-card">
+            <section className="tf-card">
               <h2>{application.position.title}</h2>
               <p>{application.campaignName}</p>
               <p>
@@ -45,14 +46,13 @@ export function ApplicationDetail({
               <p>Submitted {formatDateTime(application.submittedAt)} (Asia/Saigon)</p>
             </section>
             <div className="tf-grid tf-grid-two">
-              <section className="tf-card cfui-card">
-                <h2>Confirmed interview</h2>
+              <section className="tf-card">
+                <h2>Interview{application.interview ? ' (Asia/Saigon)' : ''}</h2>
                 <p>
                   <InterviewLabel interview={application.interview} />
                 </p>
-                {application.interview && <p>Times are shown in Asia/Saigon (UTC+07:00).</p>}
               </section>
-              <section className="tf-card cfui-card">
+              <section className="tf-card">
                 <h2>Published result</h2>
                 <p>
                   <ResultLabel result={application.result} />
@@ -62,7 +62,7 @@ export function ApplicationDetail({
                 )}
               </section>
             </div>
-            <section className="tf-card cfui-card">
+            <section className="tf-card">
               <h2>Student information</h2>
               <dl>
                 <dt>Full name</dt>
@@ -73,15 +73,15 @@ export function ApplicationDetail({
                 <dd>{application.applicant.email}</dd>
               </dl>
             </section>
-            <section className="tf-card cfui-card">
+            <section className="tf-card">
               <h2>CV and motivation</h2>
               <p>
                 {application.cv.fileName} ({Math.ceil(application.cv.sizeBytes / 1024)} KB)
               </p>
               {onOpenCv && (
-                <button className="cfui-btn" type="button" disabled={cvBusy} onClick={openCv}>
+                <HeroButton type="button" isDisabled={cvBusy} onPress={openCv}>
                   {cvBusy ? 'Opening CV…' : 'Open CV'}
-                </button>
+                </HeroButton>
               )}
               {cvError && (
                 <p className="tf-field-error" role="alert">

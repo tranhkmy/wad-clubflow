@@ -3,81 +3,82 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { homes, useAuth } from '../../context/AuthContext.jsx';
 import { ProfileMenu } from '../ProfileMenu.jsx';
 import { roleRoutes } from '../../app/routes.js';
+import { initials } from '../overview/Recruitment.jsx';
 import '../../styles/workspace.css';
 import '../../styles/workspace-layout.css';
+import '../../styles/redesign.css';
 
-const workflow = [
-  { links: [roleRoutes.executive[1]] },
-  { links: [roleRoutes.executive[3], roleRoutes.executive[5]], label: 'Application Review' },
-  { links: [roleRoutes.executive[4], roleRoutes.executive[2]], label: 'Interview Scheduling' },
+const { executive } = roleRoutes;
+const steps = [
+  [executive[1], 'Campaign'],
+  [executive[3], 'Applications', 'Application Review'],
+  [executive[4], 'Schedule', 'Interview Scheduling'],
 ];
+function item([path, title], label = title, accessible) {
+  return (
+    <NavLink key={path} to={path} end aria-label={accessible}>
+      {label}
+    </NavLink>
+  );
+}
 export function WorkspaceLayout() {
   const { session } = useAuth();
   const { pathname } = useLocation();
+  const role = session?.user.role;
+  const isExec = role === 'executive';
+  const route = roleRoutes[role]?.find(([path]) => path === pathname);
   useEffect(() => {
-    const route = Object.values(roleRoutes)
-      .flat()
-      .find(([path]) => path === pathname);
-    document.title = `${route?.[1] || 'Workspace'} · ClubFlow`;
+    document.title = (route?.[1] || 'Workspace') + ' · ClubFlow';
+    document
+      .querySelector('#workspace-links [aria-current]')
+      ?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     document.getElementById('main')?.focus({ preventScroll: true });
-  }, [pathname]);
-  const executive = session?.user.role === 'executive';
-  const currentGroup = workflow.find(({ links }) => links.some(([path]) => path === pathname));
-  const secondary = executive
-    ? [roleRoutes.executive[0], ...(currentGroup?.links.length > 1 ? currentGroup.links : [])]
-    : (roleRoutes[session?.user.role] || []).filter(([path]) => !path.includes(':'));
+  }, [pathname, route]);
   return (
-    <div className="cf-workspace">
+    <div className="cf-workspace redesign">
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <header className="cf-workspace-header">
-        <div>
-          <Link className="cf-workspace-brand" to={session ? homes[session.user.role] : '/'}>
+      <header className="top">
+        <div className="topin">
+          <Link className="brand" to={role ? homes[role] : '/'}>
+            <span className="mark" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
             clubflow
           </Link>
-          <span>
-            {session?.user.name} · {session?.user.role}
-          </span>
+          <nav id="workspace-links" className="nav" aria-label="Workspace navigation">
+            {isExec ? (
+              <>
+                {item(executive[0])}
+                <nav className="contents!" aria-label="Recruitment workflow">
+                  {steps.map((args) => item(...args))}
+                </nav>
+                {item(executive[2])}
+                {item(executive[5])}
+              </>
+            ) : (
+              roleRoutes[role]?.filter(([path]) => !path.includes(':')).map((entry) => item(entry))
+            )}
+          </nav>
+          <div className="user">
+            <div className="identity">
+              <b>{session?.user.name}</b>
+              <small>{role}</small>
+            </div>
+            <ProfileMenu initials={initials(session?.user.name)} />
+          </div>
         </div>
-        <nav aria-label="Account navigation">
-          <Link to="/recruitment">Public recruitment</Link>
-          <ProfileMenu />
-        </nav>
       </header>
-      {executive && (
-        <nav className="cf-workflow" aria-label="Recruitment workflow">
-          {workflow.map(({ links, label }, index) => {
-            const [[to, defaultLabel]] = links;
-            return (
-              <Link
-                key={to}
-                to={to}
-                aria-current={
-                  currentGroup?.links === links
-                    ? pathname === to
-                      ? 'page'
-                      : 'location'
-                    : undefined
-                }
-              >
-                <span aria-hidden="true">0{index + 1}</span>
-                {label ?? defaultLabel}
-              </Link>
-            );
-          })}
-        </nav>
-      )}
-      {session && (
-        <nav className="cf-workspace-secondary" aria-label="Workspace navigation">
-          {secondary.map(([to, label]) => (
-            <NavLink key={to} end to={to}>
-              {label}
-            </NavLink>
-          ))}
-        </nav>
-      )}
-      <main id="main" tabIndex={-1}>
+      <main id="main" className="layout" tabIndex={-1}>
+        {isExec && route && (
+          <div className="crumb">
+            {pathname === '/exec' ? 'Recruitment workspace' : 'Recruitment'} /{' '}
+            <span>{route[1]}</span>
+          </div>
+        )}
         <Outlet />
       </main>
     </div>

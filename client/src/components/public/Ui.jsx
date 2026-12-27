@@ -1,16 +1,39 @@
+import { Button as HeroButton } from '@heroui/react';
+import { buttonVariants } from '@heroui/styles';
 import React, { useEffect, useId, useRef } from 'react';
 import { Link } from 'react-router-dom';
 
-export function Button({ to, variant = 'primary', className = '', children, ...props }) {
+export function Button({
+  to,
+  variant = 'primary',
+  className = '',
+  children,
+  onClick,
+  disabled,
+  ...props
+}) {
+  const heroVariant = variant === 'text' ? 'ghost' : variant === 'outline' ? 'outline' : 'primary';
   const classes = `cf-button cf-button-${variant} ${className}`;
   return to ? (
-    <Link className={classes} to={to} {...props}>
+    <Link
+      className={buttonVariants({ variant: heroVariant, className: classes })}
+      onClick={onClick}
+      to={to}
+      {...props}
+    >
       {children}
     </Link>
   ) : (
-    <button type="button" className={classes} {...props}>
+    <HeroButton
+      type="button"
+      variant={heroVariant}
+      isDisabled={disabled}
+      onPress={onClick}
+      className={classes}
+      {...props}
+    >
       {children}
-    </button>
+    </HeroButton>
   );
 }
 export function IconButton({ label, children, ...props }) {
