@@ -2,6 +2,13 @@ export const fields = ['slotId', 'interviewerId', 'roomId'];
 export const time = (value) => value?.slice(11, 16) ?? '';
 export const empty = () => ({ slotId: '', interviewerId: '', roomId: '' });
 
+export const assignmentIssue = (schedule, row) =>
+  row.reason ||
+  schedule.conflicts
+    .filter((item) => item.applicationIds.includes(row.applicationId))
+    .map((item) => item.message)
+    .join(' ');
+
 export function exportCsv(schedule) {
   const rows = [
     ['Application', 'Position', 'Start', 'End', 'Interviewer', 'Room', 'Status', 'Reason'],
@@ -13,7 +20,7 @@ export function exportCsv(schedule) {
       row.interviewer?.name,
       row.room?.name,
       schedule.state === 'confirmed' ? 'confirmed' : row.status,
-      row.reason,
+      assignmentIssue(schedule, row),
     ]),
   ];
   const quote = (value) => {

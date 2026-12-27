@@ -12,7 +12,7 @@ export function useSchedule() {
   const [loadError, setLoadError] = useState('');
   const [actionError, setActionError] = useState(null);
   const [busy, setBusy] = useState(false);
-  const [dirty, setDirty] = useState(false);
+  const [savedSchedule, setSavedSchedule] = useState(null);
   const [edit, setEdit] = useState(null);
   const [confirmationOpen, setConfirmationOpen] = useState(false);
   const pending = useRef(null);
@@ -28,7 +28,9 @@ export function useSchedule() {
           schedulingApi.get(campaign.id, options),
           interviewSetupApi.get(campaign.id, options),
         ]);
+        if (controller.signal.aborted) return;
         setState({ campaignId: campaign.id, schedule, setup });
+        setSavedSchedule(schedule);
       } catch (error) {
         if (!controller.signal.aborted) setLoadError(error.message);
       }
@@ -52,19 +54,25 @@ export function useSchedule() {
         signal: controller.signal,
         body,
       });
+      if (controller.signal.aborted) return;
       setState({ ...state, schedule });
-      setDirty(action === 'validate');
+      if (action !== 'validate') setSavedSchedule(schedule);
       setEdit(null);
       setConfirmationOpen(false);
     } catch (error) {
       if (!controller.signal.aborted) setActionError(error);
     } finally {
-      pending.current = null;
+      if (pending.current === controller) pending.current = null;
       if (!controller.signal.aborted) setBusy(false);
     }
   }
 
   const { schedule, setup } = state ?? {};
+  const dirty = Boolean(schedule && schedule !== savedSchedule);
+  function discardChanges() {
+    setState({ ...state, schedule: savedSchedule });
+    setActionError(null);
+  }
   const rows = schedule?.assignments ?? [];
   const readOnly = schedule?.state === 'confirmed';
   const input = (row) => ({
@@ -102,6 +110,7 @@ export function useSchedule() {
     setActionError,
     busy,
     dirty,
+    discardChanges,
     edit,
     setEdit,
     mutate,

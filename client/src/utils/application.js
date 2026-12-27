@@ -1,4 +1,19 @@
 export const MAX_CV_BYTES = 5 * 1024 * 1024;
+
+const interviewSlotFormatter = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Ho_Chi_Minh',
+  dateStyle: 'medium',
+  timeStyle: 'short',
+});
+
+export function formatInterviewSlot(startsAt, endsAt) {
+  const start = new Date(startsAt);
+  const end = new Date(endsAt);
+  if (!startsAt || !endsAt || !Number.isFinite(+start) || !Number.isFinite(+end) || end < start)
+    return 'Time not provided';
+  return interviewSlotFormatter.formatRange(start, end);
+}
+
 export function wordCount(value) {
   return value.trim() ? value.trim().split(/\s+/u).length : 0;
 }

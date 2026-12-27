@@ -123,6 +123,13 @@
 .thuy-feature input[type='file'] {
   overflow-wrap: anywhere;
 }
+.thuy-feature .tf-application-filters {
+  --tf-filter-control-min: 3rem;
+}
+.thuy-feature .tf-application-filters :is(input[type='search'], select) {
+  min-block-size: max(var(--tf-filter-control-min), calc(1.5em + 1.25rem + 2px));
+  line-height: 1.5;
+}
 .thuy-feature textarea {
   min-height: 7rem;
   resize: vertical;
@@ -247,4 +254,30 @@
   .thuy-feature .tf-card {
     padding: 1.5rem;
   }
+}
+
+.thuy-feature .cf-campaign-department {
+  min-width: 0;
+  border: 1px solid #d8d1ca;
+  border-radius: 12px;
+  background: white;
+}
+.thuy-feature .cf-campaign-department > summary {
+  cursor: pointer;
+  padding: 12px 16px;
+}
+.thuy-feature .cf-campaign-department > summary span {
+  margin-inline-start: 12px;
+  color: #63605d;
+  font-size: 0.875rem;
+}
+.thuy-feature .cf-campaign-department-fields {
+  margin: 0 12px 12px;
+  gap: 12px;
+}
+.thuy-feature .cf-campaign-position {
+  gap: 12px;
+}
+.cf-workspace .cf-campaign-position textarea {
+  min-height: 4rem;
 }

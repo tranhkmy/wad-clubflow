@@ -1016,3 +1016,66 @@ Request: Commit/push accumulated work on feat-overall-frontend-and-project-struc
 Changed: Reviewed the dirty workspace, target branch/remote, pending runtime/config changes, original-path preservation and publishable-file sizes. Prepared branch publication with message feat: overall frontend and project structure, preserving prior dossier/source organization and frontend work together with its evidence. Added this dated authorization record without rewriting earlier local-only history.
 Rejected: Private .env files, uploads, temporary/runtime files, internal recovery snapshots, invented authors or approval, force push, main merge, PR, final tag or submission.
 Checks: Secret-pattern scan of 670 publishable text files found no private path or secret token; its sole credential-URL match is the already tracked, disposable localhost CI database account in gates.yml. The latest unchanged runtime source passed format/lint/build/docs drift, original backend 84/84 and original default contract 118/118 on Node 22.23.5; no new rerun or remote CI pass is claimed here. Original server/test, docs/api and mock diffs remain empty. Commit/push output will identify the actual published source; no final-tag replay is claimed.
+
+### 2026-12-16 — Preview campaign without saving edits
+
+Tool: OpenCode (openai/gpt-6.2-sol).
+Request: Change Campaign Preview so unsaved edits do not survive reload, after checking whether contracts or tests require persistence.
+Changed: Updated `useCampaignEditorForm.js` and `CampaignEditorForm.jsx` to display a local Preview snapshot without saving. Retained the saved preview for read-only campaigns and rebuilt `client/dist`.
+Rejected: Did not change the API contract or existing tests; neither requires preview to save. The separate layout suggestions were outside this change.
+Checks: Real-backend browser regression failed before the fix on a PUT during Preview and passed after it; reload restores saved fields, explicit saves survive reload, and publish and Applicant smoke checks pass. Completed backend suite 84/84 with zero skips after earlier runner timeouts; format, lint, docs sync and build passed. Isolated lint excluded only temporary verification scripts not in the repo. No commit or publish action.
+
+### 2026-12-17 — Applicant interview slot labels
+
+Tool: OpenCode (openai/gpt-6.2-sol).
+Request: Proceed with the Applicant submission step and verify its existing contract behavior.
+Changed: `ApplicationForm.jsx` and `utils/application.js` render compact time ranges and identify Asia/Saigon in the slot legend; rebuilt `client/dist`.
+Rejected: Unnecessary changes to validation, slot IDs, submission logic, backend contracts or existing tests.
+Checks: 19/19 targeted tests passed. Real-backend browser checks passed for slot validation, separate submissions, duplicate redirect, reload, and retained CV, motivation and availability after a genuine closed-campaign refusal. Layout checks passed at 390 and 1440 px. Format, lint, API-doc sync and build passed; isolated lint excluded scratch tooling and database directories outside the repository.
+
+### 2026-12-20 — Clarify Applicant status and notifications
+
+Tool: OpenCode (openai/gpt-6.2-sol).
+Request: Proceed with the Applicant own-applications and notifications step.
+Changed: Applicant list and detail views distinguish CV screening, confirmed interviews, and published results. `ApplicationLabels.jsx` reuses the compact interview range and labels the room; the notifications screen directs applicants to the linked result. Rebuilt `client/dist`.
+Rejected: Inferring draft interview or unpublished result state in the client, and changing the backend, contracts or existing tests.
+Checks: 19/19 targeted application and integration tests passed. Real-backend browser checks passed for owner CV access, visibility before confirmation and publication, distinct published decisions, and recipient-specific notifications; 390/1440 px layout checks passed. Format, lint, API-doc sync and production build passed in the isolated copy; lint excluded only scratch tooling and scratch database paths.
+
+### 2026-12-20 — Align My Applications filters and result summary
+
+Tool: OpenCode (openai/gpt-6.2-sol).
+Request: Implement the approved My Applications filter sizing and matching-count changes.
+Changed: Scoped the scalable control height in `campaign.css`, moved the timezone to the total, and gated the live matching count on a nonblank search in `MyApplicationsScreen.jsx`. Rebuilt `client/dist`.
+Rejected: No filter-hook or form rewrite; checks did not reproduce a filtering or submission defect. No table layout, contract or existing test change.
+Checks: Browser measured equal 48/60 px control heights at 390/768/1440 px with 16/20 px root fonts; keyboard, count states and the real-backend workflow passed. Controlled responses verified pagination reset and error-to-empty retry. Format, lint, API-doc sync and build passed; isolated lint excluded temporary harness files and scratch database paths.
+
+### 2026-12-20 — Improve Campaign and Applicant page layout
+
+Tool: OpenCode (openai/gpt-6.2-sol).
+Request: Proceed with the UI consistency plan while preserving the original template.
+Changed: Grouped Campaign actions and preview before the department editor; arranged Apply status and Submit, Application Details cards, and Notifications with page-scoped layout rules in `owned-page-layout.css`. Rebuilt `client/dist`.
+Rejected: Shared-template restyling and uncoordinated edits to the Executive screens assigned to teammates.
+Checks: Measured affected layouts at 390/768/1440 px. Real-backend browser regression, format, lint, API-doc sync and build passed. Isolated lint excluded local scratch harness and database paths. No backend suite rerun for the layout-only changes.
+
+### 2026-12-20 — Replay the PA6 candidate
+
+Tool: OpenCode (openai/gpt-6.2-sol).
+Request: Proceed with candidate integration verification and function-level walkthrough preparation.
+Changed: Added `checks/pa6/tien-step6-review.md` and linked it from the evidence index. Recorded the candidate, verified scope and remaining rehearsal tasks.
+Rejected: Counting the automated replay as a human rehearsal or attributing the pre-existing Preview failure to the assistant.
+Checks: On isolated `4e809e7`, format, lint, build, API-doc sync, 84/84 backend tests, 118/118 default contract examples, and both browser passes succeeded. The fresh-flow segment used A04/A05 and ran in 8.63 seconds with mixed UI/API actions.
+### 2026-12-19 — My's final ClubFlow implementation
+
+- Tool — Codex.
+- Request — Complete My's frontend and backend responsibilities from the team brief. Use existing accounts, the shared template and the original API contract. Publish on a separate branch.
+- Changed — Added demo account selectors on sign-in. Grouped Results under Application Review and Interview Setup under Interview Scheduling. Refined Overview links and the schedule editor. Added discard back to the last saved draft and included conflict messages in the CSV. Corrected the server's unassigned reason when an Executive clears a placement, while retaining the generation diagnostics.
+- Rejected — A duplicate signup or auth flow and a new scheduling API.
+- Checks — The HTTP regression reproduced the incorrect unassigned reason before the fix. PostgreSQL 17.12 then passed all 86 backend tests. Chromium completed the end-to-end workflow with 33 checks, including mobile layout at 390 px, conflict validation, discard, persisted save, confirmation and role visibility. Formatter, lint, API docs and production build passed.
+
+### 2026-12-21 — Integrate My’s daisyUI branch
+
+Tool: OpenCode (openai/gpt-6.2-sol).
+Request: Integrate My’s branch, keep Preview read-only, extend the existing daisyUI setup to the Applicant screens, and run formal checks.
+Changed: Resolved the local merge with `e00dada`, retained `openPreview` and `closePreview` alongside collapsible departments, adopted prefixed components on the four Applicant screens, and rebuilt `client/dist`. Added the integration verification report.
+Rejected: Restoring Preview’s implicit save or replacing native Applicant selection and upload controls.
+Checks: 86/86 backend tests, 118/118 default contract examples, formatting, lint, API-doc sync, build, and both browser replays passed on isolated staged tree `a6cd0ef`. An initial UI-driven run encountered a harness navigation race; the corrected replay passed. No merge commit or push was made.

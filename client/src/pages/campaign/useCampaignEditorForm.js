@@ -51,6 +51,14 @@ export function useCampaignEditorForm({
       ...d,
       positions: d.positions.map((item, i) => (i === pi ? { ...item, [name]: value } : item)),
     }));
+  function openPreview() {
+    if (lock.current) return;
+    if (readOnly) {
+      setPreview(saved);
+      return;
+    }
+    setPreview({ ...campaignPayload(draft), hostClub });
+  }
   async function submit(event) {
     event.preventDefault();
     if (lock.current || readOnly) return;
@@ -88,14 +96,7 @@ export function useCampaignEditorForm({
         setSaved(canonical);
       }
       setDraft(campaignDraft(canonical, hostClub));
-      if (intent === 'preview') setPreview(canonical);
-      setFeedback(
-        intent === 'publish'
-          ? 'Campaign published.'
-          : intent === 'preview'
-            ? 'Preview shows the saved campaign.'
-            : 'Draft saved.',
-      );
+      setFeedback(intent === 'publish' ? 'Campaign published.' : 'Draft saved.');
     } catch (error) {
       const failure = Failure(error);
       setErrors(failure.fields);
@@ -116,7 +117,8 @@ export function useCampaignEditorForm({
     feedback,
     busy,
     preview,
-    setPreview,
+    openPreview,
+    closePreview: () => setPreview(null),
     summary,
     readOnly,
     hostClub,

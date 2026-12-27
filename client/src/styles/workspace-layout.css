@@ -60,7 +60,7 @@
   border-bottom: 2px solid #d8d1ca;
   text-decoration: none;
 }
-.cf-workflow a[aria-current='page'] {
+.cf-workflow a[aria-current] {
   border-color: #2d2c2b;
   font-weight: 700;
 }
@@ -230,4 +230,15 @@
 }
 .cf-workspace .tiene-drawer .tiene-toolbar > div {
   width: 100%;
+}
+
+.cf-workspace .cf-schedule-editor {
+  margin-block: 20px;
+  padding: 20px;
+  border: 1px solid #d8d1ca;
+  border-radius: 16px;
+  background: #f9f4f2;
+}
+.cf-schedule-editor select {
+  width: min(100%, 28rem);
 }

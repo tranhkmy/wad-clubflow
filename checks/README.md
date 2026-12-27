@@ -3,6 +3,8 @@
 | Location | Evidence |
 | --- | --- |
 | [pa6/cleanup-review.md](pa6/cleanup-review.md) | Local source reorganization, preservation checks and verification results |
+| [pa6/tien-step6-review.md](pa6/tien-step6-review.md) | Exact-candidate gate, contract and automated fresh-application workflow replay |
+| [pa6/daisy-integration-review.md](pa6/daisy-integration-review.md) | Integrated daisyUI candidate gates, contracts and role workflow verification |
 | [pa5/](pa5/) | PA5 candidate, independent reviews, gate demonstrations, source/package checks |
 | [pa4/](pa4/) | Original backend RED/GREEN, HTTP, browser and integration evidence |
 | [PA3 checks](../archive/pa3/checks/) | Historical client/mock verification |

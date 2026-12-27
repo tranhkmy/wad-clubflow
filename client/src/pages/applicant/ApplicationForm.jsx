@@ -1,9 +1,10 @@
 import { useApplicationForm } from './useApplicationForm.js';
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { DataState, ErrorSummary, Field, formatDateTime } from '../../components/FeatureUi.jsx';
-import { wordCount } from '../../utils/application.js';
+import { DataState, ErrorSummary, Field } from '../../components/FeatureUi.jsx';
+import { formatInterviewSlot, wordCount } from '../../utils/application.js';
 import '../../styles/campaign.css';
+import '../../styles/owned-page-layout.css';
 
 function ApplicationFields({
   campaign,
@@ -62,13 +63,13 @@ function ApplicationFields({
   return (
     <div className="tf-stack">
       {!campaign.acceptingApplications && (
-        <p className="tf-alert">
+        <p className="tf-alert cfui-alert">
           This campaign is not accepting applications. Any information already entered remains
           below.
         </p>
       )}
       {campaign.scheduleConfirmed && (
-        <p className="tf-alert">The confirmed campaign is read-only.</p>
+        <p className="tf-alert cfui-alert">The confirmed campaign is read-only.</p>
       )}
       <ErrorSummary errors={errors} message={message} elementRef={summary} />
       {duplicateId && (
@@ -81,13 +82,14 @@ function ApplicationFields({
           <legend>Your application</legend>
           <p>All fields are required. Dates and times use Asia/Saigon (UTC+07:00).</p>
           <Field prefix={prefix} name="positionId" label="Position" errors={errors}>
-            {(props) => <input {...props} value={position.title} readOnly />}
+            {(props) => <input {...props} className="cfui-input" value={position.title} readOnly />}
           </Field>
           <div className="tf-grid tf-grid-two">
             <Field prefix={prefix} name="fullName" label="Full name" errors={errors}>
               {(props) => (
                 <input
                   {...props}
+                  className="cfui-input"
                   required
                   autoComplete="name"
                   value={values.fullName}
@@ -99,6 +101,7 @@ function ApplicationFields({
               {(props) => (
                 <input
                   {...props}
+                  className="cfui-input"
                   required
                   value={values.studentId}
                   onChange={(e) => change('studentId', e.target.value)}
@@ -160,7 +163,7 @@ function ApplicationFields({
           disabled={busy}
           aria-describedby={availabilityError ? `${availabilityId}-error` : undefined}
         >
-          <legend>Available interview slots</legend>
+          <legend>Available interview slots (Asia/Saigon)</legend>
           <DataState
             state={slotsState}
             error={slotsError}
@@ -185,9 +188,7 @@ function ApplicationFields({
                     )
                   }
                 />
-                <span>
-                  {formatDateTime(slot.startsAt)} – {formatDateTime(slot.endsAt)}
-                </span>
+                <span>{formatInterviewSlot(slot.startsAt, slot.endsAt)}</span>
               </label>
             ))}
           </DataState>
@@ -197,23 +198,25 @@ function ApplicationFields({
             </p>
           )}
         </fieldset>
-        <p role="status" aria-live="polite">
-          {busy ? 'Submitting application…' : ''}
-        </p>
-        <button
-          className="tf-primary"
-          type="submit"
-          disabled={
-            busy ||
-            !onSubmit ||
-            !campaign.acceptingApplications ||
-            campaign.scheduleConfirmed ||
-            !slots.length ||
-            slotsState !== 'ready'
-          }
-        >
-          Submit application
-        </button>
+        <div className="tf-apply-submit">
+          <p className="tf-apply-submit-status" role="status">
+            {busy ? 'Submitting application…' : ''}
+          </p>
+          <button
+            className="tf-primary cfui-btn"
+            type="submit"
+            disabled={
+              busy ||
+              !onSubmit ||
+              !campaign.acceptingApplications ||
+              campaign.scheduleConfirmed ||
+              !slots.length ||
+              slotsState !== 'ready'
+            }
+          >
+            Submit application
+          </button>
+        </div>
       </form>
     </div>
   );
@@ -240,7 +243,7 @@ export function ApplicationForm({
 }) {
   const ownState = existingApplications == null ? 'loading' : applicationsState;
   return (
-    <section className="thuy-feature tf-stack">
+    <section className="thuy-feature tf-stack tf-apply-page cf-daisy">
       <header>
         <p className="tf-eyebrow">Application</p>
         <h1>Apply{position?.title ? ` for ${position.title}` : ' for a position'}</h1>

@@ -24,8 +24,9 @@ export function MyApplications({
     currentPage,
     visible,
   } = useMyApplicationsList({ applications: applications });
+  const hasSearch = search.trim().length > 0;
   return (
-    <section className="thuy-feature tf-stack">
+    <section className="thuy-feature tf-stack cf-daisy">
       <header>
         <p className="tf-eyebrow">Applicant</p>
         <h1>My applications</h1>
@@ -33,7 +34,8 @@ export function MyApplications({
           Browse positions
         </Link>
         <p className="tf-lead">
-          Each application has its own screening status, confirmed interview and published result.
+          Each position has a separate application. A shortlist means you passed CV screening; it
+          does not confirm an interview or mean you have been accepted.
         </p>
       </header>
       <DataState
@@ -44,14 +46,16 @@ export function MyApplications({
         emptyMessage="You have no applications yet."
       >
         <p>
-          {applications.length} application{applications.length === 1 ? '' : 's'}
+          {applications.length} application{applications.length === 1 ? '' : 's'} · Times in
+          Asia/Saigon
         </p>
-        <div className="tf-grid tf-grid-two">
+        <div className="tf-grid tf-grid-two tf-application-filters">
           <Field prefix={prefix} name="search" label="Search your applications">
             {(props) => (
               <input
                 {...props}
                 type="search"
+                className="cfui-input"
                 value={search}
                 onChange={(e) => {
                   setSearch(e.target.value);
@@ -78,8 +82,15 @@ export function MyApplications({
             )}
           </Field>
         </div>
+        <div role="status">
+          {hasSearch && (
+            <p>
+              {filtered.length} matching application{filtered.length === 1 ? '' : 's'}
+            </p>
+          )}
+        </div>
         {!filtered.length ? (
-          <p className="tf-alert" role="status">
+          <p className="tf-alert cfui-alert" role="status">
             No applications match your search and filter.
           </p>
         ) : (
@@ -89,25 +100,22 @@ export function MyApplications({
             role="region"
             aria-label="Your applications table"
           >
-            <table>
-              <caption>
-                {filtered.length} matching application{filtered.length === 1 ? '' : 's'}; times in
-                Asia/Saigon
-              </caption>
+            <table className="cfui-table">
+              <caption>Application status by position</caption>
               <thead>
                 <tr>
                   <th scope="col">Application</th>
                   <th scope="col">Position and campaign</th>
-                  <th scope="col">Screening</th>
-                  <th scope="col">Interview</th>
-                  <th scope="col">Result</th>
+                  <th scope="col">CV screening</th>
+                  <th scope="col">Confirmed interview</th>
+                  <th scope="col">Published result</th>
                 </tr>
               </thead>
               <tbody>
                 {visible.map((a) => (
                   <tr key={a.id}>
                     <th scope="row">
-                      <Link className="tf-link-button" to={applicationHref(a.id)}>
+                      <Link className="tf-link-button cfui-btn" to={applicationHref(a.id)}>
                         {a.id}
                       </Link>
                     </th>
@@ -134,6 +142,7 @@ export function MyApplications({
         {filtered.length > 0 && (
           <nav className="tf-actions" aria-label="Application pages">
             <button
+              className="cfui-btn"
               type="button"
               disabled={currentPage === 0}
               onClick={() => setPage(currentPage - 1)}
@@ -144,6 +153,7 @@ export function MyApplications({
               Page {currentPage + 1} of {pages}
             </span>
             <button
+              className="cfui-btn"
               type="button"
               disabled={currentPage + 1 >= pages}
               onClick={() => setPage(currentPage + 1)}

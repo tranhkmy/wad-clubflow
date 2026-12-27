@@ -695,3 +695,75 @@ Request: Remove tasks for functionality already present and split only the remai
 ### December 15, 2026 - Publish frontend/project-structure branch
 
 Request: Commit and push the current work to feat-overall-frontend-and-project-structure with a similar commit message. This English editorial restatement records explicit branch-only publication authorization; no PR, main merge, final tag or submission is requested.
+
+## 2026-12-16 — Preview campaign without saving edits
+
+Tool: OpenCode (openai/gpt-6.2-sol). Actual user request:
+
+```text
+step 2: should not keep edit persist after reload. check this first with the contracts and tests, do not change anything if they say so
+proceed with step 2
+```
+
+Scope: Check the contract and tests, then change Campaign Preview if compatible.
+
+## 2026-12-17 — Applicant interview slot labels
+
+Tool: OpenCode (openai/gpt-6.2-sol). Actual user request:
+
+```text
+proceed with step 3
+```
+
+Scope: Improve readability of the Applicant slot options and verify submission on the real API.
+
+## 2026-12-20 — Clarify Applicant status and notifications
+
+Tool: OpenCode (openai/gpt-6.2-sol). Actual user request:
+
+```text
+proceed with step 4
+```
+
+Scope: Clarify Applicant status and notification views and verify ownership and publication behavior on the real API.
+
+## 2026-12-20 — Align My Applications filters and result summary
+
+Tool: OpenCode (openai/gpt-6.2-sol). Actual user request:
+
+```text
+proceed with step 5.1
+```
+
+Scope: Align filter sizes and show the matching count only for a nonblank search on My Applications.
+
+## 2026-12-20 — Improve Campaign and Applicant page layout
+
+Tool: OpenCode (openai/gpt-6.2-sol). Actual user request:
+
+```text
+proceed with the plan
+```
+
+Scope: Implement Steps 5.2–5.5 without restyling the shared template; keep teammate-owned steps for coordination.
+
+## 2026-12-20 — Replay the PA6 candidate
+
+Tool: OpenCode (openai/gpt-6.2-sol). Actual user request:
+
+```text
+proceed with step 6
+```
+
+Scope: Verify the committed PA6 candidate and record integration evidence and walkthrough notes.
+
+## 2026-12-21 — Integrate My’s daisyUI branch
+
+Tool: OpenCode (openai/gpt-6.2-sol). Actual user request:
+
+```text
+use My's branch collapsible departments, keep no-save preview.
+proceed with the plan 1 to 4.
+```
+
+Scope: Integrate My’s branch, preserve Preview behavior, apply the same daisyUI setup to Applicant screens, and replay the formal checks.

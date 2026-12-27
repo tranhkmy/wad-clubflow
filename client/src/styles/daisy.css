@@ -1,0 +1,54 @@
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@source '../pages';
+@source '../components';
+@plugin 'daisyui' {
+  themes: false;
+  prefix: 'cfui-';
+  include: card, button, input, alert, table, collapse, stats;
+  logs: false;
+}
+
+.cf-daisy {
+  --color-base-100: #fff;
+  --color-base-200: #f9f4f2;
+  --color-base-300: #d8d1ca;
+  --color-base-content: #2d2c2b;
+  --color-primary: #2d2c2b;
+  --color-primary-content: #fff;
+  --radius-box: 1rem;
+  --radius-field: 0.5rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+.cf-daisy .cf-overview-stats {
+  overflow: visible;
+}
+.cf-daisy .cf-overview-stat {
+  min-width: 0;
+  padding-inline: 0;
+  white-space: normal;
+}
+.cf-daisy .cfui-stat-title {
+  color: #63605d;
+  white-space: normal;
+}
+.cf-daisy .cf-campaign-department > summary {
+  padding-inline-end: 40px;
+}
+.cf-daisy .cf-schedule-setup {
+  flex-shrink: 0;
+}
+.cf-daisy .cf-exec-progress {
+  max-width: none;
+  width: 100%;
+}
+@media (min-width: 48rem) {
+  .cf-daisy .cf-campaign-overview {
+    flex-direction: row;
+  }
+}

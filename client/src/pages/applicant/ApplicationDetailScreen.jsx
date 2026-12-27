@@ -3,6 +3,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { DataState, ScreeningStatus, formatDateTime } from '../../components/FeatureUi.jsx';
 import '../../styles/campaign.css';
+import '../../styles/owned-page-layout.css';
 import { ResultLabel, InterviewLabel } from '../../components/applicant/ApplicationLabels.jsx';
 
 export function ApplicationDetail({
@@ -18,7 +19,7 @@ export function ApplicationDetail({
     onOpenCv: onOpenCv,
   });
   return (
-    <section className="thuy-feature tf-stack">
+    <section className="thuy-feature tf-stack tf-application-detail cf-daisy">
       <header>
         <p className="tf-eyebrow">My application</p>
         <h1>{application ? `Application ${application.id}` : 'Application details'}</h1>
@@ -34,14 +35,34 @@ export function ApplicationDetail({
         emptyMessage="This application is unavailable."
       >
         {application && (
-          <>
-            <section className="tf-card">
+          <div className="tf-detail-content">
+            <section className="tf-card cfui-card">
               <h2>{application.position.title}</h2>
               <p>{application.campaignName}</p>
-              <ScreeningStatus status={application.status} />
+              <p>
+                CV screening: <ScreeningStatus status={application.status} />
+              </p>
               <p>Submitted {formatDateTime(application.submittedAt)} (Asia/Saigon)</p>
             </section>
-            <section className="tf-card">
+            <div className="tf-grid tf-grid-two">
+              <section className="tf-card cfui-card">
+                <h2>Confirmed interview</h2>
+                <p>
+                  <InterviewLabel interview={application.interview} />
+                </p>
+                {application.interview && <p>Times are shown in Asia/Saigon (UTC+07:00).</p>}
+              </section>
+              <section className="tf-card cfui-card">
+                <h2>Published result</h2>
+                <p>
+                  <ResultLabel result={application.result} />
+                </p>
+                {application.result && (
+                  <p>Published {formatDateTime(application.result.publishedAt)} (Asia/Saigon)</p>
+                )}
+              </section>
+            </div>
+            <section className="tf-card cfui-card">
               <h2>Student information</h2>
               <dl>
                 <dt>Full name</dt>
@@ -52,13 +73,13 @@ export function ApplicationDetail({
                 <dd>{application.applicant.email}</dd>
               </dl>
             </section>
-            <section className="tf-card">
+            <section className="tf-card cfui-card">
               <h2>CV and motivation</h2>
               <p>
                 {application.cv.fileName} ({Math.ceil(application.cv.sizeBytes / 1024)} KB)
               </p>
               {onOpenCv && (
-                <button type="button" disabled={cvBusy} onClick={openCv}>
+                <button className="cfui-btn" type="button" disabled={cvBusy} onClick={openCv}>
                   {cvBusy ? 'Opening CV…' : 'Open CV'}
                 </button>
               )}
@@ -70,25 +91,7 @@ export function ApplicationDetail({
               <h3>Motivation statement</h3>
               <p className="tf-prose">{application.motivation}</p>
             </section>
-            <div className="tf-grid tf-grid-two">
-              <section className="tf-card">
-                <h2>Interview</h2>
-                <p>
-                  <InterviewLabel interview={application.interview} />
-                </p>
-                {application.interview && <p>Times are shown in Asia/Saigon (UTC+07:00).</p>}
-              </section>
-              <section className="tf-card">
-                <h2>Final result</h2>
-                <p>
-                  <ResultLabel result={application.result} />
-                </p>
-                {application.result && (
-                  <p>Published {formatDateTime(application.result.publishedAt)} (Asia/Saigon)</p>
-                )}
-              </section>
-            </div>
-          </>
+          </div>
         )}
       </DataState>
     </section>
