@@ -431,6 +431,7 @@ Executive only; no path/query parameters. JSON body replaces editable fields. Cr
 | Request field | Type | Requirement / limit |
 |---|---|---|
 | hostClubId | string | Required existing single-club ID |
+| hostClubName | string | Optional. A nonblank name is trimmed and saved on the existing club in the same transaction. Omit to preserve its name. The response uses hostClub.name. |
 | name, description, instructions | string | Required keys; blank allowed for draft |
 | opensAt, closesAt | ISO string or null | Required keys; parse supplied timestamps and order supplied dates |
 | departments | Department[] | Required; editable full collection; follows types above |
