@@ -6,7 +6,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://montreal-period-medicare-adjust.trycloudflare.com/api/:path*"
+      "destination": "https://foreign-husband-sql-layer.trycloudflare.com/api/:path*"
     },
     {
       "source": "/((?!api/|api$|assets/|assets$|fonts/|fonts$).*)",
