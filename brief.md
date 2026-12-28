@@ -778,3 +778,23 @@ if commit is required for smoke test, do so
 ```
 
 Scope: Implement the approved class-demo deployment preparation and smoke checks, preserving existing assertions; commit only if required to run the smoke test.
+
+## 2026-12-28 — Connect the Vercel demo to the tunnel
+
+Tool: OpenCode (openai/gpt-6.2-sol). Actual user request:
+
+```text
+client, yes.
+```
+
+Scope: The operator confirmed the Vercel project root is `client` for the previously supplied demo tunnel and existing Vercel deployment.
+
+## 2026-12-28 — Publish the demo routing update
+
+Tool: OpenCode (openai/gpt-6.2-sol). Actual user request:
+
+```text
+proceed
+```
+
+Scope: Publish the prepared routing update to `deploy` for the existing Vercel preview and verify the new deployment.

@@ -1093,3 +1093,19 @@ Request: Proceed with the class-demo deployment plan, preserving smoke assertion
 Changed: Extended `checks/deploy/smoke.mjs` with recruitment routing, a synthetic application upload and exact CV readback; clarified runtime seeding in `render.yaml` and recorded changes and hosted status in `checks/deploy/review.md`, `checks/README.md` and the API Changes sections.
 Rejected: No placeholder live rewrite or hosted seed/restart without a verified backend origin and host access. No commit or push was needed for local smoke checks.
 Checks: Loopback fixture passed all three smoke modes and correctly failed on altered PDF bytes and an API path served as SPA HTML. Locked-install build, lint, API docs sync and four foundation tests passed. Standard formatting flagged two unchanged CRLF files. Full PostgreSQL tests and hosted verification were not run.
+
+### 2026-12-28 — Connect the Vercel demo to the tunnel
+
+Tool: OpenCode (openai/gpt-6.2-sol)
+Request: Use the confirmed `client` Vercel root and connect the existing frontend to the supplied demo tunnel.
+Changed: Replaced the local Vercel draft with `client/vercel.json`, putting the API rewrite ahead of the SPA fallback, and recorded the temporary demo setup and status in the deployment runbook and API change log.
+Rejected: No reseed or change to smoke assertions. Vercel publication remains pending.
+Checks: Direct tunnel returned the published, open campaign, local rewrite ordering and fallback exclusions passed, and JSON formatting and API docs sync passed. The existing Vercel campaign URL still returned 404 before redeployment.
+
+### 2026-12-28 — Publish the demo routing update
+
+Tool: OpenCode (openai/gpt-6.2-sol)
+Request: Proceed with committing and pushing the prepared Vercel routing update to the demo branch and checking the preview.
+Changed: Prepared the routing config, deployment runbook and API change record together for `deploy`.
+Rejected: No changes to the smoke assertions or backend behavior.
+Checks: The tunnel campaign endpoint returned the seeded campaign, and the API doc sync, JSON formatting and protected-path diff checks passed before publication.

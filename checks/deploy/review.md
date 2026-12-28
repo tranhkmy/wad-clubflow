@@ -4,16 +4,16 @@
 
 | Step | Implementation and evidence |
 | --- | --- |
-| Render backend | Local [Blueprint](../../render.yaml) reviewed against the Render spec. Paid service, dedicated PostgreSQL 17 database and persistent private disk are configured in the Blueprint; hosted provisioning is unverified. |
-| Demo seed and direct campaign check | Existing seed is ready; hosted seed and direct HTTPS verification have not run. |
-| Vercel | Static `vercel.json` is pending the verified backend HTTPS origin and confirmation of the Vercel project root. The existing local `client/vercel.mjs` is a draft; use only one configuration file when deploying. |
+| Backend | Temporary demo uses local Express, PostgreSQL and private CV files through a Cloudflare Quick Tunnel. The paid [Render Blueprint](../../render.yaml) is an optional alternative. |
+| Demo seed and direct campaign check | Existing local demo returns HTTP 200 with the published, open `CF-2026-01` campaign through the tunnel. No reseed was needed for routing. |
+| Vercel | Root confirmed as `client`; [vercel.json](../../client/vercel.json) is prepared for the `deploy` branch. Redeployment and live routing checks are pending. |
 | Live smoke and restart | [Smoke script](smoke.mjs) updated locally. Hosted browser, upload and post-restart results have not been recorded. |
 
 ## Runbook
 
-1. Connect the GitHub branch containing `render.yaml` to Render. Confirm the `server` root, Node 22.12+ (Blueprint pins 22.23.5), `npm ci --ignore-scripts`, `npm start`, and host-provided `PORT`. Confirm the private `DATABASE_URL`, generated `JWT_SECRET`, `APP_TODAY=2026-11-29T09:00:00+07:00`, and `UPLOAD_DIR=/var/data/uploads` on the mounted `/var/data` disk. Keep host credentials out of Git and evidence.
-2. Once the service is running, verify the disposable database target and disk mount in the service shell. From the backend package directory run `npm run seed` once (from the repository root: `npm --prefix server run seed`). This applies migrations and resets demo app data and seed-owned files. Never put it in the start or restart command. For non-demo use, run `npm run migrate` and provision authorized accounts and a campaign separately.
-3. Request `GET https://<backend-host>/api/campaigns/current` directly and confirm HTTP 200, JSON, `campaign.id` of `CF-2026-01`, and a published, open campaign. Only then replace the draft with `vercel.json` in the configured Vercel project root (`client/vercel.json` for root `client`). Put `/api/:path*` → `https://<verified-backend-host>/api/:path*` first. Put the React fallback to `/index.html` next, excluding `api`, `assets`, and `fonts` as in the draft. Deploy the frontend, then open `/recruitment` in a browser and confirm the campaign renders.
+1. For a new local demo, configure `server/.env` as described in [HARNESS.md](../../HARNESS.md#3-how-to-run-them), with a verified disposable PostgreSQL database, a private local `UPLOAD_DIR`, and `PORT=3001`. From the repo root, run `npm run db:seed` once, then `npm --prefix server start`. Seed resets demo app data and seed-owned files. Keep the existing data if the demo backend is already seeded and running.
+2. Expose only the synthetic demo API with `cloudflared tunnel --url http://127.0.0.1:3001`. Verify `GET https://<tunnel-host>/api/campaigns/current` returns HTTP 200 JSON with the published, open `CF-2026-01` campaign. Keep the local backend, database and tunnel running for the duration of the demo.
+3. Deploy the `deploy` branch to the existing Vercel project with root `client`. The config forwards `/api/:path*` to the tunnel before the React fallback. If the tunnel URL changes, update the destination and redeploy. Check `/recruitment` in a browser and confirm the campaign renders. Stop the tunnel after the demo.
 4. Set `DEMO_EXEC_EMAIL` and `DEMO_EXEC_PASSWORD` in the smoke runner's environment using the seeded Executive account in [BACKEND.md](../../BACKEND.md#3-demo-accounts). For the last two commands also set `DEMO_APPLICANT_EMAIL` and `DEMO_APPLICANT_PASSWORD` using the seeded studentA account. Replace the sample origin with the actual Vercel origin and run from the repository root:
 
    ```sh
@@ -21,7 +21,7 @@
    node checks/deploy/smoke.mjs https://your-demo.vercel.app --upload
    ```
 
-   `--upload` creates studentA's Design application `A04` on the fresh demo. A duplicate is a failure; do not reseed just to rerun a check. After upload passes, restart **the backend** via the host and wait until it is serving requests again. Do not reseed. Then run:
+   `--upload` creates studentA's Design application `A04` on the fresh demo. A duplicate is a failure; do not reseed just to rerun a check. For the optional hosted persistence rehearsal, restart **Express only**, keeping PostgreSQL, the upload folder, and the tunnel in place. Do not reseed. Once the backend is serving again, run:
 
    ```sh
    node checks/deploy/smoke.mjs https://your-demo.vercel.app --verify-uploaded A04
@@ -37,3 +37,5 @@
 ## Changes
 
 - 2026-12-28: Extended deployment smoke routing to cover the recruitment deep link, synthetic multipart upload, owner detail and byte-for-byte protected CV retrieval. Added a read-only post-restart mode and documented the verified-host requirement for Vercel configuration. Existing smoke assertions, server tests and contract examples were retained. Hosted results are pending.
+
+- 2026-12-28: Added `client/vercel.json` for the temporary tunnel-backed demo. The public campaign endpoint was verified directly at the tunnel; Vercel redeployment and smoke verification remain pending. No smoke assertions changed.
