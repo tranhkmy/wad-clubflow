@@ -1,7 +1,8 @@
 import { buttonVariants } from '@heroui/styles';
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { CalendarDays, ClipboardCheck } from 'lucide-react';
+import CalendarDays from 'lucide-react/icons/calendar-days';
+import ClipboardCheck from 'lucide-react/icons/clipboard-check';
 import { useInterviewerOverview } from './useInterviewerOverview.js';
 import { DataState, formatDateTime } from '../../components/FeatureUi.jsx';
 import {

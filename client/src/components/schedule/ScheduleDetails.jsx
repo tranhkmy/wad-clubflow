@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
-import { Button, Card, Tooltip } from '@heroui/react';
-import { Info } from 'lucide-react';
+import { Button } from '@heroui/react/button';
+import { Card } from '@heroui/react/card';
+import { Tooltip } from '@heroui/react/tooltip';
+import Info from 'lucide-react/icons/info';
 
 export function ScheduleDetails({ schedule, setup, readOnly, dirty, busy }) {
   const [showHelp, setShowHelp] = useState(false);

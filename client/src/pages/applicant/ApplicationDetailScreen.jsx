@@ -1,7 +1,12 @@
 import { buttonVariants } from '@heroui/styles';
-import { CalendarDays, FileText, UserRound, Award, ArrowLeft } from 'lucide-react';
+import CalendarDays from 'lucide-react/icons/calendar-days';
+import FileText from 'lucide-react/icons/file-text';
+import UserRound from 'lucide-react/icons/user-round';
+import Award from 'lucide-react/icons/award';
+import ArrowLeft from 'lucide-react/icons/arrow-left';
 import { DashboardCard } from '../../components/overview/OverviewStats.jsx';
-import { Button as HeroButton, Chip } from '@heroui/react';
+import { Button as HeroButton } from '@heroui/react/button';
+import { Chip } from '@heroui/react/chip';
 import { useApplicationDetail } from './useApplicationDetail.js';
 import React from 'react';
 import { Link } from 'react-router-dom';

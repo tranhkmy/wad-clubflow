@@ -1,4 +1,4 @@
-import { Button as HeroButton } from '@heroui/react';
+import { Button as HeroButton } from '@heroui/react/button';
 import React, { useEffect, useId, useRef } from 'react';
 export function ScheduleConfirmation({ open, onClose, onConfirm, busy, error, schedule }) {
   const ref = useRef(null);

@@ -1,6 +1,7 @@
-import { X } from 'lucide-react';
+import { LoadingState } from '../LoadingState.jsx';
+import X from 'lucide-react/icons/x';
 import { buttonVariants } from '@heroui/styles';
-import { Button as HeroButton } from '@heroui/react';
+import { Button as HeroButton } from '@heroui/react/button';
 import { useApplicationDrawer } from '../../pages/review/useApplicationDrawer.js';
 import React from 'react';
 
@@ -44,7 +45,7 @@ export function ApplicationDrawer({ application, onUpdated, onClose, readOnly = 
         <ScreeningStatus status={current} />
       </p>
 
-      {cv.state === 'loading' && <p role="status">Loading CV...</p>}
+      {cv.state === 'loading' && <LoadingState variant="compact" label="Loading CV…" />}
       {cv.state === 'error' && (
         <p className="tf-alert tf-alert-error" role="alert">
           {cv.message}

@@ -1,3 +1,4 @@
+import { LoadingState } from '../LoadingState.jsx';
 import React from 'react';
 import { usePublicCampaign } from '../../context/PublicCampaignContext.jsx';
 
@@ -6,11 +7,7 @@ import { Button } from './Ui.jsx';
 export function CampaignFeedback() {
   const { state, campaign, error, onRetry } = usePublicCampaign();
   if (state === 'loading')
-    return (
-      <p className="cf-feedback" role="status">
-        Finding the latest opportunities…
-      </p>
-    );
+    return <LoadingState variant="compact" label="Finding the latest opportunities…" />;
   if (state === 'error')
     return (
       <div className="cf-feedback" role="alert">

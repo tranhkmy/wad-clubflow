@@ -1,4 +1,6 @@
-import { Button as HeroButton, Card } from '@heroui/react';
+import { LoadingState } from './LoadingState.jsx';
+import { Button as HeroButton } from '@heroui/react/button';
+import { Card } from '@heroui/react/card';
 import React from 'react';
 
 export function fieldId(prefix, name) {
@@ -71,13 +73,19 @@ export function Failure(error) {
   };
 }
 
-export function DataState({ state = 'ready', error, onRetry, empty, emptyMessage, children }) {
+export function DataState({
+  state = 'ready',
+  error,
+  onRetry,
+  empty,
+  emptyMessage,
+  loadingFallback,
+  loadingLabel,
+  loadingVariant,
+  children,
+}) {
   if (state === 'loading')
-    return (
-      <p className="tf-alert" role="status">
-        Loading…
-      </p>
-    );
+    return loadingFallback ?? <LoadingState label={loadingLabel} variant={loadingVariant} />;
   if (state === 'error')
     return (
       <div className="tf-alert tf-alert-error" role="alert">

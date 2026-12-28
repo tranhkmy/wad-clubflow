@@ -1,5 +1,6 @@
+import { LoadingState } from '../LoadingState.jsx';
 import { buttonVariants } from '@heroui/styles';
-import { Button as HeroButton } from '@heroui/react';
+import { Button as HeroButton } from '@heroui/react/button';
 import { useCvViewer } from '../../pages/interviewer/useCvViewer.js';
 import React from 'react';
 
@@ -13,7 +14,7 @@ export function CvViewer({ applicationId, applicantName }) {
           Load CV
         </HeroButton>
       )}
-      {cv.state === 'loading' && <p role="status">Loading CV...</p>}
+      {cv.state === 'loading' && <LoadingState variant="compact" label="Loading CV…" />}
       {cv.state === 'error' && (
         <div className="tf-alert tf-alert-error" role="alert">
           <p>{cv.message}</p>

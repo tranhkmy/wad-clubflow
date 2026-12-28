@@ -1,7 +1,7 @@
 import { buttonVariants } from '@heroui/styles';
 import { Metrics } from '../../components/overview/Recruitment.jsx';
 import { useLocation } from 'react-router-dom';
-import { Button as HeroButton } from '@heroui/react';
+import { Button as HeroButton } from '@heroui/react/button';
 import { useApplicationReview } from './useApplicationReview.js';
 import React from 'react';
 import { Link } from 'react-router-dom';

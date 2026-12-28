@@ -1,5 +1,5 @@
 import { buttonVariants } from '@heroui/styles';
-import { Button as HeroButton } from '@heroui/react';
+import { Button as HeroButton } from '@heroui/react/button';
 import { useApplicationForm } from './useApplicationForm.js';
 import React from 'react';
 import { Link } from 'react-router-dom';

@@ -8,20 +8,71 @@ import { HomePage } from '../pages/public/HomePage.jsx';
 import { RecruitmentPage } from '../pages/public/RecruitmentPage.jsx';
 import { AboutPage } from '../pages/public/AboutPage.jsx';
 import { WorkspaceLayout } from '../components/workspace/WorkspaceLayout.jsx';
-import { ExecutiveOverviewPage } from '../pages/executive/ExecutiveOverviewPage.jsx';
-import { InterviewerOverviewPage } from '../pages/interviewer/InterviewerOverviewPage.jsx';
-import { SchedulePage } from '../pages/schedule/SchedulePage.jsx';
+import { LoadingState } from '../components/LoadingState.jsx';
 
-import { CampaignEditorPage } from '../pages/campaign/CampaignEditorPage.jsx';
-import { ApplyPage } from '../pages/applicant/ApplyPage.jsx';
-import { MyApplicationsPage } from '../pages/applicant/MyApplicationsPage.jsx';
-import { ApplicationDetailPage } from '../pages/applicant/ApplicationDetailPage.jsx';
-import { NotificationsPage } from '../pages/applicant/NotificationsPage.jsx';
-import { InterviewSetupPage } from '../pages/interview-setup/InterviewSetupPage.jsx';
-import { ApplicationReviewPage } from '../pages/review/ApplicationReviewPage.jsx';
-import { ResultsPage } from '../pages/results/ResultsPage.jsx';
-import { InterviewListPage } from '../pages/interviewer/InterviewListPage.jsx';
-import { InterviewDetailPage } from '../pages/interviewer/InterviewDetailPage.jsx';
+function PageLoadError() {
+  return (
+    <div role="alert">
+      <p>Could not load this page.</p>
+      <button type="button" onClick={() => window.location.reload()}>
+        Reload page
+      </button>
+    </div>
+  );
+}
+
+function lazyPage(load, name) {
+  return React.lazy(() =>
+    load().then(
+      (module) => ({ default: module[name] }),
+      () => ({ default: PageLoadError }),
+    ),
+  );
+}
+
+const ExecutiveOverviewPage = lazyPage(
+  () => import('../pages/executive/ExecutiveOverviewPage.jsx'),
+  'ExecutiveOverviewPage',
+);
+const InterviewerOverviewPage = lazyPage(
+  () => import('../pages/interviewer/InterviewerOverviewPage.jsx'),
+  'InterviewerOverviewPage',
+);
+const SchedulePage = lazyPage(() => import('../pages/schedule/SchedulePage.jsx'), 'SchedulePage');
+const CampaignEditorPage = lazyPage(
+  () => import('../pages/campaign/CampaignEditorPage.jsx'),
+  'CampaignEditorPage',
+);
+const ApplyPage = lazyPage(() => import('../pages/applicant/ApplyPage.jsx'), 'ApplyPage');
+const MyApplicationsPage = lazyPage(
+  () => import('../pages/applicant/MyApplicationsPage.jsx'),
+  'MyApplicationsPage',
+);
+const ApplicationDetailPage = lazyPage(
+  () => import('../pages/applicant/ApplicationDetailPage.jsx'),
+  'ApplicationDetailPage',
+);
+const NotificationsPage = lazyPage(
+  () => import('../pages/applicant/NotificationsPage.jsx'),
+  'NotificationsPage',
+);
+const InterviewSetupPage = lazyPage(
+  () => import('../pages/interview-setup/InterviewSetupPage.jsx'),
+  'InterviewSetupPage',
+);
+const ApplicationReviewPage = lazyPage(
+  () => import('../pages/review/ApplicationReviewPage.jsx'),
+  'ApplicationReviewPage',
+);
+const ResultsPage = lazyPage(() => import('../pages/results/ResultsPage.jsx'), 'ResultsPage');
+const InterviewListPage = lazyPage(
+  () => import('../pages/interviewer/InterviewListPage.jsx'),
+  'InterviewListPage',
+);
+const InterviewDetailPage = lazyPage(
+  () => import('../pages/interviewer/InterviewDetailPage.jsx'),
+  'InterviewDetailPage',
+);
 
 const screens = {
   '/exec': ExecutiveOverviewPage,
@@ -78,7 +129,15 @@ export default function App() {
                   <Route
                     key={path}
                     path={path}
-                    element={Screen ? <Screen /> : <Navigate to={homes[role]} replace />}
+                    element={
+                      Screen ? (
+                        <React.Suspense fallback={<LoadingState label="Loading page…" />}>
+                          <Screen />
+                        </React.Suspense>
+                      ) : (
+                        <Navigate to={homes[role]} replace />
+                      )
+                    }
                   />
                 );
               })}

@@ -3,7 +3,7 @@ import React from 'react';
 
 import { Navigate } from 'react-router-dom';
 import { homes } from '../../context/AuthContext.jsx';
-import { Button } from '@heroui/react';
+import { Button } from '@heroui/react/button';
 import { Input } from '../../components/public/Ui.jsx';
 import { allowedDestination } from '../../app/routes.js';
 

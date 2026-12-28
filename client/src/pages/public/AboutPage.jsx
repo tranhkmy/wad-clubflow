@@ -1,22 +1,11 @@
 import React from 'react';
-import { usePublicCampaign } from '../../context/PublicCampaignContext.jsx';
-
-import {
-  Accordion,
-  Arrow,
-  Button,
-  Container,
-  Section,
-  Typography,
-} from '../../components/public/Ui.jsx';
+import { Container, Section, Typography } from '../../components/public/Ui.jsx';
 import {
   FlowIllustration,
   JourneyIllustration,
 } from '../../components/public/FlowIllustration.jsx';
-import { CampaignFeedback } from '../../components/public/CampaignFeedback.jsx';
 import { ClosingCta } from '../../components/public/ClosingCta.jsx';
 export function AboutPage() {
-  const { campaign, state } = usePublicCampaign();
   return (
     <>
       <Section tone="lilac" className="cf-page-hero cf-about-hero">
@@ -104,45 +93,6 @@ export function AboutPage() {
               the things you want to learn. We’ll take the next step together.
             </p>
           </div>
-        </Container>
-      </Section>
-      <Section>
-        <Container className="cf-about-departments">
-          <Typography as="h2">
-            Find your corner
-            <br />
-            of the community.
-          </Typography>
-          <p className="cf-lead">
-            Our departments bring different strengths to the same shared work. Explore the teams in
-            our published recruitment campaign.
-          </p>
-          {state === 'ready' && campaign ? (
-            <>
-              {!campaign.departments?.length && (
-                <p>Department introductions will be available when roles are published.</p>
-              )}
-              {(campaign.departments || []).map((dept) => (
-                <Accordion key={dept.id} title={dept.name}>
-                  <p>
-                    {dept.positions?.length
-                      ? `Explore ${dept.positions.map((p) => p.title).join(', ')}.`
-                      : 'No positions are currently listed.'}
-                  </p>
-                  {dept.positions?.map((position) => (
-                    <p key={position.id}>
-                      <strong>{position.title}.</strong> {position.description}
-                    </p>
-                  ))}
-                  <Button variant="text" to="/recruitment">
-                    Explore department roles <Arrow />
-                  </Button>
-                </Accordion>
-              ))}
-            </>
-          ) : (
-            <CampaignFeedback />
-          )}
         </Container>
       </Section>
       <ClosingCta />

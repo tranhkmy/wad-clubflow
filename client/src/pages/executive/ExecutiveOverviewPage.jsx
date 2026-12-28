@@ -1,4 +1,5 @@
-import { Button } from '@heroui/react';
+import { LoadingState } from '../../components/LoadingState.jsx';
+import { Button } from '@heroui/react/button';
 import { buttonVariants } from '@heroui/styles';
 import React from 'react';
 import { Link } from 'react-router-dom';
@@ -97,6 +98,40 @@ function Pipeline({ stats, rows, locked }) {
     </div>
   );
 }
+function MetricPlaceholders() {
+  return (
+    <div className="metrics" aria-hidden="true">
+      {[1, 2, 3].map((index) => (
+        <div key={index} className="cf-loading cf-loading-stat">
+          <div className="cf-loading-lines">
+            <i />
+            <i />
+            <i />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function OverviewPlaceholder() {
+  return (
+    <>
+      <div className="head">
+        <div>
+          <h1 aria-label="Overview">Recruitment overview</h1>
+          <LoadingState variant="compact" label="Loading campaign details..." />
+        </div>
+      </div>
+      <MetricPlaceholders />
+      <div className="grid-main" aria-hidden="true">
+        <LoadingState label="Application pipeline" />
+        <LoadingState label="Recruitment progress" />
+      </div>
+    </>
+  );
+}
+
 export function ExecutiveOverviewPage() {
   const {
     current,
@@ -119,7 +154,9 @@ export function ExecutiveOverviewPage() {
   return (
     <section className="recruit-home">
       <DataState
+        loadingFallback={<OverviewPlaceholder />}
         {...current}
+
         empty={current.state === 'ready' && !campaign}
         emptyMessage="No current campaign."
       >
@@ -141,6 +178,7 @@ export function ExecutiveOverviewPage() {
                 </Link>
               </div>
             </div>
+            {applications.state === 'loading' && <MetricPlaceholders />}
             {stats && (
               <Metrics
                 items={[
@@ -169,7 +207,7 @@ export function ExecutiveOverviewPage() {
               />
             )}
             <div className="grid-main">
-              <DataState {...applications}>
+              <DataState {...applications} loadingLabel="Loading applications…">
                 {stats && (
                   <Pipeline
                     stats={stats}
@@ -209,7 +247,11 @@ export function ExecutiveOverviewPage() {
                     }
                     to={review}
                   />
-                  <DataState {...schedule}>
+                  <DataState
+                    {...schedule}
+                    loadingVariant="compact"
+                    loadingLabel="Loading schedule…"
+                  >
                     <Step
                       number="3"
                       title="Interview scheduling"
@@ -227,7 +269,7 @@ export function ExecutiveOverviewPage() {
                       to={root + '/schedule'}
                     />
                   </DataState>
-                  <DataState {...results}>
+                  <DataState {...results} loadingVariant="compact" loadingLabel="Loading results…">
                     <Step
                       number="4"
                       title="Final results"
@@ -251,7 +293,11 @@ export function ExecutiveOverviewPage() {
                       {confirmed ? 'View' : 'Edit'} →
                     </Link>
                   </div>
-                  <DataState {...setup}>
+                  <DataState
+                    {...setup}
+                    loadingVariant="compact"
+                    loadingLabel="Loading interview setup…"
+                  >
                     {info && (
                       <div className="details">
                         <div>

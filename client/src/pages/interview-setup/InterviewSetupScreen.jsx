@@ -1,6 +1,6 @@
 import { buttonVariants } from '@heroui/styles';
 import { Link } from 'react-router-dom';
-import { Button as HeroButton } from '@heroui/react';
+import { Button as HeroButton } from '@heroui/react/button';
 import { useInterviewSetup } from './useInterviewSetup.js';
 import React from 'react';
 

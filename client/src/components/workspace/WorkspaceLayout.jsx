@@ -1,14 +1,12 @@
 import React, { useEffect } from 'react';
-import {
-  LayoutDashboard,
-  Megaphone,
-  ClipboardList,
-  CalendarDays,
-  Settings2,
-  Award,
-  Bell,
-  MessagesSquare,
-} from 'lucide-react';
+import LayoutDashboard from 'lucide-react/icons/layout-dashboard';
+import Megaphone from 'lucide-react/icons/megaphone';
+import ClipboardList from 'lucide-react/icons/clipboard-list';
+import CalendarDays from 'lucide-react/icons/calendar-days';
+import Settings2 from 'lucide-react/icons/settings-2';
+import Award from 'lucide-react/icons/award';
+import Bell from 'lucide-react/icons/bell';
+import MessagesSquare from 'lucide-react/icons/messages-square';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { homes, useAuth } from '../../context/AuthContext.jsx';
 import { ProfileMenu } from '../ProfileMenu.jsx';
@@ -17,6 +15,9 @@ import { initials } from '../overview/Recruitment.jsx';
 import '../../styles/workspace.css';
 import '../../styles/workspace-layout.css';
 import '../../styles/redesign.css';
+import '../../styles/campaign.css';
+import '../../styles/overview.css';
+import '../../styles/owned-page-layout.css';
 
 const { executive } = roleRoutes;
 const icons = {
@@ -59,7 +60,7 @@ export function WorkspaceLayout() {
     document.getElementById('main')?.focus({ preventScroll: true });
   }, [pathname, route]);
   return (
-    <div className="cf-workspace redesign tutor">
+    <div className="cf-workspace redesign workspace-theme">
       <a className="skip-link" href="#main">
         Skip to content
       </a>

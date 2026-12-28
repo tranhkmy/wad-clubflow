@@ -1,6 +1,10 @@
 import React from 'react';
-import { Button, Card, Chip, ProgressBar, Label } from '@heroui/react';
-import { RefreshCw } from 'lucide-react';
+import { Button } from '@heroui/react/button';
+import { Card } from '@heroui/react/card';
+import { Chip } from '@heroui/react/chip';
+import { ProgressBar } from '@heroui/react/progress-bar';
+import { Label } from '@heroui/react/label';
+import RefreshCw from 'lucide-react/icons/refresh-cw';
 
 export function OverviewHeader({ refresh, children }) {
   return (

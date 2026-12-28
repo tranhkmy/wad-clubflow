@@ -8,6 +8,7 @@ export function PublicCampaignProvider({ children }) {
   const [result, setResult] = useState(null);
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
+    if (pathname === '/login' || pathname === '/sign-in' || pathname === '/about') return;
     const controller = new AbortController();
     // Intentionally anonymous, even for an Executive: public pages never request drafts.
     campaignApi

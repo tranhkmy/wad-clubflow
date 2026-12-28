@@ -1,7 +1,7 @@
 import { ScreeningStatus } from '../../components/FeatureUi.jsx';
 import { Metrics } from '../../components/overview/Recruitment.jsx';
 
-import { Button as HeroButton } from '@heroui/react';
+import { Button as HeroButton } from '@heroui/react/button';
 import { useResults } from './useResults.js';
 import React from 'react';
 

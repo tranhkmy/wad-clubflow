@@ -1,0 +1,14 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" fill="none" stroke="#2d2c2b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<rect width="144" height="144" fill="#ffdbbf" stroke="none"/>
+<circle cx="132" cy="17" r="58" fill="#ffb57c" stroke="none"/>
+<g fill="#ff8a3d"><g transform="rotate(0 72 72)"><rect x="55" y="19" width="34" height="61" rx="17"/></g>
+<g transform="rotate(45 72 72)"><rect x="55" y="19" width="34" height="61" rx="17"/></g>
+<g transform="rotate(90 72 72)"><rect x="55" y="19" width="34" height="61" rx="17"/></g>
+<g transform="rotate(135 72 72)"><rect x="55" y="19" width="34" height="61" rx="17"/></g>
+<g transform="rotate(180 72 72)"><rect x="55" y="19" width="34" height="61" rx="17"/></g>
+<g transform="rotate(225 72 72)"><rect x="55" y="19" width="34" height="61" rx="17"/></g>
+<g transform="rotate(270 72 72)"><rect x="55" y="19" width="34" height="61" rx="17"/></g>
+<g transform="rotate(315 72 72)"><rect x="55" y="19" width="34" height="61" rx="17"/></g></g>
+<circle cx="72" cy="72" r="22" fill="#ffdd42"/><path d="M64 67v5m16-5v5m-15 6q7 7 14 0" stroke-width="3"/>
+<g transform="translate(123 109) scale(.7)"><path d="M0-18Q1 0 17 0Q0 1 0 18Q-1 0-17 0Q0-1 0-18Z" fill="#fffaf0"/></g>
+</svg>

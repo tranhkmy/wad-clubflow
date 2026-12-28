@@ -7,10 +7,52 @@
       name="description"
       content="Find your people. Explore student club opportunities, discover your role, and follow your recruitment journey with ClubFlow."
     />
+    <link rel="preload" href="/fonts/dm-sans-variable.ttf" as="font" type="font/ttf" crossorigin />
+    <style>
+      .cf-boot {
+        display: grid;
+        place-content: center;
+        min-height: 90vh;
+        color: #2d2c2b;
+        font:
+          700 22px system-ui,
+          sans-serif;
+        letter-spacing: -1px;
+        animation: cf-boot-show 160ms ease-out 150ms backwards;
+      }
+      .cf-boot svg {
+        vertical-align: middle;
+        margin-right: 8px;
+      }
+      @keyframes cf-boot-show {
+        from {
+          opacity: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cf-boot {
+          animation: none;
+        }
+      }
+    </style>
     <title>ClubFlow · Find your people</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="cf-boot" role="status" aria-label="Loading ClubFlow">
+        <span
+          ><svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true">
+            <path
+              d="M5 11v12M15 4v26M25 8v18"
+              transform="rotate(-12 15 17)"
+              stroke="#ff8a3d"
+              stroke-width="7"
+              stroke-linecap="round"
+            /></svg
+          >clubflow</span
+        >
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

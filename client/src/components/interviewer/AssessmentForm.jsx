@@ -1,4 +1,4 @@
-import { Button as HeroButton } from '@heroui/react';
+import { Button as HeroButton } from '@heroui/react/button';
 import { useAssessment } from '../../pages/interviewer/useAssessment.js';
 import React from 'react';
 

@@ -1,5 +1,5 @@
 /* Reuse ClubFlow's public palette with the compact workspace layout. */
-.cf-workspace.tutor {
+.cf-workspace.workspace-theme {
   --ink: var(--cf-ink);
   --muted: var(--cf-muted);
   --canvas: var(--cf-cream);
@@ -26,11 +26,11 @@
   --cf-radius-field: 6px;
   --cf-radius-button: 6px;
 }
-.tutor :focus-visible {
+.workspace-theme :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
-:is(.cf-public.cf-compact, .cf-workspace.tutor) :is(main .button, .cf-button) {
+:is(.cf-public.cf-compact, .cf-workspace.workspace-theme) :is(main .button, .cf-button) {
   min-height: 44px;
   height: auto;
   padding: 10px 20px;
@@ -39,25 +39,25 @@
   font: 600 15px/1.4 var(--cf-font);
   white-space: normal;
 }
-:is(.cf-public.cf-compact, .cf-workspace.tutor) main .button.button--sm {
+:is(.cf-public.cf-compact, .cf-workspace.workspace-theme) main .button.button--sm {
   min-height: 32px;
   padding: 6px 16px;
   font-size: 13px;
 }
-.tutor main .button.button--outline {
+.workspace-theme main .button.button--outline {
   background: white;
   color: var(--ink);
   border: 1px solid var(--control-line);
 }
-.tutor main .button.button--primary {
+.workspace-theme main .button.button--primary {
   background: var(--ink);
   color: white;
 }
-.tutor main .button:is(.button--primary, .button--outline):hover:not(:disabled) {
+.workspace-theme main .button:is(.button--primary, .button--outline):hover:not(:disabled) {
   background: var(--hover);
   color: var(--ink);
 }
-.cf-workspace.redesign.tutor .topin .user .cf-profile-toggle {
+.cf-workspace.redesign.workspace-theme .topin .user .cf-profile-toggle {
   background: var(--cf-orange);
   color: var(--ink);
   &:hover,
@@ -66,15 +66,15 @@
     color: var(--ink);
   }
 }
-.tutor .cf-profile .cf-profile-panel {
+.workspace-theme .cf-profile .cf-profile-panel {
   font-family: var(--cf-font);
   color: var(--ink);
   border-color: var(--line);
 }
-.tutor .cf-profile-panel :is(a, button):hover {
+.workspace-theme .cf-profile-panel :is(a, button):hover {
   background: var(--hover);
 }
-.cf-workspace.redesign.tutor {
+.cf-workspace.redesign.workspace-theme {
   .progress-bar__fill {
     background: var(--progress-fill);
   }

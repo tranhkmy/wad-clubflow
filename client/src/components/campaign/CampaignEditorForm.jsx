@@ -1,6 +1,7 @@
-import { ArrowRight, Plus } from 'lucide-react';
+import ArrowRight from 'lucide-react/icons/arrow-right';
+import Plus from 'lucide-react/icons/plus';
 import { initials } from '../overview/Recruitment.jsx';
-import { Button as HeroButton } from '@heroui/react';
+import { Button as HeroButton } from '@heroui/react/button';
 import { useCampaignEditorForm } from '../../pages/campaign/useCampaignEditorForm.js';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';

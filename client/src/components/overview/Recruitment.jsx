@@ -1,4 +1,6 @@
-import { ChartColumn, Clock3, CircleCheck } from 'lucide-react';
+import ChartColumn from 'lucide-react/icons/chart-column';
+import Clock3 from 'lucide-react/icons/clock-3';
+import CircleCheck from 'lucide-react/icons/circle-check';
 import React from 'react';
 export function initials(name) {
   return (name || '')

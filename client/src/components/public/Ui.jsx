@@ -1,4 +1,4 @@
-import { Button as HeroButton } from '@heroui/react';
+import { Button as HeroButton } from '@heroui/react/button';
 import { buttonVariants } from '@heroui/styles';
 import React, { useEffect, useId, useRef } from 'react';
 import { Link } from 'react-router-dom';

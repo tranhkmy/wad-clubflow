@@ -1,6 +1,6 @@
 import { buttonVariants } from '@heroui/styles';
 import { DashboardCard } from '../../components/overview/OverviewStats.jsx';
-import { Button as HeroButton } from '@heroui/react';
+import { Button as HeroButton } from '@heroui/react/button';
 import { useMyApplicationsList } from './useMyApplicationsList.js';
 import React from 'react';
 import { Link } from 'react-router-dom';
