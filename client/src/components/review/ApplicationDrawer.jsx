@@ -1,3 +1,4 @@
+import { ProfileBand } from '../RecordUi.jsx';
 import { LoadingState } from '../LoadingState.jsx';
 import X from 'lucide-react/icons/x';
 import { buttonVariants } from '@heroui/styles';
@@ -25,7 +26,7 @@ export function ApplicationDrawer({ application, onUpdated, onClose, readOnly = 
     <section className="tiene-drawer" aria-labelledby={`drawer-${id}`}>
       <div className="drawer-heading">
         <h2 id={`drawer-${id}`} tabIndex={-1} ref={headingRef}>
-          Application {id}: {application.applicant.fullName}
+          Application {id}
         </h2>
         <HeroButton
           variant="ghost"
@@ -38,13 +39,13 @@ export function ApplicationDrawer({ application, onUpdated, onClose, readOnly = 
           <X size={18} aria-hidden="true" />
         </HeroButton>
       </div>
-      <p>
-        {application.position.title}, submitted {formatDateTime(application.submittedAt)}
-      </p>
-      <p>
+      <ProfileBand
+        name={application.applicant.fullName}
+        subtitle={application.position.title}
+        meta={'Submitted ' + formatDateTime(application.submittedAt)}
+      >
         <ScreeningStatus status={current} />
-      </p>
-
+      </ProfileBand>
       {cv.state === 'loading' && <LoadingState variant="compact" label="Loading CV…" />}
       {cv.state === 'error' && (
         <p className="tf-alert tf-alert-error" role="alert">
@@ -75,7 +76,7 @@ export function ApplicationDrawer({ application, onUpdated, onClose, readOnly = 
         {detail.state === 'ready' && (
           <section aria-labelledby={`statement-${id}`}>
             <h3 id={`statement-${id}`}>Motivation statement</h3>
-            <p>{detail.app.motivation}</p>
+            <p className="record-notes">{detail.app.motivation}</p>
           </section>
         )}
       </DataState>

@@ -1,3 +1,4 @@
+import Bell from 'lucide-react/icons/bell';
 import { buttonVariants } from '@heroui/styles';
 import React from 'react';
 import { Link } from 'react-router-dom';
@@ -25,11 +26,16 @@ export function ApplicantNotifications({
         empty={!notifications.length}
         emptyMessage="You have no notifications."
       >
-        <ul className="tf-notifications tf-stack tf-notification-list">
+        <ul className="record-stack">
           {notifications.map((n) => (
-            <li key={n.id} className="tf-card tf-notification-item">
-              <p>{n.message}</p>
-              <time dateTime={n.createdAt}>{formatDateTime(n.createdAt)} (Asia/Saigon)</time>
+            <li key={n.id} className="record-panel record-row">
+              <span className="record-icon">
+                <Bell aria-hidden="true" size={18} />
+              </span>
+              <div className="record-id">
+                <p>{n.message}</p>
+                <time dateTime={n.createdAt}>{formatDateTime(n.createdAt)} (Asia/Saigon)</time>
+              </div>
               <Link
                 className={buttonVariants({ variant: 'outline' })}
                 to={applicationHref(n.applicationId)}

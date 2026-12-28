@@ -288,6 +288,16 @@ export function SchedulePage() {
               {!readOnly && (
                 <aside className="confirm-card">
                   <h2>Confirmation summary</h2>
+                  {schedule.confirmation.canConfirm && rows.length > 0 && !dirty && !edit && (
+                    <div className="record-status">
+                      <span>
+                        {rows.length} {rows.length === 1 ? 'interview' : 'interviews'}
+                      </span>
+                      <small>
+                        {schedule.interviewDate} / {schedule.slotDurationMinutes} min each
+                      </small>
+                    </div>
+                  )}
                   {schedule.confirmation.blockers.length > 0 && (
                     <ul>
                       {schedule.confirmation.blockers.map((blocker, index) => (

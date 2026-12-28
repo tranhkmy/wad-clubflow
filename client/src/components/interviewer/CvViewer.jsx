@@ -1,3 +1,5 @@
+import FileText from 'lucide-react/icons/file-text';
+import { RecordPanel } from '../RecordUi.jsx';
 import { LoadingState } from '../LoadingState.jsx';
 import { buttonVariants } from '@heroui/styles';
 import { Button as HeroButton } from '@heroui/react/button';
@@ -7,13 +9,17 @@ import React from 'react';
 export function CvViewer({ applicationId, applicantName }) {
   const { cv, load } = useCvViewer({ applicationId: applicationId });
   return (
-    <section aria-labelledby="cv-heading">
-      <h2 id="cv-heading">CV</h2>
-      {cv.state === 'idle' && (
-        <HeroButton type="button" onPress={load}>
-          Load CV
-        </HeroButton>
-      )}
+    <RecordPanel
+      icon={FileText}
+      title="CV"
+      action={
+        cv.state === 'idle' && (
+          <HeroButton variant="outline" size="sm" type="button" onPress={load}>
+            Load CV
+          </HeroButton>
+        )
+      }
+    >
       {cv.state === 'loading' && <LoadingState variant="compact" label="Loading CV…" />}
       {cv.state === 'error' && (
         <div className="tf-alert tf-alert-error" role="alert">
@@ -38,6 +44,6 @@ export function CvViewer({ applicationId, applicantName }) {
           </p>
         </>
       )}
-    </section>
+    </RecordPanel>
   );
 }

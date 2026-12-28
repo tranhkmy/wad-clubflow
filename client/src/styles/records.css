@@ -1,0 +1,297 @@
+.cf-workspace.workspace-theme .layout {
+  .record-stack,
+  .record-grid,
+  .record-panel,
+  .record-slot,
+  .record-status,
+  .record-id,
+  .record-impact {
+    display: grid;
+    align-content: start;
+    gap: 16px;
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .record-stack,
+  .record-grid,
+  .record-panel {
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .record-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(340px, 45%)), 1fr));
+  }
+  .record-panel,
+  .record-band {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .record-impact li {
+    border: 0;
+    font-size: 15px;
+    padding: 0;
+  }
+  .confirm-card > h2 {
+    margin-bottom: 14px;
+  }
+  .confirm-card > .button {
+    margin-top: 16px;
+  }
+  .record-stack > div:empty {
+    display: none;
+  }
+  .tf-application-list .record-grid {
+    margin-top: 20px;
+  }
+  .record-row,
+  .record-band,
+  .record-footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .record-band {
+    background: linear-gradient(108deg, var(--soft), var(--hover) 55%, var(--paper));
+    gap: 16px;
+    overflow-wrap: anywhere;
+  }
+  .record-panel > .record-band {
+    background: none;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+  }
+  .record-icon,
+  .record-avatar {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    background: var(--soft);
+    border-radius: 11px;
+    color: var(--ink);
+  }
+  .record-avatar {
+    border-radius: 50%;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    width: 54px;
+    height: 54px;
+    font-size: 19px;
+    font-weight: 700;
+  }
+  .record-panel .record-avatar {
+    background: var(--soft);
+  }
+  .record-status,
+  .record-id {
+    justify-items: start;
+    gap: 4px;
+  }
+  .record-id,
+  .record-row :is(h1, h2) {
+    flex: 1 1 150px;
+  }
+  .record-id :is(h2, p),
+  .record-row :is(h1, h2),
+  .record-panel :is(h3, p),
+  .record-facts,
+  :is(.record-facts, .record-summary) :is(dd, dt) {
+    margin: 0;
+    line-height: 1.45;
+  }
+  .record-id h2 {
+    font-size: 21px;
+  }
+  .record-row h2 {
+    font-size: 18px;
+  }
+  .record-panel h3,
+  .record-id p,
+  .record-facts,
+  .record-notes,
+  .record-slot,
+  .record-impact {
+    font-size: 15px;
+  }
+  :is(.record-id, .record-panel, .record-band) :is(small, time),
+  .record-facts dt,
+  .record-summary dt {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 400;
+  }
+  .record-slot {
+    gap: 8px;
+  }
+  .record-slot > div,
+  .record-impact li {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  :is(.record-slot, .record-impact) svg {
+    flex: none;
+    color: var(--muted);
+    align-self: flex-start;
+    margin-top: 3px;
+  }
+  .record-slot small {
+    padding-left: 27px;
+  }
+  .record-notes {
+    white-space: pre-wrap;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+    color: var(--muted);
+  }
+  .record-file,
+  .record-summary {
+    background: var(--canvas);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 14px;
+    margin: 0;
+  }
+  .record-facts > div {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    padding: 10px 0;
+  }
+  .record-facts > div + div {
+    border-top: 1px solid var(--line);
+  }
+  .record-facts dd {
+    font-weight: 500;
+  }
+  .record-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    background: var(--canvas);
+    color: var(--muted);
+  }
+  .record-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: currentColor;
+    border-radius: 50%;
+  }
+  .record-badge[data-tone='pass'],
+  .record-options label[data-tone='pass']:has(:checked) {
+    background: var(--green-soft);
+    color: var(--green);
+  }
+  .record-badge[data-tone='fail'],
+  .record-options label[data-tone='fail']:has(:checked) {
+    background: var(--red-soft);
+    color: var(--red);
+  }
+  .record-panel fieldset.record-choice {
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+    border: none;
+    background: none;
+  }
+  .record-choice legend {
+    font-size: 15px;
+    font-weight: 600;
+    padding: 0;
+    margin-bottom: 10px;
+  }
+  .record-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .record-options label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .record-options label:has(:checked) {
+    border-color: currentColor;
+  }
+  .record-options input[type='radio'] {
+    width: 16px;
+    height: 16px;
+    min-height: 0;
+    margin: 0;
+    accent-color: currentColor;
+    color: inherit;
+  }
+  .record-panel textarea {
+    width: 100%;
+    min-height: 125px;
+    resize: vertical;
+  }
+  .record-panel .tiene-cv {
+    width: 100%;
+    height: 55vh;
+  }
+  .record-summary {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px;
+    background: var(--hover);
+  }
+  .record-summary dd {
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+  .record-impact {
+    list-style: none;
+    padding: 0;
+    gap: 12px;
+  }
+  .record-footer {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    justify-content: flex-end;
+  }
+  .cf-schedule-confirmation {
+    margin: auto;
+    padding: 24px;
+    border-radius: 18px;
+  }
+  @media (max-width: 600px) {
+    .record-panel,
+    .record-band,
+    .cf-schedule-confirmation {
+      padding: 16px;
+    }
+    .record-footer .button {
+      width: 100%;
+    }
+    .record-row h2 {
+      flex-basis: 110px;
+    }
+    .record-avatar {
+      width: 42px;
+      height: 42px;
+      font-size: 16px;
+    }
+  }
+}

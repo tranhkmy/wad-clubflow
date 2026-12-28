@@ -2,7 +2,7 @@ import { Button as HeroButton } from '@heroui/react/button';
 import { useAssessment } from '../../pages/interviewer/useAssessment.js';
 import React from 'react';
 
-import { FormSection, ErrorSummary, Field } from '../FeatureUi.jsx';
+import { ErrorSummary, Field } from '../FeatureUi.jsx';
 
 const recommendations = [
   ['pass', 'Pass'],
@@ -22,7 +22,7 @@ export function AssessmentForm({ interview, onSaved }) {
     submit,
   } = useAssessment({ interview: interview, onSaved: onSaved });
   return (
-    <form onSubmit={submit} noValidate>
+    <form className="record-stack" onSubmit={submit} noValidate>
       <div ref={summaryRef} tabIndex={-1}>
         <ErrorSummary errors={errors} message={message} />
       </div>
@@ -34,6 +34,7 @@ export function AssessmentForm({ interview, onSaved }) {
       >
         {(props) => (
           <textarea
+            rows={5}
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             disabled={pending}
@@ -41,10 +42,11 @@ export function AssessmentForm({ interview, onSaved }) {
           />
         )}
       </Field>
-      <FormSection disabled={pending} title="Recommendation">
-        <div className="tiene-checks">
+      <fieldset className="record-choice" disabled={pending}>
+        <legend>Recommendation</legend>
+        <div className="record-options">
           {recommendations.map(([value, label]) => (
-            <label key={value}>
+            <label key={value} data-tone={value}>
               <input
                 type="radio"
                 name="recommendation"
@@ -64,7 +66,7 @@ export function AssessmentForm({ interview, onSaved }) {
             {errors.recommendation}
           </p>
         )}
-      </FormSection>
+      </fieldset>
       <HeroButton type="submit" isDisabled={pending}>
         {pending ? 'Submitting...' : 'Submit assessment'}
       </HeroButton>

@@ -1,5 +1,6 @@
+import FileText from 'lucide-react/icons/file-text';
 import { buttonVariants } from '@heroui/styles';
-import { DashboardCard } from '../../components/overview/OverviewStats.jsx';
+import { RecordPanel } from '../../components/RecordUi.jsx';
 import { Button as HeroButton } from '@heroui/react/button';
 import { useMyApplicationsList } from './useMyApplicationsList.js';
 import React from 'react';
@@ -88,32 +89,33 @@ export function MyApplications({
             No applications match your search and filter.
           </p>
         ) : (
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="record-grid">
             {visible.map((a) => (
-              <DashboardCard
+              <RecordPanel
                 key={a.id}
+                icon={FileText}
                 title={a.position.title}
-                action={
-                  <Link
-                    className={buttonVariants({ variant: 'outline' })}
-                    to={applicationHref(a.id)}
-                  >
-                    {a.id}
-                  </Link>
-                }
+                action={<ScreeningStatus status={a.status} />}
               >
-                <div>{a.campaignName}</div>
-                <div className="flex flex-wrap gap-2 items-center">
-                  CV screening <ScreeningStatus status={a.status} />
-                </div>
-                {a.interview && <div>Interview (Asia/Saigon)</div>}
-                <div>
-                  <InterviewLabel interview={a.interview} />
-                </div>
-                <div>
-                  Result: <ResultLabel result={a.result} />
-                </div>
-              </DashboardCard>
+                <small>{a.campaignName}</small>
+                <dl className="record-facts">
+                  <div>
+                    <dt>Interview</dt>
+                    <dd>
+                      <InterviewLabel interview={a.interview} />
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Result</dt>
+                    <dd>
+                      <ResultLabel result={a.result} />
+                    </dd>
+                  </div>
+                </dl>
+                <Link className={buttonVariants({ variant: 'outline' })} to={applicationHref(a.id)}>
+                  View application {a.id}
+                </Link>
+              </RecordPanel>
             ))}
           </div>
         )}

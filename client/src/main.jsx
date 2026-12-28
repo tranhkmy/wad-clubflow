@@ -6,6 +6,7 @@ import './styles/base.css';
 import './styles/hero.css';
 import './styles/workspace-theme.css';
 import './styles/loading.css';
+import './styles/records.css';
 
 createRoot(document.getElementById('root')).render(
   <BrowserRouter>
