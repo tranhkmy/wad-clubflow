@@ -767,3 +767,14 @@ proceed with the plan 1 to 4.
 ```
 
 Scope: Integrate My’s branch, preserve Preview behavior, apply the same daisyUI setup to Applicant screens, and replay the formal checks.
+
+## 2026-12-28 — Prepare class-demo deployment checks
+
+Tool: OpenCode (openai/gpt-6.2-sol). Actual user request:
+
+```text
+proceed with the plan.
+if commit is required for smoke test, do so
+```
+
+Scope: Implement the approved class-demo deployment preparation and smoke checks, preserving existing assertions; commit only if required to run the smoke test.

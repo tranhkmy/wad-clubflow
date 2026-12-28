@@ -1085,3 +1085,11 @@ Checks: 86/86 backend tests, 118/118 default contract examples, formatting, lint
 The operator requested an editable Host club field including persistence. Before implementation, record an additive PUT /api/campaigns/current change: optional hostClubName renames the existing club with the draft in one transaction. Keep hostClubId, existing requests, Executive authorization and confirmation locks. No new club or role change. This is an operator request, not a product-owner ruling.
 
 2026-12-27 verification. The new HTTP rename test first received 400 instead of 200. After the change, 88/88 backend tests passed. An isolated Edge run checked blank-name validation, preview, save, reload, publication and the public name. Lint, API sync and the temporary-output client build passed. No demo data was edited.
+
+### 2026-12-28 — Prepare class-demo deployment checks
+
+Tool: OpenCode (openai/gpt-6.2-sol)
+Request: Proceed with the class-demo deployment plan, preserving smoke assertions and committing only if needed to run the smoke test.
+Changed: Extended `checks/deploy/smoke.mjs` with recruitment routing, a synthetic application upload and exact CV readback; clarified runtime seeding in `render.yaml` and recorded changes and hosted status in `checks/deploy/review.md`, `checks/README.md` and the API Changes sections.
+Rejected: No placeholder live rewrite or hosted seed/restart without a verified backend origin and host access. No commit or push was needed for local smoke checks.
+Checks: Loopback fixture passed all three smoke modes and correctly failed on altered PDF bytes and an API path served as SPA HTML. Locked-install build, lint, API docs sync and four foundation tests passed. Standard formatting flagged two unchanged CRLF files. Full PostgreSQL tests and hosted verification were not run.

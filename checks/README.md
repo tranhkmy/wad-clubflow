@@ -2,6 +2,7 @@
 
 | Location | Evidence |
 | --- | --- |
+| [deploy/review.md](deploy/review.md) | Class-demo deployment runbook, smoke checks and hosted verification status |
 | [pa6/cleanup-review.md](pa6/cleanup-review.md) | Local source reorganization, preservation checks and verification results |
 | [pa6/tien-step6-review.md](pa6/tien-step6-review.md) | Exact-candidate gate, contract and automated fresh-application workflow replay |
 | [pa6/daisy-integration-review.md](pa6/daisy-integration-review.md) | Integrated daisyUI candidate gates, contracts and role workflow verification |

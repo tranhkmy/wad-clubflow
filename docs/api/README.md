@@ -113,3 +113,5 @@ For PA4, stop the API, reseed and restart before **each** resource file. Run `no
 - 2026-12-06: Described the implemented PA3 client/mock and clarified which behaviors and checks belong to that baseline. No endpoints, schemas, examples, or fresh-seed prerequisites changed.
 
 - 2026-12-06: Updated the historical PA3 evidence link after the user-requested archive move. Endpoint definitions, examples and fresh-seed prerequisites are unchanged.
+
+- 2026-12-28: Recorded class-demo routing in the [deployment runbook](../../checks/deploy/review.md). The planned Vercel rewrite preserves `/api` and leaves all Express paths, response shapes and access rules unchanged. The local smoke script now checks both SPA deep links and API routing; the hosted rewrite and live results are pending.
