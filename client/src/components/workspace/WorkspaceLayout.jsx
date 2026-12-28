@@ -1,4 +1,14 @@
 import React, { useEffect } from 'react';
+import {
+  LayoutDashboard,
+  Megaphone,
+  ClipboardList,
+  CalendarDays,
+  Settings2,
+  Award,
+  Bell,
+  MessagesSquare,
+} from 'lucide-react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { homes, useAuth } from '../../context/AuthContext.jsx';
 import { ProfileMenu } from '../ProfileMenu.jsx';
@@ -9,14 +19,28 @@ import '../../styles/workspace-layout.css';
 import '../../styles/redesign.css';
 
 const { executive } = roleRoutes;
+const icons = {
+  '/exec': LayoutDashboard,
+  '/interviewer': LayoutDashboard,
+  '/applications': ClipboardList,
+  '/notifications': Bell,
+  '/interviews': MessagesSquare,
+  '/exec/campaigns/current': Megaphone,
+  '/exec/campaigns/current/applications': ClipboardList,
+  '/exec/campaigns/current/schedule': CalendarDays,
+  '/exec/campaigns/current/interview-setup': Settings2,
+  '/exec/campaigns/current/results': Award,
+};
 const steps = [
   [executive[1], 'Campaign'],
   [executive[3], 'Applications', 'Application Review'],
   [executive[4], 'Schedule', 'Interview Scheduling'],
 ];
 function item([path, title], label = title, accessible) {
+  const Icon = icons[path];
   return (
     <NavLink key={path} to={path} end aria-label={accessible}>
+      {Icon && <Icon size={18} aria-hidden="true" />}
       {label}
     </NavLink>
   );
@@ -31,11 +55,11 @@ export function WorkspaceLayout() {
     document.title = (route?.[1] || 'Workspace') + ' · ClubFlow';
     document
       .querySelector('#workspace-links [aria-current]')
-      ?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      ?.scrollIntoView({ block: 'nearest', inline: 'center' });
     document.getElementById('main')?.focus({ preventScroll: true });
   }, [pathname, route]);
   return (
-    <div className="cf-workspace redesign">
+    <div className="cf-workspace redesign tutor">
       <a className="skip-link" href="#main">
         Skip to content
       </a>

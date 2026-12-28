@@ -1,0 +1,578 @@
+/* Reuse ClubFlow's public palette with the compact workspace layout. */
+.cf-workspace.tutor {
+  --ink: var(--cf-ink);
+  --muted: var(--cf-muted);
+  --canvas: var(--cf-cream);
+  --paper: var(--cf-white);
+  --sunken: var(--cf-cream);
+  --line: var(--cf-line);
+  --control-line: var(--cf-muted);
+  --soft: #ffe8d6;
+  --hover: #fff3ea;
+  --progress-fill: #ffb47e;
+  --accent: var(--soft);
+  --accent-hover: var(--hover);
+  --focus: var(--cf-blue);
+  --green: var(--cf-green);
+  --green-soft: color-mix(in srgb, var(--green) 10%, white);
+  --red: var(--cf-error);
+  --red-soft: color-mix(in srgb, var(--red) 10%, white);
+  --yellow: var(--cf-ink);
+  --yellow-soft: color-mix(in srgb, var(--cf-yellow) 24%, white);
+  --radius: 14px;
+  --shadow: 0 1px 2px #2d2c2b14;
+  --inset: 20px;
+  --cf-radius-card: var(--radius);
+  --cf-radius-field: 6px;
+  --cf-radius-button: 6px;
+}
+.tutor :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+:is(.cf-public.cf-compact, .cf-workspace.tutor) :is(main .button, .cf-button) {
+  min-height: 44px;
+  height: auto;
+  padding: 10px 20px;
+  gap: 8px;
+  border-radius: 6px;
+  font: 600 15px/1.4 var(--cf-font);
+  white-space: normal;
+}
+:is(.cf-public.cf-compact, .cf-workspace.tutor) main .button.button--sm {
+  min-height: 32px;
+  padding: 6px 16px;
+  font-size: 13px;
+}
+.tutor main .button.button--outline {
+  background: white;
+  color: var(--ink);
+  border: 1px solid var(--control-line);
+}
+.tutor main .button.button--primary {
+  background: var(--ink);
+  color: white;
+}
+.tutor main .button:is(.button--primary, .button--outline):hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--ink);
+}
+.cf-workspace.redesign.tutor .topin .user .cf-profile-toggle {
+  background: var(--cf-orange);
+  color: var(--ink);
+  &:hover,
+  &[aria-expanded='true'] {
+    background: var(--cf-peach);
+    color: var(--ink);
+  }
+}
+.tutor .cf-profile .cf-profile-panel {
+  font-family: var(--cf-font);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.tutor .cf-profile-panel :is(a, button):hover {
+  background: var(--hover);
+}
+.cf-workspace.redesign.tutor {
+  .progress-bar__fill {
+    background: var(--progress-fill);
+  }
+  .layout .button--secondary {
+    background: var(--sunken);
+    color: var(--ink);
+  }
+  .layout .button--ghost {
+    background: transparent;
+    color: var(--muted);
+  }
+  .layout :is(.button--secondary, .button--ghost):hover:not(:disabled) {
+    background: var(--hover);
+    color: var(--ink);
+  }
+  .layout .button--danger-soft {
+    background: var(--red-soft);
+    color: var(--red);
+  }
+  .layout .button--danger-soft:hover:not(:disabled) {
+    background: var(--red);
+    color: white;
+  }
+  .layout .button[aria-pressed='true'] {
+    background: var(--soft);
+    color: var(--ink);
+  }
+  .pipeline-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .pipeline-counts .pill {
+    background: var(--hover);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 10px;
+  }
+  .pipeline-counts .pill::before {
+    background: var(--progress-fill);
+    opacity: 1;
+  }
+  .pipeline-counts b {
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .layout .review-page .toolbar {
+    gap: 16px;
+    padding: 16px;
+  }
+  .review-page .toolbar > div:first-child {
+    flex: 1 1 240px;
+  }
+  .review-page .toolbar input {
+    width: 100%;
+  }
+  .review-page .toolbar > div {
+    gap: 8px;
+  }
+  .review-page .tabs .button {
+    white-space: nowrap;
+    flex: none;
+  }
+  .review-page nav.tiene-toolbar {
+    align-items: center;
+    gap: 12px;
+  }
+  @media (max-width: 640px) {
+    .review-page .toolbar :is(select, button) {
+      width: 100%;
+    }
+    .layout .review-page nav.tiene-toolbar .button {
+      padding-inline: 10px;
+      font-size: 13px;
+    }
+    .review-page nav.tiene-toolbar {
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 13px;
+    }
+  }
+  .layout .tiene-drawer {
+    padding: var(--inset);
+    gap: 16px;
+    container-type: inline-size;
+  }
+  .drawer-heading {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    justify-content: space-between;
+    overflow-wrap: anywhere;
+  }
+  .layout .drawer-heading .button {
+    width: 36px;
+    min-height: 36px;
+    padding: 0;
+    flex: none;
+    background: var(--soft);
+    color: var(--ink);
+  }
+  .review-note {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+  }
+  .review-note label {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .review-note textarea {
+    width: 100%;
+    min-height: 112px;
+    resize: vertical;
+  }
+  .review-note .button {
+    justify-self: end;
+  }
+  .review-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .layout .review-actions .button {
+    width: 100%;
+    padding-inline: 16px;
+  }
+  @container (max-width: 290px) {
+    .review-actions {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .layout .results-page .tiene-table td {
+    padding-block: 16px;
+  }
+  .decision-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+  .decision-actions select {
+    border: 1px solid var(--control-line);
+    border-radius: 6px;
+    background: white;
+    color: var(--ink);
+    font: 600 14px/1.4 var(--cf-font);
+    padding: 8px 12px;
+    min-height: 44px;
+    width: 140px;
+  }
+  .decision-actions select[data-decision='pass'] {
+    color: var(--green);
+    background: var(--green-soft);
+    border-color: var(--green);
+  }
+  .decision-actions select[data-decision='fail'] {
+    color: var(--red);
+    background: var(--red-soft);
+    border-color: var(--red);
+  }
+  .decision-actions option {
+    color: var(--ink);
+    background: white;
+  }
+  .layout .decision-actions .button {
+    white-space: nowrap;
+    padding-inline: 16px;
+    font-size: 14px;
+  }
+  .decision-actions + .tf-field-error {
+    white-space: normal;
+    margin-top: 8px;
+  }
+  :is(.results-page, .review-page) .tiene-scroll {
+    container-type: inline-size;
+  }
+  @container (max-width:840px) {
+    .layout :is(.results-page, .review-page) .tiene-table {
+      display: block;
+      min-width: 0;
+      white-space: normal;
+    }
+    :is(.results-page, .review-page) :is(caption, tbody) {
+      display: block;
+    }
+    :is(.results-page, .review-page) thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+      overflow: hidden;
+    }
+    :is(.results-page, .review-page) tr {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 16px;
+      gap: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .layout :is(.results-page, .review-page) .tiene-table td {
+      padding: 0;
+      border: 0;
+      overflow-wrap: anywhere;
+    }
+    :is(.results-page, .review-page) td::before {
+      content: attr(data-label);
+      display: block;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .review-page td:last-child {
+      align-self: end;
+    }
+    .review-page td:last-child::before {
+      display: none;
+    }
+    .review-page td:last-child .button {
+      width: 100%;
+    }
+    .results-page td:last-child {
+      grid-column: 1/-1;
+    }
+    .decision-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(136px, 100%), 1fr));
+      gap: 12px;
+    }
+    .decision-actions select,
+    .decision-actions .button {
+      width: 100%;
+    }
+  }
+  .topin .nav {
+    gap: 4px;
+    padding: 4px;
+  }
+  .topin .nav a {
+    gap: 12px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .nav a:hover {
+    background: var(--hover);
+  }
+  .topin .nav a[aria-current] {
+    background: var(--soft);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .layout {
+    max-width: 1184px;
+    min-width: 0;
+    margin-block: 0;
+    padding: 32px 32px 64px;
+  }
+  .layout :is(.head, .panel, .schedule, .thuy-feature, .results-page, .review-page) h1 {
+    font-size: 28px;
+    line-height: 1.28;
+    letter-spacing: -0.4px;
+    font-weight: 700;
+  }
+  .layout .head {
+    margin-bottom: 24px;
+  }
+  .layout .cf-overview .card {
+    padding: var(--inset);
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    gap: 16px;
+  }
+  .layout .cf-overview h1 {
+    font: 700 28px/36px var(--cf-font);
+    letter-spacing: -0.4px;
+  }
+  .layout .tf-alert:not(.tf-alert-error) {
+    background: var(--soft);
+    border-color: var(--cf-peach);
+  }
+  .layout .metrics .card.metric {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: var(--inset);
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .metric-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font: 600 13px/16px var(--cf-font);
+    color: var(--muted);
+  }
+  .metric-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: var(--soft);
+    color: var(--ink);
+  }
+  .metric-val {
+    font-size: 28px;
+    line-height: 36px;
+    letter-spacing: -0.4px;
+    font-weight: 700;
+  }
+  .trend {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 20px;
+  }
+  .layout table:not(.calendar) th {
+    background: var(--sunken);
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .layout table:not(.calendar) tbody tr:hover {
+    background: var(--cf-cream);
+  }
+  .layout fieldset {
+    padding: var(--inset);
+  }
+  @media (min-width: 1120px) {
+    display: grid;
+    grid-template-columns: 248px minmax(0, 1fr);
+    .top {
+      height: 100dvh;
+      border: 0;
+      border-right: 1px solid var(--line);
+    }
+    .topin {
+      height: 100%;
+      padding: 24px 16px 16px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 24px;
+    }
+    .brand {
+      padding-inline: 16px;
+    }
+    .nav {
+      flex-direction: column;
+    }
+    .user {
+      border-top: 1px solid var(--line);
+      padding: 16px 8px 0;
+      justify-content: space-between;
+    }
+    .user .identity {
+      min-width: 0;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    .user small {
+      font-size: 13px;
+    }
+    .topin .user {
+      position: relative;
+    }
+    .topin .user .cf-profile {
+      position: static;
+    }
+    .topin .user .cf-profile-panel {
+      top: auto;
+      bottom: calc(100% + 12px);
+      right: auto;
+      left: 0;
+    }
+  }
+  @media (max-width: 1119px) {
+    .topin {
+      height: auto;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 16px 4px;
+    }
+    .brand {
+      flex: 1;
+    }
+    .topin .nav {
+      order: 3;
+      flex-basis: 100%;
+      height: auto;
+    }
+    .topin .nav a {
+      font-size: 14px;
+      gap: 8px;
+    }
+    .layout {
+      padding: 24px 16px 48px;
+    }
+  }
+  @media (max-width: 640px) {
+    --inset: 16px;
+    .layout .metrics {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .layout .metrics .card.metric {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0 12px;
+      padding: 12px 16px;
+    }
+    .metric-top {
+      justify-content: flex-start;
+      flex-direction: row-reverse;
+      justify-self: start;
+    }
+    .metric-val {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: center;
+    }
+    .trend {
+      padding-left: 40px;
+    }
+  }
+}
+/* Public pages retain their original ClubFlow colors. */
+.cf-public.cf-compact {
+  --cf-radius-card: 14px;
+  --cf-radius-field: 6px;
+  --cf-radius-button: 6px;
+  .cf-container {
+    width: min(1120px, 100% - 32px);
+  }
+  .cf-section {
+    padding-block: 48px;
+  }
+  main h1 {
+    font-size: clamp(32px, 4vw, 44px);
+    line-height: 1.14;
+    letter-spacing: -0.5px;
+  }
+  main h2 {
+    font-size: 28px;
+    line-height: 1.28;
+    letter-spacing: -0.4px;
+  }
+  .cf-lead {
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  .cf-card,
+  .cf-sign-in {
+    background: white;
+    border: 1px solid var(--cf-line);
+    border-radius: var(--cf-radius-card);
+    padding: 20px;
+  }
+  .cf-sign-in {
+    width: min(440px, 100% - 32px);
+    margin: clamp(24px, 6vw, 64px) auto;
+    padding: clamp(20px, 5vw, 32px);
+  }
+  .cf-sign-in h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+  .cf-sign-in > p:first-of-type {
+    font-size: 15px;
+  }
+  .cf-sign-in form {
+    display: grid;
+    gap: 16px;
+    margin-block: 24px 16px;
+  }
+  .cf-sign-in form > .cf-button,
+  .cf-field {
+    margin: 0;
+  }
+  .cf-field label {
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+  .cf-field input {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 16px;
+  }
+}

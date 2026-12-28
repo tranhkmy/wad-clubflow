@@ -1,7 +1,7 @@
 .thuy-feature {
-  --tf-accent: #343e91;
-  --tf-line: #d7ddeb;
-  --tf-muted: #505b70;
+  --tf-accent: var(--cf-ink);
+  --tf-line: var(--cf-line);
+  --tf-muted: var(--cf-muted);
   width: 100%;
   max-width: none;
   min-width: 0;
@@ -67,7 +67,7 @@
   gap: 0.75rem;
 }
 .thuy-feature :focus-visible {
-  outline: 3px solid #bd5600;
+  outline: 3px solid var(--cf-blue);
   outline-offset: 3px;
 }
 .thuy-feature .tf-field {
@@ -86,10 +86,10 @@
   width: 100%;
   min-width: 0;
   min-height: 44px;
-  border: 1px solid #7a869c;
+  border: 1px solid var(--cf-muted);
   border-radius: 0.35rem;
   padding: 0.625rem;
-  color: #172338;
+  color: var(--cf-ink);
   background: white;
   font: inherit;
 }
@@ -108,7 +108,7 @@
   resize: vertical;
 }
 .thuy-feature [aria-invalid='true'] {
-  border-color: #a32121;
+  border-color: var(--cf-error);
 }
 .thuy-feature fieldset {
   min-width: 0;
@@ -126,20 +126,20 @@
   color: var(--tf-muted);
 }
 .thuy-feature .tf-field-error {
-  color: #a32121;
+  color: var(--cf-error);
   margin: 0;
 }
 .thuy-feature .tf-alert {
-  background: #edf0fb;
-  border: 1px solid #b8c1e4;
+  background: var(--soft);
+  border: 1px solid var(--cf-peach);
   border-radius: 0.5rem;
   padding: 1rem;
   overflow-wrap: anywhere;
 }
 .thuy-feature .tf-alert-error {
-  background: #fff2f0;
-  border-color: #b56363;
-  color: #762121;
+  background: var(--red-soft);
+  border-color: var(--cf-error);
+  color: var(--cf-error);
 }
 .thuy-feature .tf-alert p:first-child {
   margin-top: 0;
@@ -151,17 +151,17 @@
   display: inline-block;
   border-radius: 0.3rem;
   padding: 0.25rem 0.5rem;
-  background: #edf0fb;
-  color: #293475;
+  background: var(--soft);
+  color: var(--cf-ink);
   font-weight: 600;
 }
 .thuy-feature .tf-status-shortlisted {
-  color: #165336;
-  background: #e3f3e9;
+  color: var(--cf-green);
+  background: var(--green-soft);
 }
 .thuy-feature .tf-status-rejected {
-  color: #802c2c;
-  background: #fcecec;
+  color: var(--cf-error);
+  background: var(--red-soft);
 }
 .thuy-feature .tf-option {
   display: flex;

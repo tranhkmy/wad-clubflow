@@ -177,7 +177,7 @@ export function PublicLayout() {
   const { pathname } = useLocation();
   return (
     <PublicCampaignProvider>
-      <div className="cf-public" id="top">
+      <div className={pathname === '/' ? 'cf-public' : 'cf-public cf-compact'} id="top">
         <a className="skip-link" href="#main">
           Skip to content
         </a>

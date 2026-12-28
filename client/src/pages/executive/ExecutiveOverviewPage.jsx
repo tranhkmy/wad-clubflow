@@ -50,13 +50,16 @@ function Pipeline({ stats, rows, locked }) {
         <div className="progress">
           <i style={{ width: percent + '%' }} />
         </div>
-        <div className="actions mt-3">
-          <span className="pill yellow">Submitted</span>
-          <b>{pending.length}</b>
-          <span className="pill green">Shortlisted</span>
-          <b>{stats.shortlisted}</b>
-          <span className="pill red">Rejected</span>
-          <b>{reviewed - stats.shortlisted}</b>
+        <div className="pipeline-counts">
+          <span className="pill">
+            Submitted <b>{pending.length}</b>
+          </span>
+          <span className="pill">
+            Shortlisted <b>{stats.shortlisted}</b>
+          </span>
+          <span className="pill">
+            Rejected <b>{reviewed - stats.shortlisted}</b>
+          </span>
         </div>
       </div>
       <div className="card pad">

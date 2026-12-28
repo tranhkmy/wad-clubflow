@@ -1,3 +1,4 @@
+import { X } from 'lucide-react';
 import { buttonVariants } from '@heroui/styles';
 import { Button as HeroButton } from '@heroui/react';
 import { useApplicationDrawer } from '../../pages/review/useApplicationDrawer.js';
@@ -21,9 +22,21 @@ export function ApplicationDrawer({ application, onUpdated, onClose, readOnly = 
   } = useApplicationDrawer({ application: application, onUpdated: onUpdated, readOnly });
   return (
     <section className="tiene-drawer" aria-labelledby={`drawer-${id}`}>
-      <h2 id={`drawer-${id}`} tabIndex={-1} ref={headingRef}>
-        Application {id}: {application.applicant.fullName}
-      </h2>
+      <div className="drawer-heading">
+        <h2 id={`drawer-${id}`} tabIndex={-1} ref={headingRef}>
+          Application {id}: {application.applicant.fullName}
+        </h2>
+        <HeroButton
+          variant="ghost"
+          type="button"
+          isIconOnly
+          aria-label="Close details"
+          title="Close details"
+          onPress={onClose}
+        >
+          <X size={18} aria-hidden="true" />
+        </HeroButton>
+      </div>
       <p>
         {application.position.title}, submitted {formatDateTime(application.submittedAt)}
       </p>
@@ -68,26 +81,26 @@ export function ApplicationDrawer({ application, onUpdated, onClose, readOnly = 
 
       <ErrorSummary errors={actionError?.fields ?? {}} message={actionError?.message} />
 
-      <div className="tiene-toolbar">
-        <div>
-          <label htmlFor={`note-${id}`}>Internal note (Executive only)</label>
-          <textarea
-            id={`note-${id}`}
-            value={note}
-            onChange={(event) => setNote(event.target.value)}
-            disabled={detail.state !== 'ready' || pending || readOnly}
-          />
-          <HeroButton
-            type="button"
-            onPress={() => act({ reviewerNotes: note })}
-            isDisabled={detail.state !== 'ready' || pending || readOnly}
-          >
-            Save note
-          </HeroButton>
-        </div>
+      <div className="review-note">
+        <label htmlFor={`note-${id}`}>Internal note (Executive only)</label>
+        <textarea
+          id={`note-${id}`}
+          value={note}
+          onChange={(event) => setNote(event.target.value)}
+          disabled={detail.state !== 'ready' || pending || readOnly}
+        />
+        <HeroButton
+          variant="outline"
+          size="sm"
+          type="button"
+          onPress={() => act({ reviewerNotes: note })}
+          isDisabled={detail.state !== 'ready' || pending || readOnly}
+        >
+          Save note
+        </HeroButton>
       </div>
 
-      <div className="tiene-toolbar">
+      <div className="review-actions">
         <HeroButton
           type="button"
           onPress={() => act({ status: 'shortlisted' })}
@@ -102,9 +115,6 @@ export function ApplicationDrawer({ application, onUpdated, onClose, readOnly = 
           isDisabled={pending || readOnly || detail.state !== 'ready' || current === 'rejected'}
         >
           Reject
-        </HeroButton>
-        <HeroButton variant="secondary" type="button" onPress={onClose}>
-          Close details
         </HeroButton>
       </div>
     </section>

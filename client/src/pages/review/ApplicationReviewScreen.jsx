@@ -191,16 +191,18 @@ export function ApplicationReviewScreen({
                       <tbody>
                         {pageRows.map((row) => (
                           <tr key={row.id}>
-                            <td>{row.id}</td>
-                            <td>{row.applicant.fullName}</td>
-                            <td>{row.position.title}</td>
-                            <td>{formatDateTime(row.submittedAt)}</td>
-                            <td>
+                            <td data-label="Application">{row.id}</td>
+                            <td data-label="Applicant">{row.applicant.fullName}</td>
+                            <td data-label="Position">{row.position.title}</td>
+                            <td data-label="Submitted">{formatDateTime(row.submittedAt)}</td>
+                            <td data-label="Status">
                               <ScreeningStatus status={row.status} />
                             </td>
-                            <td>
+                            <td data-label="Details">
                               <HeroButton
                                 type="button"
+                                variant={selectedId === row.id ? 'primary' : 'outline'}
+                                size="sm"
                                 id={`review-application-${row.id}`}
                                 onPress={() => setSelectedId(row.id)}
                                 aria-label={`Open application ${row.id}`}

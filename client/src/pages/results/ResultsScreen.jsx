@@ -100,36 +100,44 @@ export function ResultsScreen({
                 const current = drafts[row.applicationId] ?? row.decision ?? '';
                 return (
                   <tr key={row.applicationId}>
-                    <td>{row.applicationId}</td>
-                    <td>
+                    <td data-label="Application">{row.applicationId}</td>
+                    <td data-label="Screening">
                       <ScreeningStatus status={row.screeningStatus} />
                     </td>
-                    <td>{row.interviewId ?? 'No interview'}</td>
-                    <td>{row.assessment ? row.assessment.recommendation : 'None'}</td>
-                    <td>
-                      <label htmlFor={selectId}>Decision</label>
-                      <select
-                        id={selectId}
-                        value={current}
-                        disabled={locked || pendingId === row.applicationId}
-                        onChange={(event) =>
-                          setDrafts((items) => ({
-                            ...items,
-                            [row.applicationId]: event.target.value,
-                          }))
-                        }
-                      >
-                        <option value="">Not decided</option>
-                        <option value="pass">Pass</option>
-                        <option value="fail">Fail</option>
-                      </select>
-                      <HeroButton
-                        type="button"
-                        onPress={() => saveDecision(row)}
-                        isDisabled={locked || pendingId !== null}
-                      >
-                        Save decision
-                      </HeroButton>
+                    <td data-label="Interview">{row.interviewId ?? 'No interview'}</td>
+                    <td data-label="Assessment">
+                      {row.assessment ? row.assessment.recommendation : 'None'}
+                    </td>
+                    <td data-label="Decision">
+                      <div className="decision-actions">
+                        <label className="sr-only" htmlFor={selectId}>
+                          Decision for {row.applicationId}
+                        </label>
+                        <select
+                          id={selectId}
+                          data-decision={current}
+                          value={current}
+                          disabled={locked || pendingId === row.applicationId}
+                          onChange={(event) =>
+                            setDrafts((items) => ({
+                              ...items,
+                              [row.applicationId]: event.target.value,
+                            }))
+                          }
+                        >
+                          <option value="">Not decided</option>
+                          <option value="pass">Pass</option>
+                          <option value="fail">Fail</option>
+                        </select>
+                        <HeroButton
+                          type="button"
+                          variant={current && current !== row.decision ? 'primary' : 'outline'}
+                          onPress={() => saveDecision(row)}
+                          isDisabled={locked || pendingId !== null}
+                        >
+                          Save decision
+                        </HeroButton>
+                      </div>
                       {rowErrors[row.applicationId] && (
                         <p className="tf-field-error" role="alert">
                           {rowErrors[row.applicationId]}
