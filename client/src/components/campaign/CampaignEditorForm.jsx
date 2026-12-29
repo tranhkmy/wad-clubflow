@@ -1,3 +1,5 @@
+import { CampaignActions } from './CampaignActions.jsx';
+import { useCampaignResults } from '../../pages/campaign/useCampaignResults.js';
 import Trash2 from 'lucide-react/icons/trash-2';
 import { CampaignDateTime } from './CampaignDateTime.jsx';
 import Eye from 'lucide-react/icons/eye';
@@ -49,6 +51,7 @@ export function CampaignEditorForm({
     onPublish: onPublish,
     canEditPublished: canEditPublished,
   });
+  const results = useCampaignResults(saved);
   const [addedKey, setAddedKey] = useState(null);
   function addDepartment() {
     const added = newDepartment();
@@ -65,6 +68,20 @@ export function CampaignEditorForm({
   const positions = draft.departments.flatMap((d) => d.positions);
   return (
     <div className="tf-stack campaign-page">
+      {saved && (
+        <header className="record-row">
+          <h1>Campaign settings</h1>
+          <div className="season-toolbar">
+            {' '}
+            {canStartEditing && (
+              <HeroButton type="button" size="sm" onPress={startEditing}>
+                Edit current campaign
+              </HeroButton>
+            )}
+            <CampaignActions campaign={saved} results={results} />
+          </div>
+        </header>
+      )}
       {readOnly && !canStartEditing && (
         <p className="tf-alert">
           {campaign?.scheduleConfirmed || saved?.scheduleConfirmed
@@ -97,11 +114,6 @@ export function CampaignEditorForm({
           <p className="grow campaign-save-note">
             Saving replaces the current campaign details. Existing applications stay linked.
           </p>
-          {canStartEditing && (
-            <HeroButton type="button" size="sm" variant="outline" onPress={startEditing}>
-              Edit current campaign
-            </HeroButton>
-          )}
         </div>
       )}
       <ErrorSummary errors={errors} message={message} elementRef={summary} />

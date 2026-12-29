@@ -687,6 +687,10 @@ Executive only. No query or body. Requires the current campaign ID, a confirmed 
 
 These routes reject bad input with 400, missing authentication with 401 and other roles with 403. Unknown or foreign archive IDs return 404. Premature rollover returns 409 CAMPAIGN_INCOMPLETE. Repeated or stale requests return 409 CAMPAIGN_CHANGED. The editor also sends an optional X-Campaign-Id header on PUT /api/campaigns/current to reject saves from an outdated tab with 409 CAMPAIGN_CHANGED. Existing clients can omit the header.
 
+### POST /api/campaigns/:campaignId/cancel
+
+Only the Executive may cancel the current draft or published campaign before final results are published. No query or request body. Returns 200 with `{cancelledCampaignId}`. Invalid input returns 400, missing authentication 401, other roles 403, unknown or foreign IDs 404 and stale or completed campaigns 409. Cancellation is terminal. It stops submissions and all changes, keeps records read-only and allows explicit creation of the next season. GET /api/campaigns includes cancelled entries with cancelled true, archivedAt as their cancellation time, actual application counts, publishedAt null and passCount zero. Draft decisions are not final results. Completed campaigns continue to use close.
+
 ## Changes
 
 - 2026-12-29 - Added separate Executive close and create operations and documented the interval between seasons.
@@ -709,3 +713,5 @@ These routes reject bad input with 400, missing authentication with 401 and othe
 - 2026-12-04: Added a fresh-seed sequence that saves the published, unconfirmed campaign as an incomplete draft, gets a 400 on publication, reads back the unchanged draft, then saves and publishes a complete draft. Retained the unknown-campaign 404 and documented creation without a current campaign as API-only.
 
 - 2026-12-27 - Executive draft saves can rename the existing host club via optional hostClubName. Authorization, IDs and confirmation locks are unchanged.
+
+- 2026-12-29: Document early cancellation and retained records.

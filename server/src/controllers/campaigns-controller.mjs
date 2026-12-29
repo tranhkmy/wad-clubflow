@@ -10,6 +10,14 @@ export function createCampaignController({ config, database, schemaName }) {
         .set('Cache-Control', 'no-store')
         .json({ campaigns: await repository.history(req.auth.userId) });
     },
+    cancel: async (req, res) => {
+      parameterless(req);
+      const result = await repository.archive(req.params.campaignId, req.auth.userId, {
+        cancel: true,
+        startNext: false,
+      });
+      res.set('Cache-Control', 'no-store').json(result);
+    },
     close: async (req, res) => {
       parameterless(req);
       const result = await repository.archive(req.params.campaignId, req.auth.userId, {

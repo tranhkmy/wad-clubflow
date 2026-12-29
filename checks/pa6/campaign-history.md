@@ -25,3 +25,11 @@ User clarification on 2026-12-29 supersedes the active-only applicant interpreta
 Local RED after clarification. The closed-season test returned an empty list instead of A01 and A02.
 
 Local GREEN, 2026-12-29. The first full run identified a 404 on the R5 published, unconfigured slot fixture. Exclude archived campaigns from published slot reads and keep the current campaign check on submission. No tracked test changes. All 91 tests passed on rerun with zero skipped. Lint, format, temporary Vite build and API drift checks passed. Local Chrome with disposable test records verified owner results after closure, two-season filtering, interviewer active list isolation, archived assignment detail, CV viewing and read-only assessment on desktop, and the mobile assignment list. No production data or release changes.
+
+## Early campaign cancellation, 2026-12-29
+
+Local checkpoint at c936a08 with pending UI controls. The user approved a separate confirmed cancellation before final publication. Keep normal archive prerequisites and all existing tests. Retain cancelled draft and recruitment records as read-only history. Test role enforcement, stale calls, write locks, the next draft and publication conflicts before implementing.
+
+Local RED before implementation. POST cancel returned 404 instead of 401, 200 and 409 in the access, confirmed and published scenarios.
+
+Local GREEN on the working tree. 93 tests passed with zero skipped. Lint, format, temporary Vite build and docs drift checks passed. Chrome on isolated records checked keeping a campaign, confirming cancellation, opening previous applications, cancelling a blank draft, applicant visibility and normal archive after publication. Checked the management controls at 390 and 1440 pixels. Migration 004 applied to local development only.

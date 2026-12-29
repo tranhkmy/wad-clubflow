@@ -56,11 +56,19 @@ export function ApplicationDetail({
             </ProfileBand>
             <div className="record-grid">
               <RecordPanel icon={CalendarDays} title="Interview">
-                <InterviewLabel interview={application.interview} />
+                {application.cancelled ? (
+                  'Cancelled'
+                ) : (
+                  <InterviewLabel interview={application.interview} />
+                )}
               </RecordPanel>
               <RecordPanel icon={Award} title="Published result">
                 <div>
-                  <DecisionBadge decision={application.result?.decision} />
+                  {application.cancelled ? (
+                    'Campaign cancelled'
+                  ) : (
+                    <DecisionBadge decision={application.result?.decision} />
+                  )}
                 </div>
                 {application.result && (
                   <small>

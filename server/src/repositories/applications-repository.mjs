@@ -19,7 +19,7 @@ export function createApplicationRepository(database, { schemaName }) {
   async function own(tx, userId, id = null) {
     return (
       await tx.query(
-        `SELECT a.id,a.campaign_id AS "campaignId",c.name AS "campaignName",
+        `SELECT a.id,c.cancelled,a.campaign_id AS "campaignId",c.name AS "campaignName",
    json_build_object('id',p.id,'title',p.title) AS position,
    json_build_object('id',a.applicant_id,'fullName',a.full_name,'studentId',a.student_id,'email',a.email) AS applicant,
    json_build_object('id',v.id,'fileName',v.file_name,'mimeType',v.mime_type,'sizeBytes',v.size_bytes) AS cv,
@@ -37,7 +37,9 @@ export function createApplicationRepository(database, { schemaName }) {
    WHERE a.applicant_id=$1 AND ($2::text IS NULL OR a.id=$2) ORDER BY a.submitted_at,a.id`,
         [userId, id],
       )
-    ).rows;
+    ).rows.map(({ cancelled, ...row }) =>
+      cancelled ? { ...row, cancelled: true, interview: null } : row,
+    );
   }
   async function state(tx, campaignId, userId) {
     if (!(await lockCampaign(tx, { schemaName, campaignId, userId })))

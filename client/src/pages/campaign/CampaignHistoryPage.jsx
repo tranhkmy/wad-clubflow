@@ -1,5 +1,6 @@
+import { useCampaignResults } from './useCampaignResults.js';
 import { NewCampaign } from '../../components/campaign/NewCampaign.jsx';
-import { ArchiveCampaign } from '../../components/campaign/ArchiveCampaign.jsx';
+import { CampaignActions } from '../../components/campaign/CampaignActions.jsx';
 import { currentCampaign } from '../../api/campaigns.js';
 import Megaphone from 'lucide-react/icons/megaphone';
 import UserRound from 'lucide-react/icons/user-round';
@@ -72,19 +73,21 @@ function ArchivedApplication({ token, id }) {
   );
 }
 
-function ArchivedSeason({ token, id }) {
+function ArchivedSeason({ token, id, cancelled }) {
   const path = campaignPath(id);
   const details = useResource(path, token);
   const results = useResource(path + '/results', token);
-  const schedule = useResource(path + '/schedule', token);
+  const schedule = useResource(cancelled ? null : path + '/schedule', token);
   const [opened, setOpened] = useState(null);
   const [decision, setDecision] = useState('all');
   const [search, setSearch] = useState('');
-  const resources = [details, results, schedule];
+  const resources = cancelled ? [details, results] : [details, results, schedule];
   const pending =
     resources.find((r) => r.state === 'error') ?? resources.find((r) => r.state !== 'ready');
   if (pending) return <DataState {...pending} />;
-  const interviews = new Map(schedule.data.schedule.assignments.map((i) => [i.applicationId, i]));
+  const interviews = new Map(
+    (schedule.data?.schedule.assignments ?? []).map((i) => [i.applicationId, i]),
+  );
   const matches = results.data.applications.filter((r) =>
     [r.applicant.fullName, r.applicationId, r.position.title].some((value) =>
       value.toLowerCase().includes(search.trim().toLowerCase()),
@@ -95,12 +98,14 @@ function ArchivedSeason({ token, id }) {
     <>
       <section className="record-panel">
         <div className="record-row">
-          <h2>Applications and results</h2>
+          <h2>
+            {cancelled ? 'Applications received before cancellation' : 'Applications and results'}
+          </h2>
           <small>Asia/Saigon (UTC+7)</small>
         </div>
         <div className="history-tools">
           <div role="group" aria-label="Filter by final decision" className="history-filters">
-            {['all', 'pass', 'fail'].map((value) => {
+            {(cancelled ? ['all'] : ['all', 'pass', 'fail']).map((value) => {
               const label = value[0].toUpperCase() + value.slice(1);
               const count =
                 value === 'all'
@@ -133,7 +138,13 @@ function ArchivedSeason({ token, id }) {
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
-        {!rows.length && <p role="status">No matching applications.</p>}
+        {!rows.length && (
+          <p role="status">
+            {cancelled && !results.data.applications.length
+              ? 'No applications were submitted.'
+              : 'No matching applications.'}
+          </p>
+        )}
         {rows.map((row) => {
           const key = row.applicationId;
           const slot = interviews.get(key);
@@ -160,11 +171,15 @@ function ArchivedSeason({ token, id }) {
                       </small>
                     </>
                   ) : (
-                    <small>No interview</small>
+                    <small>{cancelled ? 'Campaign cancelled' : 'No interview'}</small>
                   )}
                 </div>
                 <div className="history-decision">
-                  <DecisionBadge decision={row.decision} />
+                  {cancelled ? (
+                    <small>No final result</small>
+                  ) : (
+                    <DecisionBadge decision={row.decision} />
+                  )}
                 </div>
                 <Button
                   size="sm"
@@ -191,14 +206,11 @@ function ArchivedSeason({ token, id }) {
 function CurrentSeason({ token, refresh }) {
   const current = useResource(currentCampaign, token, true);
   const campaign = current.data?.campaign;
-  const results = useResource(
-    campaign?.scheduleConfirmed ? campaignPath(campaign.id) + '/results' : null,
-    token,
-  );
+  const currentResults = useCampaignResults(campaign);
   if (current.state !== 'ready') return <DataState {...current} />;
   if (!campaign) return <NewCampaign />;
   const active = campaign.status === 'published';
-  const completed = Boolean(results.data?.publishedAt);
+
   return (
     <div className="record-band current-season">
       <span className="record-icon">
@@ -208,8 +220,8 @@ function CurrentSeason({ token, refresh }) {
         <h2>{campaign.name || 'Untitled campaign'}</h2>
         <p>{campaign.hostClub.name}</p>
         <small>
-          {completed
-            ? 'Results published. Close this campaign before creating the next one.'
+          {currentResults.data?.publishedAt
+            ? 'Results published. Archive this campaign before creating the next one.'
             : !active
               ? 'Private draft. Publish to make it visible.'
               : campaign.acceptingApplications
@@ -226,8 +238,7 @@ function CurrentSeason({ token, refresh }) {
         Current campaign
         <ArrowRight size={16} aria-hidden="true" />
       </Link>
-      {completed && <ArchiveCampaign id={campaign.id} name={campaign.name} onClosed={refresh} />}
-      {results.state === 'error' && <DataState {...results} />}
+      <CampaignActions results={currentResults} campaign={campaign} onClosed={refresh} />
     </div>
   );
 }
@@ -239,19 +250,27 @@ function SeasonHeader({ season, children }) {
         <Archive size={19} aria-hidden="true" />
       </span>
       <div className="record-id">
-        <h2>{season.name}</h2>
+        <h2>{season.name || 'Untitled campaign'}</h2>
         <p>{season.clubName}</p>
-        <small>Results published {formatDateTime(season.publishedAt)}</small>
+        <small>
+          {season.cancelled
+            ? 'Cancelled ' + formatDateTime(season.archivedAt)
+            : 'Results published ' + formatDateTime(season.publishedAt)}
+        </small>
       </div>
       <div className="history-count">
         <strong>{season.applicationCount}</strong>
         <small>Applications</small>
       </div>
-      <div className="history-count">
-        <strong>{season.passCount}</strong>
-        <small>Passed</small>
-      </div>
-      <span className="record-badge">Archived</span>
+      {!season.cancelled && (
+        <div className="history-count">
+          <strong>{season.passCount}</strong>
+          <small>Passed</small>
+        </div>
+      )}
+      <span className="record-badge" data-tone={season.cancelled ? 'fail' : undefined}>
+        {season.cancelled ? 'Cancelled' : 'Archived'}
+      </span>
       {children}
     </div>
   );
@@ -280,7 +299,7 @@ export function CampaignHistoryPage() {
         {selected ? (
           <>
             <SeasonHeader season={selected} />
-            <ArchivedSeason key={id} id={id} token={token} />
+            <ArchivedSeason cancelled={selected.cancelled} key={id} id={id} token={token} />
           </>
         ) : id ? (
           <p role="status">This campaign is not in your history.</p>
@@ -289,14 +308,12 @@ export function CampaignHistoryPage() {
             <CurrentSeason token={token} refresh={history.onRetry} />
             <div className="record-row">
               <h2>Past campaigns</h2>
-              <small>{seasons.length} archived</small>
+              <small>{seasons.length} total</small>
             </div>
             {!seasons.length && (
               <div className="record-panel">
                 <p>No archived campaigns yet</p>
-                <small>
-                  After publishing results, choose Close campaign to keep a read-only copy here.
-                </small>
+                <small>Archived and cancelled campaigns will appear here.</small>
               </div>
             )}
             {seasons.map((s) => (

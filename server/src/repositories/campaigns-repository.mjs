@@ -58,6 +58,7 @@ export function createCampaignRepository(database, { config, schemaName = 'clubf
     return {
       campaign: {
         id: c.id,
+        ...(c.cancelled ? { cancelled: true } : {}),
         name: c.name,
         hostClub: club,
         description: c.description,
@@ -135,13 +136,14 @@ export function createCampaignRepository(database, { config, schemaName = 'clubf
 
   async function history(userId) {
     const { rows } = await database.query(
-      `SELECT c.id,c.name,c.archived_club_name AS "clubName",c.archived_at AS "archivedAt",
- p.published_at AS "publishedAt", count(d.application_id)::int AS "applicationCount",
- (count(*) FILTER (WHERE d.decision='pass'))::int AS "passCount"
+      `SELECT c.id,c.name,c.cancelled,c.archived_club_name AS "clubName",c.archived_at AS "archivedAt",
+ p.published_at AS "publishedAt", count(a.id)::int AS "applicationCount",
+ (count(*) FILTER (WHERE p.published_at IS NOT NULL AND d.decision='pass'))::int AS "passCount"
  FROM ${ns}.campaigns c
  JOIN ${ns}.users u ON u.club_id=c.club_id AND u.id=$1
- JOIN ${ns}.result_publications p ON p.campaign_id=c.id
- LEFT JOIN ${ns}.result_decisions d ON d.campaign_id=c.id
+ LEFT JOIN ${ns}.result_publications p ON p.campaign_id=c.id
+ LEFT JOIN ${ns}.applications a ON a.campaign_id=c.id
+ LEFT JOIN ${ns}.result_decisions d ON d.application_id=a.id
  WHERE c.archived_at IS NOT NULL
  GROUP BY c.id,p.published_at ORDER BY c.archived_at DESC,c.id`,
       [userId],
@@ -170,7 +172,7 @@ export function createCampaignRepository(database, { config, schemaName = 'clubf
       return projection(tx, await createDraft(tx, club.club_id, club.last_publication));
     });
   }
-  async function archive(id, userId, { startNext = true } = {}) {
+  async function archive(id, userId, { startNext = true, cancel = false } = {}) {
     if (id.includes('\0')) throw missing();
     return database.transaction(async (tx) => {
       await lock(tx);
@@ -187,16 +189,23 @@ export function createCampaignRepository(database, { config, schemaName = 'clubf
       );
       if (!record) throw missing();
       if (!record.is_current) throw changed();
-      if (record.state !== 'confirmed' || !record.published_at)
+      if (cancel && record.published_at)
+        throw new HttpError(
+          409,
+          'RESULTS_PUBLISHED',
+          'Results are published. Archive this campaign instead.',
+        );
+      if (!cancel && (record.state !== 'confirmed' || !record.published_at))
         throw new HttpError(
           409,
           'CAMPAIGN_INCOMPLETE',
           'Publish results before starting another campaign.',
         );
       await tx.query(
-        `UPDATE ${ns}.campaigns SET is_current=false,archived_at=now(),archived_club_name=$2 WHERE id=$1`,
-        [id, record.name],
+        `UPDATE ${ns}.campaigns SET is_current=false,applications_closed=true,cancelled=$3,archived_at=now(),archived_club_name=$2 WHERE id=$1`,
+        [id, record.name, cancel],
       );
+      if (cancel) return { cancelledCampaignId: id };
       if (!startNext) return { archivedCampaignId: id };
       return projection(tx, await createDraft(tx, record.club_id, record.published_at));
     });
@@ -321,6 +330,7 @@ export function createCampaignRepository(database, { config, schemaName = 'clubf
       const c = await campaign(tx, id);
       if (!c) throw missing();
       await tx.query('SELECT id FROM ' + table('campaigns') + ' WHERE id=$1 FOR UPDATE', [id]);
+      if (c.cancelled) throw changed();
       await unlocked(tx, id);
       const { campaign: view } = await projection(tx, c);
       validateDraft(

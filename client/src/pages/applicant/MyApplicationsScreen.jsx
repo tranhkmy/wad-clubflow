@@ -126,13 +126,13 @@ export function MyApplications({
                   <div>
                     <dt>Interview</dt>
                     <dd>
-                      <InterviewLabel interview={a.interview} />
+                      {a.cancelled ? 'Cancelled' : <InterviewLabel interview={a.interview} />}
                     </dd>
                   </div>
                   <div>
                     <dt>Result</dt>
                     <dd>
-                      <ResultLabel result={a.result} />
+                      {a.cancelled ? 'Campaign cancelled' : <ResultLabel result={a.result} />}
                     </dd>
                   </div>
                 </dl>

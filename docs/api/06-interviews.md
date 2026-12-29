@@ -506,6 +506,8 @@ GET /api/interviews/mine lists only confirmed assignments in the current publish
 - GET /api/interviews/history/:campaignId returns 200 with `{interviews: Interview[]}` limited to the caller's confirmed assignments, or 404 for a missing, active or unrelated campaign.
 - Historical rows and their GET /api/interviews/:interviewId detail include `archived: true`. Private CV access still requires assignment. Assessment writes on an assigned archived record return 409 CAMPAIGN_LOCKED, including retries.
 
+Cancelled seasons remain visible only for confirmed assignments. History, assigned historical rows and detail include cancelled true for those seasons. All assessment writes are locked.
+
 ## Changes
 
 - 2026-11-29: Added Tiến-assigned own confirmed interviews, role/CV boundaries and one-assessment draft. Completion-time and identical-retry policies explicitly proposed for review, not invented product-owner answers. No server implementation.
@@ -519,3 +521,5 @@ GET /api/interviews/mine lists only confirmed assignments in the current publish
 - 2026-12-04: Added a fresh-seed prelude that shortlists A01/A02, generates the schedule and confirms it before interview reads or assessments. The not-completed response remains a non-executable shape because this prelude advances the clock past interview completion.
 
 - 2026-12-29: Separated active interviews from personal archived assignments.
+
+- 2026-12-29: Document early cancellation and retained records.

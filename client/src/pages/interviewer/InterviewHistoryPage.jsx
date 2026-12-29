@@ -50,7 +50,9 @@ export function InterviewHistoryPage() {
             <>
               <div className="record-row">
                 <h2>{selected.name}</h2>
-                <span className="record-badge">Archived</span>
+                <span className="record-badge">
+                  {selected.cancelled ? 'Cancelled' : 'Archived'}
+                </span>
               </div>
               <DataState {...records}>
                 <AssignedInterviews rows={records.data?.interviews ?? []} />
@@ -70,7 +72,8 @@ export function InterviewHistoryPage() {
                   <div>
                     <h2>{c.name}</h2>
                     <small>
-                      {c.clubName} &middot; Closed {formatDateTime(c.archivedAt)}
+                      {c.clubName} &middot; {c.cancelled ? 'Cancelled' : 'Closed'}{' '}
+                      {formatDateTime(c.archivedAt)}
                     </small>
                   </div>
                 </div>

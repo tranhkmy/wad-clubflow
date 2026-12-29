@@ -6,7 +6,9 @@ December 15, 2026. PostgreSQL 17 remains the database. Separate commands handle 
 server/db/
 ├── migrations/
 │   ├── 001-foundation.sql
-│   └── 002-campaign-order.sql
+│   ├── 002-campaign-order.sql
+│   ├── 003-campaign-history.sql
+│   └── 004-campaign-cancellation.sql
 ├── migrations.mjs      # Ordered registry and version-aware application in a caller-owned transaction
 ├── migrate.mjs         # Explicit schema-only command
 ├── seed.mjs            # Explicit destructive development reset with synthetic records/files
@@ -15,7 +17,7 @@ server/db/
 
 ## Campaign history migration
 
-Run `npm --prefix server run migrate` before serving the new endpoints. Migration 003 adds nullable archival time and a snapshot of the club name on campaigns. It preserves current data. After publishing results, the Executive closes the campaign and can start the next draft separately. No seed or reset is needed.
+Run `npm --prefix server run migrate` before serving the new endpoints. Migration 003 adds nullable archival time and a snapshot of the club name on campaigns. It preserves current data. After publishing results, the Executive closes the campaign and can start the next draft separately. Migration 004 adds a cancellation flag and permits closed drafts in history. Existing campaigns default to not cancelled. No seed or reset is needed.
 
 ## Upgrade schema without resetting application data
 

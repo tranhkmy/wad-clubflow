@@ -160,7 +160,9 @@ export function createScheduleRepository(database, { schemaName }) {
 
   return async function execute(campaignId, userId, action, body) {
     return database.transaction(async (tx) => {
-      if (!(await lockCampaign(tx, { schemaName, campaignId, userId })))
+      if (
+        !(await lockCampaign(tx, { schemaName, campaignId, userId, readOnly: action === 'read' }))
+      )
         throw new HttpError(404, 'NOT_FOUND', 'Campaign not found.');
       const state = await load(tx, campaignId);
       if (action === 'read') return state.model.view();

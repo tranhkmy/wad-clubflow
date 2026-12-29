@@ -35,6 +35,7 @@ export function NewCampaign({ onCreated }) {
           </p>
         )}
       </div>
+
       <Button type="button" onPress={create} isDisabled={busy}>
         <Plus size={17} aria-hidden="true" />
         {busy ? 'Creating...' : 'Create campaign'}

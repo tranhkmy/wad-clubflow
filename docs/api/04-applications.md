@@ -907,6 +907,8 @@ Content-Type: application/json
 
 Submission requires the current published campaign and all existing acceptance checks. Archived campaigns return 404 for submission. GET /api/applications/mine and GET /api/applications/mine/:applicationId retain the signed-in applicant's own submissions across seasons, including their CV access and published results. These records do not grant access to the Executive campaign archive or to other applicants.
 
+Own records from a cancelled campaign include cancelled true, interview null and result null. CV authorization and ownership remain unchanged.
+
 ## Changes
 
 - 2026-11-29: Added Thuý's submission/own-read draft, multipart validation, duplicate-open semantics and private-data boundaries. Closure/duplicate precedence, slots, CV access and integrated example lifecycle remain explicit dependencies. No review/mock/client implementation changed.
@@ -930,3 +932,5 @@ Submission requires the current published campaign and all existing acceptance c
 - 2026-12-28: Extended the local deployment smoke script to exercise the existing Applicant submission, owner-detail and protected CV routes via the frontend origin. It requires a fresh `201` for the synthetic upload and compares the downloaded bytes before and after the operator restarts the backend. No endpoint, example, authorization rule or existing test assertion changed. Hosted execution remains pending.
 
 - 2026-12-29: Documented submission and personal record scope across seasons.
+
+- 2026-12-29: Document early cancellation and retained records.

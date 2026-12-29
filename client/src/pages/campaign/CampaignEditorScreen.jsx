@@ -16,9 +16,11 @@ export function CampaignEditor({
 }) {
   return (
     <section className="thuy-feature tf-stack">
-      <header>
-        <h1>{campaign ? 'Campaign settings' : 'Create recruitment campaign'}</h1>
-      </header>
+      {!campaign && (
+        <header>
+          <h1>Create recruitment campaign</h1>
+        </header>
+      )}
       <DataState state={state} error={error} onRetry={onRetry}>
         <CampaignEditorForm
           key={campaign?.id ?? 'new'}

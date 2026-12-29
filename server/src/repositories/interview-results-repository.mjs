@@ -20,7 +20,7 @@ export function createInterviewResultsRepository(database, { schemaName }) {
   async function history(userId) {
     return rows(
       database,
-      `SELECT c.id,c.name,c.archived_club_name AS "clubName",c.archived_at AS "archivedAt",
+      `SELECT c.id,c.name,c.cancelled,c.archived_club_name AS "clubName",c.archived_at AS "archivedAt",
  count(i.id)::int AS "interviewCount"
  FROM ${db}.campaigns c
  JOIN ${db}.schedules s ON s.campaign_id=c.id AND s.state='confirmed'
@@ -34,7 +34,7 @@ export function createInterviewResultsRepository(database, { schemaName }) {
   async function assigned(userId, interviewId = null, archivedCampaignId = null) {
     const records = await rows(
       database,
-      `SELECT i.id,c.archived_at IS NOT NULL AS archived, i.campaign_id AS "campaignId", i.application_id AS "applicationId",
+      `SELECT i.id,c.cancelled,c.archived_at IS NOT NULL AS archived, i.campaign_id AS "campaignId", i.application_id AS "applicationId",
       json_build_object('id', a.applicant_id, 'fullName', a.full_name) AS applicant,
       json_build_object('id', p.id, 'title', p.title) AS position,
       ${time('i.starts_at')} AS "startsAt", ${time('i.ends_at')} AS "endsAt",
@@ -58,7 +58,9 @@ export function createInterviewResultsRepository(database, { schemaName }) {
       ORDER BY i.starts_at, i.id`,
       [userId, interviewId, archivedCampaignId],
     );
-    return records.map(({ archived, ...row }) => (archived ? { ...row, archived: true } : row));
+    return records.map(({ archived, cancelled, ...row }) =>
+      archived ? { ...row, archived: true, ...(cancelled ? { cancelled: true } : {}) } : row,
+    );
   }
 
   async function reserveIds(tx, name, count) {

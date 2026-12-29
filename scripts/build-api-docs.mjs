@@ -86,7 +86,7 @@ Executive (/exec) summarizes current campaign applications, scheduling and resul
 
 ## 2. Contract conventions
 
-All 27 endpoints belong to eight modules below. Each module starts with a method/path/role table; expand its full contract for DTOs, limits, success/error examples and scenario prerequisites.
+The endpoints belong to eight modules below. Each module starts with a method/path/role table; expand its full contract for DTOs, limits, success/error examples and scenario prerequisites.
 
 Use [the short team task table](planning/PA6-TASKS.md) for ownership and [the screen map](planning/PA6-SCREEN-MODULES.md) for page/handler paths. Historical milestone status lines are omitted from this generated reading view; the canonical sources retain their original wording/history. Current implementation verification and unresolved limits are recorded in [the December 15 audit](../checks/pa6/api-docs/review.md).
 

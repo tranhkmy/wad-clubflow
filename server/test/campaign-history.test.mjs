@@ -59,6 +59,7 @@ test('R8 archive after results creates just one draft and retains locked records
       200,
     );
   assert.equal((await request(campaign + '/results/publish', 'POST')).status, 200);
+  assert.equal((await request(campaign + '/cancel', 'POST')).status, 409);
   const cv = async (token) => {
     const res = await fetch(f.fixture.base + '/api/applications/A01/cv', {
       headers: { Authorization: 'Bearer ' + token },
@@ -346,4 +347,75 @@ test('R8 close and create are separate Executive actions with no public campaign
   assert.deepEqual(next.hostClub, original.hostClub);
   assert.equal((await request(history, 'POST')).status, 409);
   assert.equal((await request(history)).body.campaigns.length, 1);
+});
+
+test('Executive cancellation before scheduling keeps records locked and permits a new draft', async (t) => {
+  const f = await withScheduling(t);
+  const { request } = f;
+  const cancel = campaign + '/cancel';
+  for (const [token, code] of [
+    [null, 401],
+    [f.applicant, 403],
+    [f.interviewer, 403],
+  ])
+    assert.equal((await request(cancel, 'POST', undefined, token)).status, code);
+  assert.equal((await request(cancel, 'POST', { force: true })).status, 400);
+  assert.equal((await request(cancel, 'POST')).status, 200);
+  assert.equal((await request(cancel, 'POST')).status, 409);
+  assert.equal((await request(current)).status, 404);
+  const [past] = (await request(history)).body.campaigns;
+  assert.equal(past.cancelled, true);
+  assert.equal(past.applicationCount, 3);
+  assert.equal(past.publishedAt, null);
+  assert.equal(
+    (await request('/api/applications/mine', 'GET', undefined, f.applicant)).body.applications[0]
+      .cancelled,
+    true,
+  );
+  assert.equal((await request(campaign + '/publish', 'POST')).status, 409);
+  assert.equal(
+    (await request('/api/applications/A01/review', 'PATCH', { status: 'shortlisted' })).status,
+    409,
+  );
+  assert.equal((await request(schedule + '/generate', 'POST')).status, 409);
+  assert.equal((await request(schedule)).status, 200);
+  const next = await request(history, 'POST');
+  assert.equal(next.status, 201);
+  const draft = history + '/' + next.body.campaign.id;
+  assert.equal((await request(draft + '/cancel', 'POST')).status, 200);
+  assert.equal((await request(history)).body.campaigns[0].applicationCount, 0);
+  assert.equal((await request(history, 'POST')).status, 201);
+});
+test('Cancelled confirmed interviews leave the active queue and cannot publish results', async (t) => {
+  const f = await withScheduling(t);
+  const { request } = f;
+  await f.shortlist('A01');
+  assert.equal(
+    (await request('/api/applications/A02/review', 'PATCH', { status: 'rejected' })).status,
+    200,
+  );
+  for (const action of ['generate', 'confirm'])
+    assert.equal((await request(schedule + '/' + action, 'POST')).status, 200);
+  assert.equal((await request(campaign + '/cancel', 'POST')).status, 200);
+  assert.equal((await request(campaign + '/results/publish', 'POST')).status, 409);
+  assert.equal(
+    (await request('/api/interviews/mine', 'GET', undefined, f.interviewer)).body.interviews.length,
+    0,
+  );
+  assert.equal(
+    (await request('/api/interviews/history', 'GET', undefined, f.interviewer)).body.campaigns[0]
+      .cancelled,
+    true,
+  );
+  assert.equal(
+    (
+      await request(
+        '/api/interviews/I01/assessment',
+        'PUT',
+        { notes: 'Example', recommendation: 'pass' },
+        f.interviewer,
+      )
+    ).status,
+    409,
+  );
 });

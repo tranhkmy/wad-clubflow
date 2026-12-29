@@ -41,7 +41,7 @@ R3: submitting again for the same open position returns `409 APPLICATION_EXISTS`
 ## PA4 fresh seed, lifecycle and action policies
 
 - The fresh seed starts at `APP_TODAY=2026-11-29T09:00:00+07:00` with a published, open campaign and complete interview setup. StudentA owns submitted A01 (Content) and A02 (Communications); studentB owns rejected A03 (Design). Only file 04 creates A04 for studentA's separate Design submission. A01's seeded screening note is Executive-only. No schedule, assessment, final decision or notification is seeded.
-- The Executive can save a published, unconfirmed campaign back to draft and publish a complete draft. An incomplete publish returns 400 without changing the draft. `PUT /api/campaigns/current` can create a draft if none exists; creation is API-only. Confirmation locks campaign configuration.
+- The Executive can save a published, unconfirmed campaign back to draft and publish a complete draft. An incomplete publish returns 400 without changing the draft. `PUT /api/campaigns/current` can create a draft if none exists; the workspace uses POST /api/campaigns for explicit creation. Confirmation locks campaign configuration.
 - D2: generation closes applications at `2026-11-30T18:00:00+07:00`. Confirmation records that instant and advances the example clock to `2026-12-01T10:00:00+07:00`. Results publication occurs at `2026-12-01T10:05:00+07:00`. No test-clock or reset endpoint.
 - D4: slot/date/window/duration changes that would invalidate existing application or schedule references return 409 CONFLICT; no silent migration.
 - D5: generation tie order is submittedAt then id; slots chronological; interviewer id; room id.
@@ -56,6 +56,11 @@ These scenario conventions do not claim product-owner approval.
 | Method | Path | Permitted roles | Resource file |
 |---|---|---|---|
 | POST | /api/auth/login | Public | [01-auth.md](01-auth.md) |
+| GET | /api/campaigns | Executive | [02-campaigns.md](02-campaigns.md) |
+| POST | /api/campaigns | Executive | [02-campaigns.md](02-campaigns.md) |
+| POST | /api/campaigns/:campaignId/close | Executive | [02-campaigns.md](02-campaigns.md) |
+| POST | /api/campaigns/:campaignId/archive | Executive | [02-campaigns.md](02-campaigns.md) |
+| POST | /api/campaigns/:campaignId/cancel | Executive | [02-campaigns.md](02-campaigns.md) |
 | GET | /api/campaigns/current | Visitor and authenticated roles; visibility applies | [02-campaigns.md](02-campaigns.md) |
 | GET | /api/campaigns/:campaignId | Executive | [02-campaigns.md](02-campaigns.md) |
 | PUT | /api/campaigns/current | Executive | [02-campaigns.md](02-campaigns.md) |
@@ -75,6 +80,8 @@ These scenario conventions do not claim product-owner approval.
 | POST | /api/campaigns/:campaignId/schedule/validate | Executive | [05-schedule.md](05-schedule.md) |
 | PUT | /api/campaigns/:campaignId/schedule | Executive | [05-schedule.md](05-schedule.md) |
 | POST | /api/campaigns/:campaignId/schedule/confirm | Executive | [05-schedule.md](05-schedule.md) |
+| GET | /api/interviews/history | Interviewer (assigned only) | [06-interviews.md](06-interviews.md) |
+| GET | /api/interviews/history/:campaignId | Interviewer (assigned only) | [06-interviews.md](06-interviews.md) |
 | GET | /api/interviews/mine | Interviewer (assigned only) | [06-interviews.md](06-interviews.md) |
 | GET | /api/interviews/:interviewId | Interviewer (assigned only) | [06-interviews.md](06-interviews.md) |
 | PUT | /api/interviews/:interviewId/assessment | Interviewer (assigned only) | [06-interviews.md](06-interviews.md) |
@@ -117,3 +124,5 @@ For PA4, stop the API, reseed and restart before **each** resource file. Run `no
 - 2026-12-28: Recorded class-demo routing in the [deployment runbook](../../checks/deploy/review.md). The planned Vercel rewrite preserves `/api` and leaves all Express paths, response shapes and access rules unchanged. The local smoke script now checks both SPA deep links and API routing; the hosted rewrite and live results are pending.
 
 - 2026-12-28: Configured the Vercel rewrite in `client/vercel.json` for the verified demo tunnel. It preserves `/api` ahead of the SPA fallback. Vercel redeployment and live smoke verification are pending; no endpoint or test assertion changed.
+
+- 2026-12-29: Index season management, cancellation and assigned history.

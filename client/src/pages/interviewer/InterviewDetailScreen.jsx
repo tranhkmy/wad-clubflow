@@ -10,7 +10,13 @@ export function InterviewDetailScreen({ state, error, onRetry, interview }) {
   return (
     <section className="record-stack">
       <div className="record-row">
-        <h1>{interview?.archived ? 'Archived interview' : 'Interview details'}</h1>
+        <h1>
+          {interview?.cancelled
+            ? 'Campaign cancelled'
+            : interview?.archived
+              ? 'Archived interview'
+              : 'Interview details'}
+        </h1>
         <Link
           to={
             interview?.archived

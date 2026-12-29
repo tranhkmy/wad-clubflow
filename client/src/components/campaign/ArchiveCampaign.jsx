@@ -1,3 +1,4 @@
+import Ban from 'lucide-react/icons/ban';
 import React, { useRef, useState } from 'react';
 import { Button } from '@heroui/react/button';
 import Archive from 'lucide-react/icons/archive';
@@ -6,7 +7,7 @@ import { useAuth } from '../../context/AuthContext.jsx';
 import { campaignApi } from '../../api/campaigns.js';
 import { Failure } from '../FeatureUi.jsx';
 
-export function ArchiveCampaign({ id, name, onClosed }) {
+export function ArchiveCampaign({ id, name, onClosed, cancel = false }) {
   const dialog = useRef(null);
   const { session } = useAuth();
   const navigate = useNavigate();
@@ -17,7 +18,8 @@ export function ArchiveCampaign({ id, name, onClosed }) {
     setBusy(true);
     setError(null);
     try {
-      await campaignApi.close(id, { token: session.token });
+      const finish = cancel ? campaignApi.cancel : campaignApi.close;
+      await finish(id, { token: session.token });
       dialog.current?.close();
       if (onClosed) onClosed();
       else navigate('/exec/campaigns/history');
@@ -26,6 +28,7 @@ export function ArchiveCampaign({ id, name, onClosed }) {
       setBusy(false);
     }
   }
+  const Icon = cancel ? Ban : Archive;
   return (
     <>
       <Button
@@ -35,8 +38,8 @@ export function ArchiveCampaign({ id, name, onClosed }) {
           dialog.current.showModal();
         }}
       >
-        <Archive size={17} aria-hidden="true" />
-        Close campaign
+        <Icon size={17} aria-hidden="true" />
+        {cancel ? 'Cancel campaign' : 'Archive campaign'}
       </Button>
       <dialog
         className="cf-schedule-confirmation"
@@ -49,19 +52,37 @@ export function ArchiveCampaign({ id, name, onClosed }) {
         <div className="record-stack">
           <div className="record-row">
             <span className="record-icon">
-              <Archive size={18} aria-hidden="true" />
+              <Icon size={18} aria-hidden="true" />
             </span>
-            <h2 id="archive-title">Close this campaign?</h2>
+            <h2 id="archive-title">
+              {cancel ? 'Cancel this campaign?' : 'Archive this campaign?'}
+            </h2>
           </div>
           <strong className="record-file">{name || id}</strong>
-          <p>
-            This campaign will move to Campaign history. You can still view applications, CVs,
-            interviews and results. Applicants keep access to their own results.
-          </p>
-          <p>
-            Closing removes it from the public page and cannot be undone. No new campaign will be
-            created until you choose Create campaign.
-          </p>
+          {cancel ? (
+            <>
+              <p>
+                This will stop applications and cancel any remaining interviews. No results will be
+                published.
+              </p>
+              <p>
+                The saved campaign and applications will stay in history as Cancelled. Unsaved
+                changes will be lost. This cannot be undone.
+              </p>
+            </>
+          ) : (
+            <>
+              {' '}
+              <p>
+                This campaign will move to Campaign history. You can still view applications, CVs,
+                interviews and results. Applicants keep access to their own results.
+              </p>
+              <p>
+                Closing removes it from the public page and cannot be undone. No new campaign will
+                be created until you choose Create campaign.
+              </p>
+            </>
+          )}
           {error && (
             <p className="tf-field-error" role="alert">
               {error}
@@ -75,10 +96,10 @@ export function ArchiveCampaign({ id, name, onClosed }) {
             isDisabled={busy}
             onPress={() => dialog.current.close()}
           >
-            Cancel
+            {cancel ? 'Keep campaign' : 'Cancel'}
           </Button>
           <Button type="button" isDisabled={busy} onPress={archive}>
-            {busy ? 'Closing...' : 'Close & archive'}
+            {busy ? 'Closing...' : cancel ? 'Confirm cancellation' : 'Close & archive'}
           </Button>
         </div>
       </dialog>

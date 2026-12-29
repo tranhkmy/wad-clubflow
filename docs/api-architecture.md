@@ -70,7 +70,7 @@ Executive (/exec) summarizes current campaign applications, scheduling and resul
 
 ## 2. Contract conventions
 
-All 27 endpoints belong to eight modules below. Each module starts with a method/path/role table; expand its full contract for DTOs, limits, success/error examples and scenario prerequisites.
+The endpoints belong to eight modules below. Each module starts with a method/path/role table; expand its full contract for DTOs, limits, success/error examples and scenario prerequisites.
 
 Use [the short team task table](planning/PA6-TASKS.md) for ownership and [the screen map](planning/PA6-SCREEN-MODULES.md) for page/handler paths. Historical milestone status lines are omitted from this generated reading view; the canonical sources retain their original wording/history. Current implementation verification and unresolved limits are recorded in [the December 15 audit](../checks/pa6/api-docs/review.md).
 
@@ -229,6 +229,11 @@ No server logout endpoint is required for the mock's static-token model. Sign-ou
 
 | Method | Endpoint | Access |
 | --- | --- | --- |
+| GET | /api/campaigns | Executive |
+| POST | /api/campaigns | Executive |
+| POST | /api/campaigns/:campaignId/close | Executive |
+| POST | /api/campaigns/:campaignId/archive | Executive |
+| POST | /api/campaigns/:campaignId/cancel | Executive |
 | GET | /api/campaigns/current | Visitor and authenticated roles; visibility applies |
 | GET | /api/campaigns/:campaignId | Executive |
 | PUT | /api/campaigns/current | Executive |
@@ -923,6 +928,10 @@ Compatibility endpoint for explicit combined archive and creation. The workspace
 Executive only. No query or body. Requires the current campaign ID, a confirmed schedule and published results. One transaction marks it non-current, snapshots its club name and creates one empty current draft with a new ID for the same club. The workflow clock starts at the later of APP_TODAY and the preceding publication. Accounts and rooms remain available. Departments, positions, setup, applications, decisions and schedules are not copied. Returns 201 with the usual campaign and serverTime envelope for the new draft. Public current reads return 404 until the draft is published.
 
 These routes reject bad input with 400, missing authentication with 401 and other roles with 403. Unknown or foreign archive IDs return 404. Premature rollover returns 409 CAMPAIGN_INCOMPLETE. Repeated or stale requests return 409 CAMPAIGN_CHANGED. The editor also sends an optional X-Campaign-Id header on PUT /api/campaigns/current to reject saves from an outdated tab with 409 CAMPAIGN_CHANGED. Existing clients can omit the header.
+
+#### POST /api/campaigns/:campaignId/cancel
+
+Only the Executive may cancel the current draft or published campaign before final results are published. No query or request body. Returns 200 with `{cancelledCampaignId}`. Invalid input returns 400, missing authentication 401, other roles 403, unknown or foreign IDs 404 and stale or completed campaigns 409. Cancellation is terminal. It stops submissions and all changes, keeps records read-only and allows explicit creation of the next season. GET /api/campaigns includes cancelled entries with cancelled true, archivedAt as their cancellation time, actual application counts, publishedAt null and passCount zero. Draft decisions are not final results. Completed campaigns continue to use close.
 
 </details>
 
@@ -2458,6 +2467,8 @@ Content-Type: application/json
 
 Submission requires the current published campaign and all existing acceptance checks. Archived campaigns return 404 for submission. GET /api/applications/mine and GET /api/applications/mine/:applicationId retain the signed-in applicant's own submissions across seasons, including their CV access and published results. These records do not grant access to the Executive campaign archive or to other applicants.
 
+Own records from a cancelled campaign include cancelled true, interview null and result null. CV authorization and ownership remain unchanged.
+
 </details>
 
 ## 7. Scheduling
@@ -3119,6 +3130,8 @@ Client exports its API-backed schedule table, not an uncontracted download endpo
 
 | Method | Endpoint | Access |
 | --- | --- | --- |
+| GET | /api/interviews/history | Interviewer (assigned only) |
+| GET | /api/interviews/history/:campaignId | Interviewer (assigned only) |
 | GET | /api/interviews/mine | Interviewer (assigned only) |
 | GET | /api/interviews/:interviewId | Interviewer (assigned only) |
 | PUT | /api/interviews/:interviewId/assessment | Interviewer (assigned only) |
@@ -3631,6 +3644,8 @@ GET /api/interviews/mine lists only confirmed assignments in the current publish
 - GET /api/interviews/history returns 200 with `{campaigns: [{id, name, clubName, archivedAt, interviewCount}]}` newest first, or an empty list. Only confirmed assignments belonging to this interviewer count. Setup membership alone grants no access.
 - GET /api/interviews/history/:campaignId returns 200 with `{interviews: Interview[]}` limited to the caller's confirmed assignments, or 404 for a missing, active or unrelated campaign.
 - Historical rows and their GET /api/interviews/:interviewId detail include `archived: true`. Private CV access still requires assignment. Assessment writes on an assigned archived record return 409 CAMPAIGN_LOCKED, including retries.
+
+Cancelled seasons remain visible only for confirmed assignments. History, assigned historical rows and detail include cancelled true for those seasons. All assessment writes are locked.
 
 </details>
 
@@ -4510,7 +4525,7 @@ Closing a campaign preserves published result notifications for the owner of the
 ## 11. Scenario and execution
 
 - The fresh seed starts at `APP_TODAY=2026-11-29T09:00:00+07:00` with a published, open campaign and complete interview setup. StudentA owns submitted A01 (Content) and A02 (Communications); studentB owns rejected A03 (Design). Only file 04 creates A04 for studentA's separate Design submission. A01's seeded screening note is Executive-only. No schedule, assessment, final decision or notification is seeded.
-- The Executive can save a published, unconfirmed campaign back to draft and publish a complete draft. An incomplete publish returns 400 without changing the draft. `PUT /api/campaigns/current` can create a draft if none exists; creation is API-only. Confirmation locks campaign configuration.
+- The Executive can save a published, unconfirmed campaign back to draft and publish a complete draft. An incomplete publish returns 400 without changing the draft. `PUT /api/campaigns/current` can create a draft if none exists; the workspace uses POST /api/campaigns for explicit creation. Confirmation locks campaign configuration.
 - D2: generation closes applications at `2026-11-30T18:00:00+07:00`. Confirmation records that instant and advances the example clock to `2026-12-01T10:00:00+07:00`. Results publication occurs at `2026-12-01T10:05:00+07:00`. No test-clock or reset endpoint.
 - D4: slot/date/window/duration changes that would invalidate existing application or schedule references return 409 CONFLICT; no silent migration.
 - D5: generation tie order is submittedAt then id; slots chronological; interviewer id; room id.
