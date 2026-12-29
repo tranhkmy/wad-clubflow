@@ -15,6 +15,10 @@ export function createCampaignRouter(options) {
     },
     controller.current,
   );
+  router.post('/', auth, executive, controller.create);
+  router.post('/:campaignId/close', auth, executive, controller.close);
+  router.get('/', auth, executive, controller.history);
+  router.post('/:campaignId/archive', auth, executive, controller.archive);
   router.put('/current', auth, executive, controller.save);
   router.get('/:campaignId', auth, executive, controller.read);
   router.post('/:campaignId/publish', auth, executive, controller.publish);

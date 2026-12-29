@@ -593,6 +593,10 @@ Content-Type: application/json
 }
 ```
 
+## Campaign visibility across seasons
+
+Archived campaigns return 404 on the applicant interview-slots endpoint. Historical assignments remain visible through the appropriate personal record.
+
 ## Changes
 
 - 2026-11-29: Added Tiến-assigned setup/catalogue/save/Applicant-slot draft matching Thuý slot IDs and one date/duration. Post-submission slot changes and nullable unconfigured setup need integration review. No new server or room creation.
@@ -608,3 +612,5 @@ Content-Type: application/json
 - 2026-12-04: Clarified that this file starts from a complete, unconfirmed setup on a fresh seed. Its post-confirmation lock example remains a non-executable response shape because this file does not confirm the schedule. No request or answer changed.
 
 - 2026-12-06: Specified room availability for newly generated slots so a setup can produce usable rooms without adding a room-calendar endpoint. Unchanged slots keep their room availability; only selected rooms are eligible for scheduling. No existing executable example or fresh-seed prerequisite changed.
+
+- 2026-12-29: Clarified slot access after closure.

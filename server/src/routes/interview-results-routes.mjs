@@ -9,6 +9,8 @@ export function createInterviewResultsRouter(options) {
   const executive = requireRole('executive');
   const interviewer = requireRole('interviewer');
   router.get('/interviews/mine', auth, interviewer, controller.assigned);
+  router.get('/interviews/history', auth, interviewer, controller.history);
+  router.get('/interviews/history/:campaignId', auth, interviewer, controller.previous);
   router.get('/interviews/:interviewId', auth, interviewer, controller.interview);
   router.put('/interviews/:interviewId/assessment', auth, interviewer, controller.assess);
   router.get('/campaigns/:campaignId/results', auth, executive, controller.results);

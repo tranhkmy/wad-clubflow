@@ -17,10 +17,24 @@ export function createInterviewResultsRepository(database, { schemaName }) {
   const db = schemaIdentifier(schemaName);
   const rows = async (client, sql, values) => (await client.query(sql, values)).rows;
 
-  async function assigned(userId, interviewId = null) {
+  async function history(userId) {
     return rows(
       database,
-      `SELECT i.id, i.campaign_id AS "campaignId", i.application_id AS "applicationId",
+      `SELECT c.id,c.name,c.archived_club_name AS "clubName",c.archived_at AS "archivedAt",
+ count(i.id)::int AS "interviewCount"
+ FROM ${db}.campaigns c
+ JOIN ${db}.schedules s ON s.campaign_id=c.id AND s.state='confirmed'
+ JOIN ${db}.interviews i ON i.campaign_id=c.id AND i.interviewer_id=$1
+ WHERE c.archived_at IS NOT NULL
+ GROUP BY c.id ORDER BY c.archived_at DESC,c.id`,
+      [userId],
+    );
+  }
+
+  async function assigned(userId, interviewId = null, archivedCampaignId = null) {
+    const records = await rows(
+      database,
+      `SELECT i.id,c.archived_at IS NOT NULL AS archived, i.campaign_id AS "campaignId", i.application_id AS "applicationId",
       json_build_object('id', a.applicant_id, 'fullName', a.full_name) AS applicant,
       json_build_object('id', p.id, 'title', p.title) AS position,
       ${time('i.starts_at')} AS "startsAt", ${time('i.ends_at')} AS "endsAt",
@@ -29,6 +43,7 @@ export function createInterviewResultsRepository(database, { schemaName }) {
         'mimeType', v.mime_type, 'sizeBytes', v.size_bytes) END AS cv,
       ${assessmentJson} AS assessment
       FROM ${db}.interviews i
+      JOIN ${db}.campaigns c ON c.id=i.campaign_id AND c.status='published'
       JOIN ${db}.schedules s ON s.campaign_id = i.campaign_id AND s.state = 'confirmed'
       JOIN ${db}.applications a ON a.id = i.application_id
       JOIN ${db}.positions p ON (p.campaign_id, p.id) = (a.campaign_id, a.position_id)
@@ -36,9 +51,14 @@ export function createInterviewResultsRepository(database, { schemaName }) {
       LEFT JOIN ${db}.cvs v ON v.application_id = a.id
       LEFT JOIN ${db}.assessments x ON x.interview_id = i.id
       WHERE i.interviewer_id = $1 AND ($2::text IS NULL OR i.id = $2)
+      AND (
+        (c.is_current AND $3::text IS NULL)
+        OR (c.archived_at IS NOT NULL AND (c.id=$3 OR $2::text IS NOT NULL))
+      )
       ORDER BY i.starts_at, i.id`,
-      [userId, interviewId],
+      [userId, interviewId, archivedCampaignId],
     );
+    return records.map(({ archived, ...row }) => (archived ? { ...row, archived: true } : row));
   }
 
   async function reserveIds(tx, name, count) {
@@ -78,6 +98,7 @@ export function createInterviewResultsRepository(database, { schemaName }) {
 
   return {
     assigned,
+    history,
     results,
     assess: (interviewId, userId, body, validate) =>
       database.transaction(async (tx) => {
@@ -94,8 +115,9 @@ export function createInterviewResultsRepository(database, { schemaName }) {
           throw missing('Interview');
         const [state] = await rows(
           tx,
-          `SELECT i.campaign_id, w.current_at >= i.ends_at AS complete,
+          `SELECT i.campaign_id, c.is_current, w.current_at >= i.ends_at AS complete,
         ${assessmentJson} AS assessment FROM ${db}.interviews i
+        JOIN ${db}.campaigns c ON c.id=i.campaign_id AND c.status='published'
         JOIN ${db}.schedules s ON s.campaign_id = i.campaign_id AND s.state = 'confirmed'
         JOIN ${db}.workflow_state w ON w.campaign_id = i.campaign_id
         LEFT JOIN ${db}.assessments x ON x.interview_id = i.id
@@ -103,6 +125,8 @@ export function createInterviewResultsRepository(database, { schemaName }) {
           [interviewId, userId, target.campaign_id],
         );
         if (!state) throw missing('Interview');
+        if (!state.is_current)
+          throw new HttpError(409, 'CAMPAIGN_LOCKED', 'Archived interviews are read-only.');
         const { notes, recommendation } = validate(body);
         if (!state.complete) throw notCompleted();
         if (state.assessment) {

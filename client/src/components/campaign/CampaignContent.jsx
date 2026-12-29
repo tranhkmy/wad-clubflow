@@ -3,63 +3,116 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { formatDateTime } from '../FeatureUi.jsx';
 
-import '../../styles/campaign.css';
+import Building from 'lucide-react/icons/building-2';
+import CalendarDays from 'lucide-react/icons/calendar-days';
+import CalendarClock from 'lucide-react/icons/calendar-clock';
+import Users from 'lucide-react/icons/users';
+import '../../styles/campaign-preview.css';
+
+function Fact({ icon: Icon, label, value }) {
+  return (
+    <div>
+      <dt>
+        <Icon size={16} aria-hidden="true" />
+        {label}
+      </dt>
+      <dd>{value || <span className="preview-missing">Not provided</span>}</dd>
+    </div>
+  );
+}
+
+function PreviewText({ label, value }) {
+  return (
+    <div>
+      <dt>{label}</dt>
+      <dd className="tf-prose">{value || <span className="preview-missing">Not provided</span>}</dd>
+    </div>
+  );
+}
+
+function DepartmentPreview({ department, index, applyHref }) {
+  const positions = department.positions ?? [];
+  return (
+    <section className="record-panel preview-department">
+      <div className="record-row">
+        <span className="record-icon" aria-hidden="true">
+          {String(index + 1).padStart(2, '0')}
+        </span>
+        <h3>{department.name || 'Untitled department'}</h3>
+        <small>
+          {positions.length} {positions.length === 1 ? 'position' : 'positions'}
+        </small>
+      </div>
+      {!positions.length && (
+        <p className="preview-missing">No positions are available in this department.</p>
+      )}
+      {positions.map((position, i) => (
+        <article className="preview-position" key={position.id ?? i}>
+          <div>
+            <h4>{position.title || 'Untitled position'}</h4>
+            <span className="preview-quota">
+              <Users size={14} aria-hidden="true" />
+              Quota {position.quota ?? 'not set'}
+            </span>
+          </div>
+          <dl>
+            <PreviewText label="Description" value={position.description} />
+            <PreviewText label="Requirements" value={position.requirements} />
+          </dl>
+          {applyHref && position.id && (
+            <Link className={buttonVariants({ variant: 'primary' })} to={applyHref(position.id)}>
+              Apply for {position.title}
+            </Link>
+          )}
+        </article>
+      ))}
+    </section>
+  );
+}
 
 export function CampaignContent({ campaign, applyHref }) {
+  const departments = campaign.departments ?? [];
   return (
-    <div className="tf-stack">
-      <section className="tf-card" aria-label="Campaign details">
-        <h2>Campaign details</h2>
-        <p className="tf-prose">{campaign.description || 'Description not provided.'}</p>
-        <dl>
-          <dt>Host club</dt>
-          <dd>{campaign.hostClub?.name || 'Not provided'}</dd>
-          <dt>Applications open</dt>
-          <dd>{formatDateTime(campaign.opensAt)} (Asia/Saigon)</dd>
-          <dt>Applications close</dt>
-          <dd>{formatDateTime(campaign.closesAt)} (Asia/Saigon)</dd>
-          <dt>Application instructions</dt>
-          <dd className="tf-prose">{campaign.instructions || 'Instructions not provided.'}</dd>
+    <>
+      <section className="record-panel preview-details" aria-label="Campaign details">
+        <div className="record-row">
+          <h2>Campaign details</h2>
+          <small>Asia/Saigon (UTC+7)</small>
+        </div>
+        <dl className="preview-facts">
+          <Fact icon={Building} label="Host club" value={campaign.hostClub?.name} />
+          <Fact
+            icon={CalendarDays}
+            label="Applications open"
+            value={campaign.opensAt && formatDateTime(campaign.opensAt)}
+          />
+          <Fact
+            icon={CalendarClock}
+            label="Applications close"
+            value={campaign.closesAt && formatDateTime(campaign.closesAt)}
+          />
+        </dl>
+        <dl className="preview-copy">
+          <PreviewText label="Description" value={campaign.description} />
+          <PreviewText label="Application instructions" value={campaign.instructions} />
         </dl>
       </section>
-      <section aria-label="Departments and positions">
-        <h2>Departments and positions</h2>
-        {!campaign.departments?.length && (
+      <section className="record-stack preview-departments" aria-label="Departments and positions">
+        <div className="record-row">
+          <h2>Departments and positions</h2>
+        </div>
+        {!departments.length && (
           <p className="tf-alert">No departments or positions are available.</p>
         )}
-        <div className="tf-stack">
-          {(campaign.departments ?? []).map((department, di) => (
-            <section className="tf-card" key={department.id ?? di}>
-              <h3>{department.name || 'Department name not provided'}</h3>
-              {!department.positions?.length && (
-                <p>No positions are available in this department.</p>
-              )}
-              <div className="tf-grid tf-grid-two">
-                {(department.positions ?? []).map((position, pi) => (
-                  <section key={position.id ?? pi} className="tf-card">
-                    <h4>{position.title || 'Position title not provided'}</h4>
-                    <p>Recruitment quota: {position.quota ?? 'Not provided'}</p>
-                    <p className="tf-prose">
-                      {position.description || 'Description not provided.'}
-                    </p>
-                    <p className="tf-prose">
-                      <strong>Requirements:</strong> {position.requirements || 'Not provided'}
-                    </p>
-                    {applyHref && position.id && campaign.acceptingApplications && (
-                      <Link
-                        className={buttonVariants({ variant: 'primary' })}
-                        to={applyHref(position.id)}
-                      >
-                        Apply for {position.title}
-                      </Link>
-                    )}
-                  </section>
-                ))}
-              </div>
-            </section>
-          ))}
-        </div>
+        {departments.map((department, index) => (
+          <DepartmentPreview
+            key={department.id ?? index}
+            department={department}
+            index={index}
+            applyHref={campaign.acceptingApplications ? applyHref : undefined}
+          />
+        ))}
       </section>
-    </div>
+    </>
   );
 }

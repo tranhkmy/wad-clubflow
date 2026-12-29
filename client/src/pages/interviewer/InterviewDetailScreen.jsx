@@ -10,10 +10,17 @@ export function InterviewDetailScreen({ state, error, onRetry, interview }) {
   return (
     <section className="record-stack">
       <div className="record-row">
-        <h1>Interview details</h1>
-        <Link to="/interviews" className={buttonVariants({ variant: 'outline' })}>
+        <h1>{interview?.archived ? 'Archived interview' : 'Interview details'}</h1>
+        <Link
+          to={
+            interview?.archived
+              ? '/interviewer/history?campaign=' + encodeURIComponent(interview.campaignId)
+              : '/interviews'
+          }
+          className={buttonVariants({ variant: 'outline' })}
+        >
           <ArrowLeft size={16} aria-hidden="true" />
-          Back to interviews
+          {interview?.archived ? 'Back to campaign history' : 'Back to interviews'}
         </Link>
       </div>
       <DataState

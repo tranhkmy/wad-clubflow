@@ -140,7 +140,7 @@ export function createReviewRepository(database, { schemaName }) {
         JOIN ${db}.campaigns c ON c.id = a.campaign_id
         JOIN ${db}.users u ON u.club_id = c.club_id AND u.id = $2
         WHERE a.id = $1 AND ($3 = 'executive' OR ($3 = 'applicant' AND a.applicant_id = u.id)
-          OR ($3 = 'interviewer' AND EXISTS (
+          OR ($3 = 'interviewer' AND c.status='published' AND (c.is_current OR c.archived_at IS NOT NULL) AND EXISTS (
             SELECT 1 FROM ${db}.interviews i JOIN ${db}.schedules s ON s.campaign_id = i.campaign_id
             WHERE i.campaign_id = a.campaign_id AND i.application_id = a.id AND i.interviewer_id = u.id
               AND s.state = 'confirmed')))`,

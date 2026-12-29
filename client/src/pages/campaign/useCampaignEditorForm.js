@@ -1,12 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 
 import { Failure } from '../../components/FeatureUi.jsx';
-import {
-  blankCampaignDraft,
-  campaignDraft,
-  campaignPayload,
-  validateCampaign,
-} from '../../utils/campaign.js';
+import { campaignDraft, campaignPayload, validateCampaign } from '../../utils/campaign.js';
 
 export function useCampaignEditorForm({
   campaign,
@@ -16,13 +11,8 @@ export function useCampaignEditorForm({
   canEditPublished = false,
 }) {
   const prefix = useId();
-  const [blankMode, setBlankMode] = useState(() =>
-    Boolean(canEditPublished && campaign?.status === 'published' && !campaign.scheduleConfirmed),
-  );
-  const [draft, setDraft] = useState(() =>
-    blankMode ? blankCampaignDraft(campaign) : campaignDraft(campaign, club),
-  );
-  const [alternate, setAlternate] = useState(null);
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState(() => campaignDraft(campaign, club));
   const [saved, setSaved] = useState(campaign ?? null);
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState('');
@@ -34,11 +24,11 @@ export function useCampaignEditorForm({
   const attempted = useRef(false);
   const lastIntent = useRef('save');
   const summary = useRef(null);
-  const readOnly = Boolean(
-    campaign?.scheduleConfirmed ||
-    saved?.scheduleConfirmed ||
-    ((campaign?.status === 'published' || saved?.status === 'published') && !canEditPublished),
+  const confirmed = Boolean(campaign?.scheduleConfirmed || saved?.scheduleConfirmed);
+  const canStartEditing = Boolean(
+    saved?.status === 'published' && canEditPublished && !confirmed && !editing,
   );
+  const readOnly = confirmed || (saved?.status === 'published' && (!canEditPublished || !editing));
   const hostClub = saved?.hostClub ?? campaign?.hostClub ?? club;
   useEffect(() => {
     if (focusVersion) summary.current?.focus();
@@ -51,14 +41,6 @@ export function useCampaignEditorForm({
     setFeedback('');
     setPreview(null);
   };
-  function switchForm() {
-    if (busy || readOnly || !saved) return;
-    attempted.current = false;
-    setErrors({});
-    setAlternate(draft);
-    setBlankMode(!blankMode);
-    change(() => alternate ?? (blankMode ? campaignDraft(saved, club) : blankCampaignDraft(saved)));
-  }
   const field = (name, value) => change((d) => ({ ...d, [name]: value }));
   const department = (di, updater) =>
     change((d) => ({
@@ -110,8 +92,7 @@ export function useCampaignEditorForm({
       if (!canonical?.id)
         throw new Error('The saved campaign could not be loaded. Please try again.');
       setSaved(canonical);
-      setAlternate(null);
-      setBlankMode(false);
+
       if (intent === 'publish') {
         const published = await onPublish(canonical.id);
         if (!published?.campaign?.id || published.campaign.status !== 'published')
@@ -122,7 +103,12 @@ export function useCampaignEditorForm({
         setSaved(canonical);
       }
       setDraft(campaignDraft(canonical, hostClub));
-      setFeedback(intent === 'publish' ? 'Campaign published.' : 'Draft saved.');
+      if (intent === 'publish') setEditing(false);
+      setFeedback(
+        intent === 'publish'
+          ? 'Campaign published. This is the active campaign. Close it in Results after publishing final decisions to start another season.'
+          : 'Draft saved.',
+      );
     } catch (error) {
       const failure = Failure(error);
       setErrors(failure.fields);
@@ -136,8 +122,12 @@ export function useCampaignEditorForm({
 
   return {
     prefix,
-    blankMode,
-    switchForm,
+    canStartEditing,
+    startEditing: () => {
+      setEditing(true);
+      setPreview(null);
+      setFeedback('');
+    },
     draft,
     saved,
     errors,

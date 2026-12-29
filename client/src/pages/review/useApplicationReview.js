@@ -11,7 +11,7 @@ export function useApplicationReview({ applications, initialId }) {
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState('all');
   const [sort, setSort] = useState('submittedAt-asc');
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useState(null);
   const [selectedId, setSelectedId] = useState(initialId ?? null);
 
   // Search runs over rows the API already returned, so each keystroke sends no request.
@@ -19,7 +19,6 @@ export function useApplicationReview({ applications, initialId }) {
     const timer = setTimeout(() => setSearch(query.trim().toLowerCase()), 300);
     return () => clearTimeout(timer);
   }, [query]);
-  useEffect(() => setPage(1), [search, status, sort]);
 
   const counts = useMemo(
     () => ({
@@ -55,7 +54,11 @@ export function useApplicationReview({ applications, initialId }) {
   }, [rows, search, status, sort]);
 
   const pages = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
-  const currentPage = Math.min(page, pages);
+  const initialIndex = visible.findIndex((row) => row.id === initialId);
+  const currentPage = Math.min(
+    page ?? Math.floor(Math.max(0, initialIndex) / PAGE_SIZE) + 1,
+    pages,
+  );
   const pageRows = visible.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
   const selected = rows.find((row) => row.id === selectedId) ?? null;
 
@@ -68,11 +71,20 @@ export function useApplicationReview({ applications, initialId }) {
   return {
     rows,
     query,
-    setQuery,
+    setQuery: (value) => {
+      setPage(1);
+      setQuery(value);
+    },
     status,
-    setStatus,
+    setStatus: (value) => {
+      setPage(1);
+      setStatus(value);
+    },
     sort,
-    setSort,
+    setSort: (value) => {
+      setPage(1);
+      setSort(value);
+    },
     setPage,
     selectedId,
     setSelectedId,

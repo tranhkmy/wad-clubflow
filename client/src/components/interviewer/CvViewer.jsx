@@ -6,20 +6,15 @@ import { Button as HeroButton } from '@heroui/react/button';
 import { useCvViewer } from '../../pages/interviewer/useCvViewer.js';
 import React from 'react';
 
-export function CvViewer({ applicationId, applicantName }) {
+export function CvViewer({ applicationId, applicantName, file }) {
   const { cv, load } = useCvViewer({ applicationId: applicationId });
-  return (
-    <RecordPanel
-      icon={FileText}
-      title="CV"
-      action={
-        cv.state === 'idle' && (
-          <HeroButton variant="outline" size="sm" type="button" onPress={load}>
-            Load CV
-          </HeroButton>
-        )
-      }
-    >
+  const action = cv.state === 'idle' && (
+    <HeroButton variant="outline" size="sm" type="button" onPress={load}>
+      {file ? 'View CV' : 'Load CV'}
+    </HeroButton>
+  );
+  const content = (
+    <>
       {cv.state === 'loading' && <LoadingState variant="compact" label="Loading CV…" />}
       {cv.state === 'error' && (
         <div className="tf-alert tf-alert-error" role="alert">
@@ -44,6 +39,27 @@ export function CvViewer({ applicationId, applicantName }) {
           </p>
         </>
       )}
-    </RecordPanel>
+    </>
+  );
+  if (!file)
+    return (
+      <RecordPanel icon={FileText} title="CV" action={action}>
+        {content}
+      </RecordPanel>
+    );
+  return (
+    <div className="history-file">
+      <div className="record-row">
+        <span className="record-icon">
+          <FileText size={18} aria-hidden="true" />
+        </span>
+        <div className="record-id">
+          <strong>{file.fileName}</strong>
+          <small>PDF / {Math.ceil(file.sizeBytes / 1024)} KB</small>
+        </div>
+        {action}
+      </div>
+      {content}
+    </div>
   );
 }

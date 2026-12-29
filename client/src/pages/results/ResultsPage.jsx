@@ -12,6 +12,7 @@ export function ResultsPage() {
       results={data?.applications}
       publishedAt={data?.publishedAt}
       campaignId={data?.campaignId}
+      campaignName={resource.campaign?.name}
     />
   );
 }

@@ -48,9 +48,7 @@
 .cf-loading-lines i {
   height: 10px;
   border-radius: 8px;
-  background: linear-gradient(100deg, var(--cf-cream) 35%, #fffaf7 50%, var(--cf-cream) 65%);
-  background-size: 240% 100%;
-  animation: cf-loading-sweep 1.7s linear infinite;
+  background: var(--cf-cream);
 }
 .cf-loading-lines i:first-child {
   width: 65%;
@@ -66,14 +64,6 @@
 @keyframes cf-loading-pulse {
   50% {
     transform: scaleY(0.56);
-  }
-}
-@keyframes cf-loading-sweep {
-  from {
-    background-position: 100% 0;
-  }
-  to {
-    background-position: -100% 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {

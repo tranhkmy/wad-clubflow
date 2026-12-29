@@ -1,3 +1,4 @@
+import Inbox from 'lucide-react/icons/inbox';
 import { buttonVariants } from '@heroui/styles';
 import { Metrics } from '../../components/overview/Recruitment.jsx';
 import { useLocation } from 'react-router-dom';
@@ -108,7 +109,23 @@ export function ApplicationReviewScreen({
         error={error}
         onRetry={onRetry}
         empty={noCampaign || rows.length === 0}
-        emptyMessage="No applications have been submitted yet."
+        emptyFallback={
+          <div className="record-panel review-empty">
+            <span className="record-icon">
+              <Inbox size={26} aria-hidden="true" />
+            </span>
+            <div role="status">
+              <h2>Your review queue is empty</h2>
+              <p>No applications have been submitted yet.</p>
+            </div>
+            <Link
+              to="/exec/campaigns/current"
+              className={buttonVariants({ variant: 'outline', size: 'sm' })}
+            >
+              Campaign settings
+            </Link>
+          </div>
+        }
       >
         <Metrics
           items={[

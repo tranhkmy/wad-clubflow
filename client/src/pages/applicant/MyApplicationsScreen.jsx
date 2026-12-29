@@ -18,6 +18,9 @@ export function MyApplications({
 }) {
   const {
     prefix,
+    campaign,
+    setCampaign,
+    campaigns,
     search,
     setSearch,
     filter,
@@ -59,6 +62,27 @@ export function MyApplications({
               />
             )}
           </Field>
+          {campaigns.length > 1 && (
+            <Field prefix={prefix} name="campaign" label="Campaign">
+              {(props) => (
+                <select
+                  {...props}
+                  value={campaign}
+                  onChange={(e) => {
+                    setCampaign(e.target.value);
+                    setPage(0);
+                  }}
+                >
+                  <option value="">All campaigns</option>
+                  {campaigns.map(([id, name]) => (
+                    <option key={id} value={id}>
+                      {name} ({id})
+                    </option>
+                  ))}
+                </select>
+              )}
+            </Field>
+          )}
           <Field prefix={prefix} name="status" label="Screening status">
             {(props) => (
               <select

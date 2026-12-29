@@ -68,11 +68,9 @@ Executive (/exec) summarizes current campaign applications, scheduling and resul
 | Scheduling/confirmation | scheduling | scheduling | services/scheduling.mjs |
 | Assessments/results | interview-results | interview-results | controller input checks |
 
-The structure takes folder and documentation conventions from [FitLife](https://github.com/htham-eituc/ADBS_FitLife) and [Tutor Assistant](https://github.com/htham-eituc/Wecamp-Meomeo-Tutor-Assistant). Their database, authentication, frameworks and upload policies do not replace ClubFlow's PA requirements.
-
 ## 2. Contract conventions
 
-All 27 endpoints belong to eight modules below. Each module starts with a method/path/role table; expand its full contract for DTOs, limits, success/error examples and scenario prerequisites. This layout follows the [FitLife API/architecture reference](https://github.com/htham-eituc/ADBS_FitLife/blob/main/docs/module-01-api-architecture.md), with ClubFlow's existing stack and contracts.
+All 27 endpoints belong to eight modules below. Each module starts with a method/path/role table; expand its full contract for DTOs, limits, success/error examples and scenario prerequisites.
 
 Use [the short team task table](planning/PA6-TASKS.md) for ownership and [the screen map](planning/PA6-SCREEN-MODULES.md) for page/handler paths. Historical milestone status lines are omitted from this generated reading view; the canonical sources retain their original wording/history. Current implementation verification and unresolved limits are recorded in [the December 15 audit](../checks/pa6/api-docs/review.md).
 
@@ -902,6 +900,30 @@ Content-Type: application/json
 {"error":{"code":"NOT_FOUND","message":"Campaign not found.","fields":{}}}
 ```
 
+### Campaign history extension
+
+The Executive can retain completed seasons for one club. Apply migration 003 before using these routes. The existing draft and published statuses are unchanged. An archived season is a former published campaign whose results are final. Its club name is frozen at rollover.
+
+#### GET /api/campaigns
+
+Executive only. No parameters or body. Returns 200 with a campaigns array for the signed-in club, newest archive first. Each entry includes id, name, clubName, archivedAt, publishedAt, applicationCount and passCount. An empty array is valid. The existing campaign by ID, applications, private CV, schedule and results reads retain their authorization and only show the requested records.
+
+#### POST /api/campaigns/:campaignId/close
+
+Executive only, no query or body. Closes the current campaign after schedule confirmation and result publication. The response is 200 with archivedCampaignId. This operation archives the season without opening another draft. Both public and Executive current reads return 404 between seasons. Premature closure returns 409 CAMPAIGN_INCOMPLETE. Closing again returns 409 CAMPAIGN_CHANGED.
+
+#### POST /api/campaigns
+
+Executive only, no query or body. Creates a blank draft for the authenticated Executive's club when no campaign is current. Returns 201 with campaign and serverTime, or 409 CAMPAIGN_EXISTS while there is any current draft or published campaign. A transaction lock serializes competing requests. The clock starts no earlier than the last result publication. The UI combines the current read with the history list to label records Draft, Active or Archived. Active indicates a current published season, independently of whether submissions are open.
+
+#### POST /api/campaigns/:campaignId/archive
+
+Compatibility endpoint for explicit combined archive and creation. The workspace uses the two separate actions above. Publishing never calls this endpoint.
+
+Executive only. No query or body. Requires the current campaign ID, a confirmed schedule and published results. One transaction marks it non-current, snapshots its club name and creates one empty current draft with a new ID for the same club. The workflow clock starts at the later of APP_TODAY and the preceding publication. Accounts and rooms remain available. Departments, positions, setup, applications, decisions and schedules are not copied. Returns 201 with the usual campaign and serverTime envelope for the new draft. Public current reads return 404 until the draft is published.
+
+These routes reject bad input with 400, missing authentication with 401 and other roles with 403. Unknown or foreign archive IDs return 404. Premature rollover returns 409 CAMPAIGN_INCOMPLETE. Repeated or stale requests return 409 CAMPAIGN_CHANGED. The editor also sends an optional X-Campaign-Id header on PUT /api/campaigns/current to reject saves from an outdated tab with 409 CAMPAIGN_CHANGED. Existing clients can omit the header.
+
 </details>
 
 ## 5. Interview setup
@@ -1507,6 +1529,10 @@ Content-Type: application/json
   }
 }
 ```
+
+### Campaign visibility across seasons
+
+Archived campaigns return 404 on the applicant interview-slots endpoint. Historical assignments remain visible through the appropriate personal record.
 
 </details>
 
@@ -2427,6 +2453,10 @@ Content-Type: application/json
   }
 }
 ```
+
+### Campaign visibility across seasons
+
+Submission requires the current published campaign and all existing acceptance checks. Archived campaigns return 404 for submission. GET /api/applications/mine and GET /api/applications/mine/:applicationId retain the signed-in applicant's own submissions across seasons, including their CV access and published results. These records do not grant access to the Executive campaign archive or to other applicants.
 
 </details>
 
@@ -3594,6 +3624,14 @@ Content-Type: application/json
 }
 ```
 
+### Campaign visibility across seasons
+
+GET /api/interviews/mine lists only confirmed assignments in the current published campaign. The following read-only endpoints require an Interviewer token and accept no query or body. Missing authentication returns 401, other roles 403 and unsupported input 400.
+
+- GET /api/interviews/history returns 200 with `{campaigns: [{id, name, clubName, archivedAt, interviewCount}]}` newest first, or an empty list. Only confirmed assignments belonging to this interviewer count. Setup membership alone grants no access.
+- GET /api/interviews/history/:campaignId returns 200 with `{interviews: Interview[]}` limited to the caller's confirmed assignments, or 404 for a missing, active or unrelated campaign.
+- Historical rows and their GET /api/interviews/:interviewId detail include `archived: true`. Private CV access still requires assignment. Assessment writes on an assigned archived record return 409 CAMPAIGN_LOCKED, including retries.
+
 </details>
 
 ## 9. Results
@@ -4463,6 +4501,10 @@ Content-Type: application/json
 {"notifications":[]}
 ```
 
+### Campaign visibility across seasons
+
+Closing a campaign preserves published result notifications for the owner of the corresponding application. The recipient cannot see notifications from seasons in which they never applied.
+
 </details>
 
 ## 11. Scenario and execution
@@ -4484,4 +4526,5 @@ Local checks: `npm run format:check`, `npm run lint`, `npm test`, `npm run build
 
 ## Changes
 
-- 2026-12-15: Organized the single reading file into architecture, shared conventions and eight module endpoint tables with expandable complete contracts, following the FitLife reference. Kept canonical sources, API semantics and executable examples unchanged; separated historical milestone status from current verification.
+- 2026-12-28: Simplified the architecture overview and module descriptions. API contracts are unchanged.
+- 2026-12-15: Organized the single reading file into architecture, shared conventions and eight module endpoint tables with expandable complete contracts. Kept canonical sources, API semantics and executable examples unchanged; separated historical milestone status from current verification.

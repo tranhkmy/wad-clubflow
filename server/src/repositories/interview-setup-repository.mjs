@@ -46,7 +46,7 @@ export function createSetupRepository(database, { schemaName }) {
         tx,
         `SELECT c.id, c.club_id FROM ${db}.campaigns c
       JOIN ${db}.users u ON u.club_id = c.club_id AND u.id = $2
-      WHERE c.id = $1 AND (NOT $3::boolean OR c.status = 'published')`,
+      WHERE c.id = $1 AND (NOT $3::boolean OR (c.archived_at IS NULL AND c.status = 'published'))`,
         [campaignId, userId, publishedOnly],
       )
     )[0];

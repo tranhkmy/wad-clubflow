@@ -498,6 +498,14 @@ Content-Type: application/json
 }
 ```
 
+## Campaign visibility across seasons
+
+GET /api/interviews/mine lists only confirmed assignments in the current published campaign. The following read-only endpoints require an Interviewer token and accept no query or body. Missing authentication returns 401, other roles 403 and unsupported input 400.
+
+- GET /api/interviews/history returns 200 with `{campaigns: [{id, name, clubName, archivedAt, interviewCount}]}` newest first, or an empty list. Only confirmed assignments belonging to this interviewer count. Setup membership alone grants no access.
+- GET /api/interviews/history/:campaignId returns 200 with `{interviews: Interview[]}` limited to the caller's confirmed assignments, or 404 for a missing, active or unrelated campaign.
+- Historical rows and their GET /api/interviews/:interviewId detail include `archived: true`. Private CV access still requires assignment. Assessment writes on an assigned archived record return 409 CAMPAIGN_LOCKED, including retries.
+
 ## Changes
 
 - 2026-11-29: Added Tiến-assigned own confirmed interviews, role/CV boundaries and one-assessment draft. Completion-time and identical-retry policies explicitly proposed for review, not invented product-owner answers. No server implementation.
@@ -509,3 +517,5 @@ Content-Type: application/json
 - 2026-11-30: Build step 3 (Tien, requested): defined the after-interviews clock (2026-12-01T10:00:00+07:00 after SCHEDULE-CONFIRM) and the interview IDs created at confirmation; changed the three assessment submittedAt examples from 12:00 to 10:00 so no timestamp is later than the clock; stated the precedence rule (400 validation before ASSESSMENT_EXISTS) that the ASSESSMENT-400 example depends on. Why: the one-run order must not contain a future timestamp or an example whose status depends on an unstated check order. No endpoint, field, status or other example changed.
 
 - 2026-12-04: Added a fresh-seed prelude that shortlists A01/A02, generates the schedule and confirms it before interview reads or assessments. The not-completed response remains a non-executable shape because this prelude advances the clock past interview completion.
+
+- 2026-12-29: Separated active interviews from personal archived assignments.

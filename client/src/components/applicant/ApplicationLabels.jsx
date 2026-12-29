@@ -3,7 +3,7 @@ import CalendarDays from 'lucide-react/icons/calendar-days';
 import MapPin from 'lucide-react/icons/map-pin';
 import { formatInterviewSlot } from '../../utils/application.js';
 
-export function InterviewLabel({ interview }) {
+export function InterviewLabel({ interview, showZone = true }) {
   return interview ? (
     <div className="record-slot">
       <div>
@@ -16,7 +16,7 @@ export function InterviewLabel({ interview }) {
           {interview.room.name}
         </div>
       )}
-      <small>Asia/Saigon (UTC+7)</small>
+      {showZone && <small>Asia/Saigon (UTC+7)</small>}
     </div>
   ) : (
     <small>No confirmed interview</small>

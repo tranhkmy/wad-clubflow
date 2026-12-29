@@ -19,7 +19,11 @@ export function InterviewBody({ interview }) {
         meta={'Application ' + interview.applicationId}
       >
         <span className="record-badge" data-tone={assessment ? 'pass' : undefined}>
-          {assessment ? 'Assessment submitted' : 'Awaiting assessment'}
+          {assessment
+            ? 'Assessment submitted'
+            : interview.archived
+              ? 'No assessment'
+              : 'Awaiting assessment'}
         </span>
       </ProfileBand>
       <div className="record-grid">
@@ -42,6 +46,8 @@ export function InterviewBody({ interview }) {
               <h3>Assessment notes</h3>
               <p className="record-notes">{assessment.notes}</p>
             </>
+          ) : interview.archived ? (
+            <p>No assessment was submitted.</p>
           ) : (
             <AssessmentForm interview={interview} onSaved={setAssessment} />
           )}

@@ -254,3 +254,9 @@
 .cf-workspace .cf-campaign-position textarea {
   min-height: 4rem;
 }
+
+@media (min-width: 56rem) {
+  .thuy-feature .tf-application-filters:has(> :nth-child(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

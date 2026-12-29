@@ -280,6 +280,10 @@ Content-Type: application/json
 {"notifications":[]}
 ```
 
+## Campaign visibility across seasons
+
+Closing a campaign preserves published result notifications for the owner of the corresponding application. The recipient cannot see notifications from seasons in which they never applied.
+
 ## Changes
 
 - 2026-11-29: Added Thuý's own-notification review draft. Publication, wording, repetition policy and final state sequence remain shared dependencies; no handler or UI implemented.
@@ -293,3 +297,5 @@ Content-Type: application/json
 - 2026-11-30: Replaced the three placeholder message values (an ellipsis character) with neutral, factual text naming the application and that its result is published (N01 for A01, N02 for A02, N03 for A03). Why: a placeholder cannot be checked in the UI. The text claims no decision and no owner wording; product-owner wording (D8) is still pending and must replace it when answered. No endpoint, field, permission or timestamp changed.
 
 - 2026-12-04: Added in-file requests from shortlisting through assessment, decision and publication so notification reads can start from a fresh seed. StudentA receives N01/N02 and studentB receives N03. Publication creates one notification per application without duplicating notifications on repeat publication.
+
+- 2026-12-29: Clarified personal notification history.

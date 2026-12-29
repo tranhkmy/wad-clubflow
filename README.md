@@ -1,6 +1,10 @@
 # ClubFlow
 
-ClubFlow manages one club recruitment campaign: publication, applications and CV screening, interview scheduling, assessments, and applicant results.
+ClubFlow manages recruitment for one club, with one current campaign and a read-only history of past seasons. The workflow covers publication, applications and CV screening, interview scheduling, assessments, and applicant results.
+
+After publishing final results, the Executive can choose **Close campaign** in Results or Campaign history. The campaign becomes Archived. A separate **Create campaign** action starts a private draft only when no current campaign exists. Publishing edits updates the same campaign. Campaign history retains the previous season, including its original club name, applications, interviews, CVs and results. Existing installations should run `npm --prefix server run migrate` before starting the updated API. This preserves records without reseeding.
+
+Applicants browse the active published campaign and can submit while applications are open. My applications retains their own submissions and published outcomes across seasons. Interviewers see active assignments in My interviews and only their own confirmed past assignments in Campaign history. Archived interviews are read-only.
 
 ## Tech stack
 

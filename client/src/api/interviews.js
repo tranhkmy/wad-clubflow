@@ -5,3 +5,4 @@ export const interviewsApi = {
   assess: (id, body, options) =>
     api(interviewPath(id) + '/assessment', { ...options, method: 'PUT', body }),
 };
+export const interviewHistoryPath = '/api/interviews/history';

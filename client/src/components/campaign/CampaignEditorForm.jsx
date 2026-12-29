@@ -1,3 +1,6 @@
+import Trash2 from 'lucide-react/icons/trash-2';
+import { CampaignDateTime } from './CampaignDateTime.jsx';
+import Eye from 'lucide-react/icons/eye';
 import ArrowRight from 'lucide-react/icons/arrow-right';
 import Plus from 'lucide-react/icons/plus';
 import { initials } from '../overview/Recruitment.jsx';
@@ -20,8 +23,8 @@ export function CampaignEditorForm({
 }) {
   const {
     prefix,
-    blankMode,
-    switchForm,
+    canStartEditing,
+    startEditing,
     draft,
     saved,
     errors,
@@ -62,7 +65,7 @@ export function CampaignEditorForm({
   const positions = draft.departments.flatMap((d) => d.positions);
   return (
     <div className="tf-stack campaign-page">
-      {readOnly && (
+      {readOnly && !canStartEditing && (
         <p className="tf-alert">
           {campaign?.scheduleConfirmed || saved?.scheduleConfirmed
             ? 'The confirmed campaign configuration is read-only.'
@@ -79,22 +82,26 @@ export function CampaignEditorForm({
           )}
         </div>
       )}
-      {saved && !readOnly && (
+      {readOnly && campaign?.scheduleConfirmed && (
+        <div className="record-row">
+          <Link className="button button--outline" to="/exec/campaigns/current/results">
+            Results &amp; campaign closure
+          </Link>
+          <Link className="button button--outline" to="/exec/campaigns/history">
+            Campaign history
+          </Link>
+        </div>
+      )}
+      {saved && (!readOnly || canStartEditing) && (
         <div className="tf-actions justify-end">
-          {blankMode && (
-            <p className="grow">
-              Saving replaces the current campaign details. Existing applications stay linked.
-            </p>
+          <p className="grow campaign-save-note">
+            Saving replaces the current campaign details. Existing applications stay linked.
+          </p>
+          {canStartEditing && (
+            <HeroButton type="button" size="sm" variant="outline" onPress={startEditing}>
+              Edit current campaign
+            </HeroButton>
           )}
-          <HeroButton
-            type="button"
-            size="sm"
-            variant="outline"
-            isDisabled={busy}
-            onPress={switchForm}
-          >
-            {blankMode ? 'Edit current campaign' : 'Blank form'}
-          </HeroButton>
         </div>
       )}
       <ErrorSummary errors={errors} message={message} elementRef={summary} />
@@ -122,29 +129,28 @@ export function CampaignEditorForm({
                 <textarea {...props} {...textField('description', 'Describe the campaign')} />
               )}
             </Field>
-            <h2>Application period</h2>
-            <div className="sub">Asia/Saigon (UTC+07:00)</div>
+            <div className="record-row">
+              <h2>Application period</h2>
+              <small className="sub">Asia/Saigon (UTC+7)</small>
+            </div>
             <div className="tf-grid tf-grid-two">
-              <Field prefix={prefix} name="opensAt" label="Opening date and time" errors={errors}>
-                {(props) => (
-                  <input
-                    {...props}
-                    type="datetime-local"
-                    value={draft.opensAt}
-                    onChange={(e) => field('opensAt', e.target.value)}
-                  />
-                )}
-              </Field>
-              <Field prefix={prefix} name="closesAt" label="Closing date and time" errors={errors}>
-                {(props) => (
-                  <input
-                    {...props}
-                    type="datetime-local"
-                    value={draft.closesAt}
-                    onChange={(e) => field('closesAt', e.target.value)}
-                  />
-                )}
-              </Field>
+              {['opensAt', 'closesAt'].map((name) => (
+                <Field
+                  key={name}
+                  prefix={prefix}
+                  name={name}
+                  label={name === 'opensAt' ? 'Opening date and time' : 'Closing date and time'}
+                  errors={errors}
+                >
+                  {(props) => (
+                    <CampaignDateTime
+                      {...props}
+                      value={draft[name]}
+                      onChange={(value) => field(name, value)}
+                    />
+                  )}
+                </Field>
+              ))}
             </div>
             <Field
               prefix={prefix}
@@ -177,172 +183,177 @@ export function CampaignEditorForm({
             )}
             {!draft.departments.length && <p>No departments have been added.</p>}
             {draft.departments.map((d, di) => (
-              <details
-                key={d._key}
-                className="cf-campaign-department"
-                open={
-                  d._key === addedKey ||
-                  Object.keys(errors).some((key) => key.startsWith(`departments.${di}.`)) ||
-                  undefined
-                }
-              >
-                <summary>
-                  <strong>{d.name.trim() || `Department ${di + 1}`}</strong>
-                  <span>
-                    {d.positions.length} {d.positions.length === 1 ? 'position' : 'positions'}
-                  </span>
-                </summary>
-                <FormSection
-                  disabled={busy || readOnly}
-                  className="tf-stack cf-campaign-department-fields"
-                  title={'Edit department ' + (di + 1)}
+              <div key={d._key} className="department-card">
+                <details
+                  className="cf-campaign-department"
+                  open={
+                    d._key === addedKey ||
+                    Object.keys(errors).some((key) => key.startsWith(`departments.${di}.`)) ||
+                    undefined
+                  }
                 >
-                  {addedKey === d._key && (
-                    <p role="status" className="flex flex-wrap items-center gap-2">
-                      <span className="pill green">Department added</span>
-                      Save the campaign to keep this department.
-                    </p>
-                  )}
-                  <Field
-                    prefix={prefix}
-                    name={`departments.${di}.name`}
-                    label="Department name"
-                    errors={errors}
+                  <summary>
+                    <strong>{d.name.trim() || `Department ${di + 1}`}</strong>
+                    <span>
+                      {d.positions.length} {d.positions.length === 1 ? 'position' : 'positions'}
+                    </span>
+                  </summary>
+                  <FormSection
+                    disabled={busy || readOnly}
+                    className="tf-stack cf-campaign-department-fields"
+                    title={'Edit department ' + (di + 1)}
                   >
-                    {(props) => (
-                      <input
-                        {...props}
-                        autoFocus={addedKey === d._key}
-                        placeholder="Enter department name"
-                        value={d.name}
-                        onChange={(e) =>
-                          department(di, (item) => ({ ...item, name: e.target.value }))
-                        }
-                      />
-                    )}
-                  </Field>
-                  <HeroButton
-                    variant="secondary"
-                    type="button"
-                    aria-label={`Remove department ${di + 1}`}
-                    onPress={() =>
-                      change((item) => ({
-                        ...item,
-                        departments: item.departments.filter((_, i) => i !== di),
-                      }))
-                    }
-                  >
-                    Remove department
-                  </HeroButton>
-                  {errors[`departments.${di}.positions`] && (
-                    <p className="tf-field-error" role="alert">
-                      {errors[`departments.${di}.positions`]}
-                    </p>
-                  )}
-                  {!d.positions.length && <p>No positions have been added to this department.</p>}
-                  {d.positions.map((p, pi) => (
-                    <FormSection
-                      key={p._key}
-                      className="tf-stack cf-campaign-position"
-                      title={'Position ' + (pi + 1)}
+                    <Field
+                      prefix={prefix}
+                      name={`departments.${di}.name`}
+                      label="Department name"
+                      errors={errors}
                     >
-                      <div className="tf-grid tf-grid-two">
-                        <Field
-                          prefix={prefix}
-                          name={`departments.${di}.positions.${pi}.title`}
-                          label="Position title"
-                          errors={errors}
+                      {(props) => (
+                        <input
+                          {...props}
+                          autoFocus={addedKey === d._key}
+                          placeholder="Enter department name"
+                          value={d.name}
+                          onChange={(e) =>
+                            department(di, (item) => ({ ...item, name: e.target.value }))
+                          }
+                        />
+                      )}
+                    </Field>
+                    {errors[`departments.${di}.positions`] && (
+                      <p className="tf-field-error" role="alert">
+                        {errors[`departments.${di}.positions`]}
+                      </p>
+                    )}
+                    {!d.positions.length && <p>No positions have been added to this department.</p>}
+                    {d.positions.map((p, pi) => (
+                      <FormSection
+                        key={p._key}
+                        className="tf-stack cf-campaign-position"
+                        title={'Position ' + (pi + 1)}
+                      >
+                        <div className="tf-grid tf-grid-two">
+                          <Field
+                            prefix={prefix}
+                            name={`departments.${di}.positions.${pi}.title`}
+                            label="Position title"
+                            errors={errors}
+                          >
+                            {(props) => (
+                              <input
+                                {...props}
+                                placeholder="Enter position title"
+                                value={p.title}
+                                onChange={(e) => position(di, pi, 'title', e.target.value)}
+                              />
+                            )}
+                          </Field>
+                          <Field
+                            prefix={prefix}
+                            name={`departments.${di}.positions.${pi}.quota`}
+                            label="Recruitment quota"
+                            errors={errors}
+                          >
+                            {(props) => (
+                              <input
+                                {...props}
+                                type="number"
+                                min="1"
+                                step="1"
+                                placeholder="Number of openings"
+                                value={p.quota}
+                                onChange={(e) => position(di, pi, 'quota', e.target.value)}
+                              />
+                            )}
+                          </Field>
+                        </div>
+                        <div className="tf-grid tf-grid-two">
+                          <Field
+                            prefix={prefix}
+                            name={`departments.${di}.positions.${pi}.description`}
+                            label="Position description"
+                            errors={errors}
+                          >
+                            {(props) => (
+                              <textarea
+                                {...props}
+                                rows={2}
+                                placeholder="Describe the role"
+                                value={p.description}
+                                onChange={(e) => position(di, pi, 'description', e.target.value)}
+                              />
+                            )}
+                          </Field>
+                          <Field
+                            prefix={prefix}
+                            name={`departments.${di}.positions.${pi}.requirements`}
+                            label="Requirements"
+                            errors={errors}
+                          >
+                            {(props) => (
+                              <textarea
+                                {...props}
+                                rows={2}
+                                placeholder="List the requirements"
+                                value={p.requirements}
+                                onChange={(e) => position(di, pi, 'requirements', e.target.value)}
+                              />
+                            )}
+                          </Field>
+                        </div>
+                        <HeroButton
+                          variant="secondary"
+                          type="button"
+                          aria-label={`Remove position ${pi + 1} from department ${di + 1}`}
+                          onPress={() =>
+                            department(di, (item) => ({
+                              ...item,
+                              positions: item.positions.filter((_, i) => i !== pi),
+                            }))
+                          }
                         >
-                          {(props) => (
-                            <input
-                              {...props}
-                              placeholder="Enter position title"
-                              value={p.title}
-                              onChange={(e) => position(di, pi, 'title', e.target.value)}
-                            />
-                          )}
-                        </Field>
-                        <Field
-                          prefix={prefix}
-                          name={`departments.${di}.positions.${pi}.quota`}
-                          label="Recruitment quota"
-                          errors={errors}
-                        >
-                          {(props) => (
-                            <input
-                              {...props}
-                              type="number"
-                              min="1"
-                              step="1"
-                              placeholder="Number of openings"
-                              value={p.quota}
-                              onChange={(e) => position(di, pi, 'quota', e.target.value)}
-                            />
-                          )}
-                        </Field>
-                      </div>
-                      <div className="tf-grid tf-grid-two">
-                        <Field
-                          prefix={prefix}
-                          name={`departments.${di}.positions.${pi}.description`}
-                          label="Position description"
-                          errors={errors}
-                        >
-                          {(props) => (
-                            <textarea
-                              {...props}
-                              rows={2}
-                              placeholder="Describe the role"
-                              value={p.description}
-                              onChange={(e) => position(di, pi, 'description', e.target.value)}
-                            />
-                          )}
-                        </Field>
-                        <Field
-                          prefix={prefix}
-                          name={`departments.${di}.positions.${pi}.requirements`}
-                          label="Requirements"
-                          errors={errors}
-                        >
-                          {(props) => (
-                            <textarea
-                              {...props}
-                              rows={2}
-                              placeholder="List the requirements"
-                              value={p.requirements}
-                              onChange={(e) => position(di, pi, 'requirements', e.target.value)}
-                            />
-                          )}
-                        </Field>
-                      </div>
+                          Remove position
+                        </HeroButton>
+                      </FormSection>
+                    ))}
+                    <div className="department-actions">
+                      {' '}
                       <HeroButton
-                        variant="secondary"
                         type="button"
-                        aria-label={`Remove position ${pi + 1} from department ${di + 1}`}
+                        size="sm"
+                        isDisabled={busy || readOnly}
+                        aria-label={`Add position to department ${di + 1}`}
                         onPress={() =>
                           department(di, (item) => ({
                             ...item,
-                            positions: item.positions.filter((_, i) => i !== pi),
+                            positions: [...item.positions, newPosition()],
                           }))
                         }
                       >
-                        Remove position
+                        <Plus size={15} aria-hidden="true" /> Add position
                       </HeroButton>
-                    </FormSection>
-                  ))}
-                  <HeroButton
-                    type="button"
-                    onPress={() =>
-                      department(di, (item) => ({
-                        ...item,
-                        positions: [...item.positions, newPosition()],
-                      }))
-                    }
-                  >
-                    Add position to department {di + 1}
-                  </HeroButton>
-                </FormSection>
-              </details>
+                      <HeroButton
+                        className="remove-department"
+                        variant="danger-soft"
+                        type="button"
+                        size="sm"
+                        isDisabled={busy || readOnly}
+                        aria-label={`Remove department ${di + 1}`}
+                        title="Remove department"
+                        onPress={() => {
+                          change((item) => ({
+                            ...item,
+                            departments: item.departments.filter((_, i) => i !== di),
+                          }));
+                        }}
+                      >
+                        <Trash2 size={15} aria-hidden="true" /> Remove department
+                      </HeroButton>
+                    </div>{' '}
+                  </FormSection>
+                </details>
+              </div>
             ))}
           </section>
           <div className="grid grid-cols-2 gap-3 max-sm:[&>button]:w-full! sm:flex sm:flex-wrap sm:justify-end">
@@ -377,8 +388,8 @@ export function CampaignEditorForm({
         <aside className="stack">
           <div className="card">
             <div className="preview-head">
-              <span className={!blankMode && saved?.status === 'published' ? 'pill green' : 'pill'}>
-                {!blankMode && saved?.status === 'published' ? 'Published' : 'Draft'}
+              <span className={saved?.status === 'published' ? 'pill green' : 'pill'}>
+                {saved?.status === 'published' ? 'Active' : 'Draft'}
               </span>
               <h2>{draft.name || 'New campaign'}</h2>
               <p className="sub">{draft.hostClubName}</p>
@@ -404,6 +415,9 @@ export function CampaignEditorForm({
           </div>
           <div className="card pad">
             <h2>Positions</h2>
+            {!positions.length && (
+              <p className="sub">Add a department, then create its first position.</p>
+            )}
             {positions.map((p) => (
               <div className="listrow" key={p._key}>
                 <span className="initial">{initials(p.title) || '–'}</span>
@@ -411,7 +425,7 @@ export function CampaignEditorForm({
               </div>
             ))}
           </div>
-          {!blankMode && saved?.status === 'published' && (
+          {saved?.status === 'published' && (
             <nav className="card pad" aria-label="Campaign next steps">
               <h2>Next steps</h2>
               {[
@@ -429,13 +443,20 @@ export function CampaignEditorForm({
         </aside>
       </div>
       {preview && (
-        <section className="tf-stack" aria-label="Campaign preview">
-          <h2>Preview: {preview.name || 'Campaign'}</h2>
-          {!readOnly && <p>Preview only. Campaign edits are not saved.</p>}
+        <section className="record-stack campaign-preview" aria-label="Campaign preview">
+          <div className="record-band">
+            <span className="record-icon">
+              <Eye size={20} aria-hidden="true" />
+            </span>
+            <div className="record-id">
+              <h2>Preview: {preview.name || 'Campaign'}</h2>
+              {!readOnly && <small>Preview only. Campaign edits are not saved.</small>}
+            </div>
+            <HeroButton variant="outline" size="sm" type="button" onPress={closePreview}>
+              Close preview
+            </HeroButton>
+          </div>
           <CampaignContent campaign={preview} />
-          <HeroButton variant="secondary" type="button" onPress={closePreview}>
-            Close preview
-          </HeroButton>
         </section>
       )}
     </div>

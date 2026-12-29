@@ -903,6 +903,10 @@ Content-Type: application/json
 }
 ```
 
+## Campaign visibility across seasons
+
+Submission requires the current published campaign and all existing acceptance checks. Archived campaigns return 404 for submission. GET /api/applications/mine and GET /api/applications/mine/:applicationId retain the signed-in applicant's own submissions across seasons, including their CV access and published results. These records do not grant access to the Executive campaign archive or to other applicants.
+
 ## Changes
 
 - 2026-11-29: Added Thuý's submission/own-read draft, multipart validation, duplicate-open semantics and private-data boundaries. Closure/duplicate precedence, slots, CV access and integrated example lifecycle remain explicit dependencies. No review/mock/client implementation changed.
@@ -924,3 +928,5 @@ Content-Type: application/json
 - 2026-12-07: Corrected the CV acceptance rule to match the supplied PA4 S5 table: actual PDF bytes and size determine acceptance; filename extension and declared MIME do not. A genuine PDF named ../../index.js must be stored under a generated private key. The user requested correction of the self-assessment defects. This supersedes the former .pdf/application-pdf input gate; existing normal-file executable examples and their per-file fresh-seed sequence are unchanged. The independent traversal-name case runs on a fresh isolated fixture in the HTTP tests.
 
 - 2026-12-28: Extended the local deployment smoke script to exercise the existing Applicant submission, owner-detail and protected CV routes via the frontend origin. It requires a fresh `201` for the synthetic upload and compares the downloaded bytes before and after the operator restarts the backend. No endpoint, example, authorization rule or existing test assertion changed. Hosted execution remains pending.
+
+- 2026-12-29: Documented submission and personal record scope across seasons.

@@ -1,6 +1,6 @@
 ﻿# ClubFlow database changes and development seed
 
-December 15, 2026. PostgreSQL 17 remains the database. The layout follows FitLife's useful separation of schema evolution and sample data while retaining ClubFlow's existing paths, SQL and fixture/file guarantees.
+December 15, 2026. PostgreSQL 17 remains the database. Separate commands handle schema changes and sample data while preserving existing paths, SQL and fixture files.
 
 ```text
 server/db/
@@ -12,6 +12,10 @@ server/db/
 ├── seed.mjs            # Explicit destructive development reset with synthetic records/files
 └── synthetic-pdf.mjs
 ```
+
+## Campaign history migration
+
+Run `npm --prefix server run migrate` before serving the new endpoints. Migration 003 adds nullable archival time and a snapshot of the club name on campaigns. It preserves current data. After publishing results, the Executive closes the campaign and can start the next draft separately. No seed or reset is needed.
 
 ## Upgrade schema without resetting application data
 
@@ -54,4 +58,4 @@ The runner is transactional; do not add `BEGIN`/`COMMIT` or commands that Postgr
 
 ## Verification
 
-`checks/pa6/fitlife-adaptation/migration-review.test.mjs` checks fresh/upgrade/idempotence/preservation/rollback/concurrency/namespace validation against randomized `cf_seed_<uuid>` schemas. It does not migrate the ordinary `clubflow` schema. The original server tests remain unchanged; current outputs and limitations are in `checks/pa6/fitlife-adaptation/review.md`.
+`migration-review.test.mjs` checks fresh/upgrade/idempotence/preservation/rollback/concurrency/namespace validation against randomized `cf_seed_<uuid>` schemas. It does not migrate the ordinary `clubflow` schema. The original server tests remain unchanged; current outputs and limitations are in the [PA6 checks](../../checks/pa6/).

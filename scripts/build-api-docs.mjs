@@ -84,11 +84,9 @@ Executive (/exec) summarizes current campaign applications, scheduling and resul
 | Scheduling/confirmation | scheduling | scheduling | services/scheduling.mjs |
 | Assessments/results | interview-results | interview-results | controller input checks |
 
-The structure takes folder and documentation conventions from [FitLife](https://github.com/htham-eituc/ADBS_FitLife) and [Tutor Assistant](https://github.com/htham-eituc/Wecamp-Meomeo-Tutor-Assistant). Their database, authentication, frameworks and upload policies do not replace ClubFlow's PA requirements.
-
 ## 2. Contract conventions
 
-All 27 endpoints belong to eight modules below. Each module starts with a method/path/role table; expand its full contract for DTOs, limits, success/error examples and scenario prerequisites. This layout follows the [FitLife API/architecture reference](https://github.com/htham-eituc/ADBS_FitLife/blob/main/docs/module-01-api-architecture.md), with ClubFlow's existing stack and contracts.
+All 27 endpoints belong to eight modules below. Each module starts with a method/path/role table; expand its full contract for DTOs, limits, success/error examples and scenario prerequisites.
 
 Use [the short team task table](planning/PA6-TASKS.md) for ownership and [the screen map](planning/PA6-SCREEN-MODULES.md) for page/handler paths. Historical milestone status lines are omitted from this generated reading view; the canonical sources retain their original wording/history. Current implementation verification and unresolved limits are recorded in [the December 15 audit](../checks/pa6/api-docs/review.md).
 
@@ -161,7 +159,7 @@ output +=
 output +=
   'Local checks: `npm run format:check`, `npm run lint`, `npm test`, `npm run build`, `npm run docs:api:check`. Setup and evidence boundaries: [BACKEND](../BACKEND.md), [FRONTEND](../FRONTEND.md), [HARNESS](../HARNESS.md). Preserved PA3 mock behavior and historical status/decision notes remain in the [canonical index](api/README.md) and [integration record](planning/CONTRACT-INTEGRATION.md).\n\n';
 output +=
-  '## Changes\n\n- 2026-12-15: Organized the single reading file into architecture, shared conventions and eight module endpoint tables with expandable complete contracts, following the FitLife reference. Kept canonical sources, API semantics and executable examples unchanged; separated historical milestone status from current verification.\n';
+  '## Changes\n\n- 2026-12-28: Simplified the architecture overview and module descriptions. API contracts are unchanged.\n- 2026-12-15: Organized the single reading file into architecture, shared conventions and eight module endpoint tables with expandable complete contracts. Kept canonical sources, API semantics and executable examples unchanged; separated historical milestone status from current verification.\n';
 const target = path.join(root, 'docs/api-architecture.md');
 if (process.argv.includes('--check')) {
   const actual = await fs.readFile(target, 'utf8').catch(() => '');

@@ -77,7 +77,15 @@ const InterviewDetailPage = lazyPage(
 const screens = {
   '/exec': ExecutiveOverviewPage,
   '/interviewer': InterviewerOverviewPage,
+  '/interviewer/history': lazyPage(
+    () => import('../pages/interviewer/InterviewHistoryPage.jsx'),
+    'InterviewHistoryPage',
+  ),
   '/exec/campaigns/current': CampaignEditorPage,
+  '/exec/campaigns/history': lazyPage(
+    () => import('../pages/campaign/CampaignHistoryPage.jsx'),
+    'CampaignHistoryPage',
+  ),
   '/exec/campaigns/current/interview-setup': InterviewSetupPage,
   '/exec/campaigns/current/applications': ApplicationReviewPage,
   '/exec/campaigns/current/results': ResultsPage,

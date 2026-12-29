@@ -1,3 +1,4 @@
+import Archive from 'lucide-react/icons/archive';
 import React, { useEffect } from 'react';
 import LayoutDashboard from 'lucide-react/icons/layout-dashboard';
 import Megaphone from 'lucide-react/icons/megaphone';
@@ -22,7 +23,9 @@ import '../../styles/owned-page-layout.css';
 const { executive } = roleRoutes;
 const icons = {
   '/exec': LayoutDashboard,
+  '/exec/campaigns/history': Archive,
   '/interviewer': LayoutDashboard,
+  '/interviewer/history': Archive,
   '/applications': ClipboardList,
   '/notifications': Bell,
   '/interviews': MessagesSquare,
@@ -83,6 +86,7 @@ export function WorkspaceLayout() {
                 </nav>
                 {item(executive[2])}
                 {item(executive[5])}
+                {item(executive[6])}
               </>
             ) : (
               roleRoutes[role]?.filter(([path]) => !path.includes(':')).map((entry) => item(entry))

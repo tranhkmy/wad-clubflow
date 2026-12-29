@@ -24,6 +24,7 @@ export function createCampaignRepository(database, { config, schemaName = 'clubf
     const club = (
       await tx.query('SELECT id,name FROM ' + table('clubs') + ' WHERE id=$1', [c.club_id])
     ).rows[0];
+    if (c.archived_club_name != null) club.name = c.archived_club_name;
     const departments = (
       await tx.query(
         'SELECT id,name FROM ' +
@@ -65,6 +66,7 @@ export function createCampaignRepository(database, { config, schemaName = 'clubf
         instructions: c.instructions,
         status: c.status,
         acceptingApplications:
+          c.is_current &&
           c.status === 'published' &&
           c.opens_at !== null &&
           new Date(c.opens_at) <= new Date(now) &&
@@ -113,10 +115,104 @@ export function createCampaignRepository(database, { config, schemaName = 'clubf
       return projection(tx, c);
     });
   }
-  async function save(input) {
+  async function createDraft(tx, clubId, previousPublication = null) {
+    const c = (
+      await tx.query(
+        'INSERT INTO ' +
+          table('campaigns') +
+          ' (id,club_id,is_current) VALUES ($1,$2,true) RETURNING *',
+        ['CF-' + randomUUID(), clubId],
+      )
+    ).rows[0];
+    await tx.query(
+      'INSERT INTO ' +
+        table('workflow_state') +
+        ' (campaign_id,current_at) VALUES ($1,GREATEST($2::timestamptz,$3::timestamptz))',
+      [c.id, config.appToday, previousPublication],
+    );
+    return c;
+  }
+
+  async function history(userId) {
+    const { rows } = await database.query(
+      `SELECT c.id,c.name,c.archived_club_name AS "clubName",c.archived_at AS "archivedAt",
+ p.published_at AS "publishedAt", count(d.application_id)::int AS "applicationCount",
+ (count(*) FILTER (WHERE d.decision='pass'))::int AS "passCount"
+ FROM ${ns}.campaigns c
+ JOIN ${ns}.users u ON u.club_id=c.club_id AND u.id=$1
+ JOIN ${ns}.result_publications p ON p.campaign_id=c.id
+ LEFT JOIN ${ns}.result_decisions d ON d.campaign_id=c.id
+ WHERE c.archived_at IS NOT NULL
+ GROUP BY c.id,p.published_at ORDER BY c.archived_at DESC,c.id`,
+      [userId],
+    );
+    return rows;
+  }
+  async function create(userId) {
+    return database.transaction(async (tx) => {
+      await lock(tx);
+      if (await campaign(tx, null, true))
+        throw new HttpError(
+          409,
+          'CAMPAIGN_EXISTS',
+          'Close the current campaign before creating another.',
+        );
+      const {
+        rows: [club],
+      } = await tx.query(
+        `SELECT u.club_id, max(p.published_at) AS last_publication
+        FROM ${ns}.users u LEFT JOIN ${ns}.campaigns c ON c.club_id=u.club_id
+        LEFT JOIN ${ns}.result_publications p ON p.campaign_id=c.id
+        WHERE u.id=$1 GROUP BY u.club_id`,
+        [userId],
+      );
+      if (!club) throw missing();
+      return projection(tx, await createDraft(tx, club.club_id, club.last_publication));
+    });
+  }
+  async function archive(id, userId, { startNext = true } = {}) {
+    if (id.includes('\0')) throw missing();
+    return database.transaction(async (tx) => {
+      await lock(tx);
+      const {
+        rows: [record],
+      } = await tx.query(
+        `SELECT c.club_id,c.is_current,club.name,s.state,p.published_at
+ FROM ${ns}.campaigns c JOIN ${ns}.clubs club ON club.id=c.club_id
+ JOIN ${ns}.users u ON u.club_id=c.club_id AND u.id=$2
+ LEFT JOIN ${ns}.schedules s ON s.campaign_id=c.id
+ LEFT JOIN ${ns}.result_publications p ON p.campaign_id=c.id
+ WHERE c.id=$1`,
+        [id, userId],
+      );
+      if (!record) throw missing();
+      if (!record.is_current) throw changed();
+      if (record.state !== 'confirmed' || !record.published_at)
+        throw new HttpError(
+          409,
+          'CAMPAIGN_INCOMPLETE',
+          'Publish results before starting another campaign.',
+        );
+      await tx.query(
+        `UPDATE ${ns}.campaigns SET is_current=false,archived_at=now(),archived_club_name=$2 WHERE id=$1`,
+        [id, record.name],
+      );
+      if (!startNext) return { archivedCampaignId: id };
+      return projection(tx, await createDraft(tx, record.club_id, record.published_at));
+    });
+  }
+  function changed() {
+    return new HttpError(
+      409,
+      'CAMPAIGN_CHANGED',
+      'The current campaign has changed. Reload before continuing.',
+    );
+  }
+  async function save(input, expectedId) {
     return database.transaction(async (tx) => {
       await lock(tx);
       let c = await campaign(tx, null, true);
+      if (expectedId !== undefined && c?.id !== expectedId) throw changed();
       const created = !c;
       if (c) await unlocked(tx, c.id);
       const club = (
@@ -173,20 +269,7 @@ export function createCampaignRepository(database, { config, schemaName = 'clubf
           club.id,
         ]);
       }
-      if (!c) {
-        c = (
-          await tx.query(
-            'INSERT INTO ' +
-              table('campaigns') +
-              ' (id,club_id,is_current) VALUES ($1,$2,true) RETURNING *',
-            ['CF-' + randomUUID(), club.id],
-          )
-        ).rows[0];
-        await tx.query(
-          'INSERT INTO ' + table('workflow_state') + ' (campaign_id,current_at) VALUES ($1,$2)',
-          [c.id, config.appToday],
-        );
-      }
+      if (!c) c = await createDraft(tx, club.id);
       await tx.query(
         'DELETE FROM ' + table('positions') + ' WHERE campaign_id=$1 AND id=ANY($2::text[])',
         [c.id, removedP],
@@ -261,5 +344,5 @@ export function createCampaignRepository(database, { config, schemaName = 'clubf
       return projection(tx, c);
     });
   }
-  return { readCurrent, read, save, publish };
+  return { readCurrent, read, save, publish, history, archive, create };
 }

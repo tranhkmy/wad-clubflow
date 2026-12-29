@@ -57,7 +57,7 @@
     min-width: 0;
   }
   .record-band {
-    background: linear-gradient(108deg, var(--soft), var(--hover) 55%, var(--paper));
+    background: var(--hover);
     gap: 16px;
     overflow-wrap: anywhere;
   }

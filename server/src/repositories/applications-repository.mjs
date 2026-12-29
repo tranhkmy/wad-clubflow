@@ -48,7 +48,8 @@ export function createApplicationRepository(database, { schemaName }) {
         [campaignId],
       )
     ).rows[0];
-    if (c.status !== 'published') throw new HttpError(404, 'NOT_FOUND', 'Campaign not found.');
+    if (!c.is_current || c.status !== 'published')
+      throw new HttpError(404, 'NOT_FOUND', 'Campaign not found.');
     if (c.state === 'confirmed')
       throw new HttpError(
         409,

@@ -1,7 +1,8 @@
+import { NewCampaign } from '../../components/campaign/NewCampaign.jsx';
 import { LoadingState } from '../../components/LoadingState.jsx';
 import { Button } from '@heroui/react/button';
 import { buttonVariants } from '@heroui/styles';
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DataState, formatDateTime } from '../../components/FeatureUi.jsx';
 import { useExecutiveOverview } from './useExecutiveOverview.js';
@@ -22,6 +23,42 @@ function Step({ number, title, description, done, active, to }) {
       </div>
       <span aria-hidden="true">→</span>
     </Link>
+  );
+}
+function ApplicationPicker({ rows }) {
+  const [id, setId] = useState('');
+  const selected = rows.find((row) => row.id === id);
+  return (
+    <div className="overview-picker">
+      <label htmlFor="overview-application">View an application</label>
+      <div>
+        <select
+          id="overview-application"
+          value={selected?.id ?? ''}
+          onChange={(event) => setId(event.target.value)}
+        >
+          <option value="">Select an application</option>
+          {rows.map((row) => (
+            <option key={row.id} value={row.id}>
+              {row.id} / {row.applicant.fullName} / {row.position.title}
+            </option>
+          ))}
+        </select>
+        {selected ? (
+          <Link
+            className={buttonVariants({ variant: 'outline', size: 'sm' })}
+            to={review}
+            state={{ reviewId: selected.id }}
+          >
+            View details
+          </Link>
+        ) : (
+          <Button type="button" isDisabled size="sm" variant="outline">
+            View details
+          </Button>
+        )}
+      </div>
+    </div>
   );
 }
 function Pipeline({ stats, rows, locked }) {
@@ -62,6 +99,7 @@ function Pipeline({ stats, rows, locked }) {
             Rejected <b>{reviewed - stats.shortlisted}</b>
           </span>
         </div>
+        {rows.length > 0 && <ApplicationPicker rows={rows} />}
       </div>
       <div className="card pad">
         <div className="card-head">
@@ -158,7 +196,7 @@ export function ExecutiveOverviewPage() {
         {...current}
 
         empty={current.state === 'ready' && !campaign}
-        emptyMessage="No current campaign."
+        emptyFallback={<NewCampaign />}
       >
         {campaign && (
           <>

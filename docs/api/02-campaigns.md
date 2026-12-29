@@ -663,7 +663,36 @@ Content-Type: application/json
 {"error":{"code":"NOT_FOUND","message":"Campaign not found.","fields":{}}}
 ```
 
+## Campaign history extension
+
+The Executive can retain completed seasons for one club. Apply migration 003 before using these routes. The existing draft and published statuses are unchanged. An archived season is a former published campaign whose results are final. Its club name is frozen at rollover.
+
+### GET /api/campaigns
+
+Executive only. No parameters or body. Returns 200 with a campaigns array for the signed-in club, newest archive first. Each entry includes id, name, clubName, archivedAt, publishedAt, applicationCount and passCount. An empty array is valid. The existing campaign by ID, applications, private CV, schedule and results reads retain their authorization and only show the requested records.
+
+### POST /api/campaigns/:campaignId/close
+
+Executive only, no query or body. Closes the current campaign after schedule confirmation and result publication. The response is 200 with archivedCampaignId. This operation archives the season without opening another draft. Both public and Executive current reads return 404 between seasons. Premature closure returns 409 CAMPAIGN_INCOMPLETE. Closing again returns 409 CAMPAIGN_CHANGED.
+
+### POST /api/campaigns
+
+Executive only, no query or body. Creates a blank draft for the authenticated Executive's club when no campaign is current. Returns 201 with campaign and serverTime, or 409 CAMPAIGN_EXISTS while there is any current draft or published campaign. A transaction lock serializes competing requests. The clock starts no earlier than the last result publication. The UI combines the current read with the history list to label records Draft, Active or Archived. Active indicates a current published season, independently of whether submissions are open.
+
+### POST /api/campaigns/:campaignId/archive
+
+Compatibility endpoint for explicit combined archive and creation. The workspace uses the two separate actions above. Publishing never calls this endpoint.
+
+Executive only. No query or body. Requires the current campaign ID, a confirmed schedule and published results. One transaction marks it non-current, snapshots its club name and creates one empty current draft with a new ID for the same club. The workflow clock starts at the later of APP_TODAY and the preceding publication. Accounts and rooms remain available. Departments, positions, setup, applications, decisions and schedules are not copied. Returns 201 with the usual campaign and serverTime envelope for the new draft. Public current reads return 404 until the draft is published.
+
+These routes reject bad input with 400, missing authentication with 401 and other roles with 403. Unknown or foreign archive IDs return 404. Premature rollover returns 409 CAMPAIGN_INCOMPLETE. Repeated or stale requests return 409 CAMPAIGN_CHANGED. The editor also sends an optional X-Campaign-Id header on PUT /api/campaigns/current to reject saves from an outdated tab with 409 CAMPAIGN_CHANGED. Existing clients can omit the header.
+
 ## Changes
+
+- 2026-12-29 - Added separate Executive close and create operations and documented the interval between seasons.
+
+- 2026-12-29 - Added executive history, atomic rollover and the optional stale-tab check.
+
 
 - 2026-11-29: Added Thuý's C1/C3 review draft, typed draft/save/publish fields, roles/errors and scenario-labelled examples. Shared approval, initial lifecycle, published-edit policy and live verification remain pending; no mock/client code changed.
 

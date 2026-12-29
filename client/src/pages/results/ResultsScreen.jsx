@@ -1,3 +1,4 @@
+import { ArchiveCampaign } from '../../components/campaign/ArchiveCampaign.jsx';
 import { ScreeningStatus } from '../../components/FeatureUi.jsx';
 import { Metrics } from '../../components/overview/Recruitment.jsx';
 
@@ -17,6 +18,7 @@ export function ResultsScreen({
   results,
   publishedAt: initialPublished,
   campaignId,
+  campaignName,
 }) {
   const {
     rows,
@@ -45,7 +47,10 @@ export function ResultsScreen({
           <span className={locked ? 'pill green' : 'pill'}>
             {locked ? 'Published' : 'Unpublished'}
           </span>
-          {state === 'ready' && rows.length > 0 && (
+          {state === 'ready' && locked && campaignId && (
+            <ArchiveCampaign id={campaignId} name={campaignName} />
+          )}
+          {state === 'ready' && !locked && rows.length > 0 && (
             <HeroButton
               type="button"
               onPress={publish}

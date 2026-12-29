@@ -42,16 +42,31 @@ function decisionInput(body) {
 export function createInterviewResultsController({ database, schemaName }) {
   const repository = createInterviewResultsRepository(database, { schemaName });
   return {
+    history: async (req, res) => {
+      validateRequest(req);
+      res
+        .set('Cache-Control', 'no-store')
+        .json({ campaigns: await repository.history(req.auth.userId) });
+    },
+    previous: async (req, res) => {
+      validateRequest(req);
+      const id = resourceId(req.params.campaignId, 'Campaign');
+      const interviews = await repository.assigned(req.auth.userId, null, id);
+      if (!interviews.length) throw new HttpError(404, 'NOT_FOUND', 'Campaign not found.');
+      res.set('Cache-Control', 'no-store').json({ interviews });
+    },
     assigned: async (req, res) => {
       validateRequest(req);
-      res.json({ interviews: await repository.assigned(req.auth.userId) });
+      res
+        .set('Cache-Control', 'no-store')
+        .json({ interviews: await repository.assigned(req.auth.userId) });
     },
     interview: async (req, res) => {
       validateRequest(req);
       const id = resourceId(req.params.interviewId, 'Interview');
       const [interview] = await repository.assigned(req.auth.userId, id);
       if (!interview) throw new HttpError(404, 'NOT_FOUND', 'Interview not found.');
-      res.json({ interview });
+      res.set('Cache-Control', 'no-store').json({ interview });
     },
     assess: async (req, res) => {
       validateRequest(req, true);

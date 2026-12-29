@@ -8,6 +8,7 @@ export const roleRoutes = {
     ['/exec/campaigns/current/applications', 'Review applications'],
     ['/exec/campaigns/current/schedule', 'Schedule'],
     ['/exec/campaigns/current/results', 'Results'],
+    ['/exec/campaigns/history', 'Campaign history'],
   ],
   applicant: [
     ['/applications', 'My applications'],
@@ -18,6 +19,7 @@ export const roleRoutes = {
   interviewer: [
     ['/interviewer', 'Overview'],
     ['/interviews', 'My interviews'],
+    ['/interviewer/history', 'Campaign history'],
     ['/interviews/:interviewId', 'Interview details'],
   ],
 };

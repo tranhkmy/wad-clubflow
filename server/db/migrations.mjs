@@ -5,6 +5,7 @@ import { schemaIdentifier } from '../src/db/namespace.mjs';
 const migrations = [
   ['001-foundation', new URL('./migrations/001-foundation.sql', import.meta.url)],
   ['002-campaign-order', new URL('./migrations/002-campaign-order.sql', import.meta.url)],
+  ['003-campaign-history', new URL('./migrations/003-campaign-history.sql', import.meta.url)],
 ];
 
 // The caller owns the transaction. Seed keeps migrations and fixture writes atomic.

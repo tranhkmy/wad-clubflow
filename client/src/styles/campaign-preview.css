@@ -1,0 +1,102 @@
+.cf-workspace.workspace-theme .layout .campaign-preview {
+  container-type: inline-size;
+  .record-band .record-icon {
+    background: var(--paper);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+  }
+  .preview-departments {
+    margin-top: 8px;
+  }
+  .preview-department .record-icon {
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .preview-department h3 {
+    flex: 1 1 140px;
+    font-size: 17px;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin: 0;
+  }
+  dt {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 0 0 5px;
+  }
+  dd {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .preview-facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    background: var(--canvas);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .preview-facts dd {
+    font-weight: 600;
+  }
+  .preview-missing {
+    color: var(--muted);
+    font-style: italic;
+    font-weight: 400;
+  }
+  .preview-position {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 24px;
+    border-top: 1px solid var(--line);
+    padding: 16px 0 0;
+    margin: 0;
+    max-width: none;
+  }
+  .preview-position h4 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .preview-quota {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    font-weight: 600;
+    font-size: 13px;
+    border-radius: 20px;
+    padding: 4px 10px;
+    background: var(--hover);
+  }
+  @container (max-width: 680px) {
+    .preview-facts,
+    .preview-position,
+    .preview-copy {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+    .preview-position > div {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .preview-position h4 {
+      margin: 0;
+    }
+  }
+  @container (max-width: 440px) {
+    .preview-position dl {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+  }
+}

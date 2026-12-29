@@ -79,6 +79,7 @@ export function DataState({
   onRetry,
   empty,
   emptyMessage,
+  emptyFallback,
   loadingFallback,
   loadingLabel,
   loadingVariant,
@@ -95,7 +96,7 @@ export function DataState({
         </HeroButton>
       </div>
     );
-  if (empty) return <p className="tf-alert">{emptyMessage}</p>;
+  if (empty) return emptyFallback ?? <p className="tf-alert">{emptyMessage}</p>;
   return children;
 }
 
