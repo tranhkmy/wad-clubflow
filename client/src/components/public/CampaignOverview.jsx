@@ -42,7 +42,7 @@ function CampaignArt() {
 }
 
 export function CampaignOverview({ campaign, upcoming, children }) {
-  const [expanded, setExpanded] = useState(upcoming);
+  const [expanded, setExpanded] = useState(false);
   const panelId = useId();
   const departments = campaign.departments ?? [];
   const roles = departments.reduce(

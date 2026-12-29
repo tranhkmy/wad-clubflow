@@ -818,3 +818,13 @@ proceed
 ```
 
 Scope: On public Home and Recruitment, show future-dated published campaigns and their opening time while keeping applications unavailable until the API allows them.
+
+## 2026-12-29 — Collapse recruitment departments by default
+
+Tool: OpenCode (openai/gpt-6.2-sol). Actual user request:
+
+```text
+please do
+```
+
+Scope: Start the departments panel collapsed for all campaigns, including upcoming campaigns.

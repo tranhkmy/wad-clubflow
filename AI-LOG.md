@@ -1125,3 +1125,11 @@ Request: Make a published campaign visible before its application window opens a
 Changed: Public campaign context retains API `serverTime` to detect upcoming campaigns. Home and Recruitment share an opening-time status, and Recruitment exposes upcoming roles with disabled application buttons.
 Rejected: No changes to the workflow clock, application eligibility, API contract, or existing tests. The previously reported deployed page was not reproduced because its URL was not supplied.
 Checks: Signed-out Edge against the Vite build and an isolated real Express/PostgreSQL fixture showed the upcoming campaign on Home and Recruitment, visible roles, and disabled Apply. An early application POST returned 409 CAMPAIGN_CLOSED. All 93 server tests, lint, build and API-doc sync passed; full formatting flags two unchanged server files.
+
+### 2026-12-29 — Collapse recruitment departments by default
+
+Tool: OpenCode (openai/gpt-6.2-sol)
+Request: Make the departments panel start collapsed for upcoming campaigns as well as open and closed campaigns.
+Changed: `client/src/components/public/CampaignOverview.jsx` initializes the departments panel as collapsed regardless of campaign status.
+Rejected: Nothing rejected.
+Checks: Repository lint, formatting for the changed component, and protected-path diff checks passed.
