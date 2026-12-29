@@ -38,13 +38,27 @@ export function PublicCampaignProvider({ children }) {
     result?.pathname === pathname && result?.attempt === attempt
       ? result
       : { state: 'loading', campaign: null };
+  const campaign = current.campaign;
+  const eligible =
+    campaign &&
+    !campaign.cancelled &&
+    !campaign.archivedAt &&
+    !campaign.applicationsClosed &&
+    !campaign.scheduleConfirmed;
   const upcoming =
-    current.campaign?.acceptingApplications === false &&
-    !current.campaign.scheduleConfirmed &&
-    Date.parse(current.campaign.opensAt) > Date.parse(current.serverTime);
+    eligible &&
+    campaign.acceptingApplications === false &&
+    Date.parse(campaign.opensAt) > Date.parse(current.serverTime);
+  const visibleCampaign =
+    eligible && (campaign.acceptingApplications || upcoming) ? campaign : null;
   return (
     <PublicCampaignContext.Provider
-      value={{ ...current, upcoming, onRetry: () => setAttempt((n) => n + 1) }}
+      value={{
+        ...current,
+        campaign: visibleCampaign,
+        upcoming,
+        onRetry: () => setAttempt((n) => n + 1),
+      }}
     >
       {children}
     </PublicCampaignContext.Provider>

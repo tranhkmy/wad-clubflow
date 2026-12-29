@@ -60,6 +60,10 @@ test('R8 archive after results creates just one draft and retains locked records
     );
   assert.equal((await request(campaign + '/results/publish', 'POST')).status, 200);
   assert.equal((await request(campaign + '/cancel', 'POST')).status, 409);
+  assert.equal(
+    (await request(current, 'GET', undefined, null)).body.campaign.applicationsClosed,
+    true,
+  );
   const cv = async (token) => {
     const res = await fetch(f.fixture.base + '/api/applications/A01/cv', {
       headers: { Authorization: 'Bearer ' + token },
@@ -418,4 +422,21 @@ test('Cancelled confirmed interviews leave the active queue and cannot publish r
     ).status,
     409,
   );
+});
+
+test('Only the current campaign can be published even when an older record has no schedule lock', async (t) => {
+  const { fixture, request } = await withScheduling(t);
+  const before = (await request(current)).body.campaign;
+  assert.equal((await request(campaign + '/publish', 'POST')).status, 200);
+  await fixture.database.query(
+    'UPDATE "' + fixture.schemaName + '".campaigns SET is_current=false,status=$2 WHERE id=$1',
+    [before.id, 'draft'],
+  );
+  const next = await request(history, 'POST');
+  assert.equal(next.status, 201);
+  const stale = await request(campaign + '/publish', 'POST');
+  assert.equal(stale.status, 409);
+  assert.equal((await request(campaign)).body.campaign.status, 'draft');
+  assert.equal((await request(current)).body.campaign.id, next.body.campaign.id);
+  assert.equal((await request(current, 'GET', undefined, null)).status, 404);
 });

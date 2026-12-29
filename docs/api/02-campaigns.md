@@ -691,6 +691,10 @@ These routes reject bad input with 400, missing authentication with 401 and othe
 
 Only the Executive may cancel the current draft or published campaign before final results are published. No query or request body. Returns 200 with `{cancelledCampaignId}`. Invalid input returns 400, missing authentication 401, other roles 403, unknown or foreign IDs 404 and stale or completed campaigns 409. Cancellation is terminal. It stops submissions and all changes, keeps records read-only and allows explicit creation of the next season. GET /api/campaigns includes cancelled entries with cancelled true, archivedAt as their cancellation time, actual application counts, publishedAt null and passCount zero. Draft decisions are not final results. Completed campaigns continue to use close.
 
+Publication by ID requires the current campaign. A stale ID for a previous campaign returns 409 CAMPAIGN_CHANGED even without a schedule lock. The editor sends X-Campaign-Id on updates so a stale tab cannot overwrite the next campaign.
+
+Campaign reads include optional `applicationsClosed: true` once intake is explicitly closed or a schedule exists. This takes priority over future opening dates. Public Home and Recruitment show the current published campaign only when accepting applications or awaiting its opening time according to serverTime. Upcoming listings do not allow submission.
+
 ## Changes
 
 - 2026-12-29 - Added separate Executive close and create operations and documented the interval between seasons.
@@ -715,3 +719,7 @@ Only the Executive may cancel the current draft or published campaign before fin
 - 2026-12-27 - Executive draft saves can rename the existing host club via optional hostClubName. Authorization, IDs and confirmation locks are unchanged.
 
 - 2026-12-29: Document early cancellation and retained records.
+
+- 2026-12-29: Enforce current-only publication independently of the schedule lock.
+
+- 2026-12-29: Distinguish closed intake from upcoming campaigns on public pages.

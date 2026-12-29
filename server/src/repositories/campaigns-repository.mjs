@@ -73,6 +73,7 @@ export function createCampaignRepository(database, { config, schemaName = 'clubf
           new Date(c.opens_at) <= new Date(now) &&
           !c.applications_closed &&
           !schedule,
+        ...(c.applications_closed || schedule ? { applicationsClosed: true } : {}),
         scheduleConfirmed: schedule?.state === 'confirmed',
         departments,
       },
@@ -329,8 +330,7 @@ export function createCampaignRepository(database, { config, schemaName = 'clubf
       await lock(tx);
       const c = await campaign(tx, id);
       if (!c) throw missing();
-      await tx.query('SELECT id FROM ' + table('campaigns') + ' WHERE id=$1 FOR UPDATE', [id]);
-      if (c.cancelled) throw changed();
+      if (!c.is_current) throw changed();
       await unlocked(tx, id);
       const { campaign: view } = await projection(tx, c);
       validateDraft(
