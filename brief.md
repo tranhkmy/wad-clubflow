@@ -798,3 +798,13 @@ proceed
 ```
 
 Scope: Publish the prepared routing update to `deploy` for the existing Vercel preview and verify the new deployment.
+
+## 2026-12-29 — Show applicant-selected interview times in Vietnamese
+
+Tool: OpenCode (openai/gpt-6.2-sol). Actual user request:
+
+```text
+proceed
+```
+
+Scope: Implement and commit the approved Vietnamese wording for an interview slot the applicant did not select; list the times from the application.

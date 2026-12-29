@@ -1109,3 +1109,11 @@ Request: Proceed with committing and pushing the prepared Vercel routing update 
 Changed: Prepared the routing config, deployment runbook and API change record together for `deploy`.
 Rejected: No changes to the smoke assertions or backend behavior.
 Checks: The tunnel campaign endpoint returned the seeded campaign, and the API doc sync, JSON formatting and protected-path diff checks passed before publication.
+
+### 2026-12-29 — Show applicant-selected interview times in Vietnamese
+
+Tool: OpenCode (openai/gpt-6.2-sol)
+Request: Implement and commit the Vietnamese wording after the operator approved the message with the applicant's selected times.
+Changed: `server/src/services/scheduling.mjs` reports the applicant's actual selected times when the Executive picks an existing slot outside that applicant's availability. The Executive form already renders this field error.
+Rejected: Replaced the uncommitted generic English UI rewrite with the approved targeted message; retained scheduling rules and other validation messages.
+Checks: The HTTP probe verified the exact A01 error and successful validation of adjacent slots. All 93 server tests, lint, API-doc sync and formatting for the changed file passed. Repository-wide formatting still flags two unchanged server files.

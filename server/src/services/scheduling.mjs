@@ -8,6 +8,17 @@ const issue = (code, message, applicationIds = []) => ({ code, applicationIds, m
 const overlap = (a, b) =>
   Date.parse(a.startsAt) < Date.parse(b.endsAt) && Date.parse(b.startsAt) < Date.parse(a.endsAt);
 
+function applicantSlotError(slots, availabilitySlotIds) {
+  const times = slots
+    .filter(({ id }) => availabilitySlotIds.includes(id))
+    .map(({ startsAt, endsAt }) => `${startsAt.slice(11, 16)}–${endsAt.slice(11, 16)}`);
+  const reason = 'Ứng viên không chọn khung giờ này.';
+  if (!times.length) return `${reason} Không có khung giờ đã đăng ký trong lịch hiện tại.`;
+  const choices =
+    times.length === 1 ? times[0] : `${times.slice(0, -1).join(', ')} hoặc ${times.at(-1)}`;
+  return `${reason} Hãy chọn ${choices}.`;
+}
+
 export function createScheduleModel({
   campaign,
   setup,
@@ -165,7 +176,13 @@ export function createScheduleModel({
           typeof input[key] !== 'string' ||
           !choices.some((choice) => choice[key] === input[key])
         ) {
-          fields[`${path}.${key}`] = 'Choose an eligible and available option.';
+          const outsideApplicantAvailability =
+            key === 'slotId' &&
+            setup.slots.some(({ id }) => id === input.slotId) &&
+            !app.availabilitySlotIds.includes(input.slotId);
+          fields[`${path}.${key}`] = outsideApplicantAvailability
+            ? applicantSlotError(setup.slots, app.availabilitySlotIds)
+            : 'Choose an eligible and available option.';
         }
       }
       if (
