@@ -6,7 +6,12 @@ import { Button as HeroButton } from '@heroui/react/button';
 import { useResults } from './useResults.js';
 import React from 'react';
 
-import { DataState, ErrorSummary, formatDateTime } from '../../components/FeatureUi.jsx';
+import {
+  DataState,
+  ReadOnlyNotice,
+  ErrorSummary,
+  formatDateTime,
+} from '../../components/FeatureUi.jsx';
 
 // Maps "applications.A01" to "Application A01" so each publish message names its record.
 
@@ -79,8 +84,12 @@ export function ResultsScreen({
             ['Decisions saved', decided, 'Out of ' + rows.length + ' applications'],
           ]}
         />
-        {locked && <p>Published {formatDateTime(publishedAt)}. Decisions are now read-only.</p>}
-        {notice && (
+        {locked && (
+          <ReadOnlyNotice title="Results published">
+            Published {formatDateTime(publishedAt)}. Decisions are now read-only.
+          </ReadOnlyNotice>
+        )}
+        {notice && !locked && (
           <p className="tf-alert" role="status">
             {notice}
           </p>

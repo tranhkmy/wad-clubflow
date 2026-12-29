@@ -1,3 +1,4 @@
+import { displayName } from '../../utils/displayName.js';
 import { ScheduleDetails } from '../../components/schedule/ScheduleDetails.jsx';
 import { buttonVariants } from '@heroui/styles';
 import { RoomCalendar } from '../../components/schedule/RoomCalendar.jsx';
@@ -138,7 +139,7 @@ export function SchedulePage() {
                             <td>
                               {row.startsAt ? `${time(row.startsAt)}–${time(row.endsAt)}` : '—'}
                             </td>
-                            <td>{row.interviewer?.name ?? '—'}</td>
+                            <td>{displayName(row.interviewer) ?? '—'}</td>
                             <td>{row.room?.name ?? '—'}</td>
                             <td>
                               {readOnly ? 'Confirmed' : row.status}
@@ -215,7 +216,7 @@ export function SchedulePage() {
                             <option value="">{key === 'slotId' ? 'Unassigned' : 'Select'}</option>
                             {choices[key].map((option) => (
                               <option key={option.id} value={option.id}>
-                                {option.name}
+                                {key === 'interviewerId' ? displayName(option) : option.name}
                               </option>
                             ))}
                           </select>

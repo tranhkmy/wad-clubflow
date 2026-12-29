@@ -7,7 +7,12 @@ import { useApplicationReview } from './useApplicationReview.js';
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-import { DataState, ScreeningStatus, formatDateTime } from '../../components/FeatureUi.jsx';
+import {
+  DataState,
+  ReadOnlyNotice,
+  ScreeningStatus,
+  formatDateTime,
+} from '../../components/FeatureUi.jsx';
 
 const statusOptions = [
   ['all', 'All statuses'],
@@ -100,9 +105,7 @@ export function ApplicationReviewScreen({
       </div>
 
       {readOnly && (
-        <p className="tf-alert" role="status">
-          The schedule is confirmed. Applications and internal notes are read-only.
-        </p>
+        <ReadOnlyNotice>Applications and internal notes are now read-only.</ReadOnlyNotice>
       )}
       <DataState
         state={state}

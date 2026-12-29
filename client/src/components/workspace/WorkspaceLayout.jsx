@@ -1,3 +1,4 @@
+import { displayName } from '../../utils/displayName.js';
 import Archive from 'lucide-react/icons/archive';
 import React, { useEffect } from 'react';
 import LayoutDashboard from 'lucide-react/icons/layout-dashboard';
@@ -94,10 +95,10 @@ export function WorkspaceLayout() {
           </nav>
           <div className="user">
             <div className="identity">
-              <b>{session?.user.name}</b>
+              <b>{displayName(session?.user)}</b>
               <small>{role}</small>
             </div>
-            <ProfileMenu initials={initials(session?.user.name)} />
+            <ProfileMenu initials={initials(displayName(session?.user))} />
           </div>
         </div>
       </header>

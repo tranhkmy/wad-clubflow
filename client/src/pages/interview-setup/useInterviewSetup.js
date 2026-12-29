@@ -11,18 +11,31 @@ export function useInterviewSetup({ setup: initial }) {
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState(null);
   const [saved, setSaved] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
   const [pending, setPending] = useState(false);
   const pendingRef = useRef(false);
   const summaryRef = useRef(null);
 
   useEffect(() => {
+    setSaved(false);
     setSetup(initial ?? null);
     setForm(formFrom(initial));
   }, [initial]);
 
+  useEffect(() => {
+    if (!saved) {
+      setShowSuccess(false);
+      return;
+    }
+    setShowSuccess(true);
+    const timer = setTimeout(() => setShowSuccess(false), 3000);
+    return () => clearTimeout(timer);
+  }, [saved]);
+
   const readOnly = Boolean(setup?.readOnly);
 
   function update(key, value) {
+    setSaved(false);
     setForm((current) => ({ ...current, [key]: value }));
     setErrors((current) => {
       const next = { ...current };
@@ -32,6 +45,7 @@ export function useInterviewSetup({ setup: initial }) {
   }
 
   function setAssignment(interviewerId, key, value) {
+    setSaved(false);
     setForm((current) => {
       const person = current.assignments[interviewerId];
       return {
@@ -46,8 +60,7 @@ export function useInterviewSetup({ setup: initial }) {
 
   async function save(event) {
     event.preventDefault();
-    if (pendingRef.current || !setup || readOnly) return;
-    setSaved(false);
+    if (pendingRef.current || !setup || readOnly || saved) return;
     setMessage(null);
     const clientErrors = validate(form);
     setErrors(clientErrors);
@@ -98,6 +111,7 @@ export function useInterviewSetup({ setup: initial }) {
     errors,
     message,
     saved,
+    showSuccess,
     pending,
     summaryRef,
     readOnly,

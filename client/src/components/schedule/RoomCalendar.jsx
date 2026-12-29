@@ -1,3 +1,4 @@
+import { displayName } from '../../utils/displayName.js';
 import React from 'react';
 import { time } from '../../utils/scheduling.js';
 export function RoomCalendar({ setup, rows }) {
@@ -43,7 +44,7 @@ export function RoomCalendar({ setup, rows }) {
                             {row.position.title}
                             <br />
                             <span className="sub">
-                              {row.applicationId} · {row.interviewer?.name}
+                              {row.applicationId} · {displayName(row.interviewer)}
                             </span>
                           </div>
                         ))

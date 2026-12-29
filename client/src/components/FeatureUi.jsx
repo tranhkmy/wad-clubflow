@@ -1,7 +1,22 @@
+import LockKeyhole from 'lucide-react/icons/lock-keyhole';
 import { LoadingState } from './LoadingState.jsx';
 import { Button as HeroButton } from '@heroui/react/button';
 import { Card } from '@heroui/react/card';
 import React from 'react';
+
+export function ReadOnlyNotice({ title = 'Schedule confirmed', children }) {
+  return (
+    <div className="tf-alert read-only-notice" role="status">
+      <span className="notice-icon" aria-hidden="true">
+        <LockKeyhole size={18} />
+      </span>
+      <div>
+        <strong>{title}</strong>
+        <span>{children}</span>
+      </div>
+    </div>
+  );
+}
 
 export function fieldId(prefix, name) {
   return `${prefix}-${name.replace(/[^a-zA-Z0-9_-]/g, '-')}`;

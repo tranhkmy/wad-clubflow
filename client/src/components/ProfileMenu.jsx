@@ -1,4 +1,5 @@
-﻿import React, { startTransition, useEffect, useId, useRef, useState } from 'react';
+import { displayName } from '../utils/displayName.js';
+import React, { startTransition, useEffect, useId, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { homes, useAuth } from '../context/AuthContext.jsx';
 import '../styles/profile-menu.css';
@@ -58,7 +59,7 @@ function ProfileMenuContent({ initials }) {
         )}
       </button>
       <div id={panelId} className="cf-profile-panel" hidden={!open}>
-        <h2>{session ? session.user.name : 'Welcome to ClubFlow'}</h2>
+        <h2>{session ? displayName(session.user) : 'Welcome to ClubFlow'}</h2>
         {session ? (
           <>
             <p>

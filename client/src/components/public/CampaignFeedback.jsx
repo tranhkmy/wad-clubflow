@@ -20,11 +20,8 @@ export function CampaignFeedback() {
   if (!campaign)
     return (
       <div className="cf-feedback">
-        <h2>A little pause between possibilities.</h2>
-        <p>
-          No published recruitment campaign is available. Check back for the next opportunity to
-          join.
-        </p>
+        <h2>No open positions right now</h2>
+        <p>Check back when the next round of applications opens.</p>
       </div>
     );
   return null;

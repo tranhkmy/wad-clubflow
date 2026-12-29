@@ -1,3 +1,5 @@
+import { displayName } from '../../utils/displayName.js';
+import CircleCheck from 'lucide-react/icons/circle-check';
 import { buttonVariants } from '@heroui/styles';
 import { Link } from 'react-router-dom';
 import { Button as HeroButton } from '@heroui/react/button';
@@ -6,6 +8,7 @@ import React from 'react';
 
 import {
   FormSection,
+  ReadOnlyNotice,
   DataState,
   ErrorSummary,
   Field,
@@ -26,6 +29,7 @@ export function InterviewSetupScreen({
     errors,
     message,
     saved,
+    showSuccess,
     pending,
     summaryRef,
     readOnly,
@@ -57,16 +61,11 @@ export function InterviewSetupScreen({
         empty={noCampaign || !setup}
         emptyMessage="No campaign is set up yet. Create and publish the campaign first."
       >
-        {readOnly && (
-          <p className="tf-alert" role="status">
-            The schedule is confirmed. Interview setup is read-only.
-          </p>
-        )}
-        <div ref={summaryRef} tabIndex={-1}>
-          <ErrorSummary errors={errors} message={message} />
-        </div>
-        {saved && (
-          <p className="tf-alert" role="status">
+        {readOnly && <ReadOnlyNotice>Interview setup is now read-only.</ReadOnlyNotice>}
+        <ErrorSummary errors={errors} message={message} elementRef={summaryRef} />
+        {showSuccess && (
+          <p className="setup-success" role="status">
+            <CircleCheck size={18} aria-hidden="true" />
             Interview setup saved.
           </p>
         )}
@@ -143,20 +142,6 @@ export function InterviewSetupScreen({
                   </label>
                 ))}
               </div>
-              <div className="info-inline">
-                <span>Potential capacity</span>
-                <b>
-                  {rooms
-                    .filter((room) => form.selectedRoomIds.includes(room.id))
-                    .reduce(
-                      (n, room) =>
-                        n +
-                        slots.filter((slot) => room.availabilitySlotIds.includes(slot.id)).length,
-                      0,
-                    )}{' '}
-                  slots
-                </b>
-              </div>
               {errors.selectedRoomIds && (
                 <p className="tf-field-error" role="alert">
                   {errors.selectedRoomIds}
@@ -174,7 +159,7 @@ export function InterviewSetupScreen({
                 availabilitySlotIds: [],
               };
               return (
-                <FormSection key={person.id} title={person.name}>
+                <FormSection key={person.id} title={displayName(person)}>
                   <p>Positions</p>
                   <div className="tiene-checks">
                     {positions.map((position) => (
@@ -206,7 +191,7 @@ export function InterviewSetupScreen({
             })}
           </FormSection>
 
-          <HeroButton type="submit" isDisabled={readOnly || pending}>
+          <HeroButton type="submit" isDisabled={readOnly || pending || saved}>
             {pending ? 'Saving...' : 'Save interview setup'}
           </HeroButton>
         </form>

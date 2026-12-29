@@ -84,44 +84,42 @@ export function HomePage() {
           </div>
         </Container>
       </Section>
-      <Section tone="cream">
-        <Container className="cf-current cf-reveal">
-          <div>
-            <Typography as="h2">
-              Make room for
-              <br />
-              something new.
-            </Typography>
-            <p>
-              Your skills, your perspective, your kind of energy. There’s more than one way to
-              contribute.
-            </p>
-          </div>
-          <div className="cf-current-detail">
-            {state === 'ready' && campaign ? (
-              <>
-                <StatusIndicator open={campaign.acceptingApplications}>
-                  {campaign.acceptingApplications
-                    ? 'Applications open'
-                    : 'Applications are not currently open'}
-                </StatusIndicator>
-                <h3>{campaign.name}</h3>
-                <p className="cf-prose">{campaign.description}</p>
-                <Button to="/recruitment" variant="outline">
-                  Meet the opportunities <Arrow />
-                </Button>
-              </>
-            ) : (
-              <>
-                <CampaignFeedback />
-                <Button to="/recruitment" variant="text">
-                  Visit recruitment <Arrow />
-                </Button>
-              </>
-            )}
-          </div>
-        </Container>
-      </Section>
+      {(state !== 'ready' || campaign) && (
+        <Section tone="cream">
+          <Container className="cf-current cf-reveal">
+            <div>
+              <Typography as="h2">
+                Make room for
+                <br />
+                something new.
+              </Typography>
+              <p>
+                Your skills, your perspective, your kind of energy. There’s more than one way to
+                contribute.
+              </p>
+            </div>
+            <div className="cf-current-detail">
+              {state === 'ready' && campaign ? (
+                <>
+                  <StatusIndicator open>Applications open</StatusIndicator>
+                  <h3>{campaign.name}</h3>
+                  <p className="cf-prose">{campaign.description}</p>
+                  <Button to="/recruitment" variant="outline">
+                    Meet the opportunities <Arrow />
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <CampaignFeedback />
+                  <Button to="/recruitment" variant="text">
+                    Visit recruitment <Arrow />
+                  </Button>
+                </>
+              )}
+            </div>
+          </Container>
+        </Section>
+      )}
       <ClosingCta />
     </>
   );

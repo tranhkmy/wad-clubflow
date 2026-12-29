@@ -1,3 +1,4 @@
+import { displayName } from '../../utils/displayName.js';
 import { useCampaignResults } from './useCampaignResults.js';
 import { NewCampaign } from '../../components/campaign/NewCampaign.jsx';
 import { CampaignActions } from '../../components/campaign/CampaignActions.jsx';
@@ -167,7 +168,7 @@ function ArchivedSeason({ token, id, cancelled }) {
                       <InterviewLabel interview={slot} showZone={false} />
                       <small className="history-interviewer">
                         <UserRound size={16} aria-hidden="true" />
-                        {slot.interviewer.name}
+                        {displayName(slot.interviewer)}
                       </small>
                     </>
                   ) : (

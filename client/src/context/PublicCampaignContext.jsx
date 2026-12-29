@@ -18,7 +18,10 @@ export function PublicCampaignProvider({ children }) {
           pathname,
           attempt,
           state: 'ready',
-          campaign: data?.campaign?.status === 'published' ? data.campaign : null,
+          campaign:
+            data?.campaign?.status === 'published' && data.campaign.acceptingApplications
+              ? data.campaign
+              : null,
         }),
       )
       .catch((error) => {

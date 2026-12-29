@@ -11,7 +11,7 @@ import { useCampaignEditorForm } from '../../pages/campaign/useCampaignEditorFor
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 
-import { FormSection, ErrorSummary, Field } from '../FeatureUi.jsx';
+import { FormSection, ReadOnlyNotice, ErrorSummary, Field } from '../FeatureUi.jsx';
 import { newDepartment, newPosition } from '../../utils/campaign.js';
 import '../../styles/campaign.css';
 import { CampaignContent } from './CampaignContent.jsx';
@@ -83,11 +83,15 @@ export function CampaignEditorForm({
         </header>
       )}
       {readOnly && !canStartEditing && (
-        <p className="tf-alert">
-          {campaign?.scheduleConfirmed || saved?.scheduleConfirmed
-            ? 'The confirmed campaign configuration is read-only.'
-            : 'This campaign is published.'}
-        </p>
+        <ReadOnlyNotice
+          title={
+            campaign?.scheduleConfirmed || saved?.scheduleConfirmed
+              ? 'Schedule confirmed'
+              : 'Campaign published'
+          }
+        >
+          Campaign settings are now read-only.
+        </ReadOnlyNotice>
       )}
       {!hostClub && (
         <div className="tf-alert">
