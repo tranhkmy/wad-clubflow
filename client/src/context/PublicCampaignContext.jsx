@@ -18,10 +18,8 @@ export function PublicCampaignProvider({ children }) {
           pathname,
           attempt,
           state: 'ready',
-          campaign:
-            data?.campaign?.status === 'published' && data.campaign.acceptingApplications
-              ? data.campaign
-              : null,
+          campaign: data?.campaign?.status === 'published' ? data.campaign : null,
+          serverTime: data?.serverTime,
         }),
       )
       .catch((error) => {
@@ -40,8 +38,14 @@ export function PublicCampaignProvider({ children }) {
     result?.pathname === pathname && result?.attempt === attempt
       ? result
       : { state: 'loading', campaign: null };
+  const upcoming =
+    current.campaign?.acceptingApplications === false &&
+    !current.campaign.scheduleConfirmed &&
+    Date.parse(current.campaign.opensAt) > Date.parse(current.serverTime);
   return (
-    <PublicCampaignContext.Provider value={{ ...current, onRetry: () => setAttempt((n) => n + 1) }}>
+    <PublicCampaignContext.Provider
+      value={{ ...current, upcoming, onRetry: () => setAttempt((n) => n + 1) }}
+    >
       {children}
     </PublicCampaignContext.Provider>
   );

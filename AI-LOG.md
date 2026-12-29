@@ -1117,3 +1117,11 @@ Request: Implement and commit the Vietnamese wording after the operator approved
 Changed: `server/src/services/scheduling.mjs` reports the applicant's actual selected times when the Executive picks an existing slot outside that applicant's availability. The Executive form already renders this field error.
 Rejected: Replaced the uncommitted generic English UI rewrite with the approved targeted message; retained scheduling rules and other validation messages.
 Checks: The HTTP probe verified the exact A01 error and successful validation of adjacent slots. All 93 server tests, lint, API-doc sync and formatting for the changed file passed. Repository-wide formatting still flags two unchanged server files.
+
+### 2026-12-29 — Show upcoming published campaigns
+
+Tool: OpenCode (openai/gpt-6.2-sol)
+Request: Make a published campaign visible before its application window opens and explain when applications open.
+Changed: Public campaign context retains API `serverTime` to detect upcoming campaigns. Home and Recruitment share an opening-time status, and Recruitment exposes upcoming roles with disabled application buttons.
+Rejected: No changes to the workflow clock, application eligibility, API contract, or existing tests. The previously reported deployed page was not reproduced because its URL was not supplied.
+Checks: Signed-out Edge against the Vite build and an isolated real Express/PostgreSQL fixture showed the upcoming campaign on Home and Recruitment, visible roles, and disabled Apply. An early application POST returned 409 CAMPAIGN_CLOSED. All 93 server tests, lint, build and API-doc sync passed; full formatting flags two unchanged server files.

@@ -1,22 +1,16 @@
 import React from 'react';
 import { usePublicCampaign } from '../../context/PublicCampaignContext.jsx';
 
-import {
-  Arrow,
-  Button,
-  Container,
-  Section,
-  StatusIndicator,
-  Typography,
-} from '../../components/public/Ui.jsx';
+import { Arrow, Button, Container, Section, Typography } from '../../components/public/Ui.jsx';
 import {
   FlowIllustration,
   JourneyIllustration,
 } from '../../components/public/FlowIllustration.jsx';
 import { CampaignFeedback } from '../../components/public/CampaignFeedback.jsx';
+import { CampaignStatus } from '../../components/public/CampaignStatus.jsx';
 import { ClosingCta } from '../../components/public/ClosingCta.jsx';
 export function HomePage() {
-  const { campaign, state } = usePublicCampaign();
+  const { campaign, state, upcoming } = usePublicCampaign();
   return (
     <>
       <Section tone="cream" className="cf-hero">
@@ -101,7 +95,7 @@ export function HomePage() {
             <div className="cf-current-detail">
               {state === 'ready' && campaign ? (
                 <>
-                  <StatusIndicator open>Applications open</StatusIndicator>
+                  <CampaignStatus campaign={campaign} upcoming={upcoming} />
                   <h3>{campaign.name}</h3>
                   <p className="cf-prose">{campaign.description}</p>
                   <Button to="/recruitment" variant="outline">

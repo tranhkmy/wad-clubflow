@@ -4,7 +4,7 @@ import CalendarClock from 'lucide-react/icons/calendar-clock';
 import Globe from 'lucide-react/icons/globe';
 import ChevronDown from 'lucide-react/icons/chevron-down';
 import { formatDateTime } from '../FeatureUi.jsx';
-import { StatusIndicator } from './Ui.jsx';
+import { CampaignStatus } from './CampaignStatus.jsx';
 
 function CampaignArt() {
   return (
@@ -41,8 +41,8 @@ function CampaignArt() {
   );
 }
 
-export function CampaignOverview({ campaign, children }) {
-  const [expanded, setExpanded] = useState(false);
+export function CampaignOverview({ campaign, upcoming, children }) {
+  const [expanded, setExpanded] = useState(upcoming);
   const panelId = useId();
   const departments = campaign.departments ?? [];
   const roles = departments.reduce(
@@ -55,9 +55,7 @@ export function CampaignOverview({ campaign, children }) {
       <div className="cf-campaign-card">
         <div className="cf-campaign-intro">
           <div>
-            <StatusIndicator open={open}>
-              {open ? 'Applications open' : 'Applications are not currently open'}
-            </StatusIndicator>
+            <CampaignStatus campaign={campaign} upcoming={upcoming} />
             <h2>{campaign.name}</h2>
             <p className="cf-host">{campaign.hostClub?.name}</p>
             <p className="cf-prose">{campaign.description}</p>
@@ -111,7 +109,9 @@ export function CampaignOverview({ campaign, children }) {
           <p>
             {open
               ? 'Choose a position and sign in with your Applicant account to continue.'
-              : 'Applications are not currently open. You can still explore the departments and roles.'}
+              : upcoming
+                ? 'Applications haven’t opened yet. You can still explore the departments and roles.'
+                : 'Applications are closed. You can still explore the departments and roles.'}
           </p>
         </section>
         {children}

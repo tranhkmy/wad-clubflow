@@ -44,7 +44,7 @@ function RoleRequirements({ position }) {
 }
 
 export function RecruitmentPage() {
-  const { campaign, state } = usePublicCampaign();
+  const { campaign, state, upcoming } = usePublicCampaign();
   const { session } = useAuth();
   const departments = campaign?.departments ?? [];
   return (
@@ -63,7 +63,7 @@ export function RecruitmentPage() {
         <Container>
           <CampaignFeedback />
           {state === 'ready' && campaign && (
-            <CampaignOverview key={campaign.id} campaign={campaign}>
+            <CampaignOverview key={campaign.id} campaign={campaign} upcoming={upcoming}>
               <div className="cf-roles">
                 <div className="cf-roles-heading">
                   <Typography as="h2">
@@ -130,7 +130,7 @@ export function RecruitmentPage() {
                                   disabled
                                   aria-label={`Applications unavailable for ${position.title}`}
                                 >
-                                  Applications unavailable
+                                  {upcoming ? 'Not yet open' : 'Applications closed'}
                                 </Button>
                               )}
                             </div>

@@ -808,3 +808,13 @@ proceed
 ```
 
 Scope: Implement and commit the approved Vietnamese wording for an interview slot the applicant did not select; list the times from the application.
+
+## 2026-12-29 — Show upcoming published campaigns
+
+Tool: OpenCode (openai/gpt-6.2-sol). Actual user request:
+
+```text
+proceed
+```
+
+Scope: On public Home and Recruitment, show future-dated published campaigns and their opening time while keeping applications unavailable until the API allows them.
