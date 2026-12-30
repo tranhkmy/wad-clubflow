@@ -6,7 +6,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": " https://millennium-atom-reason-cord.trycloudflare.com/api/:path*"
+      "destination": " https://angels-let-favourite-mainstream.trycloudflare.com/api/:path*"
     },
     {
       "source": "/((?!api/|api$|assets/|assets$|fonts/|fonts$).*)",
